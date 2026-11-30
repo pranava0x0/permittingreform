@@ -97,6 +97,16 @@ The Votes page now opens with what House members have said, because the House is
 | How did the Senate vote? | `senate-votes` | 1 · 0.63 | 1 · 1.92 |
 | How did each senator vote? | `how-each-senator-voted` | 2 · 1.02 | 2 · 2.31 |
 | Did a senator vote the way they said? | `stated-vs-vote` | 2 · 1.26 | 2 · 2.54 |
+
+Later the same day the House count went from five answers to three sides (for it, against it as written, nothing on record), and the table now ends on the first phone screen. Re-measured after that change:
+
+| Question | Path id | Before | Now |
+| --- | --- | --- | --- |
+| Who in the House has said how they will vote? | `house-vote` | 1 · 0.75 | 1 · 0.69 |
+| What did a House member say? | `house-member-words` | 2 · 1.47 | 2 · 1.13 |
+| How did the Senate vote? | `senate-votes` | 1 · 1.92 | 1 · 1.55 |
+| How did each senator vote? | `how-each-senator-voted` | 2 · 2.31 | 2 · 1.95 |
+| Did a senator vote the way they said? | `stated-vs-vote` | 2 · 2.54 | 2 · 2.18 |
 | Where does the bill stand? | `vote-status` | 1 · 0.67 | 1 · 0.73 |
 
 ## Questions the site does not answer yet

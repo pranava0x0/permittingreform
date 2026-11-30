@@ -1692,10 +1692,12 @@
 
   const seat = (m) => m.party + "-" + m.state + (m.district === "AL" ? "" : "-" + m.district);
 
-  /* One member: the sentence the row rests on, who said it and where. A reported row quotes the outlet, and says so. */
-  function houseMember(m) {
+  /* One member: the sentence the row rests on, who said it and where. A reported row quotes the outlet, and says so.
+     A stated vote, or "not as written", shows beside the name, since the list groups only by side. */
+  function houseMember(m, says, tagged) {
     return el("li", { class: "voice", id: "house-" + m.id },
-      el("p", { class: "voice-who" }, el("strong", null, m.name), " (" + seat(m) + ") · " + shortDate(m.date) + " · ",
+      el("p", { class: "voice-who" }, el("strong", null, m.name), " (" + seat(m) + ") · ",
+        (tagged.indexOf(m.says) >= 0 ? says[m.says] + " · " : "") + shortDate(m.date) + " · ",
         m.basis === "reported" ? "as reported by " + m.speaker + ", " : m.basis === "signed" ? "with other members, " : null, ext(m.url, m.outlet)),
       el("blockquote", { class: "voice-quote" }, m.quote),
       m.condition ? el("p", { class: "facts" }, "What they ask for: “" + m.condition + "”") : null);
@@ -1707,7 +1709,7 @@
       el("blockquote", { class: "voice-quote" }, g.quote));
   }
 
-  /* The House block: a count by answer and party, the members under each answer, what the Rules Committee has
+  /* The House block: a count by side and party, the members on each side, what the Rules Committee has
      posted, groups asking for a yes or a no, and counts other sites publish. A member with no row has said nothing
      this page holds; nothing is filled in from party, caucus or an earlier vote. */
   function houseBlock(h) {
@@ -1716,14 +1718,16 @@
     const used = h.tally.filter((t) => t[1]);
     const parties = Object.keys(PARTY).filter((c) => h.seats[c]);
     const said = h.voting - h.silent;
-    const rows = h.says.filter((s) => h.members.some((m) => m.says === s[0])).map((s) => {
-      const list = h.members.filter((m) => m.says === s[0]);
+    const sides = {};
+    h.sides.forEach((s) => { sides[s[0]] = s[1]; });
+    const rows = h.sides.filter((s) => h.members.some((m) => m.side === s[0])).map((s) => {
+      const list = h.members.filter((m) => m.side === s[0]);
       const split = parties.filter((c) => list.some((m) => m.party === c)).map((c) => list.filter((m) => m.party === c).length + " " + PARTY[c]).join(", ");
       const head = el("span", { class: "event-head" },
         el("span", { class: "pos-count" }, String(list.length)), " ",
         el("span", { class: "event-title" }, s[2]),
         el("span", { class: "pos-tally" }, split));
-      return openRow("pos-house", "house-" + s[0], head, el("ul", { class: "house-list" }, list.map(houseMember)));
+      return openRow("pos-house", "house-" + s[0], head, el("ul", { class: "house-list" }, list.map((m) => houseMember(m, says, h.tagged))));
     });
     const r = h.rules;
     const rules = r ? openRow("pos-house", "house-rules", el("span", { class: "event-head" },
@@ -1737,7 +1741,7 @@
     const groups = (h.groups || []).length ? openRow("pos-house", "house-groups", el("span", { class: "event-head" },
       el("span", { class: "pos-count" }, String(h.groups.length)), " ",
       el("span", { class: "event-title" }, "Caucuses and groups on the House vote"),
-      el("span", { class: "pos-tally" }, h.says.filter((s) => h.groups.some((g) => g.says === s[0])).map((s) => h.groups.filter((g) => g.says === s[0]).length + " " + s[1].toLowerCase()).join(", "))),
+      el("span", { class: "pos-tally" }, h.sides.map((s) => [h.groups.filter((g) => g.side === s[0]).length, s[1]]).filter((x) => x[0]).map((x) => x[0] + " " + x[1].toLowerCase()).join(", "))),
       el("ul", { class: "house-list" }, h.groups.map((g) => houseGroup(g, says)))) : null;
     const counts = (h.counts || []).length ? openRow("pos-house", "house-counts", el("span", { class: "event-head" },
       el("span", { class: "pos-count" }, String(h.counts.length)), " ",
@@ -1750,13 +1754,13 @@
         el("blockquote", { class: "voice-quote" }, c.quote))))]) : null;
     return el("section", { class: "block", "aria-labelledby": "h-house" },
       el("h2", { id: "h-house" }, "House: what members have said"),
-      el("p", { class: "facts", role: "status" }, said + " of " + h.voting + " voting members have a statement on record; " + h.vote_stated + " say how they will vote · as of " + S.formatDate(h.as_of)),
+      el("p", { class: "facts", role: "status" }, said + " of " + h.voting + " voting members have a statement on record; " + h.vote_stated + " say how they will vote (" + Object.keys(h.stated).map((k) => h.stated[k] + " " + k).join(", ") + ") · as of " + S.formatDate(h.as_of)),
       el("p", { class: "facts" }, h.note),
       used.length ? el("div", { class: "table-wrap" }, el("table", { class: "tally house-tally" },
         el("thead", null, el("tr", null, el("th", { scope: "col" }, "What they say"),
           parties.map((c) => el("th", { scope: "col", class: "n" }, el("abbr", { title: PARTY[c] }, c))), el("th", { scope: "col", class: "n" }, "All"))),
         el("tbody", null,
-          used.map((t) => el("tr", null, el("th", { scope: "row" }, says[t[0]]),
+          used.map((t) => el("tr", null, el("th", { scope: "row" }, sides[t[0]]),
             parties.map((c) => el("td", { class: "n" }, String(t[2][c] || 0))), el("td", { class: "n" }, String(t[1])))),
           el("tr", null, el("th", { scope: "row" }, "Nothing on record"),
             parties.map((c) => el("td", { class: "n" }, String(h.seats[c] - h.members.filter((m) => m.party === c).length))),

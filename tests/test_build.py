@@ -512,11 +512,25 @@ class House(unittest.TestCase):
         self.assertEqual(h["voting"], len(voting))
         self.assertEqual(sum(t[1] for t in h["tally"]), len(h["members"]))
         self.assertEqual(h["silent"], len(voting) - len(h["members"]))
-        self.assertEqual([t[0] for t in h["tally"]], [k for k, _, _ in build.HOUSE_SAYS])
+        self.assertEqual([t[0] for t in h["tally"]], [s for s, _, _, _ in build.HOUSE_SIDES])
         for key, total, by_party in h["tally"]:
             self.assertEqual(total, sum(by_party.values()))
-            self.assertEqual(total, sum(1 for m in h["members"] if m["says"] == key))
+            self.assertEqual(total, sum(1 for m in h["members"] if m["says"] in dict((s, k) for s, _, _, k in build.HOUSE_SIDES)[key]))
+        self.assertEqual(h["vote_stated"], sum(h["stated"].values()))
+        self.assertEqual(h["stated"], {k: sum(1 for m in h["members"] if m["says"] == k) for k in build.HOUSE_VOTE_STATED})
         self.assertEqual(sum(h["seats"].values()), len(voting))
+
+    def test_every_answer_falls_on_one_side_and_the_finer_ones_show_on_the_row(self):
+        sides = [k for _, _, _, keys in build.HOUSE_SIDES for k in keys]
+        self.assertEqual(sorted(sides), sorted(k for k, _, _ in build.HOUSE_SAYS))
+        self.assertEqual(len(sides), len(set(sides)))
+        self.assertTrue(set(build.HOUSE_VOTE_STATED) <= set(build.HOUSE_TAGGED))
+        votes = (ROOT / "site/votes.html").read_text(encoding="utf-8")
+        labels = {k: label for k, label, _ in build.HOUSE_SAYS}
+        for m in CORE["house"]["members"]:
+            self.assertEqual(m["side"], build.HOUSE_SIDE[m["says"]], m["id"])
+            if m["says"] in build.HOUSE_TAGGED:
+                self.assertIn(f'{html.escape(m["name"])} ({build.house_seat(m)}), {labels[m["says"]].lower()},', votes, m["id"])
 
     def test_the_roster_is_what_the_saved_clerk_xml_parses_to(self):
         import house_roster
@@ -595,10 +609,16 @@ class House(unittest.TestCase):
 
     def test_the_page_takes_its_labels_from_the_build(self):
         js = (ROOT / "site/app.js").read_text(encoding="utf-8")
+        block = js.split("function houseMember")[1].split("function renderVotes")[0]
         for _, label, heading in build.HOUSE_SAYS:
             self.assertNotIn(f'"{heading}"', js)
-            self.assertNotIn(f'"{label}"', js.split("function houseBlock")[1].split("function renderVotes")[0])
+            self.assertNotIn(f'"{label}"', block)
+        for _, label, heading, _ in build.HOUSE_SIDES:
+            self.assertNotIn(f'"{heading}"', js)
+            self.assertNotIn(f'"{label}"', block)
         self.assertEqual(CORE["house"]["says"], [list(r) for r in build.HOUSE_SAYS])
+        self.assertEqual(CORE["house"]["sides"], [list(r[:3]) for r in build.HOUSE_SIDES])
+        self.assertEqual(CORE["house"]["tagged"], list(build.HOUSE_TAGGED))
 
 
 class Speed(unittest.TestCase):
