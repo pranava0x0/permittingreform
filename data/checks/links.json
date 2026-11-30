@@ -254,11 +254,11 @@
     "takes.2026-09-30-bommarito-consulting-2"
    ]
   },
-  "https://bpcaction.org/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act/": {
-   "cls": "dead",
+  "https://bpcaction.org/resource/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act-this-year/": {
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 404",
-   "status": 404,
+   "note": "",
+   "status": 200,
    "where": [
     "people.michele-stockwell.source",
     "people.michele-stockwell.quote",
@@ -1652,18 +1652,6 @@
     "media.2026-11-24-institute-for-progress-baaja-does-not-fast-track-data-centers-i"
    ]
   },
-  "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf": {
-   "cls": "dead",
-   "kind": "page",
-   "note": "HTTP 404",
-   "status": 404,
-   "where": [
-    "takes.2026-10-13-ifp-tribal-1",
-    "takes.2026-10-13-ifp-tribal-2",
-    "takes.2026-10-13-ifp-tribal-3",
-    "media.2026-10-13-ifp-baaja-protects-tribal-consultation"
-   ]
-  },
   "https://ifp.org/wp-content/uploads/Data-Centers-on-Federal-Land-and-BAAJA-2026-11-24.pdf": {
    "cls": "ok",
    "kind": "pdf",
@@ -2593,6 +2581,7 @@
    ]
   },
   "https://thebreakthrough.org/issues/energy/the-faulty-logic-at-the-heart-of-environmentalist-opposition-to-baaja": {
+   "browser": "2026-11-30",
    "cls": "blocked",
    "kind": "page",
    "note": "HTTP 403",
@@ -2602,6 +2591,7 @@
    ]
   },
   "https://thebreakthrough.org/issues/energy/understanding-nepa-litigation": {
+   "browser": "2026-11-30",
    "cls": "blocked",
    "kind": "page",
    "note": "HTTP 403",
@@ -2611,6 +2601,7 @@
    ]
   },
   "https://thebreakthrough.org/issues/environmental-regulatory-reform/the-fall-of-permitting-reform": {
+   "browser": "2026-11-30",
    "cls": "blocked",
    "kind": "page",
    "note": "HTTP 403",
@@ -2620,6 +2611,7 @@
    ]
   },
   "https://thebreakthrough.org/press/release-breakthrough-institute-statement-on-the-bipartisan-american-affordability-and-jobs-act-of-2026": {
+   "browser": "2026-11-30",
    "cls": "blocked",
    "kind": "page",
    "note": "HTTP 403",
@@ -2774,6 +2766,18 @@
    "status": 200,
    "where": [
     "media.2025-11-20-we-act-environmental-groups-oppose-speed-act"
+   ]
+  },
+  "https://web.archive.org/web/20261013215314id_/https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf": {
+   "cls": "ok",
+   "kind": "pdf",
+   "note": "",
+   "status": 200,
+   "where": [
+    "takes.2026-10-13-ifp-tribal-1",
+    "takes.2026-10-13-ifp-tribal-2",
+    "takes.2026-10-13-ifp-tribal-3",
+    "media.2026-10-13-ifp-baaja-protects-tribal-consultation"
    ]
   },
   "https://westerncaucus.house.gov/news/documentsingle.aspx?DocumentID=7175": {
@@ -6019,10 +6023,11 @@
    ]
   },
   "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill": {
-   "cls": "ok",
+   "browser": "2026-10-20",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "takes.2026-10-19-nrdc-1",
     "media.2026-10-19-nrdc-assessment-baaja"
