@@ -301,6 +301,7 @@
     const m = D.meta;
     const pos = D.recent.positions;
     const rv = D.recent.votes || [];
+    const rh = D.recent.house;
     const re = D.recent.estimates;
     const ix = D.amend_index;
     // A first-time reader gets the name, what the bill does and the next vote, in that order, before any control.
@@ -321,9 +322,10 @@
       pos ? card("#/positions", "Positions on the bill", pos.supports + " support · " + pos.opposes + " oppose") : null,
       ix ? card("#/amendments/reactions", "Reactions to the substitute", ix.reactions.supports + " support · " + ix.reactions.opposes + " oppose") : null,
       card("#/compare", "Compare with other bills", "Current law, SPEED Act, 2024 Senate bill"),
-      rv.length ? card("#/votes", "Senate votes", rv.slice().reverse().map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · ")) : null,
+      rh && rh.tally.length ? card("#/votes", "House vote: what members say", rh.tally.map((t) => t[1] + " " + t[0].toLowerCase()).join(" · ")) : null,
+      rv.length ? card("#/votes/senate", "Senate votes", rv.slice().reverse().map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · ")) : null,
       re && re.count ? card("#/positions/estimates", "Published estimates", re.count + " figures from " + re.publishers + " publishers") : null);
-    const about = el("p", { class: "note overview-note" }, "This is a proposed law. " + num(m.pages) + " pages, " + m.sections + " sections, released " + S.formatDate(m.released) + ". ",
+    const about = el("p", { class: "note overview-note" }, "Not yet law. Bill pages show the " + S.formatDate(m.released) + " text: " + num(m.pages) + " pages, " + m.sections + " sections. ",
       pdfLink(1, "Bill PDF", "plain"), " · ", ext(o.summary.source.url, "Senate EPW release"), " · ",
       el("a", { href: "#/method" }, D.checks.inference && (D.checks.inference.stale || D.checks.inference.flagged || D.checks.inference.unchecked) ? "Review incomplete" : "Review status"));
 
@@ -1686,19 +1688,95 @@
           cast.map((by) => el("td", null, (CAST.filter((c) => c[0] === by[m[0] + "|" + m[2]])[0] || ["", "No record"])[1])))))))]);
   }
 
-  /* The Votes page: every roll call on the bill, newest first, then stated positions beside each senator's votes.
-     It sits beside Amendments under Bill, since each vote is a step in the bill's progress (moved off Debate 2026-11-18). */
+  /* ---------- House: what members have said about the vote ---------- */
+
+  const seat = (m) => m.party + "-" + m.state + (m.district === "AL" ? "" : "-" + m.district);
+
+  /* One member: the sentence the row rests on, who said it and where. A reported row quotes the outlet, and says so. */
+  function houseMember(m) {
+    return el("li", { class: "voice", id: "house-" + m.id },
+      el("p", { class: "voice-who" }, el("strong", null, m.name), " (" + seat(m) + ") · " + shortDate(m.date) + " · ",
+        m.basis === "reported" ? "as reported by " + m.speaker + ", " : m.basis === "signed" ? "with other members, " : null, ext(m.url, m.outlet)),
+      el("blockquote", { class: "voice-quote" }, m.quote),
+      m.condition ? el("p", { class: "facts" }, "What they ask for: “" + m.condition + "”") : null);
+  }
+
+  function houseGroup(g, says) {
+    return el("li", { class: "voice", id: "house-" + g.id },
+      el("p", { class: "voice-who" }, el("strong", null, g.name), " · " + says[g.says] + (g.key_vote ? " · scores the vote" : "") + " · " + shortDate(g.date) + " · ", g.speaker ? "as reported by " : null, ext(g.url, g.outlet || "Source")),
+      el("blockquote", { class: "voice-quote" }, g.quote));
+  }
+
+  /* The House block: a count by answer and party, the members under each answer, what the Rules Committee has
+     posted, groups asking for a yes or a no, and counts other sites publish. A member with no row has said nothing
+     this page holds; nothing is filled in from party, caucus or an earlier vote. */
+  function houseBlock(h) {
+    const says = {};
+    h.says.forEach((s) => { says[s[0]] = s[1]; });
+    const used = h.tally.filter((t) => t[1]);
+    const parties = Object.keys(PARTY).filter((c) => h.seats[c]);
+    const said = h.voting - h.silent;
+    const rows = h.says.filter((s) => h.members.some((m) => m.says === s[0])).map((s) => {
+      const list = h.members.filter((m) => m.says === s[0]);
+      const split = parties.filter((c) => list.some((m) => m.party === c)).map((c) => list.filter((m) => m.party === c).length + " " + PARTY[c]).join(", ");
+      const head = el("span", { class: "event-head" },
+        el("span", { class: "pos-count" }, String(list.length)), " ",
+        el("span", { class: "event-title" }, s[2]),
+        el("span", { class: "pos-tally" }, split));
+      return openRow("pos-house", "house-" + s[0], head, el("ul", { class: "house-list" }, list.map(houseMember)));
+    });
+    const r = h.rules;
+    const rules = r ? openRow("pos-house", "house-rules", el("span", { class: "event-head" },
+      el("span", { class: "pos-count" }, String(r.amendments.length)), " ",
+      el("span", { class: "event-title" }, "Amendments sent to the Rules Committee"),
+      el("span", { class: "pos-tally" }, "The committee decides which, if any, get a vote")), [
+      el("p", null, r.text + " ", ext(r.url, r.label)),
+      el("ul", { class: "house-list" }, r.amendments.map((a) => el("li", { class: "voice" },
+        el("p", { class: "voice-who" }, el("strong", null, "No. " + a.n + ", " + a.sponsors), " (" + a.party + ")"),
+        el("blockquote", { class: "voice-quote" }, a.summary))))]) : null;
+    const groups = (h.groups || []).length ? openRow("pos-house", "house-groups", el("span", { class: "event-head" },
+      el("span", { class: "pos-count" }, String(h.groups.length)), " ",
+      el("span", { class: "event-title" }, "Caucuses and groups on the House vote"),
+      el("span", { class: "pos-tally" }, h.says.filter((s) => h.groups.some((g) => g.says === s[0])).map((s) => h.groups.filter((g) => g.says === s[0]).length + " " + s[1].toLowerCase()).join(", "))),
+      el("ul", { class: "house-list" }, h.groups.map((g) => houseGroup(g, says)))) : null;
+    const counts = (h.counts || []).length ? openRow("pos-house", "house-counts", el("span", { class: "event-head" },
+      el("span", { class: "pos-count" }, String(h.counts.length)), " ",
+      el("span", { class: "event-title" }, "Counts published elsewhere"),
+      el("span", { class: "pos-tally" }, "Who runs each one and what it counts")), [
+      el("p", { class: "facts" }, "These sites keep their own lists and use their own rules. Some count a member from party or past votes; this page does not."),
+      el("ul", { class: "house-list" }, h.counts.map((c) => el("li", { class: "voice", id: "house-" + c.id },
+        el("p", { class: "voice-who" }, ext(c.url, c.title), " · " + c.publisher + ", " + c.about + " · read " + shortDate(c.read)),
+        el("p", null, c.text),
+        el("blockquote", { class: "voice-quote" }, c.quote))))]) : null;
+    return el("section", { class: "block", "aria-labelledby": "h-house" },
+      el("h2", { id: "h-house" }, "House: what members have said"),
+      el("p", { class: "facts", role: "status" }, said + " of " + h.voting + " voting members have a statement on record; " + h.vote_stated + " say how they will vote · as of " + S.formatDate(h.as_of)),
+      el("p", { class: "facts" }, h.note),
+      used.length ? el("div", { class: "table-wrap" }, el("table", { class: "tally house-tally" },
+        el("thead", null, el("tr", null, el("th", { scope: "col" }, "What they say"),
+          parties.map((c) => el("th", { scope: "col", class: "n" }, el("abbr", { title: PARTY[c] }, c))), el("th", { scope: "col", class: "n" }, "All"))),
+        el("tbody", null,
+          used.map((t) => el("tr", null, el("th", { scope: "row" }, says[t[0]]),
+            parties.map((c) => el("td", { class: "n" }, String(t[2][c] || 0))), el("td", { class: "n" }, String(t[1])))),
+          el("tr", null, el("th", { scope: "row" }, "Nothing on record"),
+            parties.map((c) => el("td", { class: "n" }, String(h.seats[c] - h.members.filter((m) => m.party === c).length))),
+            el("td", { class: "n" }, String(h.silent)))))) : null,
+      el("div", { class: "pos-list" }, rows, rules, groups, counts));
+  }
+
+  /* The Votes page: what House members say about the vote ahead, then every Senate roll call on the bill, newest
+     first, with stated positions beside each senator's votes. It sits beside Amendments under Bill, since each vote
+     is a step in the bill's progress (moved off Debate 2026-11-18; the House block was added 2026-11-30). */
   function renderVotes() {
     const v = D.votes;
-    const lede = el("div", { class: "lede" }, el("h1", null, "Senate votes"),
-      el("p", { class: "facts", role: "status" }, v && v.roll_calls.length ? plural(v.roll_calls.length, "roll call", "roll calls") + " on H.R. 2347 · as of " + S.formatDate(v.as_of) : "No roll calls yet."),
-      v ? el("p", { class: "facts" }, v.note) : null,
-      nextStep(),
-      el("p", { class: "facts" }, "Amendments voted on or pending are on the ", el("a", { href: "#/amendments" }, "Amendments"), " page."));
-    if (!v || !v.roll_calls.length) return [lede];
-    return [lede, el("section", { class: "block", "aria-labelledby": "h-votes" },
-      el("h2", { id: "h-votes" }, "Roll calls"),
-      el("div", { class: "pos-list" }, v.roll_calls.slice().reverse().map(voteRow), statedRow(v)))];
+    const h = D.house;
+    const lede = el("div", { class: "lede" }, el("h1", null, "Votes"), nextStep());
+    return [lede, h && h.members.length ? houseBlock(h) : null,
+      v && v.roll_calls.length ? el("section", { class: "block", "aria-labelledby": "h-votes" },
+        el("h2", { id: "h-votes" }, "Senate roll calls"),
+        el("p", { class: "facts", role: "status" }, plural(v.roll_calls.length, "roll call", "roll calls") + " on H.R. 2347 · as of " + S.formatDate(v.as_of)),
+        el("p", { class: "facts" }, v.note, " Amendments voted on or pending in the Senate are on the ", el("a", { href: "#/amendments" }, "Amendments"), " page."),
+        el("div", { class: "pos-list" }, v.roll_calls.slice().reverse().map(voteRow), statedRow(v))) : null];
   }
 
   const PUB_STANCE = { supports: "Supports the bill", opposes: "Opposes the bill", mixed: "Mixed on the bill" };
@@ -1777,7 +1855,7 @@
           " · as of " + S.formatDate(D.meta.as_of)),
         D.amend_index ? el("p", { class: "facts" }, "Positions on the bill as introduced " + S.formatDate(D.meta.released) + ". ",
           el("a", { href: "#/amendments/reactions" }, "Reactions to the " + S.formatDate(D.amend_index.date) + " substitute")) : null,
-        D.votes && D.votes.roll_calls.length ? el("p", { class: "facts" }, "How each senator voted: ", el("a", { href: "#/votes" }, "Senate votes")) : null),
+        D.votes && D.votes.roll_calls.length ? el("p", { class: "facts" }, "How each senator voted: ", el("a", { href: "#/votes/senate" }, "Senate votes")) : null),
       disputesBlock(),
       el("section", { class: "block", "aria-labelledby": "h-letters" },
         el("h2", { id: "h-letters" }, "Letters and joint statements"),
@@ -1975,7 +2053,7 @@
         A.floor.length ? el("ul", { class: "am-reactions" }, A.floor.map(floorItem)) : el("p", null, A.floor_note),
         vote ? el("p", null, el("strong", null, S.formatDate(vote.date) + ": "), vote.question + ". ",
           (vote.result || vote.when) + ". ", ext(vote.url, vote.label || "Senate floor log")) : null,
-        (D.recent.votes || []).length ? el("p", null, el("a", { href: "#/votes" }, "Senate roll calls on the bill, with each senator's vote")) : null),
+        (D.recent.votes || []).length ? el("p", null, el("a", { href: "#/votes/senate" }, "Senate roll calls on the bill, with each senator's vote")) : null),
       A.filed ? filedSection(A.filed) : null];
   }
 
@@ -2179,7 +2257,7 @@
 
   /* ---------- router ---------- */
 
-  const TITLES = { overview: "Overview", issues: "Key issues", bill: "BAAJA", compare: "Compare", amendments: "Amendments", communities: "Communities", datacenters: "Data centers", speed: "Research on project delays", timeline: "Timeline", positions: "Positions", votes: "Senate votes", people: "People", media: "Coverage", method: "Method" };
+  const TITLES = { overview: "Overview", issues: "Key issues", bill: "BAAJA", compare: "Compare", amendments: "Amendments", communities: "Communities", datacenters: "Data centers", speed: "Research on project delays", timeline: "Timeline", positions: "Positions", votes: "Votes", people: "People", media: "Coverage", method: "Method" };
   // Page URLs stay independent of the navigation groups. Keep sibling links in
   // the DOM while switching pages so keyboard focus survives content updates.
   // Defined in index.html, which draws the menu before first paint.
@@ -2256,7 +2334,7 @@
       nodes = renderPeople(); }
     else if (tab === "positions" && parts[1] === "votes") { location.replace("#/votes"); return; }
     else if (tab === "positions") { nodes = renderPositions(); keepScroll = parts[1] === "estimates"; }
-    else if (tab === "votes") nodes = renderVotes();
+    else if (tab === "votes") { nodes = renderVotes(); keepScroll = parts[1] === "senate"; }
     else if (tab === "media") nodes = renderMedia();
     else if (tab === "method") nodes = renderMethod();
     else nodes = renderOverview();
@@ -2271,6 +2349,11 @@
     }
     if (tab === "amendments" && parts[1] === "reactions" && location.hash !== lastPath) {
       const h = document.getElementById("h-am-react");
+      if (h) requestAnimationFrame(() => h.scrollIntoView({ block: "start" }));
+    }
+    /* #/votes/senate, linked from the Overview and the Amendments page, lands on the roll calls below the House block. */
+    if (tab === "votes" && parts[1] === "senate" && location.hash !== lastPath) {
+      const h = document.getElementById("h-votes");
       if (h) requestAnimationFrame(() => h.scrollIntoView({ block: "start" }));
     }
     /* #/positions/estimates, linked from the Overview, lands on that section. (#/positions/votes redirects to #/votes.) */

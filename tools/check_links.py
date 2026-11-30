@@ -97,6 +97,15 @@ def collect(core: dict) -> dict[str, list[str]]:
     for r in (core.get("votes") or {}).get("roll_calls", []):
         add(r["url"], f"votes.{r['number']}")
         add(r.get("xml_url"), f"votes.{r['number']}.xml")  # the tally and names are read from this file
+    house = core.get("house") or {}
+    add((house.get("rules") or {}).get("url"), "house.rules")
+    add((house.get("roster") or {}).get("url"), "house.roster")
+    for m in house.get("members", []):
+        add(m["url"], f"house.{m['id']}")
+    for g in house.get("groups", []):
+        add(g["url"], f"house.group.{g['id']}")
+    for c in house.get("counts", []):
+        add(c["url"], f"house.count.{c['id']}")
     amend = core.get("amend") or {}
     if amend:
         for i, ln in enumerate(amend["substitute"]["links"]):

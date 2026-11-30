@@ -86,6 +86,19 @@ Senate votes and Published estimates were added to Positions. Paths that moved o
 | Published electricity cost estimates | `estimates-prices` | new | 2 · 2.24 |
 | Published estimates of time saved | `estimates-time` | new | 2 · 2.51 |
 
+### Re-measured November 30, 2026
+
+The Votes page now opens with what House members have said, because the House is the next chamber to vote. The Senate roll calls sit below that block, so their paths are longer by about 1.3 screens; the links to them from the Overview and the Amendments page still land on the roll calls. Paths that moved or are new (November 23, then now):
+
+| Question | Path id | Nov 23 | Now |
+| --- | --- | --- | --- |
+| Who in the House has said how they will vote? | `house-vote` | new | 1 · 0.75 |
+| What did a House member say? | `house-member-words` | new | 2 · 1.47 |
+| How did the Senate vote? | `senate-votes` | 1 · 0.63 | 1 · 1.92 |
+| How did each senator vote? | `how-each-senator-voted` | 2 · 1.02 | 2 · 2.31 |
+| Did a senator vote the way they said? | `stated-vs-vote` | 2 · 1.26 | 2 · 2.54 |
+| Where does the bill stand? | `vote-status` | 1 · 0.67 | 1 · 0.73 |
+
 ## Questions the site does not answer yet
 
 Each needs new cited material before the site can answer it; they are in `backlog.md`.

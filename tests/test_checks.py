@@ -111,7 +111,7 @@ class Links(unittest.TestCase):
         places = {where.split(".")[0] for wheres in found.values() for where in wheres}
         # Speed sources went unchecked until 2026-10-26: the quote check read them, the link check did not.
         # Estimate sources and method pages went unchecked until 2026-11-15, the day the estimates were added.
-        self.assertEqual(places, {"meta", "overview", "compare", "timeline", "people", "media", "takes", "speed", "amend", "estimates", "votes"})
+        self.assertEqual(places, {"meta", "overview", "compare", "timeline", "people", "media", "takes", "speed", "amend", "estimates", "votes", "house"})
         for e in CORE["estimates"]["estimates"]:
             for key in ("url", "method_url"):
                 if e.get(key):

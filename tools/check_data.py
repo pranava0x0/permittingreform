@@ -120,6 +120,12 @@ def prose_fields(core: dict) -> list[tuple[str, str]]:
     if votes.get("note"):
         out.append(("votes note", votes["note"]))
     out += [(f"votes {rc['number']} question", rc["question"]) for rc in votes["roll_calls"]]
+    house = core.get("house") or {}
+    if house.get("note"):
+        out.append(("house note", house["note"]))
+    if house.get("rules"):
+        out.append(("house rules text", house["rules"]["text"]))
+    out += [(f"house count {c['id']} {k}", c[k]) for c in house.get("counts", []) for k in ("about", "text")]
     est = core.get("estimates") or {"estimates": [], "metrics": []}
     if est.get("intro"):
         out.append(("estimates intro", est["intro"]))
@@ -128,6 +134,36 @@ def prose_fields(core: dict) -> list[tuple[str, str]]:
     for e in est["estimates"]:
         out += [(f"estimates {e['id']} {k}", e[k]) for k in ("figure", "text", "scenario", "covers")]
     return out
+
+
+def check_house(core: dict) -> list[str]:
+    """House rows: dated on or before the data date, linked over https, quoted in more than a
+    word or two, and never two stated rows resting on one sentence: only a letter both signed, or one
+    reporter's sentence naming both, may be shared."""
+    errs = []
+    house = core.get("house") or {}
+    as_of = core["meta"]["as_of"]
+    if house and house.get("as_of", "") > as_of:
+        errs.append(f"house: as_of {house.get('as_of')!r} is after the data date {as_of}")
+    rows = ([(f"house {m['id']}", m) for m in house.get("members", [])] + [(f"house group {g['id']}", g) for g in house.get("groups", [])]
+            + [(f"house count {c['id']}", {**c, "date": c.get("read")}) for c in house.get("counts", [])])
+    for w, r in rows:
+        if not DATE_RE.match(r.get("date") or "") or r["date"] > as_of:
+            errs.append(f"{w}: date {r.get('date')!r} is malformed or after the data date {as_of}")
+        if not str(r.get("url", "")).startswith("https://"):
+            errs.append(f"{w}: url must be https")
+        if len(str(r.get("quote", "")).split()) < 3:
+            errs.append(f"{w}: the quote is too short to show what was said")
+    shared: dict = {}
+    for m in house.get("members", []):
+        shared.setdefault((m["url"], m["quote"]), []).append(m)
+    for (url, _), ms in shared.items():
+        if len(ms) > 1 and any(m["basis"] == "stated" for m in ms):
+            errs.append(f"house: {', '.join(m['id'] for m in ms)} rest on one sentence at {url}; only signers of one letter, or members named in one reported sentence, may share a quote")
+    rules = house.get("rules")
+    if rules and (not DATE_RE.match(rules.get("read", "")) or not str(rules.get("url", "")).startswith("https://rules.house.gov/")):
+        errs.append("house rules: needs a read date and the Rules Committee's own page")
+    return errs
 
 
 def check_votes_estimates(core: dict) -> list[str]:
@@ -239,6 +275,7 @@ def check(core: dict) -> tuple[list[str], dict]:
               "roll calls": len((core.get("votes") or {"roll_calls": []})["roll_calls"]),
               "estimates": len((core.get("estimates") or {"estimates": []})["estimates"]), "prose strings": 0}
     errs += check_votes_estimates(core)
+    errs += check_house(core)
 
     for s in core["sections"]:
         if not s["plain"]:

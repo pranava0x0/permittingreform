@@ -15,6 +15,10 @@
 | low | Per-section pages for search engines; the site is one page with hash routes. |
 | low | Split `site/data/core.js` so the timeline, people and media load on demand. |
 | low | Split the research schema's stance into "on this bill" and "on reform"; curation does this by hand now. |
+| medium | House view: a filter by state or delegation, and a per-member line on the People page, once the House has voted and `data/votes.json` holds its roll call. |
+| low | House rows for members whose only statement is a video; needs a transcript to quote. |
+| high | House amendments: the eight submitted to the Rules Committee by November 29 (rules.house.gov/bill/119/hr-2347, each with a PDF) belong beside the Senate amendments, with sponsor, party, summary and the sections each touches, plus whether the rule makes it in order. A timeline row records the count for now. |
+| low | NRDC's data center page (`nrdc.org/media/baaja-will-make-it-easier-and-faster-build-data-centers`) sits behind a bot check in every browser tried; add it if a reader can open it. |
 
 ## Release follow-up
 

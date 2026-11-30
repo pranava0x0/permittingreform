@@ -56,9 +56,12 @@ const PATHS = [
   ['amend-reactions', [{ href: '#/amendments/reactions' }, fold('Oppose\\d+')], '.am-stance[open] .am-reaction'],
   ['bill-positions', [{ href: '#/positions' }], '.pos-letter'],
   // Votes and estimates: one tap from the Overview card to the section, one more to open a row.
-  ['senate-votes', [{ href: '#/votes' }], '.pos-vote'],
-  ['how-each-senator-voted', [{ href: '#/votes' }, row('.pos-vote')], '.pos-vote.open .vote-names'],
-  ['stated-vs-vote', [{ href: '#/votes' }, row('#votes-stated')], '#votes-stated .vote-stated'],
+  // The House count comes first on the Votes page while the House vote is the one ahead; the Senate roll calls follow it.
+  ['house-vote', [{ href: '#/votes' }], '.house-tally'],
+  ['house-member-words', [{ href: '#/votes' }, row('#house-no')], '#house-no .voice-quote'],
+  ['senate-votes', [{ href: '#/votes/senate' }], '.pos-vote'],
+  ['how-each-senator-voted', [{ href: '#/votes/senate' }, row('.pos-vote')], '.pos-vote.open .vote-names'],
+  ['stated-vs-vote', [{ href: '#/votes/senate' }, row('#votes-stated')], '#votes-stated .vote-stated'],
   ['estimates-emissions', [{ href: '#/positions/estimates' }, row('#estimates-emissions')], '#estimates-emissions .estimate'],
   ['estimates-prices', [{ href: '#/positions/estimates' }, row('#estimates-electricity_cost')], '#estimates-electricity_cost .estimate'],
   ['estimates-time', [{ href: '#/positions/estimates' }, row('#estimates-time')], '#estimates-time .estimate'],
