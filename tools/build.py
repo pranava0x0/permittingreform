@@ -83,7 +83,7 @@ def browser_core(core: dict) -> dict:
         "counts": {k: len(core[k]) for k in NEWS_KEYS},
         "positions": positions_summary(core),
         "votes": [{k: rc[k] for k in ("number", "date", "question", "yeas", "nays", "not_voting")} for rc in core["votes"]["roll_calls"]],
-        "house": {"tally": [[label, n] for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, core["house"]["tally"]) if n], "voting": core["house"]["voting"]},
+        "house": {"tally": [[g[1], g[3]] for g in core["house"]["summary"] if g[3]], "voting": core["house"]["voting"]},
         "estimates": {"count": len(core["estimates"]["estimates"]), "publishers": len({e["publisher"] for e in core["estimates"]["estimates"]})},
     }
     return out
@@ -177,6 +177,11 @@ HOUSE_SAYS = (("yes", "Will vote yes", "Say they will vote yes"),
               ("against", "Against it", "Speak against the bill, with no vote stated"),
               ("no", "Will vote no", "Say they will vote no, or urge a no vote"),
               ("undecided", "Undecided", "Say they have not decided"))
+# The page shows four groups; each member row keeps its exact answer as a tag.
+HOUSE_GROUPS = (("support", "Support", ("yes", "for"), "Support the bill"),
+                ("not_as_written", "Not as written", ("not_as_written",), "Say they cannot support it as written"),
+                ("oppose", "Oppose", ("against", "no"), "Oppose the bill"),
+                ("undecided", "Undecided", ("undecided",), "Say they have not decided"))
 # The answers that state a vote; the page counts these apart from the rest.
 HOUSE_VOTE_STATED = ("yes", "no")
 # A caucus or an organization is for or against the bill; it has no vote of its own.
@@ -246,6 +251,12 @@ def load_house(errors: list[str], doc: dict | None = None, roster: dict | None =
     # Members by answer and party, in the order of HOUSE_SAYS: [key, total, {party: n}].
     doc["tally"] = [[k, sum(1 for m in members if m["says"] == k),
                      {code: n for code, _ in PARTIES if (n := sum(1 for m in members if m["says"] == k and m["party"] == code))}] for k in says]
+    # Members by group and party: [key, label, heading, total, {party: n}, [answers]].
+    doc["summary"] = [[k, label, heading, sum(1 for m in members if m["says"] in keys),
+                       {code: n for code, _ in PARTIES if (n := sum(1 for m in members if m["says"] in keys and m["party"] == code))}, list(keys)]
+                      for k, label, keys, heading in HOUSE_GROUPS]
+    held = {m["id"] for m in members}
+    doc["silent_members"] = sorted(([r[1], r[2], r[3], r[4]] for r in voting if r[0] not in held), key=lambda r: (r[2], r[3].zfill(2)))
     doc["voting"] = len(voting)
     doc["vote_stated"] = sum(1 for m in members if m.get("says") in HOUSE_VOTE_STATED)
     doc["silent"] = len(voting) - len({m["id"] for m in members})
@@ -320,7 +331,7 @@ def house_markdown(core: dict) -> list[str]:
     said = h["voting"] - h["silent"]
     out = ["", "## House: what members have said", "", h["note"], "",
            f"{said} of {h['voting']} voting members have a statement on record here, as of {h['as_of']}. "
-           + "; ".join(f"{label}: {n}" for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, h["tally"]) if n) + ".", ""]
+           + "; ".join(f"{g[1]}: {g[3]}" for g in h["summary"] if g[3]) + ".", ""]
     for key, _, heading in HOUSE_SAYS:
         rows = [m for m in h["members"] if m["says"] == key]
         if rows:
@@ -907,7 +918,7 @@ def llms_txt(core: dict) -> str:
             f"- [Timeline, people and media]({m['site_url']}llms-full.txt): dated records with source links and attributed positions.",
             f"- [Disputed readings]({m['site_url']}issues.html#debate): contested questions, each with the bill passage it turns on and critics' and supporters' readings quoted from their sources.",
             f"- [House members on the vote]({m['site_url']}votes.html#house): {core['house']['voting'] - core['house']['silent']} of {core['house']['voting']} voting members have a statement on record; "
-            + "; ".join(f"{label.lower()}: {n}" for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, core["house"]["tally"]) if n) + ". Each row quotes the sentence it rests on.",
+            + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             f"- [Senate votes]({m['site_url']}votes.html): " + "; ".join(f"{rc['date']}, {rc['question'][0].lower() + rc['question'][1:]}, {rc['yeas']} to {rc['nays']}" for rc in core["votes"]["roll_calls"]) + ". Every senator's vote is listed.",
             f"- [Published estimates]({m['site_url']}issues.html#estimates): {len(core['estimates']['estimates'])} figures from {len({e['publisher'] for e in core['estimates']['estimates']})} publishers on " + ", ".join(x["title"].lower() if x["id"] != "lng" else x["title"] for x in core["estimates"]["metrics"]) + ", each with its scenario, the provisions it covers and the sentence it was copied from.",
             f"- [Method and check status]({m['site_url']}#/method): browser view; equivalent checks are in data/core.json.",
@@ -1229,7 +1240,7 @@ def reader_html(core: dict, page: str) -> str:
         labels = {k: label for k, label, _ in HOUSE_SAYS}
         out.append(f'<section id="house"><h2>House: what members have said</h2><p>{esc(h["note"])}</p>'
                    f'<p>{h["voting"] - h["silent"]} of {h["voting"]} voting members have a statement on record here, as of {esc(h["as_of"])}. '
-                   + esc("; ".join(f"{label}: {n}" for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, h["tally"]) if n)) + '.</p>')
+                   + esc("; ".join(f"{g[1]}: {g[3]}" for g in h["summary"] if g[3])) + '.</p>')
         for key, _, heading in HOUSE_SAYS:
             rows = [m for m in h["members"] if m["says"] == key]
             if rows:
@@ -1437,7 +1448,7 @@ def main() -> int:
     hs = core["house"]
     content += ["<h2>House vote</h2>",
                 f'<p>{hs["voting"] - hs["silent"]} of {hs["voting"]} voting members have a statement on record; {hs["vote_stated"]} say how they will vote: '
-                + html.escape("; ".join(f"{label.lower()}: {n}" for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, hs["tally"]) if n))
+                + html.escape("; ".join(f"{g[1].lower()}: {g[3]}" for g in hs["summary"] if g[3]))
                 + '. <a href="votes.html#house">Each member\'s words</a></p>']
     content += ["<h2>Senate votes</h2>", "<ul>",
                 *(f'<li>{html.escape(rc["date"])}: {html.escape(rc["question"])}. {rc["yeas"]} yea, {rc["nays"]} nay, {rc["not_voting"]} not voting. '
