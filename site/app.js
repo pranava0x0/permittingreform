@@ -1629,8 +1629,8 @@
         } }, "Show " + rest + " more questions") : null]);
     })).catch((err) => bodies.forEach((b) => fill(b, failure(err, "The outside readings"))));
     return el("section", { class: "block", "aria-labelledby": "h-disputes" },
-      el("h2", { id: "h-disputes" }, "Disputed readings"),
-      el("p", { class: "facts" }, "Each question quotes the bill, then what critics and supporters say it means, in their own words. This page does not rule on them."),
+      el("h2", { id: "h-disputes" }, "Contested provisions"),
+      el("p", { class: "facts" }, "The bill's words, then how each side reads them."),
       list);
   }
 
@@ -1716,7 +1716,8 @@
     const used = h.summary.filter((g) => g[3]);
     const parties = Object.keys(PARTY).filter((c) => h.seats[c]);
     const said = h.voting - h.silent;
-    const splitOf = (list) => parties.filter((c) => list.some((m) => m.party === c)).map((c) => list.filter((m) => m.party === c).length + " " + PARTY[c]).join(", ");
+    const partyN = (n, c) => n + " " + (n === 1 ? PARTY[c].replace(/s$/, "") : PARTY[c]);
+    const splitOf = (list) => parties.filter((c) => list.some((m) => m.party === c)).map((c) => partyN(list.filter((m) => m.party === c).length, c)).join(", ");
     /* Four groups. Support and Oppose each hold a stated vote and plain speech for or against; every row keeps its exact answer as a tag. */
     const rows = used.map((g) => {
       const list = h.members.filter((m) => g[5].indexOf(m.says) >= 0);
@@ -1732,7 +1733,7 @@
     const silent = silentList.length ? openRow("pos-house", "house-silent", el("span", { class: "event-head" },
       el("span", { class: "pos-count" }, String(silentList.length)), " ",
       el("span", { class: "event-title" }, "Nothing on record"),
-      el("span", { class: "pos-tally" }, parties.map((c) => silentList.filter((m) => m[1] === c).length + " " + PARTY[c]).filter((x) => !x.startsWith("0 ")).join(", "))),
+      el("span", { class: "pos-tally" }, parties.map((c) => [silentList.filter((m) => m[1] === c).length, c]).filter((x) => x[0]).map((x) => partyN(x[0], x[1])).join(", "))),
       el("ul", { class: "plain-list silent-list" }, states.map((st) => el("li", null, el("strong", null, st + ": "),
         silentList.filter((m) => m[2] === st).map((m) => m[0] + " (" + m[1] + (m[3] === "AL" ? "" : "-" + m[3]) + ")").join(", "))))) : null;
     const r = h.rules;
@@ -1785,7 +1786,7 @@
       v && v.roll_calls.length ? el("section", { class: "block", "aria-labelledby": "h-votes" },
         el("h2", { id: "h-votes" }, "Senate roll calls"),
         el("p", { class: "facts", role: "status" }, plural(v.roll_calls.length, "roll call", "roll calls") + " on H.R. 2347 · as of " + S.formatDate(v.as_of)),
-        el("p", { class: "facts" }, v.note, " Amendments voted on or pending in the Senate are on the ", el("a", { href: "#/amendments" }, "Amendments"), " page."),
+        v.note ? el("p", { class: "facts" }, v.note) : null,
         el("div", { class: "pos-list" }, v.roll_calls.slice().reverse().map(voteRow), statedRow(v))) : null];
   }
 
@@ -1860,12 +1861,8 @@
     });
     return [
       el("div", { class: "lede" }, el("h1", null, "Positions on the bill"),
-        el("p", { class: "facts", role: "status" }, count("supports") + " support, " + count("opposes") + " oppose, " + count("mixed") + " mixed, of " +
-          D.people.length + " people and groups tracked · " + plural(letters.length, "letter or joint statement", "letters and joint statements") +
-          " · as of " + S.formatDate(D.meta.as_of)),
-        D.amend_index ? el("p", { class: "facts" }, "Positions on the bill as introduced " + S.formatDate(D.meta.released) + ". ",
-          el("a", { href: "#/amendments/reactions" }, "Reactions to the " + S.formatDate(D.amend_index.date) + " substitute")) : null,
-        D.votes && D.votes.roll_calls.length ? el("p", { class: "facts" }, "How each senator voted: ", el("a", { href: "#/votes/senate" }, "Senate votes")) : null),
+        el("p", { class: "facts", role: "status" }, count("supports") + " support · " + count("opposes") + " oppose · " + count("mixed") + " mixed, of " +
+          D.people.length + " tracked · as of " + S.formatDate(D.meta.as_of))),
       disputesBlock(),
       el("section", { class: "block", "aria-labelledby": "h-letters" },
         el("h2", { id: "h-letters" }, "Letters and joint statements"),
@@ -1878,7 +1875,7 @@
       estimatesBlock(),
       el("section", { class: "block", "aria-labelledby": "h-issues" },
         el("h2", { id: "h-issues" }, "By issue"),
-        el("p", { class: "facts" }, "Quoted statements since the bill text was released on " + S.formatDate(D.meta.released) + "."),
+        el("p", { class: "facts" }, "Statements since " + S.formatDate(D.meta.released) + "."),
         el("div", { class: "pos-list" }, issues.map(issueRow))),
       el("section", { class: "block", "aria-labelledby": "h-sectors" },
         el("h2", { id: "h-sectors" }, "By sector"),
@@ -1939,7 +1936,7 @@
   }
 
   /* A row of jumps to the page's h2 headings, inserted after `after`. */
-  function jumpRow(after) {
+  function jumpRow(after, extra) {
     if (!after) return;
     const heads = Array.prototype.slice.call(view.querySelectorAll("h2"));
     if (heads.length < 3) return;
@@ -1951,7 +1948,7 @@
         h.setAttribute("tabindex", "-1");
         h.scrollIntoView({ block: "start" });
         h.focus({ preventScroll: true });
-      } }, h.firstChild.textContent))));
+      } }, h.firstChild.textContent)), extra || null));
   }
 
   /* ---------- amendments ---------- */
@@ -2352,7 +2349,10 @@
     view.className = "view view-" + tab;
     pruneMore(view);
     if (tab === "bill" && parts[1] === "sec") jumpRow(view.querySelector(".sec-links") || view.querySelector(".sec-meta"));
-    else if (tab === "people" || tab === "positions" || tab === "timeline" || tab === "communities" || (tab === "amendments" && parts[1] !== "sec")) jumpRow(view.querySelector(".lede"));
+    else if (tab === "positions") jumpRow(view.querySelector(".lede"), [
+      D.amend_index ? el("a", { href: "#/amendments/reactions" }, "Substitute reactions") : null,
+      D.votes && D.votes.roll_calls.length ? el("a", { href: "#/votes/senate" }, "Senate votes") : null]);
+    else if (tab === "people" || tab === "timeline" || tab === "communities" || (tab === "amendments" && parts[1] !== "sec")) jumpRow(view.querySelector(".lede"));
     if (tab === "timeline") {
       const target = tlRefocus && view.querySelector(tlRefocus);
       if (target && lastPath && lastPath.indexOf("#/timeline") === 0) target.focus({ preventScroll: true });

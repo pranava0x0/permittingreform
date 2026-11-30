@@ -916,7 +916,7 @@ def llms_txt(core: dict) -> str:
     out += ["", "## Research", "",
             f"- [Data center bills and Communities]({m['site_url']}llms-full.txt): BAAJA beside the Ratepayer Protection Act, GRID Savings Act, Power for the People Act, GRID Act and current policy; and who can comment, consult, plan or sue.",
             f"- [Timeline, people and media]({m['site_url']}llms-full.txt): dated records with source links and attributed positions.",
-            f"- [Disputed readings]({m['site_url']}issues.html#debate): contested questions, each with the bill passage it turns on and critics' and supporters' readings quoted from their sources.",
+            f"- [Contested provisions]({m['site_url']}issues.html#debate): contested questions, each with the bill passage it turns on and critics' and supporters' readings quoted from their sources.",
             f"- [House members on the vote]({m['site_url']}votes.html#house): {core['house']['voting'] - core['house']['silent']} of {core['house']['voting']} voting members have a statement on record; "
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             f"- [Senate votes]({m['site_url']}votes.html): " + "; ".join(f"{rc['date']}, {rc['question'][0].lower() + rc['question'][1:]}, {rc['yeas']} to {rc['nays']}" for rc in core["votes"]["roll_calls"]) + ". Every senator's vote is listed.",
@@ -995,7 +995,7 @@ def disputes_markdown(core: dict) -> list[str]:
     issues = [i for i in core["positions"]["issues"] if i.get("disputes")]
     if not issues:
         return []
-    out = ["", "## Disputed readings", "",
+    out = ["", "## Contested provisions", "",
            "Each question quotes the bill, then what critics and supporters say it means, quoted from their sources. The tracker does not say which reading is right.", ""]
     for issue in issues:
         for d in issue["disputes"]:
