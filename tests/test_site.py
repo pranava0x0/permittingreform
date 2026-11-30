@@ -148,15 +148,19 @@ class Page(unittest.TestCase):
 
     def test_votes_and_estimates_headings_name_the_category_only(self):
         # Headings carry no direction of change; whether a figure rises or falls is in the publisher's sentence.
-        self.assertIn('el("h1", null, "Senate votes")', JS)
+        self.assertIn('el("h1", null, "Votes")', JS)
+        self.assertIn('el("h2", { id: "h-house" }, "House: what members have said")', JS)
+        self.assertIn('el("h2", { id: "h-votes" }, "Senate roll calls")', JS)
         self.assertIn('el("h2", { id: "h-estimates" }, "Published estimates")', JS)
         news = json.loads((ROOT / "site/data/news.json").read_text(encoding="utf-8"))
         for m in news["estimates"]["metrics"]:
             self.assertNotRegex(m["title"].lower(), r"\b(cut|cuts|lower|higher|saving|savings|reduc\w*|increas\w*|gain\w*|loss\w*|faster|slower|benefit\w*|harm\w*)\b", m)
 
     def test_the_overview_cards_link_to_routes_the_router_lands_on(self):
-        self.assertIn('card("#/votes", "Senate votes"', JS)
-        self.assertIn('else if (tab === "votes") nodes = renderVotes();', JS)
+        self.assertIn('card("#/votes", "House vote: what members say"', JS)
+        self.assertIn('card("#/votes/senate", "Senate votes"', JS)
+        self.assertIn('else if (tab === "votes") { nodes = renderVotes(); keepScroll = parts[1] === "senate"; }', JS)
+        self.assertIn('tab === "votes" && parts[1] === "senate" && location.hash !== lastPath', JS)
         self.assertIn('card("#/positions/estimates"', JS)
         self.assertIn('id: "h-estimates"', JS)
         self.assertIn('parts[1] === "estimates" && location.hash !== lastPath', JS)

@@ -112,3 +112,13 @@ Mapped SA 7022's 14 edit instructions to sections of the substitute, with all th
 - Leaf checks on the Commentary folds at 375, 768 and 1280 px: tap to first item 27 to 45 ms, fold rows 48 px, chips and More 44 px on touch screens, no sideways scroll. Section lines and claim blocks ran past the 75-character measure at 768 px and up; they now share the paragraphs' cap, and `tests/uat.cjs` checks it.
 - Agents: Claude Sonnet (commentary sweep, 282K tokens). The main session (Claude Opus) chose items, mapped claims, ran the leaf audit and wrote the fix.
 
+## November 30, 2026: House statements, the Rules Committee meeting, coverage since November 23
+
+- Floor: no new roll calls. The House Rules Committee meets November 30 at 4:00 p.m. on the Senate amendment to H.R. 2347; eight amendments were submitted. The House floor schedule lists the measure under items that may be considered under a rule.
+- New view: the Votes page opens with what House members have said. 54 of 433 voting members have a row (5 will vote yes, 24 for it, 12 not as written, 7 against it, 6 will vote no); 12 caucuses and groups; three outside tallies described with their methods. Senate roll calls follow on the same page at `#/votes/senate`.
+- Coverage: 52 items dated November 20 to 30, among them four members' releases, the Rules Committee's notice and page, letters from legal scholars, environmental groups, historic preservation organizations and public power, two Institute for Progress memos, and Grid Strategies' estimate of what data centers would pay.
+- Section links: 16 items tied to sections of the passed text; 4 marked as naming no provision.
+- Claims: 13 tied to passages of the passed text (court remedies, the 150-day deadline, permit certainty, data center costs, Section 106 deadlines, State water certification).
+- Reader paths at 375 px: House count 1 tap and 0.75 screens; a member's quoted words 2 taps and 1.47 screens. Senate roll calls moved from 0.63 to 1.92 screens down the page because the House block now sits above them; the link from the Overview and the Amendments page still lands on them.
+- Sources that moved or went away: GPO renumbered the November 10 Record pages for SA 6884 to SA 6890 (S5520 became S5471); the links now point at the new pages. Two X posts and the Senate Press Gallery's November 16 page return 404; the two posts and one claim that rested on them were dropped, and the timeline row keeps its roll call source. Two pages rewrote the sentence the site quoted, and the quotes now match the pages.
+- Gates: `make check`, `make quotes`, `make links` and `make final SKIP=clicks`.

@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-24",
+ "checked": "2026-11-30",
  "bill": {
   "total": 174,
   "verified": 174
@@ -129,7 +129,7 @@
    "url": "https://golden.house.gov/media/press-releases/golden-s-bipartisan-permitting-reform-bill-passes-house-natural-resources-committee",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
   },
   {
    "where": "timeline.2025-12-08-new-york-v-trump-wind-memo-vacated",
@@ -595,9 +595,9 @@
    "text": "Permitting reform cannot wait, and the time to act is now.",
    "speaker": "Michele Stockwell",
    "url": "https://bpcaction.org/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act/",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "dead: HTTP 404"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "people.liza-reed",
@@ -613,9 +613,9 @@
    "text": "The Bipartisan American Affordability and Jobs Act of 2026 is a true, heroic breakthrough for permitting reform",
    "speaker": "Marc Levitt",
    "url": "https://thebreakthrough.org/press/release-breakthrough-institute-statement-on-the-bipartisan-american-affordability-and-jobs-act-of-2026",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "people.aidan-mackenzie",
@@ -1140,6 +1140,501 @@
    "note": ""
   },
   {
+   "where": "media.2026-11-30-kota-news-federal-permitting-bill-heads-to-house-a",
+   "text": "Sen. John Thune voted yes. Sen. Mike Rounds voted no.",
+   "speaker": "KOTA News",
+   "url": "https://www.kotatv.com/2026/11/30/federal-permitting-bill-heads-house-after-thune-rounds-split-senate-vote/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-29-x-nicoportuondo-expected-future-energy-and-commerce-chair-fr",
+   "text": "“Ranking Member Pallone cannot support the bill in its current form,”",
+   "speaker": "House Energy and Commerce Democratic spokesman, as quoted by Nico Portuondo",
+   "url": "https://x.com/NicoPortuondo/status/2127176555608642005",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-29-x-andreasenjack-these-are-composites-of-projects-that-need-a",
+   "text": "Most private-land wind and solar don't, and for those we find BAAJA saves ~0 months.",
+   "speaker": "Jack Andreasen Cavanaugh",
+   "url": "https://x.com/AndreasenJack/status/2127230156054069623",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-29-house-committee-on-rules-senate-amendment-to-h-r-2347-bipartisan",
+   "text": "(as engrossed by the Senate)",
+   "speaker": "House Committee on Rules",
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-28-washington-examiner-what-house-democratic-holdouts-want-to-c",
+   "text": "unless Republicans agree to make substantial changes to provisions regarding permit certainty, tribal sovereignty, data centers, and endangered species protections.",
+   "speaker": "Washington Examiner",
+   "url": "http://www.washingtonexaminer.com/policy/energy-and-environment/4815147/what-house-democrats-want-bipartisan-permitting-reform-bill/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-28-the-sacramento-bee-north-coast-rep-huffman-pushing-back-on",
+   "text": "“As drafted, this bill is the most sweeping rollback of environmental laws we’ve ever seen,”",
+   "speaker": "Rep. Jared Huffman (D-CA)",
+   "url": "https://www.sacbee.com/latest-news/article318283154.html",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "media.2026-11-28-noahpinion-it-s-now-or-never-for-permitting-reform",
+   "text": "would substantially curtail litigation risk for projects while maintaining all of the substantive environmental protections that exist today",
+   "speaker": "Alec Stapp, Institute for Progress",
+   "url": "https://www.noahpinion.blog/p/its-now-or-never-for-permitting-reform",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-28-noahpinion-it-s-now-or-never-for-permitting-reform.1110",
+   "text": "would substantially curtail litigation risk for projects while maintaining all of the substantive environmental protections that exist today",
+   "speaker": "",
+   "url": "https://www.noahpinion.blog/p/its-now-or-never-for-permitting-reform",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-28-noahpinion-it-s-now-or-never-for-permitting-reform.2101",
+   "text": "the bill would give the federal government backstop authority to site and permit the transmission lines needed to connect new clean energy technologies",
+   "speaker": "",
+   "url": "https://www.noahpinion.blog/p/its-now-or-never-for-permitting-reform",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-27-scripps-news-bipartisan-permitting-bill-sparks-fight",
+   "text": "“The risks and downsides of this bill are not worth it,” Democratic Congresswoman Melanie Stansbury of New Mexico said at a virtual press conference opposing the bill's passage, held earlier this week.",
+   "speaker": "Scripps News",
+   "url": "https://www.scrippsnews.com/politics/congress/bipartisan-permitting-bill-sparks-fight-over-costs-environmental-protections",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-27-league-of-conservation-voters-letter-environmental-organizations-send",
+   "text": "Today, environmental organizations sent a letter to the House of Representatives urging them to fix the damaging provisions of the Bipartisan American Affordability and Jobs Act of 2026 and to oppose any effort to rush it through the House without an open amendment process.",
+   "speaker": "League of Conservation Voters",
+   "url": "https://www.lcv.org/media-center/letter-environmental-organizations-send-letter-to-house-on-baaja/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-27-league-of-conservation-voters-letter-environmental-organizations-send.1110",
+   "text": "closes the courthouse doors so judges cannot halt harmful projects before the damage is done",
+   "speaker": "",
+   "url": "https://www.lcv.org/media-center/letter-environmental-organizations-send-letter-to-house-on-baaja/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-27-league-of-conservation-voters-letter-environmental-organizations-send.1401",
+   "text": "creates “forever permit” loopholes that block future administrations from adopting health and environmental safeguards",
+   "speaker": "",
+   "url": "https://www.lcv.org/media-center/letter-environmental-organizations-send-letter-to-house-on-baaja/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-27-league-of-conservation-voters-letter-environmental-organizations-send.2301",
+   "text": "undermines Tribal sovereignty and Treaty rights under the National Historic Preservation Act and the Clean Water Act",
+   "speaker": "",
+   "url": "https://www.lcv.org/media-center/letter-environmental-organizations-send-letter-to-house-on-baaja/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-26-npr-a-sweeping-permitting-reform-bill-is-hea",
+   "text": "But critics say it would weaken bedrock environmental and historic preservation laws, including by limiting input from tribes and the public.",
+   "speaker": "Rachel Treisman, NPR",
+   "url": "https://www.npr.org/2026/11/26/nx-s1-6046134/a-sweeping-permitting-reform-bill-is-headed-to-the-house-critics-want-to-stop-it",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-25-yahoo-news-house-eyes-vote-on-energy-permitting-bil",
+   "text": "The House vote could turn on attendance.",
+   "speaker": "Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/house-eyes-vote-energy-permitting-223400989.html",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-25-nrdc-1",
+   "text": "Even if a court finds that a project didn’t complete necessary environmental reviews or go through required public comment processes, BAAJA would allow its construction to continue.",
+   "speaker": "NRDC",
+   "url": "https://x.com/NRDC/status/2125631949511233936",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-25-the-nation-how-congress-s-permitting-bill-doubles-a",
+   "text": "BAAJA does not require data center developers to pay upfront for the infrastructure and transmission costs they impose on utilities.",
+   "speaker": "The Nation",
+   "url": "https://www.thenation.com/article/economy/ai-baaja-donald-trump-jensen-huang/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-25-the-nation-how-congress-s-permitting-bill-doubles-a.2107",
+   "text": "BAAJA does not require data center developers to pay upfront for the infrastructure and transmission costs they impose on utilities.",
+   "speaker": "",
+   "url": "https://www.thenation.com/article/economy/ai-baaja-donald-trump-jensen-huang/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-25-the-hill-house-prepares-to-vote-on-bipartisan-ene",
+   "text": "These grid reforms are real, and there’s no guarantee a better bill comes along that can actually become law soon.",
+   "speaker": "Rep. Mike Levin",
+   "url": "https://thehill.com/policy/energy-environment/6243540-house-permitting-reform-bill-energy-infrastructure/",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "media.2026-11-25-just-the-news-gop-congress-tries-in-final-days-of-majo",
+   "text": "House Speaker Mike Johnson is vowing to use essentially any legislative means possible to get a Senate-passed, bipartisan permitting reform bill to President Donald Trump's desk",
+   "speaker": "Just the News",
+   "url": "https://justthenews.com/government/congress/controversial-permitting-reform-measure-expect-face-mixed-reception-house",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-25-deseret-news-house-republican-leaders-tee-up-major-pe",
+   "text": "House Majority Leader Steve Scalise, R-La., came out in support of the bill last week, offering a key endorsement as some other senior House Republicans have been noncommittal.",
+   "speaker": "Deseret News",
+   "url": "https://www.deseret.com/politics/2026/11/25/house-republican-leaders-stress-attendance-for-permitting-bill/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-25-cq-roll-call-johnson-banks-on-gop-unity-as-permitting",
+   "text": "But Rep. Jared Huffman, D-Calif., ranking member of the House Natural Resources Committee, is a firm “no” on the current bill.",
+   "speaker": "CQ Roll Call",
+   "url": "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-25-roll-call-1",
+   "text": "Huffman wants to roll back proposed limits on Endangered Species Act reviews as well as the bill's 150-day limit on judicial challenges and “project certainty” protections intended to bar future administrations from revoking approved permits.",
+   "speaker": "CQ Roll Call",
+   "url": "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-25-axios-get-ready-for-the-house-permitting-showd",
+   "text": "House GOP leaders intend to bring the bipartisan, Senate-passed permitting and transmission bill to the floor next week, per a source familiar with the plan and multiple reports.",
+   "speaker": "Axios",
+   "url": "https://www.axios.com/2026/11/25/house-energy-permitting-bill-vote-schedule",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "media.2026-11-24-x-siegelscribe-house-republicans-plan-to-vote-next-week-on",
+   "text": "some supportive Dems are discussing abstaining to assure rule passes",
+   "speaker": "Joshua Siegel",
+   "url": "https://x.com/SiegelScribe/status/2125327805470928971",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-24-the-washington-current-protecting-the-sacred-house-dems-come-ou",
+   "text": "“This fight is about Protecting the Sacred!”",
+   "speaker": "Rep. Melanie Stansbury",
+   "url": "https://washingtoncurrent.substack.com/p/protecting-the-sacred-house-dems",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-24-office-of-rep-salud-carbajal-carbajal-pushes-for-changes-to-senate-pa",
+   "text": "BAAJA includes several worthwhile provisions such as upgrading the transmission lines we need to ramp up the clean energy build-out and placing tough restrictions on Big Tech’s data centers.",
+   "speaker": "Rep. Salud Carbajal",
+   "url": "https://carbajal.house.gov/news/documentsingle.aspx?DocumentID=3552",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-24-carbajal-1",
+   "text": "Federal approvals for fossil fuel projects — including offshore oil and gas leases — would be locked in and shielded from future oversight.",
+   "speaker": "Rep. Salud Carbajal",
+   "url": "https://carbajal.house.gov/news/documentsingle.aspx?DocumentID=3552",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-office-of-rep-salud-carbajal-carbajal-pushes-for-changes-to-senate-pa.1202",
+   "text": "limits California’s ability to safeguard its own water",
+   "speaker": "",
+   "url": "https://carbajal.house.gov/news/documentsingle.aspx?DocumentID=3552",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-office-of-rep-salud-carbajal-carbajal-pushes-for-changes-to-senate-pa.1401",
+   "text": "Federal approvals for fossil fuel projects — including offshore oil and gas leases — would be locked in and shielded from future oversight.",
+   "speaker": "",
+   "url": "https://carbajal.house.gov/news/documentsingle.aspx?DocumentID=3552",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-office-of-rep-salud-carbajal-carbajal-pushes-for-changes-to-senate-pa.2301",
+   "text": "undermines historic preservation rules that Chumash leaders and Tribal nations rely on to protect sacred sites",
+   "speaker": "",
+   "url": "https://carbajal.house.gov/news/documentsingle.aspx?DocumentID=3552",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-24-office-of-rep-pramila-jayapal-jayapal-statement-on-the-bipartisan-amer",
+   "text": "I urge my colleagues to vote NO on this bill and listen to the resounding call of voters across the country to fight for our agenda, not fold.",
+   "speaker": "Rep. Pramila Jayapal",
+   "url": "https://jayapal.house.gov/2026/11/24/jayapal-statement-on-the-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-24-jayapal-1",
+   "text": "This bill would also create ‘forever permits’ for data centers.",
+   "speaker": "Rep. Pramila Jayapal",
+   "url": "https://jayapal.house.gov/2026/11/24/jayapal-statement-on-the-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-office-of-rep-pramila-jayapal-jayapal-statement-on-the-bipartisan-amer.1401",
+   "text": "This bill would also create ‘forever permits’ for data centers.",
+   "speaker": "",
+   "url": "https://jayapal.house.gov/2026/11/24/jayapal-statement-on-the-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-24-office-of-rep-jared-huffman-ranking-member-huffman-s-plan-for-a-bett",
+   "text": "As drafted, this bill is the most sweeping rollback of environmental laws we’ve ever seen",
+   "speaker": "Rep. Jared Huffman",
+   "url": "https://huffman.house.gov/media-center/press-releases/ranking-member-huffmans-plan-for-a-better-permitting-deal",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-24-huffman-1",
+   "text": "it blocks judges from issuing orders to change or stop a project even if it’s found to be illegal",
+   "speaker": "Rep. Jared Huffman",
+   "url": "https://huffman.house.gov/media-center/press-releases/ranking-member-huffmans-plan-for-a-better-permitting-deal",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-office-of-rep-jared-huffman-ranking-member-huffman-s-plan-for-a-bett.1110",
+   "text": "it blocks judges from issuing orders to change or stop a project even if it’s found to be illegal",
+   "speaker": "",
+   "url": "https://huffman.house.gov/media-center/press-releases/ranking-member-huffmans-plan-for-a-better-permitting-deal",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-office-of-rep-jared-huffman-ranking-member-huffman-s-plan-for-a-bett.1401",
+   "text": "BAAJA also has loopholes that create “forever permits.”",
+   "speaker": "",
+   "url": "https://huffman.house.gov/media-center/press-releases/ranking-member-huffmans-plan-for-a-better-permitting-deal",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-office-of-rep-jared-huffman-ranking-member-huffman-s-plan-for-a-bett.2301",
+   "text": "The changes to the NHPA and CWA in BAAJA strip tribal nations of their seat at the table and their rights in court.",
+   "speaker": "",
+   "url": "https://huffman.house.gov/media-center/press-releases/ranking-member-huffmans-plan-for-a-better-permitting-deal",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-24-national-congress-of-american-ncai-thanks-bipartisan-coalition-of-sena",
+   "text": "Advancing legislation that directly undermines Tribal sovereignty and threatens sacred places during Native American Heritage Month",
+   "speaker": "NCAI",
+   "url": "https://www.ncai.org/news/ncai-thanks-bipartisan-coalition-of-senators",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-national-congress-of-american-ncai-thanks-bipartisan-coalition-of-sena.2301",
+   "text": "Division B, Title III rewrites Section 106 of the National Historic Preservation Act, eroding government-to-government consultation standards and allowing federal agencies to move projects forward without meaningful Tribal input.",
+   "speaker": "",
+   "url": "https://www.ncai.org/news/ncai-thanks-bipartisan-coalition-of-senators",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-24-institute-for-progress-baaja-does-not-fast-track-data-centers-i",
+   "text": "Data centers require no special federal permit, and BAAJA contains no provision that streamlines data center approvals specifically.",
+   "speaker": "Ben Schifman, Institute for Progress",
+   "url": "https://ifp.org/wp-content/uploads/BAAJA-Does-Not-Fast-Track-Data-Centers-2026-11-24.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-24-ifp-1",
+   "text": "they make data centers pay more for electricity and grid infrastructure than any other grid user",
+   "speaker": "Ben Schifman, Institute for Progress",
+   "url": "https://ifp.org/wp-content/uploads/BAAJA-Does-Not-Fast-Track-Data-Centers-2026-11-24.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-institute-for-progress-baaja-does-not-fast-track-data-centers-i.2107",
+   "text": "they make data centers pay more for electricity and grid infrastructure than any other grid user",
+   "speaker": "",
+   "url": "https://ifp.org/wp-content/uploads/BAAJA-Does-Not-Fast-Track-Data-Centers-2026-11-24.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-24-evergreen-action-permitting-reform-will-save-americans-mo",
+   "text": "BAAJA is a hard fought compromise, and it isn’t perfect.",
+   "speaker": "Christian Fong, Evergreen Action",
+   "url": "https://www.evergreenaction.com/policy-hub/baaja-is-a-clean-energy-affordability-bill-not-a-pro-data-center-bill/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-24-evergreen-1",
+   "text": "The bill would require that data centers pay more than the costs they incur to the electric grid, saving other ratepayers money.",
+   "speaker": "Christian Fong, Evergreen Action",
+   "url": "https://www.evergreenaction.com/policy-hub/baaja-is-a-clean-energy-affordability-bill-not-a-pro-data-center-bill/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-evergreen-action-permitting-reform-will-save-americans-mo.2107",
+   "text": "The bill would require that data centers pay more than the costs they incur to the electric grid, saving other ratepayers money.",
+   "speaker": "",
+   "url": "https://www.evergreenaction.com/policy-hub/baaja-is-a-clean-energy-affordability-bill-not-a-pro-data-center-bill/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-24-center-for-progressive-reform-legal-scholars-letter-to-the-u-s-house-o",
+   "text": "On November 24, more than 120 legal scholars from across the country joined a letter to the U.S. House on the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA), also known as the permitting bill.",
+   "speaker": "Center for Progressive Reform",
+   "url": "https://progressivereform.org/publications/legal-scholars-ltr-us-house-on-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-center-for-progressive-reform-legal-scholars-letter-to-the-u-s-house-o.1102",
+   "text": "Exempting Gas Pipeline Expansions from Review (Sections 1102 and 2102)",
+   "speaker": "",
+   "url": "https://progressivereform.org/publications/legal-scholars-ltr-us-house-on-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-center-for-progressive-reform-legal-scholars-letter-to-the-u-s-house-o.1110",
+   "text": "No Remedy for a Proven Violation (Section 1110)",
+   "speaker": "",
+   "url": "https://progressivereform.org/publications/legal-scholars-ltr-us-house-on-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-center-for-progressive-reform-legal-scholars-letter-to-the-u-s-house-o.1401",
+   "text": "“Forever Permits” (Section 1401)",
+   "speaker": "",
+   "url": "https://progressivereform.org/publications/legal-scholars-ltr-us-house-on-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-center-for-progressive-reform-legal-scholars-letter-to-the-u-s-house-o.1402",
+   "text": "A Taxpayer-Funded Windfall for Developers (Section 1402)",
+   "speaker": "",
+   "url": "https://progressivereform.org/publications/legal-scholars-ltr-us-house-on-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-24-center-for-progressive-reform-legal-scholars-letter-to-the-u-s-house-o.2102",
+   "text": "Exempting Gas Pipeline Expansions from Review (Sections 1102 and 2102)",
+   "speaker": "",
+   "url": "https://progressivereform.org/publications/legal-scholars-ltr-us-house-on-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-23-the-hill-via-yahoo-news-key-house-democrat-will-oppose-permittin",
+   "text": "There's still time to get this right. If House and Senate leaders from both parties sit down together and negotiate sufficient changes, I'll be ready to vote yes,",
+   "speaker": "Rep. Mike Levin",
+   "url": "https://www.yahoo.com/news/politics/articles/key-house-democrat-oppose-permitting-223817174.html",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
    "where": "media.2026-11-23-senate-environment-and-public--whitehouse-urges-swift-house-passage-of-",
    "text": "Democrats should not deny Americans the data center accountability they have demanded over ghost stories being told to try to deliberately mislead people.",
    "speaker": "Sen. Sheldon Whitehouse",
@@ -1180,6 +1675,87 @@
    "text": "BAAJA would ensure that data centers pay the full cost of their associated transmission needs plus upgrades to the larger transmission network, rather than passing those costs on to families and small businesses.",
    "speaker": "",
    "url": "https://www.epw.senate.gov/press/dem/whitehouse-urges-swift-house-passage-of-permitting-reform-data-center-accountability-bill/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-23-office-of-rep-mike-levin-rep-mike-levin-calls-for-changes-to-sena",
+   "text": "There’s real promise on costs and clean energy deployment.",
+   "speaker": "Rep. Mike Levin",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-23-levin-1",
+   "text": "it would require data centers to pay for their own grid upgrades instead of passing the cost on to families",
+   "speaker": "Rep. Mike Levin",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-23-levin-2",
+   "text": "keep courts from halting a project even when an agency skips the review the law requires",
+   "speaker": "Rep. Mike Levin",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-23-levin-3",
+   "text": "The bill would limit California’s ability to protect its own water",
+   "speaker": "Rep. Mike Levin",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-23-office-of-rep-mike-levin-rep-mike-levin-calls-for-changes-to-sena.1110",
+   "text": "keep courts from halting a project even when an agency skips the review the law requires",
+   "speaker": "",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-23-office-of-rep-mike-levin-rep-mike-levin-calls-for-changes-to-sena.1202",
+   "text": "The bill would limit California’s ability to protect its own water",
+   "speaker": "",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-23-office-of-rep-mike-levin-rep-mike-levin-calls-for-changes-to-sena.1401",
+   "text": "It would also make this administration’s fossil fuel approvals, offshore leases included, extremely hard for a future president or a judge to undo.",
+   "speaker": "",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-23-office-of-rep-mike-levin-rep-mike-levin-calls-for-changes-to-sena.2107",
+   "text": "it would require data centers to pay for their own grid upgrades instead of passing the cost on to families",
+   "speaker": "",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-23-office-of-rep-mike-levin-rep-mike-levin-calls-for-changes-to-sena.2301",
+   "text": "the bill’s changes to historic preservation law could endanger sacred sites and undercut Tribal sovereignty",
+   "speaker": "",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -1230,10 +1806,91 @@
    "note": ""
   },
   {
+   "where": "media.2026-11-23-house-committee-on-rules-meeting-announcement-for-november-30-202",
+   "text": "The Committee on Rules will meet Monday, November 30, 2026 at 4:00 PM ET in H-313, The Capitol on the following measures",
+   "speaker": "House Committee on Rules",
+   "url": "https://rules.house.gov/media/announcement/meeting-announcement-november-30-2026",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-23-historic-preservation-coalitio-letter-to-speaker-johnson-and-leader-jef",
+   "text": "However, achieving that goal requires significant revisions to or removal of this bill’s historic preservation provisions.",
+   "speaker": "National historic preservation organizations",
+   "url": "https://saa.org/common/Uploaded%20files/saadocs/GovernmentAffairs/positions%20and%20actions/House%20Preservation%20Coalition%20Letter%20re%20BAAJA_11.20.26%20FINAL.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-23-preservation-letter-1",
+   "text": "Consulting parties would generally have just 30 days to provide information or object, after which the agency could proceed without their input.",
+   "speaker": "National historic preservation organizations",
+   "url": "https://saa.org/common/Uploaded%20files/saadocs/GovernmentAffairs/positions%20and%20actions/House%20Preservation%20Coalition%20Letter%20re%20BAAJA_11.20.26%20FINAL.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-23-preservation-letter-2",
+   "text": "Projects funded by federal grants or loans would mostly fall outside the Section 106 process.",
+   "speaker": "National historic preservation organizations",
+   "url": "https://saa.org/common/Uploaded%20files/saadocs/GovernmentAffairs/positions%20and%20actions/House%20Preservation%20Coalition%20Letter%20re%20BAAJA_11.20.26%20FINAL.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-23-preservation-letter-3",
+   "text": "Claims would have to be filed within 150 days, courts would owe agencies substantial deference, and the usual remedy would be remand without vacatur or injunction.",
+   "speaker": "National historic preservation organizations",
+   "url": "https://saa.org/common/Uploaded%20files/saadocs/GovernmentAffairs/positions%20and%20actions/House%20Preservation%20Coalition%20Letter%20re%20BAAJA_11.20.26%20FINAL.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-23-historic-preservation-coalitio-letter-to-speaker-johnson-and-leader-jef.1110",
+   "text": "Claims would have to be filed within 150 days, courts would owe agencies substantial deference, and the usual remedy would be remand without vacatur or injunction.",
+   "speaker": "",
+   "url": "https://saa.org/common/Uploaded%20files/saadocs/GovernmentAffairs/positions%20and%20actions/House%20Preservation%20Coalition%20Letter%20re%20BAAJA_11.20.26%20FINAL.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-23-historic-preservation-coalitio-letter-to-speaker-johnson-and-leader-jef.2301",
+   "text": "Consulting parties would generally have just 30 days to provide information or object, after which the agency could proceed without their input.",
+   "speaker": "",
+   "url": "https://saa.org/common/Uploaded%20files/saadocs/GovernmentAffairs/positions%20and%20actions/House%20Preservation%20Coalition%20Letter%20re%20BAAJA_11.20.26%20FINAL.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
    "where": "media.2026-11-23-bommarito-consulting-baaja-in-the-house--the-vote--the-positi",
-   "text": "“After Thanksgiving” is an expectation, not a scheduled vote.",
+   "text": "The Rules Committee meeting is scheduled for November 30.",
    "speaker": "Bommarito Consulting",
    "url": "https://bommaritollc.com/insights/baaja-house-vote/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-23-american-public-power-associat-appa-urges-house-leaders-to-pass-permitt",
+   "text": "“BAAJA represents a meaningful and balanced effort to improve the efficiency and predictability of federal permitting while preserving necessary environmental protections and opportunities for public engagement,”",
+   "speaker": "Scott Corwin, APPA, and Jim Matheson, NRECA",
+   "url": "https://www.publicpower.org/periodical/article/appa-urges-house-leaders-pass-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-23-american-public-power-associat-appa-urges-house-leaders-to-pass-permitt.1110",
+   "text": "The bill includes common-sense reforms to the National Environmental Policy Act (NEPA), including greater clarity regarding agency responsibilities, more predictable review timelines, and a timelier framework for judicial review",
+   "speaker": "",
+   "url": "https://www.publicpower.org/periodical/article/appa-urges-house-leaders-pass-permitting-bill",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -1243,6 +1900,15 @@
    "text": "The BAAJA is that legislative unicorn.",
    "speaker": "Douglas Holtz-Eakin, American Action Forum",
    "url": "https://www.americanactionforum.org/daily-dish/permitting-reform/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-23-albuquerque-journal-new-mexico-lawmakers-tribal-leaders-oppo",
+   "text": "Rep. Melanie Stansbury, D-N.M., on Monday hosted a virtual news conference to decry the Bipartisan American Affordability and Jobs Act of 2026.",
+   "speaker": "Albuquerque Journal",
+   "url": "https://www.abqjournal.com/news/lawmakers-and-tribal-leaders-urge-rejection-of-permitting-reform-bill/3166881",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -1399,6 +2065,15 @@
    "result": "browser",
    "share": 1.0,
    "note": "read in a browser on 2026-11-22"
+  },
+  {
+   "where": "media.2026-11-20-the-guardian-what-to-know-about-the-us-permitting-bil",
+   "text": "The legislation has caused a fraught divide among Democrats and green groups over whether this will help or hinder the effort to tackle the climate crisis.",
+   "speaker": "The Guardian",
+   "url": "https://www.theguardian.com/us-news/2026/nov/20/what-to-know-permitting-bill-energy-passed",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "media.2026-11-20-the-boston-globe-commentary--r-i--trades-council-backs-bi",
@@ -1617,6 +2292,15 @@
    "note": ""
   },
   {
+   "where": "media.2026-11-20-north-america-s-building-trade-after-senate-approval-nabtu-calls-on-hou",
+   "text": "We do not take this vote lightly and will not forget those who have and will support this legislation, as well as those who choose to deny opportunity and prosperity for our members and America’s future.",
+   "speaker": "Sean McGarvey, North America's Building Trades Unions",
+   "url": "https://nabtu.org/press_releases/after-senate-approval-nabtu-calls-on-house-to-deliver-bipartisan-permitting-reform/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
    "where": "media.2026-11-20-new-democrat-coalition-new-democrat-coalition-leaders-release-stateme",
    "text": "We are deeply disappointed that amendments, including the bipartisan Manager’s Amendment, were held up procedurally and left out of this bill.",
    "speaker": "Rep. Brad Schneider, D-Ill., Rep. Nikki Budzinski, D-Ill., and Rep. Scott Peters, D-Calif., New Democrat Coalition leaders",
@@ -1693,6 +2377,42 @@
    "text": "Updating the Clean Air Act to account for emissions from prescribed burns used to prevent wildfires",
    "speaker": "",
    "url": "https://nam.org/senate-passes-permitting-reform-a-major-bipartisan-win-for-manufacturers/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-20-institute-for-progress-baaja-s-implications-for-permitting-data",
+   "text": "BAAJA gives the federal government no new authority to approve a data center, nor does it streamline any permits for data centers on federal land specifically.",
+   "speaker": "Ben Schifman, Institute for Progress",
+   "url": "https://ifp.org/wp-content/uploads/Data-Centers-on-Federal-Land-and-BAAJA-2026-11-24.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-20-institute-for-progress-baaja-s-implications-for-permitting-data.1401",
+   "text": "BAAJA also leaves BLM and other federal agencies free to revise a right-of-way as applicable law allows",
+   "speaker": "",
+   "url": "https://ifp.org/wp-content/uploads/Data-Centers-on-Federal-Land-and-BAAJA-2026-11-24.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-20-ict-haudenosaunee-citizens-urge-congress-to",
+   "text": "As citizens of the Haudenosaunee Confederacy, we urge Congress to reject the Bipartisan American Affordability and Jobs Act in its entirety.",
+   "speaker": "Haudenosaunee citizens, in ICT",
+   "url": "https://ictnews.org/opinion/haudenosaunee-citizens-urge-congress-to-reject-baaja-threats-to-our-lands-and-sovereignty-often-came-through-bipartisan-legislation-for-economic-gain/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-20-ict-haudenosaunee-citizens-urge-congress-to.2301",
+   "text": "BAAJA would speed federal permitting for energy and infrastructure projects by weakening the consultation process that protects our Indigenous lands.",
+   "speaker": "",
+   "url": "https://ictnews.org/opinion/haudenosaunee-citizens-urge-congress-to-reject-baaja-threats-to-our-lands-and-sovereignty-often-came-through-bipartisan-legislation-for-economic-gain/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -1923,15 +2643,6 @@
    "note": ""
   },
   {
-   "where": "claims.c-2026-11-19-thomashochman-1",
-   "text": "there is only one Clean Air Act provision in BAAJA",
-   "speaker": "Thomas Hochman",
-   "url": "https://x.com/ThomasHochman/status/2123627467768213904",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "dead: HTTP 404"
-  },
-  {
    "where": "media.2026-11-19-x-siegelscribe-news-senjeffmerkley-says-in-statement-to-me-that-the-s",
    "text": "the Senate Republican majority refuses to budge on granting my and other Senators’ requests for amendments that address legitimate concerns with BAAJA.",
    "speaker": "Sen. Jeff Merkley, as quoted by Joshua Siegel",
@@ -2143,8 +2854,8 @@
    "text": "Hunton will provide a more in-depth analysis of impacts to project development in the final, amended Senate text in a forthcoming post.",
    "speaker": "Hunton",
    "url": "https://www.hunton.com/the-nickel-report/federal-bipartisan-permitting-legislation-expected-to-clear-senate-today-and-head-to-the-house",
-   "result": "missing",
-   "share": 0.0,
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
@@ -2152,8 +2863,8 @@
    "text": "The bill also provides new methods of challenging federal agency action (or inaction) on pending applications for federal authorizations as well as revocations of previously issued federal authorizations.",
    "speaker": "Elizabeth L. Horner, Hunton Andrews Kurth",
    "url": "https://www.hunton.com/the-nickel-report/federal-bipartisan-permitting-legislation-expected-to-clear-senate-today-and-head-to-the-house",
-   "result": "missing",
-   "share": 0.0,
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
@@ -3442,15 +4153,6 @@
    "result": "verified",
    "share": 1.0,
    "note": ""
-  },
-  {
-   "where": "media.2026-11-14-x-thomashochman-only-56-percent-opposed-the-bill-incredible",
-   "text": "only 56 percent opposed the bill. Incredible.",
-   "speaker": "Thomas Hochman (@ThomasHochman)",
-   "url": "https://x.com/ThomasHochman/status/2121651172444414172",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "dead: HTTP 404"
   },
   {
    "where": "media.2026-11-14-x-senwhitehouse-nearly-80-of-voters-back-baaja",
@@ -4969,9 +5671,9 @@
    "text": "We support the elements of the legislation that help accelerate needed transmission, clean energy deployment, and grid modernization; but the current package goes too far in weakening essential environmental safeguards and public participation requirements.",
    "speaker": "Manish Bapna, President and CEO, NRDC",
    "url": "https://www.nrdc.org/press-releases/president-trump-undermines-baaja-senate-debate-begins",
-   "result": "missing",
-   "share": 0.7931034482758621,
-   "note": ""
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-15"
   },
   {
    "where": "media.2026-11-09-national-association-of-us-senate-advances-bipartisan",
@@ -5173,11 +5875,11 @@
   },
   {
    "where": "media.2026-11-09-bommarito-consulting-baajas-first-senate-vote",
-   "text": "No senator switched sides. Roll calls 257 and 258 differ for 17 senators. Every difference involves a senator who did not vote in one of the two roll calls.",
+   "text": "No senator switched sides on November 10. Roll calls 257 and 258 differ for 17 senators. Every difference involves a senator who did not vote in one of the two roll calls.",
    "speaker": "Michael Bommarito, Bommarito Consulting",
    "url": "https://bommaritollc.com/insights/baaja-senate-vote-november-2026/",
-   "result": "missing",
-   "share": 0.8333333333333334,
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
@@ -5284,27 +5986,27 @@
    "text": "We support the elements of the legislation that help accelerate needed transmission, clean energy deployment, and grid modernization; but the current package goes too far in weakening essential environmental safeguards and public participation requirements.",
    "speaker": "Manish Bapna, President and CEO, NRDC",
    "url": "https://www.nrdc.org/press-releases/nrdc-senate-permitting-bill-still-needs-improvements",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-11-30"
   },
   {
    "where": "refs.2026-11-08-natural-resources-defense-senate-permitting-bill-still.1110",
    "text": "removes meaningful judicial remedies under NEPA and NHPA making it impossible for a court to stop construction of a project under either statute before it damages communities or the environment.",
    "speaker": "",
    "url": "https://www.nrdc.org/press-releases/nrdc-senate-permitting-bill-still-needs-improvements",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-11-30"
   },
   {
    "where": "refs.2026-11-08-natural-resources-defense-senate-permitting-bill-still.1401",
    "text": "The project certainty changes do not address key concerns about preventing unlawful permits from being rescinded—a key issue given the Trump Administration’s actions.",
    "speaker": "",
    "url": "https://www.nrdc.org/press-releases/nrdc-senate-permitting-bill-still-needs-improvements",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-11-30"
   },
   {
    "where": "media.2026-11-07-mlex-us-senators-introduce-amendments",
@@ -5779,9 +6481,9 @@
    "text": "Permitting reform will help America build faster. That is why SIA is pleased to support the Bipartisan American Affordability and Jobs Act of 2026.",
    "speaker": "Michael Robbins, President and CEO, SIA",
    "url": "https://www.semiconductors.org/sia-urges-senate-to-pass-bipartisan-permitting-reform-legislation-to-boost-u-s-competitiveness/",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-11-15"
   },
   {
    "where": "media.2026-11-04-heatmap-blue-wave",
@@ -5869,6 +6571,24 @@
    "text": "The ratepayer protection provisions require utility regulators to attribute the cost impacts of meeting increased demand from large computational loads",
    "speaker": "",
    "url": "https://rhg.com/?p=24167",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-02-grid-strategies-grid-funding-from-data-centers-in-the-bi",
+   "text": "this new white paper from Grid Strategies estimates $55 billion in transmission costs could be collected from data centers over ten years due to changes to federal transmission pricing policy",
+   "speaker": "Grid Strategies",
+   "url": "https://gridstrategiesllc.com/grid-funding-from-data-centers-in-baaja/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-02-grid-strategies-grid-funding-from-data-centers-in-the-bi.2107",
+   "text": "BAAJA would require electric utilities to charge data centers more for transmission service and use those extra costs to reduce transmission charges to other customers.",
+   "speaker": "",
+   "url": "https://gridstrategiesllc.com/grid-funding-from-data-centers-in-baaja/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -6040,9 +6760,9 @@
    "text": "Since these reflexive pronouncements, more modeling has been released, which shows the ways in which BAAJA’s passage is likely to lower, not raise, emissions.",
    "speaker": "Breakthrough Institute, analysis",
    "url": "https://thebreakthrough.org/issues/energy/the-faulty-logic-at-the-heart-of-environmentalist-opposition-to-baaja",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "media.2026-10-29-resources-for-the-projected-effects-of-the",
@@ -6159,7 +6879,7 @@
    "url": "https://tlingitandhaida.gov/news/alaska-tribes-and-native-corporations-take-stand-to-protect-tribal-sovereignty-sacred-places-lands-and-waters/",
    "result": "verified",
    "share": 1.0,
-   "note": "read with curl"
+   "note": ""
   },
   {
    "where": "media.2026-10-26-taitdl-x-utility-lobbying",
@@ -6585,6 +7305,15 @@
    "note": "read in a browser on 2026-10-27"
   },
   {
+   "where": "media.2026-10-21-columbia-center-on-global-ener-how-the-senate-permitting-reform-bill-co",
+   "text": "Because the tool focuses on a specific data set of federal reviews, it does not capture every factor that shapes project timelines.",
+   "speaker": "Columbia Center on Global Energy Policy",
+   "url": "https://www.energypolicy.columbia.edu/how-the-senate-permitting-reform-bill-could-impact-energy-project-timelines/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
    "where": "media.2026-10-21-benschifman-x-dc-claims",
    "text": "BAAJA treats new data much centers worse than other grid users",
    "speaker": "Ben Schifman, Institute for Progress",
@@ -6751,9 +7480,9 @@
    "text": "The bill would dramatically curtail the rights and powers of Tribes enshrined in Section 106 of the NHPA",
    "speaker": "NRDC",
    "url": "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-10-20"
   },
   {
    "where": "media.2026-10-19-mackenzie-x-nhpa",
@@ -7099,11 +7828,11 @@
   },
   {
    "where": "media.2026-10-15-narf-tribal-analysis-act-now",
-   "text": "The BAAJA severely weakens Tribal opportunities to engage as sovereign governments, curtails Tribal consultation requirements, and restricts access to legal recourse in court.",
+   "text": "BAAJA would weaken protections for sacred places, limit meaningful Tribal consultation, and make it harder for Tribal Nations to challenge harmful projects in court.",
    "speaker": "Native American Rights Fund",
    "url": "https://narf.org/baaja-reform-bill/",
-   "result": "missing",
-   "share": 0.0,
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
@@ -7426,9 +8155,9 @@
    "text": "While it includes compromises in some areas, BAAJA codifies Tribal protections and would stop the current administration from ending those protections.",
    "speaker": "Ben Schifman, Institute for Progress",
    "url": "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "dead: HTTP 404"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "media.2026-10-13-heatmap-trump-revolution-wind-permit",
@@ -7741,8 +8470,8 @@
    "text": "Contact your senators and urge them to support the Bipartisan American Affordability and Jobs Act of 2026",
    "speaker": "National Association of Counties (advocacy hub)",
    "url": "https://www.naco.org/resource/bipartisan-american-affordability-and-jobs-act-2026-permitting-reform-county-advocacy-hub",
-   "result": "missing",
-   "share": 0.75,
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
@@ -8056,9 +8785,9 @@
    "text": "There is no doubt that these provisions are good for clean energy—really good.",
    "speaker": "Christy Goldfuss",
    "url": "https://www.nrdc.org/bio/christy-goldfuss/hard-questions-permitting-bill",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-10-05"
   },
   {
    "where": "media.2026-10-02-ncshpo-more-than-streamline",
@@ -8220,7 +8949,7 @@
    "url": "https://heatmap.news/daily/data-center-permitting-deal",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "timeout: The read operation timed out"
   },
   {
    "where": "refs.2026-10-01-heatmap-data-center-double-tap.2107",
@@ -8229,7 +8958,7 @@
    "url": "https://heatmap.news/daily/data-center-permitting-deal",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "timeout: The read operation timed out"
   },
   {
    "where": "media.2026-10-01-heatmap-climate-tech-winners-losers",
@@ -8355,7 +9084,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1109",
@@ -8364,7 +9093,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1110",
@@ -8373,7 +9102,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1202",
@@ -8382,7 +9111,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1302",
@@ -8391,7 +9120,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1305",
@@ -8400,7 +9129,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1401",
@@ -8409,7 +9138,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.2101",
@@ -8418,7 +9147,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.2109",
@@ -8427,7 +9156,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
   },
   {
    "where": "media.utilitydive-2026-09-30-ferc-pjm-backstop",
@@ -8632,9 +9361,9 @@
    "text": "The transmission provisions contained in the bill are desperately needed; the question is do those benefits outweigh the cost of the rollbacks to the foundational environmental laws of this country.",
    "speaker": "Manish Bapna, NRDC President and CEO",
    "url": "https://www.nrdc.org/press-releases/permitting-bill-desperately-needed-must-improve",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-10-01"
   },
   {
    "where": "media.2026-09-30-niskanen-center-supports-affordability-jobs-act",
@@ -9055,18 +9784,18 @@
    "text": "The Bipartisan American Affordability and Jobs Act of 2026 is a true, heroic breakthrough for permitting reform",
    "speaker": "Marc Levitt, Breakthrough Institute",
    "url": "https://thebreakthrough.org/press/release-breakthrough-institute-statement-on-the-bipartisan-american-affordability-and-jobs-act-of-2026",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "media.2026-09-30-bpc-action-urges-congress-to-pass-the-bill",
    "text": "BPC Action is proud to endorse the Bipartisan American Affordability and Jobs Act",
    "speaker": "Michele Stockwell, BPC Action",
    "url": "https://bpcaction.org/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act/",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "dead: HTTP 404"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "media.2026-09-30-bluesky-willpoffwebster-ambitious-permitting-bill",
@@ -9309,7 +10038,7 @@
    "url": "https://heatmap.news/daily/exelon-permitting-reform",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
   },
   {
    "where": "media.2026-09-18-politico-senate-roadblock-sparks-competition-over-data-center-bills",
@@ -9865,9 +10594,9 @@
    "text": "The SPEED Act marks the first major bipartisan permitting reform proposal in the 119th Congress.",
    "speaker": "Bipartisan Policy Center",
    "url": "https://bipartisanpolicy.org/issue-brief/whats-in-the-speed-act/",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-10-01"
+   "note": "ConnectionResetError: [Errno 54] Connection reset by peer"
   },
   {
    "where": "media.2025-12-18-house-natural-resources-house-passes-speed-act",
@@ -9955,9 +10684,9 @@
    "text": "No chair can carry a comprehensive deal alone.",
    "speaker": "Elizabeth McCarthy, Breakthrough Institute",
    "url": "https://thebreakthrough.org/issues/environmental-regulatory-reform/the-fall-of-permitting-reform",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "media.2025-10-23-ee-news-whitehouse-threatens-to-blow-up-permitting-talks",
@@ -10218,7 +10947,7 @@
    "url": "https://dailycaller.com/2026/10/03/kevin-cramer-senate-permitting-bill-class-energy-projects-fines-capito-lee-heinrich-whitehouse",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
   },
   {
    "where": "takes.2026-10-04-stanford-law-school-1",
@@ -10288,9 +11017,9 @@
    "text": "it would also hamstring states and Tribes from using another Clean Water Act authority to protect their waters from spills and contaminated runoff from oil and gas pipelines",
    "speaker": "Christy Goldfuss, NRDC",
    "url": "https://www.nrdc.org/bio/christy-goldfuss/hard-questions-permitting-bill",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-10-05"
   },
   {
    "where": "takes.2026-10-01-national-association-of-home-1",
@@ -10324,9 +11053,9 @@
    "text": "I was deeply saddened to see that the permitting bill proposes curtailing the authority that allowed Bristol Bay to be protected.",
    "speaker": "Christy Goldfuss, NRDC",
    "url": "https://www.nrdc.org/bio/christy-goldfuss/hard-questions-permitting-bill",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-10-05"
   },
   {
    "where": "takes.2026-10-05-heatmap-2",
@@ -10461,7 +11190,7 @@
    "url": "https://dailycaller.com/2026/10/03/kevin-cramer-senate-permitting-bill-class-energy-projects-fines-capito-lee-heinrich-whitehouse",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
   },
   {
    "where": "takes.2026-10-03-tc-energy-1",
@@ -10470,7 +11199,7 @@
    "url": "https://dailycaller.com/2026/10/03/kevin-cramer-senate-permitting-bill-class-energy-projects-fines-capito-lee-heinrich-whitehouse",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
   },
   {
    "where": "takes.2026-10-05-travis-annatoyn-former-inter-1",
@@ -10542,7 +11271,7 @@
    "url": "https://dailycaller.com/2026/10/03/kevin-cramer-senate-permitting-bill-class-energy-projects-fines-capito-lee-heinrich-whitehouse",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
   },
   {
    "where": "takes.2026-10-05-heatmap-1",
@@ -10936,36 +11665,36 @@
    "text": "The bill limits Tribal participation in decisions concerning federally connected projects and what Tribal interests are protected",
    "speaker": "NRDC assessment",
    "url": "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill",
-   "result": "missing",
-   "share": 0.75,
-   "note": ""
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-10-20"
   },
   {
    "where": "takes.2026-10-13-ifp-tribal-1",
    "text": "NHPA’s Tribal consultation requirement, THPO authority, or other sources of duties to Tribes (treaties, the trust responsibility, NAGPRA, and the consultation executive orders) are unchanged in BAAJA.",
    "speaker": "Ben Schifman, Institute for Progress",
    "url": "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "dead: HTTP 404"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "takes.2026-10-13-ifp-tribal-2",
    "text": "would ensure natural features important to Tribes can be treated as historic properties under NHPA",
    "speaker": "Ben Schifman, Institute for Progress",
    "url": "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "dead: HTTP 404"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "takes.2026-10-13-ifp-tribal-3",
    "text": "Without BAAJA, Tribes face the narrowed ACHP rule now — ACHP has already voted in favor of it — then years of litigation and a new administration’s rulemaking process to attempt to reverse it.",
    "speaker": "Ben Schifman, Institute for Progress",
    "url": "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "dead: HTTP 404"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "takes.2026-10-19-hochman-x-1",
@@ -11503,9 +12232,9 @@
    "text": "On average, 4.2 years elapsed between publication of an environmental impact statement or environmental assessment and conclusion of the corresponding legal challenge at the appellate level.",
    "speaker": "Breakthrough Institute",
    "url": "https://thebreakthrough.org/issues/energy/understanding-nepa-litigation",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "speed.interconnection.0",
@@ -11773,9 +12502,9 @@
    "text": "Thune to commit to Senate Committee on Finance with instructions to report back forthwith with the following amendment (SA 6888) made in Senate.",
    "speaker": "",
    "url": "https://www.senate.gov/legislative/LIS/floor_activity/11_10_2026_Senate_Floor.htm",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-11-15"
   },
   {
    "where": "amend.floor.sa-6884-6890.1",
@@ -12393,63 +13122,63 @@
    "where": "amend.filed.SA 6884",
    "text": "At the end add the following. ``This Act shall take effect 1 day after the date of enactment.''",
    "speaker": "Sen. Thune (R-SD)",
-   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5520.htm",
-   "result": "missing",
-   "share": 0.0,
+   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5471-2.htm",
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
    "where": "amend.filed.SA 6885",
    "text": "Strike ``1 day''and insert ``2 days''.",
    "speaker": "Sen. Thune (R-SD)",
-   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5520-2.htm",
-   "result": "missing",
-   "share": 0.0,
+   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5471-3.htm",
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
    "where": "amend.filed.SA 6886",
    "text": "At the end add the following. ``This Act shall take effect 3 days after the date of enactment.''",
    "speaker": "Sen. Thune (R-SD)",
-   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5520-3.htm",
-   "result": "missing",
-   "share": 0.0,
+   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5471-4.htm",
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
    "where": "amend.filed.SA 6887",
    "text": "Strike ``3 days''and insert ``4 days''.",
    "speaker": "Sen. Thune (R-SD)",
-   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5520-4.htm",
-   "result": "missing",
-   "share": 0.0,
+   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5471-5.htm",
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
    "where": "amend.filed.SA 6888",
    "text": "At the end add the following. ``This Act shall take effect 5 days after the date of enactment.''",
    "speaker": "Sen. Thune (R-SD)",
-   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5520-5.htm",
-   "result": "missing",
-   "share": 0.0,
+   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5471-6.htm",
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
    "where": "amend.filed.SA 6889",
    "text": "Strike ``5 days''and insert ``6 days''.",
    "speaker": "Sen. Thune (R-SD)",
-   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5520-6.htm",
-   "result": "missing",
-   "share": 0.0,
+   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5471-7.htm",
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
    "where": "amend.filed.SA 6890",
    "text": "Strike ``6 days''and insert ``7 days''.",
    "speaker": "Sen. Thune (R-SD)",
-   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5520-7.htm",
-   "result": "missing",
-   "share": 0.0,
+   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/html/CREC-2026-11-10-pt1-PgS5471-8.htm",
+   "result": "verified",
+   "share": 1.0,
    "note": ""
   },
   {
@@ -13753,6 +14482,726 @@
    "text": "Bill Passed (62-33)",
    "speaker": "",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.xml",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.B001257",
+   "text": "I appreciate the @WhiteHouse leadership in building consensus on this package and look forward to supporting this bill when it comes before the House.",
+   "speaker": "Gus M. Bilirakis",
+   "url": "https://x.com/RepGusBilirakis/status/2123878547890815022",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.S001212",
+   "text": "I look forward to voting YES!",
+   "speaker": "Pete Stauber",
+   "url": "https://x.com/RepPeteStauber/status/2123838114078589377",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.F000482",
+   "text": "will vote for BAAJA, she tells me, calling the bill \"historic.\"",
+   "speaker": "Joshua Siegel",
+   "url": "https://x.com/SiegelScribe/status/2125698158315610434",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.M000317",
+   "text": "I look forward to voting for this legislation in the House ASAP!",
+   "speaker": "Nicole Malliotakis",
+   "url": "https://x.com/RepNicole/status/2123804224651698620",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.M001204",
+   "text": "I look forward to supporting this legislation in the House and working to get this common-sense legislation across the finish line and signed into law.",
+   "speaker": "Daniel Meuser",
+   "url": "https://x.com/RepMeuser/status/2125321702468976801",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.W000821",
+   "text": "I look forward to working with my colleagues in the House to swiftly pass this bipartisan bill that will unleash the full force of American innovation.",
+   "speaker": "Bruce Westerman",
+   "url": "https://naturalresources.house.gov/news/documentsingle.aspx?DocumentID=419141",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.H001090",
+   "text": "Now, Congress needs to make passing this deal priority number one in November. The Build America Caucus stands ready to get it across the finish line.",
+   "speaker": "Josh Harder",
+   "url": "https://buildamericacaucus-harder.house.gov/media/press-releases/permitting-build-america-caucus-chairs-call-on-congress-to-pass-senate-permitting-deal",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.G000605",
+   "text": "I hear from folks in my district about the need for reforms to environmental laws like NEPA, CWA, and ESA, and this package delivers on all three.",
+   "speaker": "Adam Gray",
+   "url": "https://gray.house.gov/media/press-releases/gray-issues-statement-federal-permitting-reform-agreement",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.P000608",
+   "text": "House leadership should bring this package to the floor as soon as possible so we can get it to the President’s desk and signed into law before this Congress ends.",
+   "speaker": "Scott H. Peters",
+   "url": "https://scottpeters.house.gov/press-releases/peters-statement-on-senate-passage-of-the-largest-energy-and-infrastructure-bill-in-history",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.F000469",
+   "text": "I look forward to working with my House and Senate colleagues to deliver this legislation to President Trump’s desk.",
+   "speaker": "Russ Fulcher",
+   "url": "https://x.com/RepRussFulcher/status/2105734088887791679",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.S001190",
+   "text": "This bill makes progress on each of those goals.",
+   "speaker": "Bradley Scott Schneider",
+   "url": "https://newdemocratcoalition.house.gov/media-center/press-releases/new-democrat-coalition-leaders-release-statement-on-senate-passage-of-bipartisan-permitting-reform",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.B001315",
+   "text": "Last night, the Senate took a key step in moving BAAJA forward — a bill that will lower costs, create 100k new jobs, hold data centers accountable and reduce emissions. Now, it's time we keep working to make improvements to the bill and deliver this win for the American people.",
+   "speaker": "Nikki Budzinski",
+   "url": "https://x.com/RepNikkiB/status/2120240172579127707",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.H001093",
+   "text": "I’m with @SpeakerJohnson, the @WhiteHouse, and the Senate in support of BAAJA. Let’s get this across the finish line and restore American energy dominance.",
+   "speaker": "Erin Houchin",
+   "url": "https://x.com/RepHouchin/status/2113731773456863551",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.S001176",
+   "text": "It is more important now than ever that the House passes this permitting reform bill to the President. Now is the time to finish the job.",
+   "speaker": "Steve Scalise",
+   "url": "https://x.com/SteveScalise/status/2123806022347227638",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.G000592",
+   "text": "The Bipartisan American Affordability and Jobs Act of 2026 builds on my bill with @repwesterman to get shovels in the ground.",
+   "speaker": "Jared F. Golden",
+   "url": "https://x.com/RepGolden/status/2105775325418504641",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.F000474",
+   "text": "Great to see this landmark permitting reform bill advance from the Senate last night. The House should act quickly when we return from Thanksgiving.",
+   "speaker": "Mike Flood",
+   "url": "https://x.com/USRepMikeFlood/status/2123899316444008614",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.T000486",
+   "text": "BAAJA ends the free ride. If Big Tech needs more electricity, Big Tech should pay for it.",
+   "speaker": "Ritchie Torres",
+   "url": "https://x.com/RitchieTorres/status/2124925436165599627",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.M001223",
+   "text": "And I'm hopeful that that bill, which includes the data center piece will get a vote as soon as Congress reconvenes in November, it's something that I strongly support.",
+   "speaker": "Seth Magaziner",
+   "url": "https://pbs.org/video/one-on-one-with-ian-donnis-1092026-seth-magaziner-rmgop4",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.T000480",
+   "text": "The American Affordability and Jobs Act is a once-in-a-generation opportunity to cut red tape, lower energy costs, and get America building again. Congress needs to get this bill to President Trump’s desk!",
+   "speaker": "William R. Timmons IV",
+   "url": "https://x.com/RepTimmons/status/2112564100093837317",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.J000301",
+   "text": "BAAJA is the most important affordability bill in decades.",
+   "speaker": "Dusty Johnson",
+   "url": "https://x.com/RepDustyJohnson/status/2121294063991439652",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.F000246",
+   "text": "That’s why I’m proud to back the Senate’s bipartisan permitting reform bill to start more projects here at home.",
+   "speaker": "Pat Fallon",
+   "url": "https://x.com/RepPatFallon/status/2114900842264310218",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.F000468",
+   "text": "Americans shouldn’t have to wait for Congress to act to make things more affordable. And with BAAJA headed to the House, we don't have to. We can start to deliver on our promises now.",
+   "speaker": "Lizzie Fletcher",
+   "url": "https://x.com/RepFletcher/status/2123846370440163435",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.J000304",
+   "text": "The Senate’s bipartisan permitting reform bill is about getting projects moving, strengthening our grid, and keeping America COMPETITIVE.",
+   "speaker": "Ronny Jackson",
+   "url": "https://x.com/RepRonnyJackson/status/2114877829318066556",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.V000131",
+   "text": "Let’s pass BAAJA!",
+   "speaker": "Marc A. Veasey",
+   "url": "https://x.com/MarcVeasey/status/2125457328866476172",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.G000581",
+   "text": "This is not a bad deal, and the time to get it done is now",
+   "speaker": "Vicente Gonzalez",
+   "url": "https://aol.com/articles/time-done-now-lawmakers-stress-183345000.html",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.M001228",
+   "text": "We can't power America's future with red tape. This bipartisan bill cuts delays, gets transmission built, and clears the way for the infrastructure our economy needs.",
+   "speaker": "Celeste Maloy",
+   "url": "https://westerncaucus.house.gov/news/documentsingle.aspx?DocumentID=7175",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.G000576",
+   "text": "Yesterday, the Senate passed the Bipartisan American Affordability and Jobs Act, a major step toward fixing our broken permitting system.",
+   "speaker": "Glenn Grothman",
+   "url": "https://x.com/RepGrothman/status/2123909250267385934",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.M001235",
+   "text": "This permitting reform bill will allow us to truly unleash American energy and critical minerals dominance. It is a huge win for West Virginia and for the nation. We absolutely have to get this bill passed through the House and to @POTUS’ desk",
+   "speaker": "Riley M. Moore",
+   "url": "https://x.com/RepRileyMoore/status/2123622518976090290",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.H001096",
+   "text": "It’s 70-plus votes in the Senate, and I think that that bodes well in the House for both Republicans and Democrats to recognize that this truly is one of those compromise bills that benefits everyone",
+   "speaker": "Harriet M. Hageman",
+   "url": "https://aol.com/articles/time-done-now-lawmakers-stress-183345000.html",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.A000381",
+   "text": "if it’s in its current form, I think it’s it’s a tough one to support despite the good.",
+   "speaker": "Yassamin Ansari",
+   "url": "https://hillheat.com/2026/11/28/rep-ansari-baaja-is-a-real-assault-on-tribal-sovereignty-and-our-public-lands",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.A000381.condition",
+   "text": "I’m hoping we can potentially add amendments, make it stronger.",
+   "speaker": "Yassamin Ansari",
+   "url": "https://hillheat.com/2026/11/28/rep-ansari-baaja-is-a-real-assault-on-tribal-sovereignty-and-our-public-lands",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.H001068",
+   "text": "we will not support BAAJA unless there are fixes to the most glaring problems",
+   "speaker": "Jared Huffman",
+   "url": "https://huffman.house.gov/media-center/press-releases/ranking-member-huffmans-plan-for-a-better-permitting-deal",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.C001112",
+   "text": "That is why I cannot support the Senate’s energy permitting bill, BAAJA, as it is currently written.",
+   "speaker": "Salud O. Carbajal",
+   "url": "https://carbajal.house.gov/news/documentsingle.aspx?DocumentID=3552",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.C001112.condition",
+   "text": "the House now has the opportunity — and in my view, the responsibility — to fix the serious flaws in this bill",
+   "speaker": "Salud O. Carbajal",
+   "url": "https://carbajal.house.gov/news/documentsingle.aspx?DocumentID=3552",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.W000187",
+   "text": "I cannot support this bill if it comes before the House of Representatives without significant improvements.",
+   "speaker": "Maxine Waters",
+   "url": "https://waters.house.gov/media-center/press-releases/congresswoman-maxine-waters-statement-opposing-baaja-0",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.L000593",
+   "text": "I can’t support the energy permitting bill the Senate just sent to the House, known as BAAJA, at least not as it's written today.",
+   "speaker": "Mike Levin",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.L000593.condition",
+   "text": "If House and Senate leaders from both parties sit down together and negotiate sufficient changes, I’ll be ready to vote yes.",
+   "speaker": "Mike Levin",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.C001117",
+   "text": "If we are compelled to vote only on the Senate-passed text, I will vote No, with confidence in our ability to craft a better version in the 120th Congress.",
+   "speaker": "Sean Casten",
+   "url": "https://casten.house.gov/media/press-releases/casten-statement-on-senate-permitting-reform",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.P000597",
+   "text": "We urge you to oppose BAAJA as currently drafted and join us in requesting a legislative process that will allow for meaningful consideration of this bill in the House, including hearings, markups, and an amendment process.",
+   "speaker": "Chellie Pingree",
+   "url": "https://punchbowl.news/wp-content/uploads/2026-11-24-Permitting-Reform-Dear-Colleague-FINAL.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.M001143",
+   "text": "I strongly oppose the Senate permitting bill in its current form because it makes sweeping changes to the permitting process that radically undercuts Tribal sovereignty and protections of our most treasured land and water that belong to all Americans in order to speed up the agenda of private industries.",
+   "speaker": "Betty McCollum",
+   "url": "https://mccollum.house.gov/media/press-releases/congresswoman-mccollum-statement-passage-senate-permitting-package-s-5653",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.P000034",
+   "text": "“Ranking Member Pallone cannot support the bill in its current form,” a E&C Democratic spokesman said.",
+   "speaker": "Nico Portuondo",
+   "url": "https://x.com/NicoPortuondo/status/2127176555608642005",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.V000136",
+   "text": "We urge you to oppose BAAJA as currently drafted and join us in requesting a legislative process that will allow for meaningful consideration of this bill in the House, including hearings, markups, and an amendment process.",
+   "speaker": "Gabe Vasquez",
+   "url": "https://punchbowl.news/wp-content/uploads/2026-11-24-Permitting-Reform-Dear-Colleague-FINAL.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.L000273",
+   "text": "We urge you to oppose BAAJA as currently drafted and join us in requesting a legislative process that will allow for meaningful consideration of this bill in the House, including hearings, markups, and an amendment process.",
+   "speaker": "Teresa Leger Fernandez",
+   "url": "https://punchbowl.news/wp-content/uploads/2026-11-24-Permitting-Reform-Dear-Colleague-FINAL.pdf",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.R000621",
+   "text": "I don’t support BAAJA as currently written.",
+   "speaker": "Emily Randall",
+   "url": "https://bsky.app/profile/repemilyrandall.bsky.social/post/3n2lv436gcc2b",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.B001300",
+   "text": "The Senate-passed permitting reform bill weakens critical environmental and historic preservation laws that give communities, Tribal Nations, and states a voice in projects that affect their health, environment, and cultural heritage.",
+   "speaker": "Nanette Diaz Barragán",
+   "url": "https://bsky.app/profile/repbarragan.bsky.social/post/3n3cjdln2as2f",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.S001218",
+   "text": "Call your Member of Congress and say NO to a bad BAAJA deal.",
+   "speaker": "Melanie A. Stansbury",
+   "url": "https://x.com/Rep_Stansbury/status/2124997493821755735",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.T000469",
+   "text": "The office of fellow vice chair Don Beyer (D-Va.) also confirmed today that Beyer opposes BAAJA, as did the office of SEEC co-chair Paul Tonko (D-N.Y.).",
+   "speaker": "Hill Heat",
+   "url": "https://hillheat.com/2026/11/23/democratic-clean-tech-leaders-mike-levin-and-sean-casten-oppose-baaja",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.D000635",
+   "text": "I am deeply disappointed it passed the Senate last night, and I will be doing all I can to stop this from coming to a vote in the House.",
+   "speaker": "Maxine Dexter",
+   "url": "https://x.com/RepDexterOR/status/2123889491970846751",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.E000299",
+   "text": "Permitting reform must be undertaken expeditiously, but it can’t happen at the expense of tribal communities. Proud to stand with my colleagues in urging the Senate to vote no on BAAJA.",
+   "speaker": "Veronica Escobar",
+   "url": "https://x.com/RepEscobar/status/2119447837683372108",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.B001292",
+   "text": "The office of fellow vice chair Don Beyer (D-Va.) also confirmed today that Beyer opposes BAAJA, as did the office of SEEC co-chair Paul Tonko (D-N.Y.).",
+   "speaker": "Hill Heat",
+   "url": "https://hillheat.com/2026/11/23/democratic-clean-tech-leaders-mike-levin-and-sean-casten-oppose-baaja",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.B001318",
+   "text": "BAAJA would roll back critical environmental protections, weaken historic preservation, undermine Tribal sovereignty, and put communities at risk.",
+   "speaker": "Becca Balint",
+   "url": "https://balint.house.gov/news/documentsingle.aspx?DocumentID=868",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.G000606",
+   "text": "For these reasons, I am a hard NO on BAAJA.",
+   "speaker": "Adelita S. Grijalva",
+   "url": "https://grijalva.house.gov/media/press-releases/rep-grijalva-statement-following-senate-vote-on-permitting-reform-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.M001241",
+   "text": "Though in principle, Min is in favor of the bill, he said he will ultimately be a no-vote when the time comes.",
+   "speaker": "Orange County Register",
+   "url": "https://min.house.gov/media/press-releases/icymi-rep-dave-min-attends-cop31-calls-renewed-us-climate-leadership",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.M000312",
+   "text": "I'm a no. I'm urging others to vote no.",
+   "speaker": "Antonia Juhasz",
+   "url": "https://x.com/AntoniaJuhasz/status/2122834777598210442",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.T000481",
+   "text": "I’m a HELL NO on BAAJA.",
+   "speaker": "Rashida Tlaib",
+   "url": "https://x.com/RepRashida/status/2119903551228899537",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.L000602",
+   "text": "When it comes to the House floor, I will be voting no.",
+   "speaker": "Summer L. Lee",
+   "url": "https://x.com/RepSummerLee/status/2123497047714341164",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-11-30"
+  },
+  {
+   "where": "house.J000298",
+   "text": "I urge my colleagues to vote NO on this bill and listen to the resounding call of voters across the country to fight for our agenda, not fold.",
+   "speaker": "Pramila Jayapal",
+   "url": "https://jayapal.house.gov/2026/11/24/jayapal-statement-on-the-bipartisan-american-affordability-and-jobs-act/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.rules.1",
+   "text": "Strikes human health and the environment as valid justifications where administrations may reevaluate issued permits and reverts the bill's language to the original negotiated language of the Senate permitting bill.",
+   "speaker": "Roy (TX)",
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.rules.2",
+   "text": "Strikes title III of Division B in its entirety, preserving existing protections under Section 106 of the National Historic Preservation Act.",
+   "speaker": "Williams (GA)",
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.rules.3",
+   "text": "Expressly exempts the government’s issuance, application, and enforcement of statutes and regulations (including environmental standards) from Section 1401.",
+   "speaker": "Huffman (CA), Pallone (NJ), Larsen (WA)",
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.rules.4",
+   "text": "Limits Sec. 1401’s permit protections to permits that are final and made public, and permits for energy projects, and prohibits taxpayer dollars in the Judgment Fund from going to “compromise settlements.”",
+   "speaker": "Huffman (CA), Pallone (NJ), Larsen (WA)",
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.rules.5",
+   "text": "Closes a loophole in Sec. 1106 to ensure that the CEQ Chair cannot waive or alter any substantive obligations or standards under federal law or any standard for judicial review.",
+   "speaker": "Randall (WA)",
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.rules.6",
+   "text": "Strikes the bill's historic preservation title in full (Title III of Division B).",
+   "speaker": "Leger Fernández (NM), Huffman (CA), Larsen (WA)",
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.rules.7",
+   "text": "Amends a provision under changes to the National Historic Preservation Act to ensure Federal agencies can modify reviews/consultation if a property of traditional, religious, or cultural importance to Tribes or Native Hawaiian organizations is identified after the agencies begin review.",
+   "speaker": "Davids (KS)",
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.rules.8",
+   "text": "Prevents Federal agencies from determining, in their sole discretion, that other considerations outweigh the consideration of historic preservation under the National Historic Preservation Act before completing consultation with State Historic Preservation Officers, Tribal Historic Preservation Officers, and other required parties.",
+   "speaker": "Davids (KS)",
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.white-house",
+   "text": "The White House has strongly pushed for the bill to be passed before the end of the year.",
+   "speaker": "Deseret News",
+   "url": "https://www.deseret.com/politics/2026/11/25/house-republican-leaders-stress-attendance-for-permitting-bill/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.ndc",
+   "text": "It’s now up to the House to act before the end of the year.",
+   "speaker": "New Democrat Coalition leaders",
+   "url": "https://newdemocratcoalition.house.gov/media-center/press-releases/new-democrat-coalition-leaders-release-statement-on-senate-passage-of-bipartisan-permitting-reform",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.build-america",
+   "text": "Now, Congress needs to make passing this deal priority number one in November. The Build America Caucus stands ready to get it across the finish line.",
+   "speaker": "Build America Caucus chairs",
+   "url": "https://buildamericacaucus-harder.house.gov/media/press-releases/permitting-build-america-caucus-chairs-call-on-congress-to-pass-senate-permitting-deal",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.western-caucus",
+   "text": "We can't power America's future with red tape. This bipartisan bill cuts delays, gets transmission built, and clears the way for the infrastructure our economy needs.",
+   "speaker": "Congressional Western Caucus chair",
+   "url": "https://westerncaucus.house.gov/news/documentsingle.aspx?DocumentID=7175",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.appa-nreca",
+   "text": "the groups urged House passage of the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA) before the end of the 119th Congress.",
+   "speaker": "American Public Power Association and National Rural Electric Cooperative Association",
+   "url": "https://www.publicpower.org/periodical/article/appa-urges-house-leaders-pass-permitting-bill",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.naco",
+   "text": "In a joint letter to congressional leaders, NACo urged swift consideration and passage of the legislation",
+   "speaker": "National Association of Counties",
+   "url": "https://www.naco.org/news/naco-joins-letter-urging-congress-pass-bipartisan-permitting-reform-package",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.seec",
+   "text": "the House Sustainable Energy and Environment Coalition said it couldn’t support the Senate bill without changes",
+   "speaker": "Roll Call",
+   "url": "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.narf",
+   "text": "Urge your representatives to oppose BAAJA as currently written and address Tribal Nations’ concerns.",
+   "speaker": "Native American Rights Fund",
+   "url": "https://narf.org/baaja-reform-bill/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.env-letter",
+   "text": "urging them to fix the damaging provisions of the Bipartisan American Affordability and Jobs Act of 2026 and to oppose any effort to rush it through the House without an open amendment process",
+   "speaker": "Environmental organizations' letter to the House",
+   "url": "https://www.lcv.org/media-center/letter-environmental-organizations-send-letter-to-house-on-baaja/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.cpc",
+   "text": "the official position of the nearly 100-member Congressional Progressive Caucus is opposed.",
+   "speaker": "Roll Call",
+   "url": "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.ncai",
+   "text": "expresses profound disappointment in the U.S. Senate's 62–33 vote advancing the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA)",
+   "speaker": "National Congress of American Indians",
+   "url": "https://www.ncai.org/news/ncai-thanks-bipartisan-coalition-of-senators",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.group.nabtu",
+   "text": "We urge the House to pass this legislation swiftly",
+   "speaker": "North America's Building Trades Unions",
+   "url": "https://nabtu.org/press_releases/after-senate-approval-nabtu-calls-on-house-to-deliver-bipartisan-permitting-reform/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.count.bommarito",
+   "text": "In our dated House record: 2 supporting passage and 18 opposing the current bill.",
+   "speaker": "Bommarito Consulting",
+   "url": "https://bommaritollc.com/insights/baaja-house-vote/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.count.abundance-donors",
+   "text": "The House has not voted, so House members are placed by what they have said: a statement, a letter, a vote pledge or a post.",
+   "speaker": "Abundance Donors",
+   "url": "https://abundancedonors.org/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "house.count.mtjp",
+   "text": "Solid seats are members who’ve said so themselves. Pale seats are our lean from past votes.",
+   "speaker": "More Than Just Parks",
+   "url": "https://morethanjustparks.com/bill-tracker/baaja",
    "result": "verified",
    "share": 1.0,
    "note": ""

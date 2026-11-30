@@ -1191,25 +1191,6 @@
    ]
   },
   {
-   "id": "c-2026-11-19-thomashochman-1",
-   "media_url": "https://x.com/ThomasHochman/status/2123627467768213904",
-   "speaker": "Thomas Hochman",
-   "quote": "there is only one Clean Air Act provision in BAAJA",
-   "about": "Clean Air Act provisions",
-   "review": [
-    {
-     "section": "1601",
-     "text": "Section 319(b) of the Clean Air Act (42 U.S.C. 7619(b)) is amended",
-     "look": "which Clean Air Act provision is amended"
-    },
-    {
-     "section": "2102",
-     "text": "Nothing in this subsection affects the applicability of any requirement under— “(A) the Federal Water Pollution Control Act (33 U.S.C. 1251 et seq.) (commonly known as the ‘Clean Water Act’); “(B) the Clean Air Act (42 U.S.C. 7401 et seq.);",
-     "look": "which other laws still apply"
-    }
-   ]
-  },
-  {
    "id": "c-2026-11-19-siegelscribe-1",
    "media_url": "https://x.com/SiegelScribe/status/2123623560673391091",
    "speaker": "Joshua Siegel",
@@ -1866,6 +1847,223 @@
      "section": "1106",
      "text": "the lead agency shall publish an environmental impact statement, if applicable, not later than the date that is 2 years after the earlier of",
      "look": "the deadline and when it starts"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-25-roll-call-1",
+   "media_url": "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears",
+   "speaker": "CQ Roll Call",
+   "quote": "Huffman wants to roll back proposed limits on Endangered Species Act reviews as well as the bill's 150-day limit on judicial challenges and “project certainty” protections intended to bar future administrations from revoking approved permits.",
+   "about": "Changes Rep. Huffman is asking for",
+   "review": [
+    {
+     "section": "1110",
+     "text": "is filed not later than 150 days after the date on which, unless a shorter deadline is specified under Federal law— “(A) in the case of a claim in which an environmental impact statement was prepared, the applicable authorization was published in the Federal Register; and “(B) in the case of any other claim, the authorization was made public;",
+     "look": "the number of days and when the clock starts"
+    },
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which actions are barred and from what date"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-23-levin-1",
+   "media_url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "speaker": "Rep. Mike Levin",
+   "quote": "it would require data centers to pay for their own grid upgrades instead of passing the cost on to families",
+   "about": "Who pays for grid upgrades",
+   "review": [
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "who pays the cost"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-23-levin-2",
+   "media_url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "speaker": "Rep. Mike Levin",
+   "quote": "keep courts from halting a project even when an agency skips the review the law requires",
+   "about": "What a court may order",
+   "review": [
+    {
+     "section": "1110",
+     "text": "the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency with",
+     "look": "the remedy a court may order"
+    },
+    {
+     "section": "1110",
+     "text": "An authorization remanded under paragraph (5)(A) shall remain in effect while the Federal agency corrects any errors or deficiencies found by the reviewing court.",
+     "look": "whether the project may continue during remand"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-23-levin-3",
+   "media_url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "speaker": "Rep. Mike Levin",
+   "quote": "The bill would limit California’s ability to protect its own water",
+   "about": "State water quality certification",
+   "review": [
+    {
+     "section": "1202",
+     "text": "The scope of a certification provided under this section shall be limited to ensuring compliance with water quality requirements.",
+     "look": "what a State may consider"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-24-jayapal-1",
+   "media_url": "https://jayapal.house.gov/2026/11/24/jayapal-statement-on-the-bipartisan-american-affordability-and-jobs-act/",
+   "speaker": "Rep. Pramila Jayapal",
+   "quote": "This bill would also create ‘forever permits’ for data centers.",
+   "about": "Permit certainty",
+   "review": [
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which actions are barred and from what date"
+    },
+    {
+     "section": "1401",
+     "text": "(B) the holder of the Federal authorization or permit has materially breached the terms of the Federal authorization or permit or otherwise materially violated applicable law; (C) the Federal authorization or permit was obtained through fraud, intentional concealment, or material misrepresentation;",
+     "look": "the exceptions to the bar"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-24-carbajal-1",
+   "media_url": "https://carbajal.house.gov/news/documentsingle.aspx?DocumentID=3552",
+   "speaker": "Rep. Salud Carbajal",
+   "quote": "Federal approvals for fossil fuel projects — including offshore oil and gas leases — would be locked in and shielded from future oversight.",
+   "about": "Permit certainty",
+   "review": [
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which actions are barred and from what date"
+    },
+    {
+     "section": "1401",
+     "text": "(B) the holder of the Federal authorization or permit has materially breached the terms of the Federal authorization or permit or otherwise materially violated applicable law; (C) the Federal authorization or permit was obtained through fraud, intentional concealment, or material misrepresentation;",
+     "look": "the exceptions to the bar"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-24-huffman-1",
+   "media_url": "https://huffman.house.gov/media-center/press-releases/ranking-member-huffmans-plan-for-a-better-permitting-deal",
+   "speaker": "Rep. Jared Huffman",
+   "quote": "it blocks judges from issuing orders to change or stop a project even if it’s found to be illegal",
+   "about": "What a court may order",
+   "review": [
+    {
+     "section": "1110",
+     "text": "the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency with",
+     "look": "the remedy a court may order"
+    },
+    {
+     "section": "1110",
+     "text": "An authorization remanded under paragraph (5)(A) shall remain in effect while the Federal agency corrects any errors or deficiencies found by the reviewing court.",
+     "look": "whether the project may continue during remand"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-23-preservation-letter-1",
+   "media_url": "https://saa.org/common/Uploaded%20files/saadocs/GovernmentAffairs/positions%20and%20actions/House%20Preservation%20Coalition%20Letter%20re%20BAAJA_11.20.26%20FINAL.pdf",
+   "speaker": "National historic preservation organizations",
+   "quote": "Consulting parties would generally have just 30 days to provide information or object, after which the agency could proceed without their input.",
+   "about": "Consultation deadlines",
+   "review": [
+    {
+     "section": "2301",
+     "text": "If the State Historic Preservation Officer, Tribal Historic Preservation Officer, Indian tribe, Native Hawaiian organization, or local government fails to respond within 30 days of receipt of a request for review of any report or finding by the applicable Federal official, the applicable Federal official shall proceed to the determination under paragraph (3)(A).",
+     "look": "the number of days and what happens when no response comes"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-23-preservation-letter-2",
+   "media_url": "https://saa.org/common/Uploaded%20files/saadocs/GovernmentAffairs/positions%20and%20actions/House%20Preservation%20Coalition%20Letter%20re%20BAAJA_11.20.26%20FINAL.pdf",
+   "speaker": "National historic preservation organizations",
+   "quote": "Projects funded by federal grants or loans would mostly fall outside the Section 106 process.",
+   "about": "Which projects get a Section 106 review",
+   "review": [
+    {
+     "section": "2301",
+     "text": "a project, activity, or program for which the only Federal involvement is a loan, loan guarantee, grant (including a capitalization grant), cost-share award, or other form of financial assistance that is not for the primary purpose of historic preservation,",
+     "look": "which federally funded projects are excluded"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-23-preservation-letter-3",
+   "media_url": "https://saa.org/common/Uploaded%20files/saadocs/GovernmentAffairs/positions%20and%20actions/House%20Preservation%20Coalition%20Letter%20re%20BAAJA_11.20.26%20FINAL.pdf",
+   "speaker": "National historic preservation organizations",
+   "quote": "Claims would have to be filed within 150 days, courts would owe agencies substantial deference, and the usual remedy would be remand without vacatur or injunction.",
+   "about": "Filing deadline and remedy",
+   "review": [
+    {
+     "section": "1110",
+     "text": "is filed not later than 150 days after the date on which, unless a shorter deadline is specified under Federal law— “(A) in the case of a claim in which an environmental impact statement was prepared, the applicable authorization was published in the Federal Register; and “(B) in the case of any other claim, the authorization was made public;",
+     "look": "the number of days and when the clock starts"
+    },
+    {
+     "section": "1110",
+     "text": "the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency with",
+     "look": "the remedy a court may order"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-25-nrdc-1",
+   "media_url": "https://x.com/NRDC/status/2125631949511233936",
+   "speaker": "NRDC",
+   "quote": "Even if a court finds that a project didn’t complete necessary environmental reviews or go through required public comment processes, BAAJA would allow its construction to continue.",
+   "about": "What a court may order",
+   "review": [
+    {
+     "section": "1110",
+     "text": "the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency with",
+     "look": "the remedy a court may order"
+    },
+    {
+     "section": "1110",
+     "text": "An authorization remanded under paragraph (5)(A) shall remain in effect while the Federal agency corrects any errors or deficiencies found by the reviewing court.",
+     "look": "whether the project may continue during remand"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-24-ifp-1",
+   "media_url": "https://ifp.org/wp-content/uploads/BAAJA-Does-Not-Fast-Track-Data-Centers-2026-11-24.pdf",
+   "speaker": "Ben Schifman, Institute for Progress",
+   "quote": "they make data centers pay more for electricity and grid infrastructure than any other grid user",
+   "about": "What data centers pay",
+   "review": [
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "who pays the cost"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-24-evergreen-1",
+   "media_url": "https://www.evergreenaction.com/policy-hub/baaja-is-a-clean-energy-affordability-bill-not-a-pro-data-center-bill/",
+   "speaker": "Christian Fong, Evergreen Action",
+   "quote": "The bill would require that data centers pay more than the costs they incur to the electric grid, saving other ratepayers money.",
+   "about": "What data centers pay",
+   "review": [
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "who pays the cost"
     }
    ]
   }

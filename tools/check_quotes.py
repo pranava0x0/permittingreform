@@ -161,6 +161,19 @@ def web_quotes(core: dict) -> list[dict]:
     # A roll call's result line is checked against the Senate's XML record: the HTML page builds the same line with scripts.
     for rc in (core.get("votes") or {"roll_calls": []})["roll_calls"]:
         rows.append({"where": f"votes.{rc['number']}", "text": rc["quote"], "speaker": "", "url": rc["xml_url"]})
+    # What a House member said about the vote, the summary of each amendment sent to the Rules Committee, and
+    # the sentence quoted from each caucus, group and outside count.
+    house = core.get("house") or {}
+    for m in house.get("members", []):
+        rows.append({"where": f"house.{m['id']}", "text": m["quote"], "speaker": m.get("speaker") or m["name"], "url": m["url"]})
+        if m.get("condition"):
+            rows.append({"where": f"house.{m['id']}.condition", "text": m["condition"], "speaker": m["name"], "url": m["url"]})
+    for a in (house.get("rules") or {}).get("amendments", []):
+        rows.append({"where": f"house.rules.{a['n']}", "text": a["summary"], "speaker": a["sponsors"], "url": house["rules"]["url"]})
+    for g in house.get("groups", []):
+        rows.append({"where": f"house.group.{g['id']}", "text": g["quote"], "speaker": g.get("speaker") or g["name"], "url": g["url"]})
+    for c in house.get("counts", []):
+        rows.append({"where": f"house.count.{c['id']}", "text": c["quote"], "speaker": c["publisher"], "url": c["url"]})
     est = core.get("estimates") or {"estimates": [], "publishers": {}}
     for e in est["estimates"]:
         rows.append({"where": f"estimates.{e['id']}", "text": e["quote"], "speaker": est["publishers"][e["publisher"]]["name"], "url": e["url"]})

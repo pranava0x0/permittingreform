@@ -493,6 +493,107 @@ class Positions(unittest.TestCase):
         self.assertEqual(build.browser_core(core)["recent"]["positions"]["letters"], before + 1)
 
 
+class House(unittest.TestCase):
+    """What House members have said about the vote: one quoted row per member, counted against the Clerk's list."""
+
+    def source(self):
+        return json.loads((ROOT / "data/house.json").read_text(encoding="utf-8"))
+
+    def errors_for(self, change):
+        doc, errors = self.source(), []
+        change(doc)
+        build.load_house(errors, doc=doc)
+        return errors
+
+    def test_the_count_is_the_rows_and_the_rest_of_the_house(self):
+        h = CORE["house"]
+        roster = json.loads((ROOT / "data/house/roster.json").read_text(encoding="utf-8"))
+        voting = [r for r in roster["members"] if r[5]]
+        self.assertEqual(h["voting"], len(voting))
+        self.assertEqual(sum(t[1] for t in h["tally"]), len(h["members"]))
+        self.assertEqual(h["silent"], len(voting) - len(h["members"]))
+        self.assertEqual([t[0] for t in h["tally"]], [k for k, _, _ in build.HOUSE_SAYS])
+        for key, total, by_party in h["tally"]:
+            self.assertEqual(total, sum(by_party.values()))
+            self.assertEqual(total, sum(1 for m in h["members"] if m["says"] == key))
+        self.assertEqual(sum(h["seats"].values()), len(voting))
+
+    def test_name_party_and_district_come_from_the_clerks_list(self):
+        roster = {r[0]: r for r in json.loads((ROOT / "data/house/roster.json").read_text(encoding="utf-8"))["members"]}
+        for m in self.source()["members"]:
+            self.assertFalse({"name", "party", "state", "district"} & set(m), m["id"])
+        for m in CORE["house"]["members"]:
+            self.assertEqual([m["name"], m["party"], m["state"], m["district"]], roster[m["id"]][1:5])
+
+    def test_a_row_the_page_could_not_stand_behind_fails_the_build(self):
+        roster = json.loads((ROOT / "data/house/roster.json").read_text(encoding="utf-8"))
+        delegate = next(r[0] for r in roster["members"] if not r[5])
+
+        def twice(doc): doc["members"].append(dict(doc["members"][0]))
+        def stranger(doc): doc["members"][0]["id"] = "Z999999"
+        def non_voting(doc): doc["members"][0]["id"] = delegate
+        def guess(doc): doc["members"][0]["says"] = "leans yes"
+        def hearsay(doc): doc["members"][0].update(basis="reported"); doc["members"][0].pop("speaker", None)
+        def unquoted(doc): doc["members"][0]["quote"] = " "
+        for change, needle in ((twice, "listed twice"), (stranger, "not on the Clerk's member list"), (non_voting, "does not vote on passage"),
+                               (guess, "unknown says"), (hearsay, "names the outlet"), (unquoted, "missing quote")):
+            errs = self.errors_for(change)
+            self.assertTrue(any(needle in e for e in errs), (needle, errs))
+        self.assertEqual(self.errors_for(lambda doc: None), [])
+
+    def test_the_data_check_reads_every_row(self):
+        self.assertEqual(check_data.check_house(CORE), [])
+        broken = json.loads(json.dumps({k: CORE[k] for k in ("meta", "house")}))
+        broken["house"]["members"][0]["date"] = "2099-01-01"
+        broken["house"]["members"][1]["url"] = "http://example.com/x"
+        broken["house"]["members"][2]["quote"] = "No."
+        stated = [m for m in broken["house"]["members"] if m["basis"] == "stated"]
+        stated[-1]["url"], stated[-1]["quote"] = stated[-2]["url"], stated[-2]["quote"]
+        errs = check_data.check_house(broken)
+        for needle in ("after the data date", "url must be https", "too short", "rest on one sentence"):
+            self.assertTrue(any(needle in e for e in errs), (needle, errs))
+
+    def test_house_rows_reach_every_edition_and_every_gate(self):
+        h = CORE["house"]
+        news = json.loads((ROOT / "site/data/news.json").read_text(encoding="utf-8"))
+        core_js = json.loads((ROOT / "site/data/core.json").read_text(encoding="utf-8"))
+        self.assertEqual(news["house"], h)
+        self.assertNotIn("house", core_js)
+        self.assertEqual(sum(n for _, n in core_js["recent"]["house"]["tally"]), len(h["members"]))
+        votes = (ROOT / "site/votes.html").read_text(encoding="utf-8")
+        full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
+        self.assertIn("votes.html#house", (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+        self.assertIn('href="votes.html#house"', (ROOT / "site/index.html").read_text(encoding="utf-8"))
+        checked = {r["where"]: r for r in check_quotes.web_quotes(CORE)}
+        linked = set(__import__("check_links").collect(CORE)) if hasattr(__import__("check_links"), "collect") else None
+        for m in h["members"]:
+            self.assertIn(f'id="house-{m["id"]}"', votes)
+            self.assertIn(html.escape(m["quote"]), votes)
+            self.assertIn(m["quote"], full)
+            self.assertEqual(checked[f"house.{m['id']}"]["text"], m["quote"])
+            if m.get("condition"):
+                self.assertIn(f"house.{m['id']}.condition", checked)
+        for a in h["rules"]["amendments"]:
+            self.assertEqual(checked[f"house.rules.{a['n']}"]["url"], h["rules"]["url"])
+            self.assertIn(html.escape(a["summary"]), votes)
+        for g in h["groups"]:
+            self.assertIn(f"house.group.{g['id']}", checked)
+            self.assertIn(html.escape(g["quote"]), votes)
+        for c in h["counts"]:
+            self.assertIn(f"house.count.{c['id']}", checked)
+            self.assertIn(html.escape(c["url"]), votes)
+        fields = {w for w, _ in check_data.prose_fields(CORE)}
+        self.assertIn("house note", fields)
+        self.assertTrue({f"house count {c['id']} text" for c in h["counts"]} <= fields)
+
+    def test_the_page_takes_its_labels_from_the_build(self):
+        js = (ROOT / "site/app.js").read_text(encoding="utf-8")
+        for _, label, heading in build.HOUSE_SAYS:
+            self.assertNotIn(f'"{heading}"', js)
+            self.assertNotIn(f'"{label}"', js.split("function houseBlock")[1].split("function renderVotes")[0])
+        self.assertEqual(CORE["house"]["says"], [list(r) for r in build.HOUSE_SAYS])
+
+
 class Speed(unittest.TestCase):
     def test_every_blocker_has_evidence_cited_passages_and_known_readings(self):
         blockers = CORE["speed"]["blockers"]

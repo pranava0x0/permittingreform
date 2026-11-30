@@ -43,7 +43,7 @@ SITE_URL = "https://pranava0x0.github.io/permittingreform/"
 REPO_URL = "https://github.com/pranava0x0/permittingreform"
 PDF_NAME = "bill.pdf"
 # The date the datasets were last captured and checked. Bump on a data refresh, not on a rebuild.
-DATA_AS_OF = "2026-11-23"
+DATA_AS_OF = "2026-11-30"
 
 PRIOR_BILLS = [
     {"label": "SPEED Act (H.R. 4776), engrossed in House", "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr4776eh/html/BILLS-119hr4776eh.htm"},
@@ -64,8 +64,9 @@ def dump_js(var: str, value) -> str:
 
 
 NEWS_KEYS = ("timeline", "people", "media")
-# Loaded with the lists above, but not lists themselves: the Senate roll calls and the published estimates.
-NEWS_EXTRA = ("votes", "estimates")
+# Loaded with the lists above, but not lists themselves: the Senate roll calls, what House members
+# have said about their vote, and the published estimates.
+NEWS_EXTRA = ("votes", "house", "estimates")
 
 
 def browser_core(core: dict) -> dict:
@@ -82,6 +83,7 @@ def browser_core(core: dict) -> dict:
         "counts": {k: len(core[k]) for k in NEWS_KEYS},
         "positions": positions_summary(core),
         "votes": [{k: rc[k] for k in ("number", "date", "question", "yeas", "nays", "not_voting")} for rc in core["votes"]["roll_calls"]],
+        "house": {"tally": [[label, n] for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, core["house"]["tally"]) if n], "voting": core["house"]["voting"]},
         "estimates": {"count": len(core["estimates"]["estimates"]), "publishers": len({e["publisher"] for e in core["estimates"]["estimates"]})},
     }
     return out
@@ -164,6 +166,95 @@ def load_votes(people: list[dict], errors: list[str], doc: dict | None = None) -
     return doc
 
 
+# What a House member has said about the bill the Senate passed, keyed off the words quoted in the row.
+# "yes" and "no" are a stated vote ("no" also holds a call on colleagues to vote no). "for" and "against" speak
+# for or against the bill by name and say nothing about the member's own vote. "not_as_written" is "cannot
+# support it as written", "in its current form" or "without changes". A statement about permitting in general,
+# with no reference to this bill, is not a row here.
+HOUSE_SAYS = (("yes", "Will vote yes", "Say they will vote yes"),
+              ("for", "For it", "Speak for the bill or urge Congress to pass it, with no vote stated"),
+              ("not_as_written", "Not as written", "Say they cannot support it as written"),
+              ("against", "Against it", "Speak against the bill, with no vote stated"),
+              ("no", "Will vote no", "Say they will vote no, or urge a no vote"),
+              ("undecided", "Undecided", "Say they have not decided"))
+# The answers that state a vote; the page counts these apart from the rest.
+HOUSE_VOTE_STATED = ("yes", "no")
+# A caucus or an organization is for or against the bill; it has no vote of its own.
+HOUSE_GROUP_SAYS = ("for", "not_as_written", "against")
+# stated: the member's own statement. signed: a letter the member signed. reported: a named outlet's sentence.
+HOUSE_BASIS = ("stated", "signed", "reported")
+HOUSE_GROUP_KINDS = ("caucus", "leadership", "white_house", "organization")
+HOUSE = DATA / "house.json"
+HOUSE_ROSTER = DATA / "house/roster.json"
+
+
+def load_house(errors: list[str], doc: dict | None = None, roster: dict | None = None) -> dict:
+    """What House members have said about the vote, one row per member, each with the
+    sentence it rests on. A member is named by Bioguide id only; the name, party, state
+    and district come from the Clerk's list, and the count of voting members with no row
+    is taken against that list, so the page cannot show a total its rows do not support."""
+    doc = doc if doc is not None else load(HOUSE)
+    roster = roster if roster is not None else load(HOUSE_ROSTER)
+    doc.pop("_about", None)
+    by_id = {r[0]: r for r in roster["members"]}
+    says = [k for k, _, _ in HOUSE_SAYS]
+    seen: set[str] = set()
+    members = []
+    for m in doc["members"]:
+        where = f"house {m.get('id')}"
+        row = by_id.get(m.get("id"))
+        if not row:
+            errors.append(f"{where}: not on the Clerk's member list ({roster['published']})")
+            continue
+        if not row[5]:
+            errors.append(f"{where}: {row[1]} does not vote on passage, so has no row here")
+        if m["id"] in seen:
+            errors.append(f"{where}: listed twice; a member has one row, the latest statement")
+        seen.add(m["id"])
+        for key in ("says", "basis", "date", "quote", "url", "outlet"):
+            if not str(m.get(key, "")).strip():
+                errors.append(f"{where}: missing {key}")
+        if m.get("says") not in says:
+            errors.append(f"{where}: unknown says {m.get('says')!r}")
+        if m.get("basis") not in HOUSE_BASIS:
+            errors.append(f"{where}: unknown basis {m.get('basis')!r}")
+        if m.get("basis") == "reported" and not m.get("speaker"):
+            errors.append(f"{where}: a reported row names the outlet whose sentence it quotes as speaker")
+        members.append({**m, "name": row[1], "party": row[2], "state": row[3], "district": row[4]})
+    members.sort(key=lambda m: (says.index(m["says"]) if m.get("says") in says else 99, m["state"], m["district"].zfill(2)))
+    gseen: set[str] = set()
+    for g in doc.get("groups", []):
+        where = f"house group {g.get('id')}"
+        for key in ("id", "name", "kind", "says", "date", "quote", "url"):
+            if not str(g.get(key, "")).strip():
+                errors.append(f"{where}: missing {key}")
+        if g.get("id") in gseen:
+            errors.append(f"{where}: duplicate id")
+        gseen.add(g.get("id"))
+        if g.get("kind") not in HOUSE_GROUP_KINDS:
+            errors.append(f"{where}: unknown kind {g.get('kind')!r}")
+        if g.get("says") not in HOUSE_GROUP_SAYS:
+            errors.append(f"{where}: unknown says {g.get('says')!r}; a group is one of {', '.join(HOUSE_GROUP_SAYS)}")
+    for c in doc.get("counts", []):
+        where = f"house count {c.get('id')}"
+        for key in ("id", "publisher", "about", "title", "url", "read", "text", "quote"):
+            if not str(c.get(key, "")).strip():
+                errors.append(f"{where}: missing {key}")
+    voting = [r for r in roster["members"] if r[5]]
+    doc["members"] = members
+    doc["says"] = [list(row) for row in HOUSE_SAYS]
+    # Members by answer and party, in the order of HOUSE_SAYS: [key, total, {party: n}].
+    doc["tally"] = [[k, sum(1 for m in members if m["says"] == k),
+                     {code: n for code, _ in PARTIES if (n := sum(1 for m in members if m["says"] == k and m["party"] == code))}] for k in says]
+    doc["voting"] = len(voting)
+    doc["vote_stated"] = sum(1 for m in members if m.get("says") in HOUSE_VOTE_STATED)
+    doc["silent"] = len(voting) - len({m["id"] for m in members})
+    doc["seats"] = {code: sum(1 for r in voting if r[2] == code) for code, _ in PARTIES}
+    doc["vacant"] = len(roster["vacant"])
+    doc["roster"] = {"url": roster["source"], "published": roster["published"]}
+    return doc
+
+
 def load_estimates(errors: list[str]) -> dict:
     """Published figures on what the bill would do. Every row names its publisher,
     its scenario and the sentence the figure was copied from."""
@@ -209,6 +300,42 @@ def votes_markdown(core: dict) -> list[str]:
             names = [f"{m[0]} ({m[1]}-{m[2]})" for m in rc["members"] if m[3] == cast]
             out.append(f"- {cast} ({len(names)}): " + ", ".join(names))
         out.append("")
+    return out
+
+
+def house_seat(m: dict) -> str:
+    return f"{m['party']}-{m['state']}" + ("" if m["district"] == "AL" else f"-{m['district']}")
+
+
+def house_line(m: dict) -> str:
+    """One member's row as a sentence: who, when, the quoted words, and whose words they are."""
+    how = {"stated": "", "signed": "with other members, ", "reported": f"as reported by {m.get('speaker', m['outlet'])}, "}[m["basis"]]
+    ask = f" What they ask for: \"{m['condition']}\"" if m.get("condition") else ""
+    return f"{m['name']} ({house_seat(m)}), {m['date']}, {how}\"{m['quote']}\"{ask}"
+
+
+def house_markdown(core: dict) -> list[str]:
+    """What House members have said about the vote, as text: the count, then every row with its source."""
+    h = core["house"]
+    said = h["voting"] - h["silent"]
+    out = ["", "## House: what members have said", "", h["note"], "",
+           f"{said} of {h['voting']} voting members have a statement on record here, as of {h['as_of']}. "
+           + "; ".join(f"{label}: {n}" for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, h["tally"]) if n) + ".", ""]
+    for key, _, heading in HOUSE_SAYS:
+        rows = [m for m in h["members"] if m["says"] == key]
+        if rows:
+            out += [f"### {heading} ({len(rows)})", "", *(f"- {house_line(m)} Source: [{m['outlet']}]({m['url']})" for m in rows), ""]
+    r = h.get("rules")
+    if r:
+        out += ["### Amendments sent to the Rules Committee", "", f"{r['text']} Source: [{r['label']}]({r['url']})", "",
+                *(f"- No. {a['n']}, {a['sponsors']} ({a['party']}): \"{a['summary']}\"" for a in r["amendments"]), ""]
+    labels = {k: label for k, label, _ in HOUSE_SAYS}
+    if h.get("groups"):
+        out += ["### Caucuses and groups on the House vote", "",
+                *(f"- {g['name']}, {g['date']}: {labels[g['says']]}" + (", scores the vote" if g.get("key_vote") else "") + (f", as reported by {g['speaker']}" if g.get("speaker") else "") + f". \"{g['quote']}\" Source: {g['url']}" for g in h["groups"]), ""]
+    if h.get("counts"):
+        out += ["### Counts published elsewhere", "",
+                *(f"- [{c['title']}]({c['url']}), {c['publisher']}, {c['about']}, read {c['read']}: {c['text']} \"{c['quote']}\"" for c in h["counts"]), ""]
     return out
 
 
@@ -640,6 +767,7 @@ def build() -> tuple[dict, dict, list[str]]:
         row.pop("verified", None)
 
     votes = load_votes(extra["people"], errors)
+    house = load_house(errors)
     estimates = load_estimates(errors)
     # Claims in coverage and the passed-text passages to check them against
     # (data/claims.json; tools/claims.py). The site points at the text and
@@ -721,6 +849,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "people": extra["people"],
         "media": extra["media"],
         "votes": votes,
+        "house": house,
         "estimates": estimates,
         "checks": checks,
         "amend": amendments.build(errors),
@@ -756,7 +885,7 @@ def llms_txt(core: dict) -> str:
         f"- [Full text and analysis]({m['site_url']}llms-full.txt): all sections, comparisons, timeline, people and media with citations.",
         f"- [Tracker JSON]({m['site_url']}data/core.json): the same data the browser renders, including check coverage.",
         f"- [Bill paragraph JSON]({m['site_url']}data/bill.json): section number to [printed page, line, indent level, text] arrays.",
-        f"- [Timeline, people and media JSON]({m['site_url']}data/news.json): dated events, positions and coverage, each with its sources; `votes` holds each Senate roll call with every senator's vote, and `estimates` holds published figures on what the bill would do, each with its scenario and source sentence.",
+        f"- [Timeline, people and media JSON]({m['site_url']}data/news.json): dated events, positions and coverage, each with its sources; `votes` holds each Senate roll call with every senator's vote, `house` holds what House members have said about their vote, each with a quoted sentence, and `estimates` holds published figures on what the bill would do, each with its scenario and source sentence.",
         "- Sections discussed: a commentary or report in `media` may carry `secs`, the sections of the Senate-passed text it discusses: number `n`, heading `h`, the site route `href`, and `q`, the item's own words about that section, checked against its page.",
         "- Claims to check: a coverage item in `media` may carry `claims`, each a claim quoted from the item with `review` passages of the Senate-passed text (H.R. 2347 as amended by SA 6883) a reader would compare it with: section, subsection label, verbatim text and page-and-line cite in substitute.pdf. They point at the text; they are not findings about whether the claim holds.",
         f"- [Outside readings JSON]({m['site_url']}data/takes.json): what named industry groups, advocates, lawyers and analysts say sections would do, each with its verbatim quote, source link and the bill passage it concerns.",
@@ -777,6 +906,8 @@ def llms_txt(core: dict) -> str:
             f"- [Data center bills and Communities]({m['site_url']}llms-full.txt): BAAJA beside the Ratepayer Protection Act, GRID Savings Act, Power for the People Act, GRID Act and current policy; and who can comment, consult, plan or sue.",
             f"- [Timeline, people and media]({m['site_url']}llms-full.txt): dated records with source links and attributed positions.",
             f"- [Disputed readings]({m['site_url']}issues.html#debate): contested questions, each with the bill passage it turns on and critics' and supporters' readings quoted from their sources.",
+            f"- [House members on the vote]({m['site_url']}votes.html#house): {core['house']['voting'] - core['house']['silent']} of {core['house']['voting']} voting members have a statement on record; "
+            + "; ".join(f"{label.lower()}: {n}" for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, core["house"]["tally"]) if n) + ". Each row quotes the sentence it rests on.",
             f"- [Senate votes]({m['site_url']}votes.html): " + "; ".join(f"{rc['date']}, {rc['question'][0].lower() + rc['question'][1:]}, {rc['yeas']} to {rc['nays']}" for rc in core["votes"]["roll_calls"]) + ". Every senator's vote is listed.",
             f"- [Published estimates]({m['site_url']}issues.html#estimates): {len(core['estimates']['estimates'])} figures from {len({e['publisher'] for e in core['estimates']['estimates']})} publishers on " + ", ".join(x["title"].lower() if x["id"] != "lng" else x["title"] for x in core["estimates"]["metrics"]) + ", each with its scenario, the provisions it covers and the sentence it was copied from.",
             f"- [Method and check status]({m['site_url']}#/method): browser view; equivalent checks are in data/core.json.",
@@ -962,6 +1093,7 @@ def llms_full(core: dict, paras: dict) -> str:
                 f"BAAJA §{g['section']}: {md_cited(core, g, 'baseline')}"]
         out += [f"- {e['label']}: {e['text']} [{e['cite']}]({e['url']})" for e in g["entries"]]
     out += disputes_markdown(core)
+    out += house_markdown(core)
     out += votes_markdown(core)
     out += estimates_markdown(core)
     out += ["", "## Added and dropped provisions", "", "```json", json.dumps({k: core["compare"][k] for k in ("added", "dropped")}, ensure_ascii=False), "```", ""]
@@ -978,7 +1110,7 @@ LAZY_BUNDLES = ("bill", "news", "takes", "amend")
 READER_PAGES = {
     "comparisons": ("Data center and digital permitting bills compared", "Compare BAAJA with data center siting and disclosure proposals, current E-NEPA law and the House and Senate ePermit bills."),
     "issues": ("Key issues in permitting reform", "What S. 5653 would change, the bill sections behind each provision, and how supporters and critics read them."),
-    "votes": ("Senate votes on the permitting bill", "Every Senate roll call on H.R. 2347, the vehicle for S. 5653: the question, the tally, the party split and how each senator voted."),
+    "votes": ("Votes on the permitting bill", "What House members have said about their vote on the Senate-passed bill, each in a quoted sentence, and every Senate roll call on H.R. 2347 with how each senator voted."),
     "timeline": ("Permitting reform timeline", "Dated legislative, legal and agency events, with source records for each event."),
     "coverage": ("Permitting reform news and coverage", "Reporting, analysis and statements about the permitting bill, with publication dates and links to the originals."),
 }
@@ -1093,8 +1225,30 @@ def reader_html(core: dict, page: str) -> str:
             out.append(f'<p><strong>Latest:</strong> {esc(latest["date"])}: {esc(latest["text"])} ' + link(latest["source"]["url"], latest["source"]["label"]) + '</p>')
         if upcoming:
             out.append(f'<p><strong>Next:</strong> {esc(upcoming["date"])}: {esc(upcoming["text"])} ' + link(upcoming["source"]["url"], upcoming["source"]["label"]) + '</p>')
+        h = core["house"]
+        labels = {k: label for k, label, _ in HOUSE_SAYS}
+        out.append(f'<section id="house"><h2>House: what members have said</h2><p>{esc(h["note"])}</p>'
+                   f'<p>{h["voting"] - h["silent"]} of {h["voting"]} voting members have a statement on record here, as of {esc(h["as_of"])}. '
+                   + esc("; ".join(f"{label}: {n}" for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, h["tally"]) if n)) + '.</p>')
+        for key, _, heading in HOUSE_SAYS:
+            rows = [m for m in h["members"] if m["says"] == key]
+            if rows:
+                out.append(f'<h3 id="house-{key}">{esc(heading)} ({len(rows)})</h3><ul>'
+                           + ''.join(f'<li id="house-{esc(m["id"])}">{esc(house_line(m))} ' + link(m["url"], m["outlet"]) + '</li>' for m in rows) + '</ul>')
+        if h.get("rules"):
+            r = h["rules"]
+            out.append(f'<h3 id="house-rules">Amendments sent to the Rules Committee</h3><p>{esc(r["text"])} ' + link(r["url"], r["label"]) + '</p><ul>'
+                       + ''.join(f'<li>No. {a["n"]}, {esc(a["sponsors"])} ({esc(a["party"])}): “{esc(a["summary"])}”</li>' for a in r["amendments"]) + '</ul>')
+        if h.get("groups"):
+            out.append('<h3 id="house-groups">Caucuses and groups on the House vote</h3><ul>'
+                       + ''.join(f'<li id="house-{esc(g["id"])}">{esc(g["name"])}, {esc(g["date"])}: {esc(labels[g["says"]])}' + (', scores the vote' if g.get("key_vote") else '') + (f', as reported by {esc(g["speaker"])}' if g.get("speaker") else '')
+                                 + f'. “{esc(g["quote"])}” ' + link(g["url"], g.get("outlet") or "Source") + '</li>' for g in h["groups"]) + '</ul>')
+        if h.get("counts"):
+            out.append('<h3 id="house-counts">Counts published elsewhere</h3><ul>'
+                       + ''.join(f'<li id="house-{esc(c["id"])}">' + link(c["url"], c["title"]) + f', {esc(c["publisher"])}, {esc(c["about"])}, read {esc(c["read"])}: {esc(c["text"])} “{esc(c["quote"])}”</li>' for c in h["counts"]) + '</ul>')
+        out.append('</section><h2 id="senate">Senate roll calls</h2>')
         for rc in reversed(votes["roll_calls"]):
-            out.append(f'<section id="vote-{rc["number"]}"><h2>{esc(rc["question"])}</h2><p><time datetime="{esc(rc["date"])}">{esc(rc["date"])}</time> · '
+            out.append(f'<section id="vote-{rc["number"]}"><h3>{esc(rc["question"])}</h3><p><time datetime="{esc(rc["date"])}">{esc(rc["date"])}</time> · '
                        f'{rc["yeas"]} yea, {rc["nays"]} nay, {rc["not_voting"]} not voting · needed {esc(rc["required_text"])} · {esc(rc["result"])} · '
                        + link(rc["url"], f'Senate roll call {rc["number"]}') + '</p>')
             out.append('<p>' + '; '.join(f'{party[c]}: {y} yea, {n} nay, {nv} not voting' for c, y, n, nv in rc["parties"]) + '</p>')
@@ -1280,6 +1434,11 @@ def main() -> int:
     content = [f'<h1>{html.escape(core["meta"]["short_title"])}</h1>']
     content += [f"<p>{sourced(record)}</p>" for record in (summary, latest, upcoming) if record]
     content += ["<h2>Status</h2>", "<ul>", *(f"<li>{sourced(p)}</li>" for p in overview["status"]["points"]), "</ul>"]
+    hs = core["house"]
+    content += ["<h2>House vote</h2>",
+                f'<p>{hs["voting"] - hs["silent"]} of {hs["voting"]} voting members have said how they will vote: '
+                + html.escape("; ".join(f"{label.lower()}: {n}" for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, hs["tally"]) if n))
+                + '. <a href="votes.html#house">Each member\'s words</a></p>']
     content += ["<h2>Senate votes</h2>", "<ul>",
                 *(f'<li>{html.escape(rc["date"])}: {html.escape(rc["question"])}. {rc["yeas"]} yea, {rc["nays"]} nay, {rc["not_voting"]} not voting. '
                   f'<a href="{html.escape(rc["url"])}">Senate roll call {rc["number"]}</a> · <a href="votes.html#vote-{rc["number"]}">every senator\'s vote</a></li>'

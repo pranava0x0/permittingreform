@@ -63,6 +63,15 @@ Every sentence that says what the bill does must carry a passage from the bill: 
 
 After editing any of that prose, run `python3 tools/infer_check.py`, fix or reword what it flags, and rerun until it exits 0.
 
+## House statements
+
+1. `python3 tools/house_roster.py` when a seat changes hands; the build counts silent members against this list.
+2. Add rows to `data/house.json`. A member row needs the Bioguide id, what they say (`yes`, `for`, `not_as_written`, `against`, `no`, `undecided`), the basis (`stated`, `signed`, `reported`), the date, the URL and the sentence it rests on, copied from the page. A `reported` row names the reporter or outlet in `speaker`.
+3. `yes` and `no` are for a stated vote. A member who praises or criticizes the bill without saying how they will vote is `for` or `against`. A statement about permitting in general, or one that predates the bill, is not a row.
+4. Never place a member by party, caucus, committee or an earlier vote. A caucus statement is a group row, not a row for each of its members.
+5. Outside tallies go under `counts`, with their method quoted; their numbers are not added to ours.
+6. `python3 tools/build.py && make quotes`. The quote gate reads every row's sentence against its page.
+
 ## Gates
 
 `make check` before every commit. `make links`, `make quotes` and `make infer` after any data change. `make check` fails while a claim lacks a bill passage, so run `make infer` first.
@@ -150,4 +159,11 @@ See [docs/data-sources.md](docs/data-sources.md) for sources that refuse scripts
 - 2026-11-22. A sweep item that carries `claims` fails `make claims` until each claim has a row in `data/claims.json` or a skip, even when the item is integrated without them, because `pending` reads the sweep's `*-proposed.json`. Reuse passages already chosen for the same provision (1110 deadline and remedy, 1401 bar and exceptions): `claim_sections.py draft` ranked Historic Preservation first for a claim about four environmental laws.
 - 2026-11-22. Codex caught two section refs that pointed readers at the wrong text. One was a benefit-based cost-allocation sentence filed under 2107 (data center costs) instead of 2103. The other was a Nov 20 piece whose section details described SA 7030, the managers' amendment that never came to a vote. A ref must describe the passed text: for any piece dated after Nov 17, check whether its details belong to SA 7022/7030 before mapping them.
 - 2026-11-23. For post-passage commentary, `standard` web search returned mostly pre-passage pages; `extended` found the Nov 19 to 23 statements. A member's release can appear on both the member's site and a committee site (Heinrich on heinrich.senate.gov and energy.senate.gov); check the title against held items, not only the URL.
-
+- 2026-11-30. House statements: of 65 member statements found and read, 12 did not make a row. Most named permitting reform and not this bill, or were a staffer's or a reporter's gloss with no sentence from the member. Splitting "says how they will vote" from "speaks for or against" moved 31 of the 54 rows out of the vote columns; only 11 members state a vote.
+- 2026-11-30. A live tracker page changes under a held quote. The consulting firm's House page dropped the sentence a Nov 23 item quoted; the quote gate caught it a week later. For a page that is updated in place, quote its method or a dated entry, not its headline status.
+- 2026-11-30. govinfo.gov answered 200 with its error page for seven Record pages during one run, and the quote gate cached them as the pages. `data/cache/fetch_status.json` shows `final_url` ending in `/error`; delete those cache files and rerun before reading a miss as a changed page.
+- 2026-11-30. A quote taken through a reader proxy can carry Markdown (`**bold**`) that the page does not. Strip it before saving, or the gate reports a miss on a correct quote.
+- 2026-11-30. `overview.next` now points at the Rules Committee's page for the measure, which lists the meeting and the amendments submitted. The House floor schedule lists the Senate amendment under items that may be considered under a rule; neither page gives a vote time, so the site states the meeting and not a vote date.
+- 2026-11-30. GPO renumbered pages in a Record issue three weeks after it was published: seven `PgS5520` pages became `PgS5471-2` to `-8`, and the old URLs answer 200 with the error page. `https://www.govinfo.gov/metadata/pkg/CREC-YYYY-MM-DD/mods.xml` lists every granule with its title; search it for the amendment number to find the new page.
+- 2026-11-30. A post deleted after it was integrated shows up as a dead link, not a quote miss. Add a `drop` entry with the reason to `data/curation.json`, remove its entry from `data/checks/browser.json`, and remove any claim row that rests on it.
+- 2026-11-30. The oEmbed endpoint cuts a long X post at about 280 characters. A quote past the cut reads as unreachable, and headless Chrome is refused by x.com; confirm the sentence on the post in a browser and record it in `data/checks/browser.json`. Ten House rows needed this.

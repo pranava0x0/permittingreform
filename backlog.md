@@ -15,6 +15,9 @@
 | low | Per-section pages for search engines; the site is one page with hash routes. |
 | low | Split `site/data/core.js` so the timeline, people and media load on demand. |
 | low | Split the research schema's stance into "on this bill" and "on reform"; curation does this by hand now. |
+| medium | `#/votes/senate` and `#/positions/estimates` opened cold do not scroll to their section: the lazy bundle renders after the route's one scroll attempt. In-app links land correctly. |
+| medium | House view: a filter by state or delegation, and a per-member line on the People page, once the House has voted and `data/votes.json` holds its roll call. |
+| low | House rows for members whose only statement is a video; needs a transcript to quote. |
 
 ## Release follow-up
 

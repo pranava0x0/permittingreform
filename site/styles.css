@@ -549,6 +549,10 @@ tr.target > * { outline: 1px solid var(--rule); outline-offset: -1px; }
 /* The sector tally stays a table on phones: five short columns fit 343px. */
 .tally { max-width: 640px; }
 .vote-party { max-width: 420px; }
+/* House block on the Votes page: one quoted row per member under each answer. */
+.house-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.house-list .voice + .voice { border-top: 1px solid var(--border); }
+.house-tally { max-width: 520px; }
 .vote-party .n { width: 22%; }
 .vote-stated th, .vote-stated td { text-align: left; vertical-align: top; }
 .vote-names h4, .estimate h4 { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700; margin: 8px 0 0; }
