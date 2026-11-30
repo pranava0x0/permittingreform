@@ -129,7 +129,7 @@
    "url": "https://golden.house.gov/media/press-releases/golden-s-bipartisan-permitting-reform-bill-passes-house-natural-resources-committee",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
+   "note": ""
   },
   {
    "where": "timeline.2025-12-08-new-york-v-trump-wind-memo-vacated",
@@ -595,9 +595,9 @@
    "text": "Permitting reform cannot wait, and the time to act is now.",
    "speaker": "Michele Stockwell",
    "url": "https://bpcaction.org/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act/",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "dead: HTTP 404"
   },
   {
    "where": "people.liza-reed",
@@ -613,9 +613,9 @@
    "text": "The Bipartisan American Affordability and Jobs Act of 2026 is a true, heroic breakthrough for permitting reform",
    "speaker": "Marc Levitt",
    "url": "https://thebreakthrough.org/press/release-breakthrough-institute-statement-on-the-bipartisan-american-affordability-and-jobs-act-of-2026",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
   },
   {
    "where": "people.aidan-mackenzie",
@@ -1149,6 +1149,114 @@
    "note": ""
   },
   {
+   "where": "media.2026-11-30-fas-build-a-better-baaja-add-state-capacity",
+   "text": "But we’d argue that it’s a bill in need of state capacity.",
+   "speaker": "Federation of American Scientists",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-30-fas-fas-1",
+   "text": "If a deadline persists past a certain window, an agency head of a “key” permitting agency is prohibited from traveling more than 25 miles from agency headquarters.",
+   "speaker": "Federation of American Scientists",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-30-fas-fas-2",
+   "text": "Staffing shortages and limited budgets are not recognized excuses; the bill’s exceptions cover only events such as natural disasters, national emergencies, and government shutdowns lasting more than two weeks, and agencies must prove them by clear and convincing evidence.",
+   "speaker": "Federation of American Scientists",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-30-fas-fas-3",
+   "text": "$5 million per year for CEQ to carry out NEPA and $20 million a year for a “Permitting Improvement Fund” for years 2027–2033.",
+   "speaker": "Federation of American Scientists",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-30-fas-fas-4",
+   "text": "BAAJA includes hiring and pay flexibilities and improvements for both the Federal Energy Regulatory Commission (FERC) and the Nuclear Regulatory Commission (NRC).",
+   "speaker": "Federation of American Scientists",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-30-fas-fas-5",
+   "text": "Section 1109’s completeness check and sponsor inventory could help with incomplete applications and coordination",
+   "speaker": "Federation of American Scientists",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-30-fas-build-a-better-baaja-add-state-capacity.1106",
+   "text": "Sections 1106 and 1109 of BAAJA go further in several ways: accelerating decisions over which agency leads a review, assigning deadlines to nearly every stage of the process, and adding new ways to enforce them.",
+   "speaker": "",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-30-fas-build-a-better-baaja-add-state-capacity.1109",
+   "text": "Section 1109’s completeness check and sponsor inventory could help with incomplete applications and coordination",
+   "speaker": "",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-30-fas-build-a-better-baaja-add-state-capacity.1121",
+   "text": "BAAJA writes into law CEQ’s responsibility to develop government-wide data standards, prototype digital tools, and maintain a unified permitting platform (ePermit).",
+   "speaker": "",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-30-fas-build-a-better-baaja-add-state-capacity.1133",
+   "text": "The $20 million authorization for a Permitting Improvement Fund can support staff rotations between agencies, professional development, and additional support for project managers, among other things.",
+   "speaker": "",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-30-fas-build-a-better-baaja-add-state-capacity.1504",
+   "text": "BAAJA includes hiring and pay flexibilities and improvements for both the Federal Energy Regulatory Commission (FERC) and the Nuclear Regulatory Commission (NRC).",
+   "speaker": "",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-30-fas-build-a-better-baaja-add-state-capacity.2241",
+   "text": "BAAJA includes hiring and pay flexibilities and improvements for both the Federal Energy Regulatory Commission (FERC) and the Nuclear Regulatory Commission (NRC).",
+   "speaker": "",
+   "url": "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
    "where": "media.2026-11-29-x-nicoportuondo-expected-future-energy-and-commerce-chair-fr",
    "text": "“Ranking Member Pallone cannot support the bill in its current form,”",
    "speaker": "House Energy and Commerce Democratic spokesman, as quoted by Nico Portuondo",
@@ -1351,6 +1459,150 @@
    "text": "Huffman wants to roll back proposed limits on Endangered Species Act reviews as well as the bill's 150-day limit on judicial challenges and “project certainty” protections intended to bar future administrations from revoking approved permits.",
    "speaker": "CQ Roll Call",
    "url": "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-25-catf-what-triggers-nepa-reviews",
+   "text": "Exempt the provision of federal funding (including through grants, loans, and loan guarantees) from a NEPA review entirely",
+   "speaker": "Clean Air Task Force",
+   "url": "https://www.catf.us/resource/nepa-by-the-numbers-what-triggers-nepa-reviews/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-25-catf-trig-7",
+   "text": "Exempt the provision of federal funding (including through grants, loans, and loan guarantees) from a NEPA review entirely",
+   "speaker": "Clean Air Task Force",
+   "url": "https://www.catf.us/resource/nepa-by-the-numbers-what-triggers-nepa-reviews/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-25-catf-what-triggers-nepa-reviews.1102",
+   "text": "Exempt the provision of federal funding (including through grants, loans, and loan guarantees) from a NEPA review entirely",
+   "speaker": "",
+   "url": "https://www.catf.us/resource/nepa-by-the-numbers-what-triggers-nepa-reviews/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-25-catf-nepa-by-the-numbers",
+   "text": "more than 120,000 NEPA documents from 60,000 reviews",
+   "speaker": "Clean Air Task Force",
+   "url": "https://www.catf.us/resource/nepa-by-the-numbers/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-25-catf-baajas-promise-good-government-reforms",
+   "text": "Unfortunately, these good government reforms are undermined by BAAJA’s other proposed changes to NEPA that largely eliminate incentives for agencies to take a hard look at environmental impacts.",
+   "speaker": "Kelsey Landau, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-25-catf-baaja-1",
+   "text": "Lawsuits could also only be brought by parties who “submitted a substantive comment during the public comment period associated with that authorization, with such comment being sufficiently detailed to put the applicable federal agency on notice of the particular issue on which the party seeks judicial review” (new NEPA Sec. 111(b)(2)).",
+   "speaker": "Kelsey Landau, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-25-catf-baaja-2",
+   "text": "The statute of limitations for bringing a claim would be reduced from the current six years to just 150 days after the authorization is issued.",
+   "speaker": "Kelsey Landau, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-25-catf-baaja-3",
+   "text": "Even more importantly, even if a court rules that an agency violated NEPA, BAAJA Section 1110 would eliminate the ability of courts to vacate the agency decision or issue an injunction for that violation.",
+   "speaker": "Kelsey Landau, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-25-catf-baaja-4",
+   "text": "BAAJA would also exempt federal grant funding under a tighter standard",
+   "speaker": "Kelsey Landau, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-25-catf-baaja-5",
+   "text": "This section would authorize $20 million a year through fiscal year 2033 for the CEQ Chair to fund permitting improvements at key agencies",
+   "speaker": "Kelsey Landau, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-25-catf-baaja-6",
+   "text": "An authorization for $5 million per year to carry out this suite of work, which Congress would still have to fund in future appropriations bills.",
+   "speaker": "Kelsey Landau, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-25-catf-baajas-promise-good-government-reforms.1102",
+   "text": "BAAJA would also exempt federal grant funding under a tighter standard",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-25-catf-baajas-promise-good-government-reforms.1109",
+   "text": "Another helpful, albeit minor, reform includes the requirement that developers submit a record of stakeholder engagement with their application, which would encourage early community outreach.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-25-catf-baajas-promise-good-government-reforms.1110",
+   "text": "Even more importantly, even if a court rules that an agency violated NEPA, BAAJA Section 1110 would eliminate the ability of courts to vacate the agency decision or issue an injunction for that violation.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-25-catf-baajas-promise-good-government-reforms.1121",
+   "text": "The ePermit Act, which is replicated in full in BAAJA (Sec. 1121), is chock full of provisions that would modernize environmental reviews, build government capacity, and streamline processes.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-25-catf-baajas-promise-good-government-reforms.1133",
+   "text": "Another positive element of BAAJA’s NEPA changes is the establishment of a Permitting Improvement Fund in Section 1133.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -1936,8 +2188,8 @@
    "text": "The Rules Committee meeting is scheduled for November 30.",
    "speaker": "Bommarito Consulting",
    "url": "https://bommaritollc.com/insights/baaja-house-vote/",
-   "result": "verified",
-   "share": 1.0,
+   "result": "missing",
+   "share": 0.0,
    "note": ""
   },
   {
@@ -2926,8 +3178,8 @@
    "text": "Hunton will provide a more in-depth analysis of impacts to project development in the final, amended Senate text in a forthcoming post.",
    "speaker": "Hunton",
    "url": "https://www.hunton.com/the-nickel-report/federal-bipartisan-permitting-legislation-expected-to-clear-senate-today-and-head-to-the-house",
-   "result": "verified",
-   "share": 1.0,
+   "result": "missing",
+   "share": 0.0,
    "note": ""
   },
   {
@@ -2935,8 +3187,8 @@
    "text": "The bill also provides new methods of challenging federal agency action (or inaction) on pending applications for federal authorizations as well as revocations of previously issued federal authorizations.",
    "speaker": "Elizabeth L. Horner, Hunton Andrews Kurth",
    "url": "https://www.hunton.com/the-nickel-report/federal-bipartisan-permitting-legislation-expected-to-clear-senate-today-and-head-to-the-house",
-   "result": "verified",
-   "share": 1.0,
+   "result": "missing",
+   "share": 0.0,
    "note": ""
   },
   {
@@ -4587,6 +4839,96 @@
    "note": ""
   },
   {
+   "where": "media.2026-11-12-catf-permitting-certainty-after-managers-amendment",
+   "text": "Importantly, the permitting certainty title also leaves the Trump administration’s go-to justification on the table: national security.",
+   "speaker": "Frank Sturges, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-12-catf-mgr-1",
+   "text": "It creates a cause of action based on patterns of disparate treatment against a 10-year baseline.",
+   "speaker": "Frank Sturges, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-12-catf-mgr-2",
+   "text": "Section 1403 is designed to prevent unreasonable delays for federal authorizations or permits by setting a deadline for decisions not subject to the National Environmental Policy Act (NEPA) of one year after an application is submitted",
+   "speaker": "Frank Sturges, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-12-catf-mgr-3",
+   "text": "Under section 1401(b)(1)(D), a project may be canceled without running afoul of any of those provisions if necessary to prevent immediate, specific, urgent, substantial, and proximate harm to national security.",
+   "speaker": "Frank Sturges, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-12-catf-mgr-4",
+   "text": "the requirement under section 1402(c)(3) that project developers either, absent a showing of impossibility caused in substantial part by the federal government, either complete the type of covered project or repay all remedies obtained under the section",
+   "speaker": "Frank Sturges, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-12-catf-mgr-5",
+   "text": "Section 1110 of BAAJA would make the only remedy available for violations of NEPA remand without vacatur, and courts would not be able to issue preliminary injunctions against the government for NEPA violations.",
+   "speaker": "Frank Sturges, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-12-catf-permitting-certainty-after-managers-amendment.1110",
+   "text": "Section 1110 of BAAJA would make the only remedy available for violations of NEPA remand without vacatur, and courts would not be able to issue preliminary injunctions against the government for NEPA violations.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-12-catf-permitting-certainty-after-managers-amendment.1401",
+   "text": "Section 1401 is designed to prevent cancellation of or changes to federal authorizations or permits that have already been issued except under listed circumstances.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-12-catf-permitting-certainty-after-managers-amendment.1402",
+   "text": "Section 1402 is designed to prevent federal agencies from unfairly denying or delaying authorizations or permits for specific types of covered projects, which are listed.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-12-catf-permitting-certainty-after-managers-amendment.1403",
+   "text": "Section 1403 is designed to prevent unreasonable delays for federal authorizations or permits by setting a deadline for decisions not subject to the National Environmental Policy Act (NEPA) of one year after an application is submitted",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
    "where": "media.2026-11-11-x-siegelscribe-who-remains-genuinely-undecided-on-baaja",
    "text": "who remains \"genuinely undecided\" on BAAJA",
    "speaker": "Joshua Siegel (@SiegelScribe)",
@@ -5235,6 +5577,42 @@
    "note": ""
   },
   {
+   "where": "media.2026-11-10-catf-order-1920-interregional-planning",
+   "text": "Our primary concern with new section 225’s requirements is that they are considerably less comprehensive and more permissive than those of Order 1920.",
+   "speaker": "Danielle Fidler, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/how-congress-could-revise-baaja-to-lock-in-progress-from-order-1920-and-strengthen-interregional-transmission-planning/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-10-catf-1920-1",
+   "text": "Under subsection (e), planning must start within one year of BAAJA’s effective date and be conducted on four-year cycles; transmission plans complying with the rule must be filed within two years of enactment.",
+   "speaker": "Danielle Fidler, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/how-congress-could-revise-baaja-to-lock-in-progress-from-order-1920-and-strengthen-interregional-transmission-planning/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-10-catf-1920-2",
+   "text": "Second, subsection (h) ties compliance with its statutory requirements to existing rules, which presents additional problems.",
+   "speaker": "Danielle Fidler, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/how-congress-could-revise-baaja-to-lock-in-progress-from-order-1920-and-strengthen-interregional-transmission-planning/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-10-catf-order-1920-interregional-planning.2103",
+   "text": "BAAJA’s Section 2103 would amend the Federal Power Act (FPA) to include regional and interregional transmission planning requirements captured in a new section 225.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/how-congress-could-revise-baaja-to-lock-in-progress-from-order-1920-and-strengthen-interregional-transmission-planning/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
    "where": "media.2026-11-10-axios-the-path-ahead-for",
    "text": "The Senate's bipartisan permitting bill advanced in a lopsided vote on Monday, but key hurdles lie ahead.",
    "speaker": "Axios reporter (unbylined)",
@@ -5743,9 +6121,9 @@
    "text": "We support the elements of the legislation that help accelerate needed transmission, clean energy deployment, and grid modernization; but the current package goes too far in weakening essential environmental safeguards and public participation requirements.",
    "speaker": "Manish Bapna, President and CEO, NRDC",
    "url": "https://www.nrdc.org/press-releases/president-trump-undermines-baaja-senate-debate-begins",
-   "result": "browser",
-   "share": 1.0,
-   "note": "read in a browser on 2026-11-15"
+   "result": "missing",
+   "share": 0.7931034482758621,
+   "note": ""
   },
   {
    "where": "media.2026-11-09-national-association-of-us-senate-advances-bipartisan",
@@ -6058,27 +6436,27 @@
    "text": "We support the elements of the legislation that help accelerate needed transmission, clean energy deployment, and grid modernization; but the current package goes too far in weakening essential environmental safeguards and public participation requirements.",
    "speaker": "Manish Bapna, President and CEO, NRDC",
    "url": "https://www.nrdc.org/press-releases/nrdc-senate-permitting-bill-still-needs-improvements",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-30"
+   "note": ""
   },
   {
    "where": "refs.2026-11-08-natural-resources-defense-senate-permitting-bill-still.1110",
    "text": "removes meaningful judicial remedies under NEPA and NHPA making it impossible for a court to stop construction of a project under either statute before it damages communities or the environment.",
    "speaker": "",
    "url": "https://www.nrdc.org/press-releases/nrdc-senate-permitting-bill-still-needs-improvements",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-30"
+   "note": ""
   },
   {
    "where": "refs.2026-11-08-natural-resources-defense-senate-permitting-bill-still.1401",
    "text": "The project certainty changes do not address key concerns about preventing unlawful permits from being rescinded—a key issue given the Trump Administration’s actions.",
    "speaker": "",
    "url": "https://www.nrdc.org/press-releases/nrdc-senate-permitting-bill-still-needs-improvements",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-30"
+   "note": ""
   },
   {
    "where": "media.2026-11-07-mlex-us-senators-introduce-amendments",
@@ -6549,13 +6927,58 @@
    "note": ""
   },
   {
+   "where": "media.2026-11-05-catf-interconnection-report-release",
+   "text": "BAAJA points in the right direction, but clearer Congressional direction will help ensure its reforms deliver coordinated planning, reduce delays, and lower costs for consumers.",
+   "speaker": "Alan Mitchell, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/catf-analysis-identifies-opportunities-strengthen-baaja-interconnection-provisions-connect-more-power-grid/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-05-catf-interconnection-report-release.2106",
+   "text": "In the companion analysis, CATF evaluates BAAJA’s interconnection-related provisions against these principles, including its proposed “Consolidated Planning Process” requirement, and identifies opportunities for Congress to strengthen the legislation.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/catf-analysis-identifies-opportunities-strengthen-baaja-interconnection-provisions-connect-more-power-grid/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-11-05-catf-consolidated-planning-process",
+   "text": "Provisions in the Bipartisan American Affordability and Jobs Act (BAAJA) point toward a better interconnection framework.",
+   "speaker": "Veronica Saltzman, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/getting-interconnection-reform-right-how-congress-can-strengthen-baajas-consolidated-planning-process/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-11-05-catf-ix-1",
+   "text": "The draft BAAJA bill text as of November 5, 2026, includes a short provision requiring a “Consolidated Planning Process” (CPP), as a new section 318 in the Federal Power Act.",
+   "speaker": "Veronica Saltzman, Clean Air Task Force",
+   "url": "https://www.catf.us/2026/11/getting-interconnection-reform-right-how-congress-can-strengthen-baajas-consolidated-planning-process/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-11-05-catf-consolidated-planning-process.2106",
+   "text": "The draft BAAJA bill text as of November 5, 2026, includes a short provision requiring a “Consolidated Planning Process” (CPP), as a new section 318 in the Federal Power Act.",
+   "speaker": "",
+   "url": "https://www.catf.us/2026/11/getting-interconnection-reform-right-how-congress-can-strengthen-baajas-consolidated-planning-process/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
    "where": "media.2026-11-04-semiconductor-industry-association-sia-urges-senate-to",
    "text": "Permitting reform will help America build faster. That is why SIA is pleased to support the Bipartisan American Affordability and Jobs Act of 2026.",
    "speaker": "Michael Robbins, President and CEO, SIA",
    "url": "https://www.semiconductors.org/sia-urges-senate-to-pass-bipartisan-permitting-reform-legislation-to-boost-u-s-competitiveness/",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-15"
+   "note": ""
   },
   {
    "where": "media.2026-11-04-heatmap-blue-wave",
@@ -6832,9 +7255,9 @@
    "text": "Since these reflexive pronouncements, more modeling has been released, which shows the ways in which BAAJA’s passage is likely to lower, not raise, emissions.",
    "speaker": "Breakthrough Institute, analysis",
    "url": "https://thebreakthrough.org/issues/energy/the-faulty-logic-at-the-heart-of-environmentalist-opposition-to-baaja",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
   },
   {
    "where": "media.2026-10-29-resources-for-the-projected-effects-of-the",
@@ -6951,7 +7374,7 @@
    "url": "https://tlingitandhaida.gov/news/alaska-tribes-and-native-corporations-take-stand-to-protect-tribal-sovereignty-sacred-places-lands-and-waters/",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "read with curl"
   },
   {
    "where": "media.2026-10-26-taitdl-x-utility-lobbying",
@@ -7552,9 +7975,9 @@
    "text": "The bill would dramatically curtail the rights and powers of Tribes enshrined in Section 106 of the NHPA",
    "speaker": "NRDC",
    "url": "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-10-20"
+   "note": ""
   },
   {
    "where": "media.2026-10-19-mackenzie-x-nhpa",
@@ -8227,9 +8650,9 @@
    "text": "While it includes compromises in some areas, BAAJA codifies Tribal protections and would stop the current administration from ending those protections.",
    "speaker": "Ben Schifman, Institute for Progress",
    "url": "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "dead: HTTP 404"
   },
   {
    "where": "media.2026-10-13-heatmap-trump-revolution-wind-permit",
@@ -8326,6 +8749,96 @@
    "text": "It brings us to kind of what is the energy sector for? What are we trying to do in this country?",
    "speaker": "Daniel Palken, Arnold Ventures",
    "url": "https://www.volts.wtf/p/whats-up-with-the-new-federal-permitting",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-10-09-stanford-hayes-pressure-testing-part-ii",
+   "text": "Now, job #1 is to consider the type of positive, balanced adjustments recommended here and push hard to get the legislation enacted into law.",
+   "speaker": "David J. Hayes",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-10-09-law-hayes2-1",
+   "text": "For example, shortening the deadline to file lawsuits from the current six years (pursuant to the Administrative Procedure Act) to FAST-41’s two years makes perfect sense.",
+   "speaker": "David J. Hayes, Stanford Law School",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-10-09-law-hayes2-2",
+   "text": "Inexplicably, and despite its statutory roots, positive track record, and opportunity to expand its reach, BAAJA makes no mention of the Permitting Council.",
+   "speaker": "David J. Hayes, Stanford Law School",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-10-09-law-hayes2-3",
+   "text": "courts have been reluctant to apply this remedy and BAAJA’s proposed elimination of the remedy may be an overreaction",
+   "speaker": "David J. Hayes, Stanford Law School",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-10-09-law-hayes2-4",
+   "text": "the bill’s proposal to move ESA consultations and decision-making from the U.S. Fish & Wildlife Service (FWS) to states",
+   "speaker": "David J. Hayes, Stanford Law School",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-10-09-stanford-hayes-pressure-testing-part-ii.1110",
+   "text": "However, changing standing requirements and injunction standards for NEPA as BAAJA proposes to do—when courts almost never enjoin construction activities due to NEPA violations—threatens more conflict and litigation, not less.",
+   "speaker": "",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-10-09-stanford-hayes-pressure-testing-part-ii.1202",
+   "text": "There is little question that the absence of deadlines for state action under Section 401 of the Clean Water Act",
+   "speaker": "",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-10-09-stanford-hayes-pressure-testing-part-ii.1302",
+   "text": "the failure to develop timelines for completing consultations under the ESA and the NHPA that are synchronized with environmental reviews have led to permitting delays",
+   "speaker": "",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-10-09-stanford-hayes-pressure-testing-part-ii.1304",
+   "text": "the bill’s proposal to move ESA consultations and decision-making from the U.S. Fish & Wildlife Service (FWS) to states",
+   "speaker": "",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-10-09-stanford-hayes-pressure-testing-part-ii.2301",
+   "text": "the failure to develop timelines for completing consultations under the ESA and the NHPA that are synchronized with environmental reviews have led to permitting delays",
+   "speaker": "",
+   "url": "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -8542,8 +9055,8 @@
    "text": "Contact your senators and urge them to support the Bipartisan American Affordability and Jobs Act of 2026",
    "speaker": "National Association of Counties (advocacy hub)",
    "url": "https://www.naco.org/resource/bipartisan-american-affordability-and-jobs-act-2026-permitting-reform-county-advocacy-hub",
-   "result": "verified",
-   "share": 1.0,
+   "result": "missing",
+   "share": 0.75,
    "note": ""
   },
   {
@@ -8857,9 +9370,9 @@
    "text": "There is no doubt that these provisions are good for clean energy—really good.",
    "speaker": "Christy Goldfuss",
    "url": "https://www.nrdc.org/bio/christy-goldfuss/hard-questions-permitting-bill",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-10-05"
+   "note": ""
   },
   {
    "where": "media.2026-10-02-ncshpo-more-than-streamline",
@@ -9021,7 +9534,7 @@
    "url": "https://heatmap.news/daily/data-center-permitting-deal",
    "result": "verified",
    "share": 1.0,
-   "note": "timeout: The read operation timed out"
+   "note": ""
   },
   {
    "where": "refs.2026-10-01-heatmap-data-center-double-tap.2107",
@@ -9030,7 +9543,7 @@
    "url": "https://heatmap.news/daily/data-center-permitting-deal",
    "result": "verified",
    "share": 1.0,
-   "note": "timeout: The read operation timed out"
+   "note": ""
   },
   {
    "where": "media.2026-10-01-heatmap-climate-tech-winners-losers",
@@ -9156,7 +9669,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
+   "note": ""
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1109",
@@ -9165,7 +9678,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
+   "note": ""
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1110",
@@ -9174,7 +9687,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
+   "note": ""
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1202",
@@ -9183,7 +9696,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
+   "note": ""
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1302",
@@ -9192,7 +9705,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
+   "note": ""
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1305",
@@ -9201,7 +9714,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
+   "note": ""
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.1401",
@@ -9210,7 +9723,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
+   "note": ""
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.2101",
@@ -9219,7 +9732,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
+   "note": ""
   },
   {
    "where": "refs.2026-10-01-artificial-weights-permitting-bill-procedural-reforms.2109",
@@ -9228,7 +9741,7 @@
    "url": "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>"
+   "note": ""
   },
   {
    "where": "media.utilitydive-2026-09-30-ferc-pjm-backstop",
@@ -9433,9 +9946,9 @@
    "text": "The transmission provisions contained in the bill are desperately needed; the question is do those benefits outweigh the cost of the rollbacks to the foundational environmental laws of this country.",
    "speaker": "Manish Bapna, NRDC President and CEO",
    "url": "https://www.nrdc.org/press-releases/permitting-bill-desperately-needed-must-improve",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-10-01"
+   "note": ""
   },
   {
    "where": "media.2026-09-30-niskanen-center-supports-affordability-jobs-act",
@@ -9856,18 +10369,18 @@
    "text": "The Bipartisan American Affordability and Jobs Act of 2026 is a true, heroic breakthrough for permitting reform",
    "speaker": "Marc Levitt, Breakthrough Institute",
    "url": "https://thebreakthrough.org/press/release-breakthrough-institute-statement-on-the-bipartisan-american-affordability-and-jobs-act-of-2026",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
   },
   {
    "where": "media.2026-09-30-bpc-action-urges-congress-to-pass-the-bill",
    "text": "BPC Action is proud to endorse the Bipartisan American Affordability and Jobs Act",
    "speaker": "Michele Stockwell, BPC Action",
    "url": "https://bpcaction.org/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act/",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "dead: HTTP 404"
   },
   {
    "where": "media.2026-09-30-bluesky-willpoffwebster-ambitious-permitting-bill",
@@ -10110,7 +10623,7 @@
    "url": "https://heatmap.news/daily/exelon-permitting-reform",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
+   "note": ""
   },
   {
    "where": "media.2026-09-18-politico-senate-roadblock-sparks-competition-over-data-center-bills",
@@ -10666,9 +11179,9 @@
    "text": "The SPEED Act marks the first major bipartisan permitting reform proposal in the 119th Congress.",
    "speaker": "Bipartisan Policy Center",
    "url": "https://bipartisanpolicy.org/issue-brief/whats-in-the-speed-act/",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": "ConnectionResetError: [Errno 54] Connection reset by peer"
+   "note": "read in a browser on 2026-10-01"
   },
   {
    "where": "media.2025-12-18-house-natural-resources-house-passes-speed-act",
@@ -10756,9 +11269,9 @@
    "text": "No chair can carry a comprehensive deal alone.",
    "speaker": "Elizabeth McCarthy, Breakthrough Institute",
    "url": "https://thebreakthrough.org/issues/environmental-regulatory-reform/the-fall-of-permitting-reform",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
   },
   {
    "where": "media.2025-10-23-ee-news-whitehouse-threatens-to-blow-up-permitting-talks",
@@ -11019,7 +11532,7 @@
    "url": "https://dailycaller.com/2026/10/03/kevin-cramer-senate-permitting-bill-class-energy-projects-fines-capito-lee-heinrich-whitehouse",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
+   "note": ""
   },
   {
    "where": "takes.2026-10-04-stanford-law-school-1",
@@ -11089,9 +11602,9 @@
    "text": "it would also hamstring states and Tribes from using another Clean Water Act authority to protect their waters from spills and contaminated runoff from oil and gas pipelines",
    "speaker": "Christy Goldfuss, NRDC",
    "url": "https://www.nrdc.org/bio/christy-goldfuss/hard-questions-permitting-bill",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-10-05"
+   "note": ""
   },
   {
    "where": "takes.2026-10-01-national-association-of-home-1",
@@ -11125,9 +11638,9 @@
    "text": "I was deeply saddened to see that the permitting bill proposes curtailing the authority that allowed Bristol Bay to be protected.",
    "speaker": "Christy Goldfuss, NRDC",
    "url": "https://www.nrdc.org/bio/christy-goldfuss/hard-questions-permitting-bill",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-10-05"
+   "note": ""
   },
   {
    "where": "takes.2026-10-05-heatmap-2",
@@ -11262,7 +11775,7 @@
    "url": "https://dailycaller.com/2026/10/03/kevin-cramer-senate-permitting-bill-class-energy-projects-fines-capito-lee-heinrich-whitehouse",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
+   "note": ""
   },
   {
    "where": "takes.2026-10-03-tc-energy-1",
@@ -11271,7 +11784,7 @@
    "url": "https://dailycaller.com/2026/10/03/kevin-cramer-senate-permitting-bill-class-energy-projects-fines-capito-lee-heinrich-whitehouse",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
+   "note": ""
   },
   {
    "where": "takes.2026-10-05-travis-annatoyn-former-inter-1",
@@ -11343,7 +11856,7 @@
    "url": "https://dailycaller.com/2026/10/03/kevin-cramer-senate-permitting-bill-class-energy-projects-fines-capito-lee-heinrich-whitehouse",
    "result": "verified",
    "share": 1.0,
-   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
+   "note": ""
   },
   {
    "where": "takes.2026-10-05-heatmap-1",
@@ -11737,36 +12250,36 @@
    "text": "The bill limits Tribal participation in decisions concerning federally connected projects and what Tribal interests are protected",
    "speaker": "NRDC assessment",
    "url": "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill",
-   "result": "browser",
-   "share": 1.0,
-   "note": "read in a browser on 2026-10-20"
+   "result": "missing",
+   "share": 0.75,
+   "note": ""
   },
   {
    "where": "takes.2026-10-13-ifp-tribal-1",
    "text": "NHPA’s Tribal consultation requirement, THPO authority, or other sources of duties to Tribes (treaties, the trust responsibility, NAGPRA, and the consultation executive orders) are unchanged in BAAJA.",
    "speaker": "Ben Schifman, Institute for Progress",
    "url": "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "dead: HTTP 404"
   },
   {
    "where": "takes.2026-10-13-ifp-tribal-2",
    "text": "would ensure natural features important to Tribes can be treated as historic properties under NHPA",
    "speaker": "Ben Schifman, Institute for Progress",
    "url": "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "dead: HTTP 404"
   },
   {
    "where": "takes.2026-10-13-ifp-tribal-3",
    "text": "Without BAAJA, Tribes face the narrowed ACHP rule now — ACHP has already voted in favor of it — then years of litigation and a new administration’s rulemaking process to attempt to reverse it.",
    "speaker": "Ben Schifman, Institute for Progress",
    "url": "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "dead: HTTP 404"
   },
   {
    "where": "takes.2026-10-19-hochman-x-1",
@@ -12304,9 +12817,9 @@
    "text": "On average, 4.2 years elapsed between publication of an environmental impact statement or environmental assessment and conclusion of the corresponding legal challenge at the appellate level.",
    "speaker": "Breakthrough Institute",
    "url": "https://thebreakthrough.org/issues/energy/understanding-nepa-litigation",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
   },
   {
    "where": "speed.interconnection.0",
@@ -12574,9 +13087,9 @@
    "text": "Thune to commit to Senate Committee on Finance with instructions to report back forthwith with the following amendment (SA 6888) made in Senate.",
    "speaker": "",
    "url": "https://www.senate.gov/legislative/LIS/floor_activity/11_10_2026_Senate_Floor.htm",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-15"
+   "note": ""
   },
   {
    "where": "amend.floor.sa-6884-6890.1",
@@ -15256,8 +15769,8 @@
    "text": "In our dated House record: 2 supporting passage and 18 opposing the current bill.",
    "speaker": "Bommarito Consulting",
    "url": "https://bommaritollc.com/insights/baaja-house-vote/",
-   "result": "verified",
-   "share": 1.0,
+   "result": "missing",
+   "share": 0.0,
    "note": ""
   },
   {

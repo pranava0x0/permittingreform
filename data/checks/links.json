@@ -101,7 +101,7 @@
   "https://artificialweights.substack.com/p/the-permitting-bill-its-procedural": {
    "cls": "ok",
    "kind": "page",
-   "note": "URLError: <urlopen error [Errno 54] Connection reset by peer>",
+   "note": "",
    "status": 200,
    "where": [
     "media.2026-10-01-artificial-weights-permitting-bill-procedural-reforms"
@@ -196,10 +196,11 @@
    ]
   },
   "https://bipartisanpolicy.org/issue-brief/whats-in-the-speed-act/": {
-   "cls": "ok",
+   "browser": "2026-10-01",
+   "cls": "blocked",
    "kind": "page",
-   "note": "ConnectionResetError: [Errno 54] Connection reset by peer",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2025-12-19-bpc-whats-in-the-speed-act"
    ]
@@ -207,7 +208,7 @@
   "https://blakemoore.house.gov/media/press-releases/representatives-moore-shreves-protecting-domestic-mining-act-passes-the-house": {
    "cls": "ok",
    "kind": "page",
-   "note": "RemoteDisconnected: Remote end closed connection without response",
+   "note": "",
    "status": 200,
    "where": [
     "timeline.2026-09-02-house-passes-protecting-domestic-mining-act-218-201.source"
@@ -254,10 +255,10 @@
    ]
   },
   "https://bpcaction.org/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act/": {
-   "cls": "ok",
+   "cls": "dead",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 404",
+   "status": 404,
    "where": [
     "people.michele-stockwell.source",
     "people.michele-stockwell.quote",
@@ -460,7 +461,7 @@
   "https://cen.acs.org/policy/legislation-/permitting-reform-nepa-esa-energy-renewable-pipeline/104/web/2026/05": {
    "cls": "ok",
    "kind": "page",
-   "note": "timeout: The read operation timed out",
+   "note": "",
    "status": 200,
    "where": [
     "media.2026-05-27-cen-bipartisan-drive-for-permitting-reform-outlook-murky"
@@ -598,10 +599,10 @@
    ]
   },
   "https://ctmirror.org/2026/07/22/tweed-new-haven-airport-expansion/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 429",
-   "status": 429,
+   "note": "",
+   "status": 200,
    "where": [
     "timeline.2026-07-21-dc-circuit-save-the-sound-v-faa-seven-county-deference.source"
    ]
@@ -637,7 +638,7 @@
   "https://dailycaller.com/2026/10/03/kevin-cramer-senate-permitting-bill-class-energy-projects-fines-capito-lee-heinrich-whitehouse": {
    "cls": "ok",
    "kind": "page",
-   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>",
+   "note": "",
    "status": 200,
    "where": [
     "takes.2026-10-03-sen-kevin-cramer-1",
@@ -879,6 +880,15 @@
     "speed.interconnection.1"
    ]
   },
+  "https://fas.org/publication/the-permitting-bill-could-use-more-state-capacity/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-11-30-fas-build-a-better-baaja-add-state-capacity"
+   ]
+  },
   "https://fitzpatrick.house.gov/2026/9/fitzpatrick-led-effort-to-shield-ratepayers-from-data-center-costs-passes-house": {
    "cls": "ok",
    "kind": "page",
@@ -983,7 +993,7 @@
   "https://golden.house.gov/media/press-releases/golden-s-bipartisan-permitting-reform-bill-passes-house-natural-resources-committee": {
    "cls": "ok",
    "kind": "page",
-   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>",
+   "note": "",
    "status": 200,
    "where": [
     "timeline.2025-11-20-house-natural-resources-advances-speed-act.source",
@@ -1153,7 +1163,7 @@
   "https://heatmap.news/daily/data-center-permitting-deal": {
    "cls": "ok",
    "kind": "page",
-   "note": "timeout: The read operation timed out",
+   "note": "",
    "status": 200,
    "where": [
     "compare.datacenters.note",
@@ -1163,7 +1173,7 @@
   "https://heatmap.news/daily/exelon-permitting-reform": {
    "cls": "ok",
    "kind": "page",
-   "note": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>",
+   "note": "",
    "status": 200,
    "where": [
     "media.2026-09-22-heatmap-daily-whats-a-utility-to-do-when-everyone-is-mad-at-them"
@@ -1643,10 +1653,10 @@
    ]
   },
   "https://ifp.org/wp-content/uploads/BAAJA-protects-Tribal-consultation-from-ACHPs-regulatory-rollback.pdf": {
-   "cls": "ok",
-   "kind": "pdf",
-   "note": "",
-   "status": 200,
+   "cls": "dead",
+   "kind": "page",
+   "note": "HTTP 404",
+   "status": 404,
    "where": [
     "takes.2026-10-13-ifp-tribal-1",
     "takes.2026-10-13-ifp-tribal-2",
@@ -1716,10 +1726,10 @@
    ]
   },
   "https://insidelines.pjm.com/ferc-accepts-pjm-reliability-backstop-proposal/": {
-   "cls": "ok",
+   "cls": "error",
    "kind": "page",
-   "note": "little readable text (script-rendered page)",
-   "status": 202,
+   "note": "RemoteDisconnected: Remote end closed connection without response",
+   "status": null,
    "where": [
     "timeline.2026-09-29-ferc-pjm-reliability-backstop-order.source"
    ]
@@ -1799,6 +1809,15 @@
     "takes.2026-10-04-stanford-law-school-2",
     "takes.2026-10-04-stanford-law-school-3",
     "media.2026-10-04-stanford-sivas-meat-axe"
+   ]
+  },
+  "https://law.stanford.edu/2026/10/09/pressure-testing-proposed-infrastructure-permitting-reforms-part-ii/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-10-09-stanford-hayes-pressure-testing-part-ii"
    ]
   },
   "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill": {
@@ -2555,10 +2574,10 @@
    ]
   },
   "https://swacca.org/nine-democratic-state-attorneys-general-raise-concerns-over-bipartisan-permitting-reform-bill/": {
-   "cls": "ok",
+   "cls": "error",
    "kind": "page",
-   "note": "little readable text (script-rendered page)",
-   "status": 202,
+   "note": "RemoteDisconnected: Remote end closed connection without response",
+   "status": null,
    "where": [
     "timeline.2026-10-22-nine-ags-letter.source",
     "media.2026-10-22-nine-ags-letter"
@@ -2574,37 +2593,37 @@
    ]
   },
   "https://thebreakthrough.org/issues/energy/the-faulty-logic-at-the-heart-of-environmentalist-opposition-to-baaja": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-10-30-breakthrough-institute-the-faulty-logic-at"
    ]
   },
   "https://thebreakthrough.org/issues/energy/understanding-nepa-litigation": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "speed.nepa-litigation.3"
    ]
   },
   "https://thebreakthrough.org/issues/environmental-regulatory-reform/the-fall-of-permitting-reform": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2025-11-18-breakthrough-institute-fall-of-permitting-reform"
    ]
   },
   "https://thebreakthrough.org/press/release-breakthrough-institute-statement-on-the-bipartisan-american-affordability-and-jobs-act-of-2026": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "people.marc-levitt.source",
     "people.marc-levitt.quote",
@@ -2676,7 +2695,7 @@
   "https://tlingitandhaida.gov/news/alaska-tribes-and-native-corporations-take-stand-to-protect-tribal-sovereignty-sacred-places-lands-and-waters/": {
    "cls": "ok",
    "kind": "page",
-   "note": "",
+   "note": "read with curl",
    "status": 200,
    "where": [
     "media.2026-10-26-tlingit-haida-title-iii"
@@ -2777,10 +2796,10 @@
    ]
   },
   "https://westernpriorities.org/2026/10/doj-moves-to-kill-offshore-wind-permits-as-congress-weighs-permitting-bill/": {
-   "cls": "ok",
+   "cls": "error",
    "kind": "page",
-   "note": "little readable text (script-rendered page)",
-   "status": 202,
+   "note": "HTTP 502",
+   "status": 502,
    "where": [
     "takes.2026-10-23-cwp-1",
     "timeline.2026-10-22-public-lands-groups-letter.source",
@@ -3196,6 +3215,51 @@
     "media.2025-08-20-catf-rolling-back-nepa-clean-energy-public-trust"
    ]
   },
+  "https://www.catf.us/2026/11/baajas-promise-good-government-reforms-environmental-reviews-undercut-by-changes-nepa/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-11-25-catf-baajas-promise-good-government-reforms"
+   ]
+  },
+  "https://www.catf.us/2026/11/catf-analysis-identifies-opportunities-strengthen-baaja-interconnection-provisions-connect-more-power-grid/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-11-05-catf-interconnection-report-release"
+   ]
+  },
+  "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-11-12-catf-permitting-certainty-after-managers-amendment"
+   ]
+  },
+  "https://www.catf.us/2026/11/getting-interconnection-reform-right-how-congress-can-strengthen-baajas-consolidated-planning-process/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-11-05-catf-consolidated-planning-process"
+   ]
+  },
+  "https://www.catf.us/2026/11/how-congress-could-revise-baaja-to-lock-in-progress-from-order-1920-and-strengthen-interregional-transmission-planning/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-11-10-catf-order-1920-interregional-planning"
+   ]
+  },
   "https://www.catf.us/2026/11/revisions-baaja-permitting-certainty-provisions-fall-short-addressing-risks/": {
    "cls": "ok",
    "kind": "page",
@@ -3203,6 +3267,24 @@
    "status": 200,
    "where": [
     "media.2026-11-09-clean-air-task-revisions-to-baaja-permitting"
+   ]
+  },
+  "https://www.catf.us/resource/nepa-by-the-numbers-what-triggers-nepa-reviews/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-11-25-catf-what-triggers-nepa-reviews"
+   ]
+  },
+  "https://www.catf.us/resource/nepa-by-the-numbers/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-11-25-catf-nepa-by-the-numbers"
    ]
   },
   "https://www.cbsnews.com/news/house-bill-data-center-energy-costs/": {
@@ -5926,11 +6008,10 @@
    ]
   },
   "https://www.nrdc.org/bio/christy-goldfuss/hard-questions-permitting-bill": {
-   "browser": "2026-10-05",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "takes.2026-10-02-nrdc-2",
     "takes.2026-10-02-nrdc-1",
@@ -5938,11 +6019,10 @@
    ]
   },
   "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill": {
-   "browser": "2026-10-20",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "takes.2026-10-19-nrdc-1",
     "media.2026-10-19-nrdc-assessment-baaja"
@@ -5958,31 +6038,28 @@
    ]
   },
   "https://www.nrdc.org/press-releases/nrdc-senate-permitting-bill-still-needs-improvements": {
-   "browser": "2026-11-30",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-11-08-natural-resources-defense-senate-permitting-bill-still"
    ]
   },
   "https://www.nrdc.org/press-releases/permitting-bill-desperately-needed-must-improve": {
-   "browser": "2026-10-01",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-09-30-nrdc-permitting-bill-desperately-needed-must-improve"
    ]
   },
   "https://www.nrdc.org/press-releases/president-trump-undermines-baaja-senate-debate-begins": {
-   "browser": "2026-11-15",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-11-09-natural-resources-defense-president-trump-undermines-baaja"
    ]
@@ -6385,21 +6462,19 @@
    ]
   },
   "https://www.semiconductors.org/sia-urges-senate-to-pass-bipartisan-permitting-reform-legislation-to-boost-u-s-competitiveness/": {
-   "browser": "2026-11-15",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-11-04-semiconductor-industry-association-sia-urges-senate-to"
    ]
   },
   "https://www.senate.gov/legislative/LIS/floor_activity/11_10_2026_Senate_Floor.htm": {
-   "browser": "2026-11-15",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "timeline.2026-11-10-substitute-sa-6883-proposed.source",
     "amend.sa-6884-6890.source"
