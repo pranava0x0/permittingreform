@@ -61,5 +61,40 @@ class FloorLog(unittest.TestCase):
         self.assertEqual(self.run_main(["H.R. 2347 passed"], ["H.R. 2347 passed"]), 0)
 
 
+WEEK = """<floorschedule congress-num="119" week-date="2026-11-30">
+<category type="Items that may be considered under suspension of the rules" sort-order="1"><floor-items>
+<floor-item id="1" remove-date=""><legis-num>H.R. 2332</legis-num><floor-text>SHARE Act</floor-text></floor-item>
+<floor-item id="2" remove-date="2026-11-26T10:00:00"><legis-num>H.R. 2347</legis-num><floor-text>pulled</floor-text></floor-item>
+</floor-items></category>
+<category type="Items that may be considered pursuant to a rule" sort-order="2"><floor-items>
+<floor-item id="3" remove-date=""><legis-num>Senate amendment to H.R. 2347</legis-num><floor-text>Bipartisan American Affordability and Jobs Act of 2026</floor-text></floor-item>
+</floor-items></category></floorschedule>"""
+NOT_FOUND = "<HTML><HEAD><title>File Not Found</title></HEAD></HTML>"
+
+
+class HouseFloor(unittest.TestCase):
+    def run_floor(self, this_week, next_week):
+        pages = {R.HOUSE_FLOOR.format(d="20261130"): this_week, R.HOUSE_FLOOR.format(d="20261207"): next_week}
+        errors = []
+        with patch.object(R, "fetch", fake(pages)):
+            out = R.house_floor(R.dt.date(2026, 11, 30), errors)
+        return out, errors
+
+    def test_listing_under_a_rule_is_found_and_a_removed_item_is_not(self):
+        out, errors = self.run_floor((200, WEEK), (200, NOT_FOUND))
+        self.assertEqual(errors, [])
+        self.assertEqual(out[0]["mentions"], ["Items that may be considered pursuant to a rule: Senate amendment to H.R. 2347, "
+                                              "Bipartisan American Affordability and Jobs Act of 2026"])
+        self.assertEqual((out[1]["posted"], out[1]["mentions"]), (False, []))
+
+    def test_a_page_for_another_week_is_an_error(self):
+        out, errors = self.run_floor((200, WEEK.replace("2026-11-30", "2026-11-16")), (200, NOT_FOUND))
+        self.assertTrue(errors and "2026-11-16" in errors[0], errors)
+
+    def test_a_page_that_is_not_the_schedule_is_an_error(self):
+        out, errors = self.run_floor((200, "<html>Bills this week</html>"), (503, ""))
+        self.assertEqual(len(errors), 2, errors)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,733 @@
+{
+ "items": [
+  {
+   "date": "2026-11-25",
+   "type": "news",
+   "outlet": "Newsmax (via Yahoo)",
+   "author": "Theodore Bunker",
+   "title": "House Eyes Vote on Energy Permitting Bill Next Week",
+   "url": "https://www.yahoo.com/news/politics/articles/house-eyes-vote-energy-permitting-223400989.html",
+   "summary": "Newsmax reports the House Rules Committee has scheduled a Nov. 30 meeting on the Senate amendment to H.R. 2347, that Republican leaders plan a rule, and that Democrats Casten and Levin oppose the bill as written.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The House would have to approve that rule before voting on the bill. No floor vote time has been announced.",
+    "speaker": "Newsmax"
+   },
+   "topics": [
+    "congress",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "It would give federal regulators more authority over interstate power lines and generally protect approved permits from later revocation.",
+     "speaker": "Newsmax (Theodore Bunker)",
+     "about": "transmission authority and permit certainty"
+    },
+    {
+     "text": "Another provision would make large data centers bear the costs of grid upgrades needed to serve them.",
+     "speaker": "Newsmax (Theodore Bunker)",
+     "about": "data center grid costs"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-26",
+   "type": "news",
+   "outlet": "NPR (All Things Considered)",
+   "author": "Rachel Treisman",
+   "title": "A sweeping permitting reform bill is headed to the House. Critics want to stop it",
+   "url": "https://www.npr.org/2026/11/26/nx-s1-6046134/a-sweeping-permitting-reform-bill-is-headed-to-the-house-critics-want-to-stop-it",
+   "summary": "NPR reports supporters such as the Bipartisan Policy Center and critics such as the Native American Rights Fund disagree on the Senate-passed bill, and that the House could vote in the days after Thanksgiving.",
+   "stance": "reporting",
+   "quote": {
+    "text": "It will fundamentally change the federal government's relationship with Indian tribes in a really negative way.",
+    "speaker": "Wesley Furlong, Native American Rights Fund"
+   },
+   "topics": [
+    "tribal",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "Courts can't really stop these projects, and future administrations can't stop them, and so as soon as they are permitted, we are stuck with them forever.",
+     "speaker": "Wesley Furlong, Native American Rights Fund",
+     "about": "judicial review and permit certainty"
+    },
+    {
+     "text": "But critics say it would weaken bedrock environmental and historic preservation laws, including by limiting input from tribes and the public.",
+     "speaker": "NPR (Rachel Treisman), describing critics",
+     "about": "environmental and preservation law weakening"
+    },
+    {
+     "text": "For example, the bill would make data centers cover their own energy costs, but critics say it could make it easier to build data centers on public lands.",
+     "speaker": "NPR (Rachel Treisman), describing critics",
+     "about": "data centers on public lands"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "type": "news",
+   "outlet": "Roll Call",
+   "author": "David Jordan; Lauren Green, Jackie Wang and Jacob Fulton contributed",
+   "title": "Johnson banks on GOP unity as permitting bill vote nears",
+   "url": "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears",
+   "summary": "Roll Call reports a House aide said the House will take up the Senate-passed bill under a rule when it returns, with GOP attendance, Freedom Caucus leverage and divided Democrats deciding the outcome, and suspension still an option.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The House will take up a Senate-passed bill to overhaul the federal permitting system under a rule when it returns next week, a House aide said on Tuesday.",
+    "speaker": "Roll Call, citing a House aide"
+   },
+   "topics": [
+    "congress",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "Huffman wants to roll back proposed limits on Endangered Species Act reviews as well as the bill's 150-day limit on judicial challenges and “project certainty” protections intended to bar future administrations from revoking approved permits.",
+     "speaker": "Roll Call (Huffman's requested changes)",
+     "about": "ESA review limits, 150-day lawsuit limit, project certainty"
+    },
+    {
+     "text": "In a statement Casten said the bill would make it “impossible” for a future administration “to undo the damage being done by the Trump Administration’s willful disregard of current environmental law and judicial precedent,”",
+     "speaker": "Rep. Sean Casten, as reported by Roll Call",
+     "about": "future administration reversal of permits"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-23",
+   "type": "gov_press_release",
+   "outlet": "House Natural Resources Committee Democrats",
+   "author": "Rep. Jared Huffman",
+   "title": "Ranking Member Huffman’s Plan for a Better Permitting Deal",
+   "url": "https://democrats-naturalresources.house.gov/media/press-releases/ranking-member-huffmans-plan-for-a-better-permitting-deal",
+   "summary": "Ranking Member Huffman announces five fixes in the Natural Resources Committee's jurisdiction that he and other Democrats demand before supporting the Senate-passed bill in the House.",
+   "stance": "opposes",
+   "quote": {
+    "text": "we will not support BAAJA unless there are fixes to the most glaring problems.",
+    "speaker": "Rep. Jared Huffman"
+   },
+   "topics": [
+    "congress",
+    "tribal",
+    "esa",
+    "judicial-review"
+   ],
+   "sector": "congress",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "BAAJA includes a radical rollback of the Endangered Species Act that goes far beyond anything that could be justified in the name of permit streamlining.",
+     "speaker": "Rep. Jared Huffman",
+     "about": "Endangered Species Act changes"
+    },
+    {
+     "text": "BAAJA not only makes it much harder for impacted communities to bring a case, it blocks judges from issuing orders to change or stop a project even if it’s found to be illegal.",
+     "speaker": "Rep. Jared Huffman",
+     "about": "judicial review and remedies"
+    },
+    {
+     "text": "The changes to the NHPA and CWA in BAAJA strip tribal nations of their seat at the table and their rights in court.",
+     "speaker": "Rep. Jared Huffman",
+     "about": "tribal consultation, NHPA and CWA"
+    },
+    {
+     "text": "BAAJA essentially legislates a third term for Trump by tying the hands of future administrations regarding Trump’s decisions and putting taxpayers on the hook for massive damages if new health or environmental safeguards are placed on polluting projects.",
+     "speaker": "Rep. Jared Huffman",
+     "about": "project certainty and future administrations"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "type": "news",
+   "outlet": "Yahoo News",
+   "title": "North Coast Rep. Huffman pushing back on sweeping energy permitting bill in House",
+   "url": "https://www.yahoo.com/news/politics/articles/north-coast-rep-huffman-pushing-223000019.html",
+   "summary": "The article reports Rep. Jared Huffman and other opponents are trying to rally House opposition to defeat or significantly amend the Senate-passed bill, citing his five requested changes.",
+   "stance": "reporting",
+   "quote": {
+    "text": "As drafted, this bill is the most sweeping rollback of environmental laws we've ever seen",
+    "speaker": "Rep. Jared Huffman"
+   },
+   "topics": [
+    "congress",
+    "tribal",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "It would also make it harder to sue over project approvals, limiting how long opponents have to file a lawsuit and when courts could halt construction over violations of environmental law.",
+     "speaker": "Yahoo News (article text)",
+     "about": "limits on lawsuits and injunctions"
+    },
+    {
+     "text": "It would exempt more projects from the most extensive environmental reviews and give federal agencies greater flexibility to rely on reviews already conducted by states or tribal governments.",
+     "speaker": "Yahoo News (article text)",
+     "about": "NEPA exemptions and reliance on other reviews"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "type": "news",
+   "outlet": "The Hill",
+   "author": "Rachel Frazin",
+   "title": "House prepares to vote on bipartisan energy and infrastructure bill",
+   "url": "https://thehill.com/policy/energy-environment/6243540-house-permitting-reform-bill-energy-infrastructure",
+   "summary": "The Hill reports a House GOP aide said the bill is expected to come to the floor next week through regular order, with a rule vote expected Tuesday and a final vote Wednesday or Thursday if the rule passes.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The rule vote is expected to take place Tuesday, and if it passes the final vote could take place Wednesday or Thursday.",
+    "speaker": "The Hill, citing a House GOP aide"
+   },
+   "topics": [
+    "congress",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "Other provisions opposed by Democrats are limitations on protections under the Clean Water Act and Endangered Species Act.",
+     "speaker": "The Hill (Rachel Frazin)",
+     "about": "CWA and ESA protections"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "type": "news",
+   "outlet": "Scripps News",
+   "author": "Nathaniel Reed",
+   "title": "Bipartisan permitting bill sparks fight over costs, environmental protections",
+   "url": "https://www.scrippsnews.com/politics/congress/bipartisan-permitting-bill-sparks-fight-over-costs-environmental-protections",
+   "summary": "Scripps News reports Sen. Hoeven and Pacific Legal Foundation back the bill while Rep. Melanie Stansbury and environmental advocates urge House rejection, with a House vote expected when Congress returns.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The risks and downsides of this bill are not worth it,",
+    "speaker": "Rep. Melanie Stansbury (D-N.M.)"
+   },
+   "topics": [
+    "congress",
+    "tribal",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "This bill could expedite the permitting process and take away the rights permanently of our tribes to protect the most sacred mountain that has been protected for thousands of years.",
+     "speaker": "Rep. Melanie Stansbury",
+     "about": "tribal rights and Mount Taylor"
+    },
+    {
+     "text": "What it's doing is it's taking away the never-ending litigation of people who just want to stop every project just for the sake of stopping every project,",
+     "speaker": "Joe Lippino-Esposito, Pacific Legal Foundation",
+     "about": "litigation limits"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "type": "news",
+   "outlet": "Bloomberg Law",
+   "title": "Permitting Package Poses Water Pollution Risks, Advocates Warn",
+   "url": "https://news.bloomberglaw.com/environment-and-energy/advocates-warn-permitting-package-could-increase-water-pollution",
+   "summary": "Bloomberg Law reports PFAS advocates and NRDC's Erik Olson say the bill's NPDES permit and water-quality criteria provisions weaken Clean Water Act protections, while Holland & Knight's Elizabeth Craddock says it retains the Act's tenets; page is partly paywalled.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Going from five to 10 years gives the predictability that entities need to sustain their operations and make sound business decisions,",
+    "speaker": "Elizabeth Leoty Craddock, Holland & Knight"
+   },
+   "topics": [
+    "congress",
+    "clean-water-act"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "For example, the bill would extend the duration of National Pollutant Discharge Elimination System, or NPDES, permits to up to 10 years, doubling the law’s five-year limit.",
+     "speaker": "Bloomberg Law (reporter), describing NRDC's Erik Olson's concern",
+     "about": "NPDES permit duration"
+    },
+    {
+     "text": "The rulemaking requirement combined with the bill’s language allowing parties to challenge water quality criteria in court would add years to efforts to limit water pollution,",
+     "speaker": "Erik Olson, NRDC",
+     "about": "EPA water quality criteria rulemaking"
+    },
+    {
+     "text": "The bill retains the Clean Water Act’s tenets while making the policies and procedures to get a permit faster and more efficient,",
+     "speaker": "Elizabeth Leoty Craddock, Holland & Knight",
+     "about": "Clean Water Act permit procedures"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "type": "analysis",
+   "outlet": "Holland & Knight",
+   "author": "Molly Ross, Isabel C. Lane, Beth A. Viola and others",
+   "title": "Senate Passes Bipartisan Permitting Reform Package; House Action Is Next",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/11/senate-passes-bipartisan-permitting-reform-package",
+   "summary": "Holland & Knight's alert describes the Senate roll call 62-33 passage of H.R. 2347, the changes in S.Amdt. 6883, the failed manager's package, unresolved Tribal and NHPA Section 106 concerns, and the House path starting with suspension.",
+   "stance": "neutral",
+   "quote": {
+    "text": "has indicated that he will first try to move the Senate bill under an expedited procedure known as \"suspension of the rules\" requiring a two-thirds vote and barring floor amendments; if that effort fails, he has said he would pursue a standard rule requiring a simple majority.",
+    "speaker": "Holland & Knight, on Speaker Mike Johnson"
+   },
+   "topics": [
+    "congress",
+    "house-floor",
+    "tribal",
+    "nhpa"
+   ],
+   "sector": "industry",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "It made consultation discretionary when identifying historic properties, gave consulting parties 30 days to object to an agency's Section 106 report, allowed the secretary of the Interior to take over Tribal Historic Preservation Office (THPO) functions, cut the time to sue from as much as six years to 150 days, and limited court remedies.",
+     "speaker": "Holland & Knight (describing Section 2301 as introduced)",
+     "about": "NHPA Section 106 as introduced",
+     "sections_hint": [
+      "2301"
+     ]
+    },
+    {
+     "text": "The bill still narrows \"undertaking\" and \"adverse effect,\" excluding many projects and harms to cultural landscapes from review;",
+     "speaker": "Holland & Knight",
+     "about": "NHPA Section 106 definitions",
+     "sections_hint": [
+      "2301"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "type": "org_statement",
+   "outlet": "National Congress of American Indians",
+   "title": "NCAI Thanks Bipartisan Coalition of Senators Who Stood With Indian Country, Urges House to Stand With Tribal Nations and Reject BAAJA",
+   "url": "https://www.ncai.org/news/ncai-thanks-bipartisan-coalition-of-senators",
+   "summary": "NCAI thanks the 33 senators who voted no on roll call 62-33 passage and urges the House, returning November 30, to reject BAAJA in its entirety, citing Section 106, permit lock-in, and Clean Water Act and ESA provisions.",
+   "stance": "opposes",
+   "quote": {
+    "text": "NCAI urges the House to stand with Indian Country by rejecting BAAJA in its entirety",
+    "speaker": "National Congress of American Indians"
+   },
+   "topics": [
+    "tribal",
+    "nhpa",
+    "house-floor"
+   ],
+   "sector": "state_local",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "Division B, Title III rewrites Section 106 of the National Historic Preservation Act, eroding government-to-government consultation standards and allowing federal agencies to move projects forward without meaningful Tribal input.",
+     "speaker": "National Congress of American Indians",
+     "about": "NHPA Section 106 consultation",
+     "sections_hint": [
+      "Division B, Title III"
+     ]
+    },
+    {
+     "text": "Provisions in Title III and Title IV lock in federal permits and narrow legal remedies such as vacatur, sharply restricting the ability of Tribal Nations to halt harmful projects in federal court.",
+     "speaker": "National Congress of American Indians",
+     "about": "permit lock-in and vacatur limits",
+     "sections_hint": [
+      "Title III",
+      "Title IV"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "type": "gov_document",
+   "outlet": "House Democratic Dear Colleague letter (hosted by Punchbowl News)",
+   "author": "Reps. Teresa Leger Fernández, Jared Huffman, Betty McCollum, Chellie Pingree, Melanie Stansbury, Gabe Vasquez, Maxine Dexter",
+   "title": "Dear Colleague, This month, we heard the voices of Americans across the country loud and clear.",
+   "url": "https://punchbowl.news/wp-content/uploads/2026-11-24-Permitting-Reform-Dear-Colleague-FINAL.pdf",
+   "summary": "Seven House Democrats who are committee and subcommittee ranking members urge colleagues to oppose BAAJA as drafted and request hearings, markups and an amendment process.",
+   "stance": "opposes",
+   "quote": {
+    "text": "We urge you to oppose BAAJA as currently drafted and join us in requesting a legislative process that will allow for meaningful consideration of this bill in the House, including hearings, markups, and an amendment process.",
+    "speaker": "Reps. Leger Fernández, Huffman, McCollum, Pingree, Stansbury, Vasquez and Dexter"
+   },
+   "topics": [
+    "congress",
+    "tribal",
+    "data-centers",
+    "house-floor"
+   ],
+   "sector": "congress",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "As currently drafted, BAAJA would help fast-track data center development on federal lands and severely limit public input into these projects.",
+     "speaker": "Seven House Democrats (Dear Colleague letter)",
+     "about": "data centers on federal lands"
+    },
+    {
+     "text": "We applaud the provisions of the bill that would help protect ratepayers from data center development.",
+     "speaker": "Seven House Democrats (Dear Colleague letter)",
+     "about": "data center ratepayer protections"
+    },
+    {
+     "text": "The “project certainty” provisions in the bill threaten our public lands, including sacred spaces and priceless wilderness.",
+     "speaker": "Seven House Democrats (Dear Colleague letter)",
+     "about": "project certainty and public lands"
+    },
+    {
+     "text": "This bears emphasis, even if you win in court, the court’s hands are tied.",
+     "speaker": "Seven House Democrats (Dear Colleague letter)",
+     "about": "NHPA judicial remedies for Tribes"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "type": "org_statement",
+   "outlet": "League of Conservation Voters (joint letter of 12 organizations)",
+   "title": "LETTER: Environmental Organizations Send Letter to House of Representatives on BAAJA",
+   "url": "https://www.lcv.org/media-center/letter-environmental-organizations-send-letter-to-house-on-baaja/",
+   "summary": "Twelve environmental organizations, including Earthjustice, NRDC, Sierra Club and LCV, urge House members to oppose bringing the bill up under a closed rule, suspension, or attached as-is to must-pass legislation, and to demand an open amendment process.",
+   "stance": "opposes",
+   "quote": {
+    "text": "We urge you to fix the bill and oppose any vote on BAAJA unless it is amended to address the harmful provisions.",
+    "speaker": "League of Conservation Voters and 11 other organizations"
+   },
+   "topics": [
+    "congress",
+    "house-floor",
+    "tribal",
+    "judicial-review",
+    "data-centers"
+   ],
+   "sector": "environmental_group",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "As written, the bill undermines Tribal sovereignty and Treaty rights under the National Historic Preservation Act and the Clean Water Act; closes the courthouse doors so judges cannot halt harmful projects before the damage is done;",
+     "speaker": "League of Conservation Voters and 11 other organizations",
+     "about": "tribal rights and judicial remedies"
+    },
+    {
+     "text": "accelerates development of data centers powered by natural gas; and weakens science-based protections for wildlife, public lands and waters, and Tribal lands.",
+     "speaker": "League of Conservation Voters and 11 other organizations",
+     "about": "data centers and wildlife protections"
+    },
+    {
+     "text": "We appreciate the helpful reforms in the bill – positive policies related to transmission planning, permitting and cost allocation, interconnection, and grid improvements such as advanced transmission technologies and virtual power plants.",
+     "speaker": "League of Conservation Voters and 11 other organizations",
+     "about": "transmission and grid provisions"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "type": "gov_press_release",
+   "outlet": "Office of Rep. Pramila Jayapal",
+   "author": "Rep. Pramila Jayapal",
+   "title": "Jayapal Statement on the Bipartisan American Affordability and Jobs Act",
+   "url": "https://jayapal.house.gov/2026/11/24/jayapal-statement-on-the-bipartisan-american-affordability-and-jobs-act/",
+   "summary": "Rep. Jayapal says she is a strong no on the Senate-passed bill in the House and urges colleagues to vote no and wait for the next Congress.",
+   "stance": "opposes",
+   "quote": {
+    "text": "I urge my colleagues to vote NO on this bill and listen to the resounding call of voters across the country to fight for our agenda, not fold.",
+    "speaker": "Rep. Pramila Jayapal"
+   },
+   "topics": [
+    "congress",
+    "clean-water-act",
+    "tribal",
+    "data-centers"
+   ],
+   "sector": "congress",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "This bill rolls back environmental protections, catastrophically undermining the Clean Water Act, and allowing new offshore drilling.",
+     "speaker": "Rep. Pramila Jayapal",
+     "about": "Clean Water Act and offshore drilling"
+    },
+    {
+     "text": "This bill would also create ‘forever permits’ for data centers.",
+     "speaker": "Rep. Pramila Jayapal",
+     "about": "permit certainty for data centers"
+    },
+    {
+     "text": "This bill completely disregards Tribal sovereignty.",
+     "speaker": "Rep. Pramila Jayapal",
+     "about": "tribal sovereignty"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "type": "news",
+   "outlet": "Washington Examiner (Daily on Energy)",
+   "author": "Callie Patteson and Maydeen Merino",
+   "title": "Daily on Energy: The ‘only chance’ for green groups to stop BAAJA",
+   "url": "https://www.washingtonexaminer.com/daily-on-energy/4814314/daily-on-energy-only-chance-green-groups-stop-baaja/",
+   "summary": "The newsletter reports green groups have days to lobby on-the-fence House Democrats and fear Speaker Johnson will try suspension as soon as the Monday after Thanksgiving.",
+   "stance": "reporting",
+   "quote": {
+    "text": "will try to move BAAJA under suspension as soon as the Monday after Thanksgiving.",
+    "speaker": "Washington Examiner, on House Speaker Mike Johnson"
+   },
+   "topics": [
+    "congress",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "She pointed to research conducted by the Rhodium Group earlier this month estimating that BAAJA would lower electricity bills by $50-78 annually in 2040.",
+     "speaker": "Washington Examiner, describing Lisa Frank of Environment America",
+     "about": "electricity bill estimate"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "type": "news",
+   "outlet": "Rigzone",
+   "author": "Andreas Exarheas",
+   "title": "BAAJA Permitting Bill Passes Senate",
+   "url": "https://www.rigzone.com/news/baaja_permitting_bill_passes_senate-24-nov-2026-185155-article/",
+   "summary": "Rigzone relays the Congress.gov summary of S. 5653 and statements from AXPC, National Ocean Industries Association, API, IPAA and the Sierra Club urging the House to pass or reject the bill.",
+   "stance": "reporting",
+   "quote": {
+    "text": "we respectfully urge the House to send BAAJA to the President’s desk before the end of the year,",
+    "speaker": "Anne Bradbury, CEO, American Exploration & Production Council"
+   },
+   "topics": [
+    "congress",
+    "house-floor",
+    "oil-gas"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "“The bill limits the scope of the National Environmental Policy Act and expedites environmental reviews,” the summary states.",
+     "speaker": "Rigzone, quoting the Congress.gov summary",
+     "about": "NEPA scope and review speed"
+    },
+    {
+     "text": "“Additionally, the bill addresses numerous aspects of energy infrastructure permitting,” the summary says.",
+     "speaker": "Rigzone, quoting the Congress.gov summary",
+     "about": "energy infrastructure permitting"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "type": "analysis",
+   "outlet": "Heatmap News",
+   "author": "Robinson Meyer and Jael Holzman",
+   "title": "What the Permitting Bill Says About Data Centers",
+   "url": "https://heatmap.news/politics/baaja-data-centers",
+   "summary": "Heatmap's explainer says BAAJA neither simply helps nor hurts data centers: it adds ratepayer protections and grid build-out, eases gas pipeline permitting, and does not override local zoning or moratoria.",
+   "stance": "neutral",
+   "quote": {
+    "text": "The bill, in other words, isn’t simply good or bad for data centers.",
+    "speaker": "Heatmap News"
+   },
+   "topics": [
+    "data-centers",
+    "clean-water-act",
+    "transmission"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "BAAJA does not override local zoning authority for data centers.",
+     "speaker": "Heatmap News (Robinson Meyer, Jael Holzman)",
+     "about": "local zoning and data centers"
+    },
+    {
+     "text": "It also does not prevent state or local governments from passing data center moratoria.",
+     "speaker": "Heatmap News (Robinson Meyer, Jael Holzman)",
+     "about": "state and local data center moratoria"
+    },
+    {
+     "text": "At the same time, the Republican-coauthored bill does not prevent developers from building expensive and dirty on-site natural gas plants.",
+     "speaker": "Heatmap News (Robinson Meyer, Jael Holzman)",
+     "about": "on-site gas plants for data centers"
+    },
+    {
+     "text": "BAAJA would narrow and limit states’ ability under the Clean Water Act to block permits for natural gas pipelines that cross major rivers or wetlands, and it extends permits granted under the law from five to 10 years.",
+     "speaker": "Heatmap News (Robinson Meyer, Jael Holzman)",
+     "about": "Clean Water Act pipeline permits"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "type": "analysis",
+   "outlet": "Heatmap News (Heatmap Daily)",
+   "author": "Robinson Meyer",
+   "title": "Will Democrats Really Take Up Permitting Reform in 2027?",
+   "url": "https://heatmap.news/daily/will-democrats-really-take-up-permitting-reform-in-2027",
+   "summary": "Meyer reports House Republicans will bring BAAJA up under a rule, notes Reps. Casten and Levin will not vote for it, and doubts Democrats can pass permitting reform in the next Congress.",
+   "stance": "mixed",
+   "quote": {
+    "text": "I will confess to enormous skepticism that if BAAJA dies, Democrats will want to take up permitting reform next Congress.",
+    "speaker": "Robinson Meyer, Heatmap"
+   },
+   "topics": [
+    "congress",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai"
+  },
+  {
+   "date": "2026-11-23",
+   "type": "gov_press_release",
+   "outlet": "Office of Rep. Mike Levin",
+   "author": "Rep. Mike Levin",
+   "title": "Rep. Mike Levin Calls for Changes to Senate-Passed Energy Permitting Bill",
+   "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "summary": "Rep. Levin says he cannot support the Senate-passed bill as written, credits its grid and data center cost provisions, and says he would vote yes if House and Senate leaders negotiate sufficient changes.",
+   "stance": "mixed",
+   "quote": {
+    "text": "If House and Senate leaders from both parties sit down together and negotiate sufficient changes, I’ll be ready to vote yes.",
+    "speaker": "Rep. Mike Levin"
+   },
+   "topics": [
+    "congress",
+    "tribal",
+    "clean-water-act",
+    "esa"
+   ],
+   "sector": "congress",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "The bill would limit California’s ability to protect its own water, weaken the science behind endangered species decisions, and keep courts from halting a project even when an agency skips the review the law requires.",
+     "speaker": "Rep. Mike Levin",
+     "about": "water, ESA science and court remedies"
+    },
+    {
+     "text": "It would also make this administration’s fossil fuel approvals, offshore leases included, extremely hard for a future president or a judge to undo.",
+     "speaker": "Rep. Mike Levin",
+     "about": "project certainty for fossil fuel approvals"
+    },
+    {
+     "text": "The bill would modernize a power grid that too often can’t carry affordable clean energy to the homes that need it, and it would require data centers to pay for their own grid upgrades instead of passing the cost on to families.",
+     "speaker": "Rep. Mike Levin",
+     "about": "grid modernization and data center costs"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "type": "news",
+   "outlet": "Tribal Business News",
+   "author": "Chez Oxendine",
+   "title": "Permitting reform bill clears Senate, heads to House over tribal objections",
+   "url": "https://tribalbusinessnews.com/policy-and-law/permitting-reform-bill-clears-senate-heads-to-house-over-tribal-objections/",
+   "summary": "Tribal Business News reports the Senate passed the bill 62-33 on Nov. 19 over tribal and preservation officials' objections to Title III, and that it now returns to the House.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The version of the Bipartisan American Affordability and Jobs Act that passed the Senate today ignores tribal input and makes changes to the National Historic Preservation Act that tribes across the country do not support.",
+    "speaker": "Sen. Catherine Cortez Masto (D-Nev.)"
+   },
+   "topics": [
+    "tribal",
+    "nhpa",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "It would also place new limits on consultation procedures that tribes and Tribal Historic Preservation Offices use to raise concerns about cultural and historic resources.",
+     "speaker": "Tribal Business News (Chez Oxendine)",
+     "about": "Title III consultation procedures",
+     "sections_hint": [
+      "Title III"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "type": "news",
+   "outlet": "The Spokesman-Review",
+   "title": "Permitting reform has driven a wedge into the U.S. climate movement",
+   "url": "https://spokesman.com/stories/2026/nov/27/permitting-reform-has-driven-a-wedge-into-the-us-c",
+   "summary": "The article reports the climate movement is split over the bill, that Reps. Casten, Levin and Huffman oppose the current text, and that Huffman wants the House to amend it rather than vote on the current form.",
+   "stance": "reporting",
+   "quote": {
+    "text": "He wants the House to amend the bill – not vote on it in the current form, which is what House leadership is pushing for.",
+    "speaker": "The Spokesman-Review, on Rep. Jared Huffman"
+   },
+   "topics": [
+    "congress",
+    "house-floor"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "The current fault lines are over the potential for this bill to also boost fossil fuel and data center expansion while weakening tribal rights as well as laws that protect clean water, endangered species and historically important places.",
+     "speaker": "The Spokesman-Review (article text)",
+     "about": "fossil fuels, data centers, tribal rights, environmental laws"
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "what": "Washington Examiner, Callie Patteson, 'Here’s what House Democratic holdouts want to change in the bipartisan permitting reform bill' (2026-11-28) https://www.washingtonexaminer.com/policy/energy-and-environment/4815147/what-house-democrats-want-bipartisan-permitting-reform-bill/",
+   "why": "r.jina.ai returned only page chrome and video list; article body not delivered (paywall/script), so no quote or claim could be copied."
+  },
+  {
+   "what": "Politico live update 2026-11-24 'House to vote on permitting bill next week and Dems want amendments' https://www.politico.com/live-updates/2026/11/24/congress/house-to-vote-on-permitting-bill-next-week-and-dems-want-amendments-01182346",
+   "why": "r.jina.ai returned a bot-verification page; no article text."
+  },
+  {
+   "what": "Novogradac, Senate Passes Historic BAAJA Permitting Bill, Sending Bipartisan Deal to an Uncertain Fate in the House https://www.novoco.com/notes-from-novogradac/senate-passes-historic-baaja-permitting-bill-sending-bipartisan-deal-to-an-uncertain-fate-in-the-house",
+   "why": "403 Forbidden via r.jina.ai; could not be read."
+  },
+  {
+   "what": "Newsy Today, Over 120 Climate Scientists Urge House to Reject Permitting Bill (aggregator) https://www.newsy-today.com/over-120-climate-scientists-urge-house-to-reject-permitting-bill/",
+   "why": "CAPTCHA page; also an aggregator not on the contract's source list."
+  },
+  {
+   "what": "Westerman Statement on Senate Permitting Reform Passage (EIN Presswire repost, dated Nov 21 per search result) https://www.einnews.com/pr_news/958143367/westerman-statement-on-senate-permitting-reform-passage",
+   "why": "502 Bad Gateway from the host; the original House Natural Resources Committee release URL was not found."
+  },
+  {
+   "what": "Bloomberg Government, House plans to take up bipartisan permitting bill vote next week https://news.bgov.com/bloomberg-government-news/house-plans-to-take-up-bipartisan-permitting-bill-vote-next-week",
+   "why": "Paywalled; only linked from other pages, never fetched."
+  }
+ ],
+ "left_out": [
+  {
+   "url": "https://rules.house.gov/bill/119/hr-2347",
+   "why": "the Rules Committee's page is the source for overview.next, not coverage"
+  },
+  {
+   "url": "https://www.energy-storage.news/us-senate-passes-bipartisan-permitting-reform-bill-baaja-continues-to-house-vote/",
+   "why": "a browser shows only the paywalled preview; every quote came from beyond it"
+  }
+ ]
+}
