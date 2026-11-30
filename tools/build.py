@@ -179,9 +179,8 @@ HOUSE_SAYS = (("yes", "Will vote yes", "Say they will vote yes"),
               ("undecided", "Undecided", "Say they have not decided"))
 # The page shows four groups; each member row keeps its exact answer as a tag.
 HOUSE_GROUPS = (("support", "Support", ("yes", "for"), "Support the bill"),
-                ("not_as_written", "Not as written", ("not_as_written",), "Say they cannot support it as written"),
-                ("oppose", "Oppose", ("against", "no"), "Oppose the bill"),
-                ("undecided", "Undecided", ("undecided",), "Say they have not decided"))
+                ("undecided", "Undecided", ("not_as_written", "undecided"), "Want changes first, or have not decided"),
+                ("oppose", "Oppose", ("against", "no"), "Oppose the bill"))
 # The answers that state a vote; the page counts these apart from the rest.
 HOUSE_VOTE_STATED = ("yes", "no")
 # A caucus or an organization is for or against the bill; it has no vote of its own.
