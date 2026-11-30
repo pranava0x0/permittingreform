@@ -55,7 +55,7 @@ document.documentElement.setAttribute("data-theme",t)})();
   /* The section menu is drawn before first paint, so the page does not jump when app.js starts.
      app.js reads PR_GROUPS (the one list of grouped pages) and PR_V (bundle versions, stamped by tools/build.py). */
   window.PR_GROUPS={bill:[["bill","Sections"],["amendments","Amendments"],["votes","Votes"],["compare","Compare bills"]],issues:[["datacenters","Data centers"],["speed","Delays"],["communities","Communities"],["positions","Debate"],["people","People"]]};
-  window.PR_V={"bill":"4ffa9e66","news":"b72cdaaa","takes":"e7683b63","amend":"c9502192"};
+  window.PR_V={"bill":"4ffa9e66","news":"1f1a3fd5","takes":"e7683b63","amend":"01edd0a7"};
   (function(){var r=location.hash.replace(/^#\/?/,"").split("/")[0],n=document.getElementById("section-nav"),g=null,k;
   if(r==="issues")r="datacenters";
   if(r&&r!=="overview")document.documentElement.classList.add("deep");
@@ -108,7 +108,7 @@ document.documentElement.setAttribute("data-theme",t)})();
 <li>Under Senate rules, cloture allows up to 30 more hours on the substitute before the vote to adopt it; the cloture motion on the bill is then pending, and invoking it would lead to a vote on passage. <a href="https://www.everycrsreport.com/reports/RL30360.html">Congressional Research Service, Filibusters and Cloture in the Senate</a></li>
 </ul>
 <h2>House vote</h2>
-<p>54 of 433 voting members have a statement on record; 11 say how they will vote: will vote yes: 5; for it: 24; not as written: 12; against it: 7; will vote no: 6. <a href="votes.html#house">Each member's words</a></p>
+<p>54 of 433 voting members have a statement on record; 11 say how they will vote: support: 29; undecided: 12; oppose: 13. <a href="votes.html#house">Each member's words</a></p>
 <h2>Senate votes</h2>
 <ul>
 <li>2026-11-09: Ending debate on the motion to proceed to H.R. 2347. 73 yea, 25 nay, 2 not voting. <a href="https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00257.htm">Senate roll call 257</a> · <a href="votes.html#vote-257">every senator's vote</a></li>
@@ -140,8 +140,8 @@ document.documentElement.setAttribute("data-theme",t)})();
 <footer class="footer">
   <p>Independent tracker · Bill text: <a href="https://www.epw.senate.gov/public/index.cfm/2026/9/capito-lee-whitehouse-and-heinrich-introduce-bipartisan-american-affordability-and-jobs-act-of-2026" rel="noopener">Senate EPW</a>, September 30, 2026 · Summaries: AI-assisted · <span id="footer-asof"></span> · <a href="#/method">Method</a> · <a href="reading.html">Text index</a> · <a href="comparisons.html">Bill comparisons</a> · <a href="llms.txt">For agents</a></p>
 </footer>
-<script src="data/core.js?v=e7f83504"></script>
+<script src="data/core.js?v=9d51f1cc"></script>
 <script src="search.js?v=a7216de8"></script>
-<script src="app.js?v=55b94f69"></script>
+<script src="app.js?v=1513a4fc"></script>
 </body>
 </html>

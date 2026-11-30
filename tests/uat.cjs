@@ -290,7 +290,7 @@ const base = process.env.UAT_BASE || 'http://127.0.0.1:8766/';
       await page.goto(base+'#/timeline');
       await page.waitForSelector('.event.open',{state:'detached'});
       assert.equal(await page.locator('.event').count(), await page.evaluate(()=>Math.min(12,PR_DATA.timeline.length)));
-      // Disputed readings fold to one row per issue; opened, each shows four questions and one chip shows the rest, focusing the first of them.
+      // Contested provisions fold to one row per issue; opened, each shows four questions and one chip shows the rest, focusing the first of them.
       await page.goto(base+'#/positions');
       await page.waitForSelector('.pos-dispute',{state:'attached'});
       const disputes = await page.evaluate(()=>PR_DATA.positions.issues.map(i=>(i.disputes||[]).length).filter(Boolean));

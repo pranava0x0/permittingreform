@@ -214,9 +214,9 @@ class Page(unittest.TestCase):
 
     def test_the_disputes_reach_the_agent_text(self):
         full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
-        self.assertIn("## Disputed readings", full)
+        self.assertIn("## Contested provisions", full)
         self.assertIn("- Critics: **", full)
-        self.assertIn("Disputed readings", (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+        self.assertIn("Contested provisions", (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
