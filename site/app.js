@@ -325,7 +325,7 @@
       rh && rh.tally.length ? card("#/votes", "House vote: what members say", rh.tally.map((t) => t[1] + " " + t[0].toLowerCase()).join(" · ")) : null,
       rv.length ? card("#/votes/senate", "Senate votes", rv.slice().reverse().map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · ")) : null,
       re && re.count ? card("#/positions/estimates", "Published estimates", re.count + " figures from " + re.publishers + " publishers") : null);
-    const about = el("p", { class: "note overview-note" }, "Not yet law. The Bill pages read the text released " + S.formatDate(m.released) + " (" + num(m.pages) + " pages, " + m.sections + " sections); the Amendments page shows what the Senate-passed substitute changed. ",
+    const about = el("p", { class: "note overview-note" }, "Not yet law. Bill pages show the " + S.formatDate(m.released) + " text: " + num(m.pages) + " pages, " + m.sections + " sections. ",
       pdfLink(1, "Bill PDF", "plain"), " · ", ext(o.summary.source.url, "Senate EPW release"), " · ",
       el("a", { href: "#/method" }, D.checks.inference && (D.checks.inference.stale || D.checks.inference.flagged || D.checks.inference.unchecked) ? "Review incomplete" : "Review status"));
 
