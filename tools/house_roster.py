@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Fetch the Clerk of the House's member list into data/house/roster.json.
 
-  python3 tools/house_roster.py            # fetch the Clerk's XML and rewrite the roster
+  python3 tools/house_roster.py            # fetch the Clerk's XML, save it, and rewrite the roster
   python3 tools/house_roster.py FILE.xml   # read a saved copy instead; no network
+
+The Clerk's XML is saved beside the roster as data/house/MemberData.xml, as fetched. A test parses
+that file again and compares the result with roster.json, so the member count and each member's
+party and district can be checked offline. To re-parse the saved copy, pass its path.
 
 data/house.json names a member by Bioguide id only. The build takes the name, party, state
 and district from this roster, and counts the voting members with no statement on record
@@ -19,6 +23,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 ROSTER = ROOT / "data/house/roster.json"
+RAW = ROOT / "data/house/MemberData.xml"
 URL = "https://clerk.house.gov/xml/lists/MemberData.xml"
 # Delegates and the Resident Commissioner sit in the House and cannot vote on passage.
 NON_VOTING = ("Delegate", "Resident Commissioner")
@@ -42,6 +47,13 @@ def read(raw: bytes) -> dict:
     return {"source": URL, "published": published, "vacant": vacant, "members": sorted(members, key=lambda r: (r[3], r[4].zfill(2)))}
 
 
+def render(doc: dict) -> str:
+    """The roster file's text: one member per line, so a seat change is a one-line diff."""
+    body = ",\n".join(json.dumps(r, ensure_ascii=False) for r in doc["members"])
+    head = json.dumps({k: doc[k] for k in ("source", "published", "vacant")}, ensure_ascii=False)[:-1]
+    return f'{head}, "members": [\n{body}\n]}}\n'
+
+
 def main() -> int:
     if len(sys.argv) > 1:
         raw = Path(sys.argv[1]).read_bytes()
@@ -54,9 +66,8 @@ def main() -> int:
         print(f"house_roster: only {len(doc['members'])} members read; the Clerk's file may have changed shape", file=sys.stderr)
         return 1
     ROSTER.parent.mkdir(parents=True, exist_ok=True)
-    body = ",\n".join(json.dumps(r, ensure_ascii=False) for r in doc["members"])
-    head = json.dumps({k: doc[k] for k in ("source", "published", "vacant")}, ensure_ascii=False)[:-1]
-    ROSTER.write_text(f'{head}, "members": [\n{body}\n]}}\n', encoding="utf-8")
+    RAW.write_bytes(raw)  # the bytes the roster was read from, kept as the evidence for it
+    ROSTER.write_text(render(doc), encoding="utf-8")
     voting = sum(1 for r in doc["members"] if r[5])
     print(f"house_roster: {len(doc['members'])} members ({voting} vote on passage), {len(doc['vacant'])} vacant seats, Clerk's list of {doc['published']}")
     return 0

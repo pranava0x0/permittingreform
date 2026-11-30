@@ -1436,7 +1436,7 @@ def main() -> int:
     content += ["<h2>Status</h2>", "<ul>", *(f"<li>{sourced(p)}</li>" for p in overview["status"]["points"]), "</ul>"]
     hs = core["house"]
     content += ["<h2>House vote</h2>",
-                f'<p>{hs["voting"] - hs["silent"]} of {hs["voting"]} voting members have said how they will vote: '
+                f'<p>{hs["voting"] - hs["silent"]} of {hs["voting"]} voting members have a statement on record; {hs["vote_stated"]} say how they will vote: '
                 + html.escape("; ".join(f"{label.lower()}: {n}" for (_, label, _), (_, n, _) in zip(HOUSE_SAYS, hs["tally"]) if n))
                 + '. <a href="votes.html#house">Each member\'s words</a></p>']
     content += ["<h2>Senate votes</h2>", "<ul>",

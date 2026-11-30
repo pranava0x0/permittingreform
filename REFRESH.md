@@ -65,7 +65,7 @@ After editing any of that prose, run `python3 tools/infer_check.py`, fix or rewo
 
 ## House statements
 
-1. `python3 tools/house_roster.py` when a seat changes hands; the build counts silent members against this list.
+1. `python3 tools/house_roster.py` when a seat changes hands; the build counts silent members against this list. Commit `data/house/MemberData.xml` with `roster.json`: a test parses the XML again and fails if the two differ.
 2. Add rows to `data/house.json`. A member row needs the Bioguide id, what they say (`yes`, `for`, `not_as_written`, `against`, `no`, `undecided`), the basis (`stated`, `signed`, `reported`), the date, the URL and the sentence it rests on, copied from the page. A `reported` row names the reporter or outlet in `speaker`.
 3. `yes` and `no` are for a stated vote. A member who praises or criticizes the bill without saying how they will vote is `for` or `against`. A statement about permitting in general, or one that predates the bill, is not a row.
 4. Never place a member by party, caucus, committee or an earlier vote. A caucus statement is a group row, not a row for each of its members.

@@ -518,6 +518,13 @@ class House(unittest.TestCase):
             self.assertEqual(total, sum(1 for m in h["members"] if m["says"] == key))
         self.assertEqual(sum(h["seats"].values()), len(voting))
 
+    def test_the_roster_is_what_the_saved_clerk_xml_parses_to(self):
+        import house_roster
+        self.assertTrue(house_roster.RAW.exists(), "data/house/MemberData.xml is the evidence for the roster; run tools/house_roster.py")
+        parsed = house_roster.read(house_roster.RAW.read_bytes())
+        self.assertEqual(house_roster.render(parsed), house_roster.ROSTER.read_text(encoding="utf-8"))
+        self.assertEqual(sum(1 for r in parsed["members"] if r[5]), CORE["house"]["voting"])
+
     def test_name_party_and_district_come_from_the_clerks_list(self):
         roster = {r[0]: r for r in json.loads((ROOT / "data/house/roster.json").read_text(encoding="utf-8"))["members"]}
         for m in self.source()["members"]:
