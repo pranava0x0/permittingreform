@@ -45,10 +45,11 @@ REPO_URL = "https://github.com/pranava0x0/permittingreform"
 PDF_NAME = "bill.pdf"
 # The date the datasets were last captured and checked. Bump on a data refresh, not on a rebuild.
 DATA_AS_OF = "2026-11-30"
-# The day a build is for. Anything dated (overview.next) whose day has passed is left out of every
-# output: core data, llms.txt, llms-full.txt and the no-script pages. A committed build is dated to
-# DATA_AS_OF, so it stays deterministic and ci can prove it matches data/; the Pages deploy sets
-# SITE_TODAY to the day it runs, and runs daily, so the live site drops a passed notice on its own.
+# The day a build is for. The latest step is the newest timeline milestone on or before that day, and a
+# `next` whose day has passed is left out of every output: core data, llms.txt, llms-full.txt and the
+# no-script pages. A committed build is dated to DATA_AS_OF, so it stays deterministic and ci can prove
+# it matches data/; the Pages deploy sets SITE_TODAY to the day it runs, and runs daily, so the live
+# site drops a passed notice on its own.
 BUILD_DAY = os.environ.get("SITE_TODAY") or DATA_AS_OF
 if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", BUILD_DAY):
     raise SystemExit(f"build: SITE_TODAY must be YYYY-MM-DD, got {BUILD_DAY!r}")
@@ -268,6 +269,11 @@ def load_house(errors: list[str], doc: dict | None = None, roster: dict | None =
     doc["vote_stated"] = sum(1 for m in members if m.get("says") in HOUSE_VOTE_STATED)
     doc["silent"] = len(voting) - len({m["id"] for m in members})
     doc["seats"] = {code: sum(1 for r in voting if r[2] == code) for code, _ in PARTIES}
+    # The groups, the "nothing on record" row and each party column must add up to the voting members.
+    if sum(g[3] for g in doc["summary"]) != len(members):
+        errors.append(f"house: the groups hold {sum(g[3] for g in doc['summary'])} members, the rows {len(members)}")
+    if sum(doc["seats"].values()) != len(voting):
+        errors.append(f"house: party seats add up to {sum(doc['seats'].values())}, not the {len(voting)} voting members")
     doc["vacant"] = len(roster["vacant"])
     doc["roster"] = {"url": roster["source"], "published": roster["published"]}
     return doc
@@ -785,6 +791,7 @@ def build() -> tuple[dict, dict, list[str]]:
         row.pop("verified", None)
 
     votes = load_votes(extra["people"], errors)
+    errors += roll_calls_without_events(votes, extra["timeline"])
     house = load_house(errors)
     estimates = load_estimates(errors)
     # Claims in coverage and the passed-text passages to check them against
@@ -856,7 +863,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "meta": meta,
         "topics": topics,
         "sections": sections,
-        "overview": current_overview(overview, BUILD_DAY),
+        "overview": current_overview(overview, extra["timeline"], BUILD_DAY, errors),
         "compare": compare,
         "communities": communities,
         "datacenters": datacenters,
@@ -875,14 +882,66 @@ def build() -> tuple[dict, dict, list[str]]:
     return core, paras, errors
 
 
-def current_overview(overview: dict, day: str) -> dict:
-    """The overview as of `day`: `next` is dropped once its date, or with no date its `until`, is
-    before that day, so no output states a step that has already passed. site/app.js nextStep()
-    applies the same rule in the reader's browser."""
+def roll_calls_without_events(votes: dict, timeline: list[dict]) -> list[str]:
+    """Every roll call is a step the timeline, the Milestones list and the Overview's latest line must show:
+    the Senate's passage vote of November 19 was on the Votes page for eleven days with no timeline event."""
+    cited = {s["url"] for e in timeline for s in e.get("sources", [])}
+    return [f"roll call {rc['number']} ({rc['date']}): no timeline event cites it; add one to "
+            "data/research/timeline_extra.json, marked milestone if it moved the bill"
+            for rc in votes["roll_calls"] if rc["url"] not in cited]
+
+
+# The Overview's first phone screen holds the latest step in two lines; a longer milestone title pushes
+# the fourth provision off it (tests/uat.cjs).
+LATEST_TITLE_MAX = 60
+
+
+def latest_step(timeline: list[dict], day: str) -> dict | None:
+    """Where the bill stands: the newest timeline milestone dated on or before `day` (the last of that
+    day in timeline order), with its first source. It is read from the timeline on every build, so a
+    refresh that records a milestone moves the Overview, the Votes page, llms.txt and the no-script
+    pages with it, and nothing hand-written can lag behind."""
+    marks = [e for e in timeline if e.get("milestone") and e["date"] <= day]
+    if not marks:
+        return None
+    event = sorted(marks, key=lambda e: e["date"])[-1]
+    source = event["sources"][0]
+    label = re.sub(r"\s*\([^)]*\)$", "", source.get("publisher") or source.get("title") or "Source")
+    return {"date": event["date"], "text": event["title"].rstrip(".") + ".", "event": event["id"],
+            "source": {"label": label, "url": source["url"]}}
+
+
+def current_overview(overview: dict, timeline: list[dict], day: str, errors: list[str] | None = None) -> dict:
+    """The overview as of `day`. `latest` is the newest milestone (latest_step). `next` is dropped once
+    its date, or with no date its `until`, is before that day, or once a milestone is newer than the
+    day `next` was written (its `as_of`), so no output states a step that has passed or been overtaken.
+    site/app.js nextStep() applies the date rule again in the reader's browser. The status list carries
+    the day it was last revised; one older than the latest milestone is an error, so a refresh that
+    records a milestone cannot ship without revising it."""
+    out = {k: v for k, v in overview.items() if k not in ("latest", "next")}
+    errors = errors if errors is not None else []
+    if "latest" in overview:
+        errors.append("overview latest: comes from the newest timeline milestone; mark the event milestone "
+                      "in data/research/timeline_extra.json instead of writing overview.latest")
+    latest = latest_step(timeline, day)
+    if latest:
+        out["latest"] = latest
+        if len(latest["text"]) > LATEST_TITLE_MAX + 1:
+            errors.append(f"timeline {latest['event']}: the newest milestone's title is the Overview's latest line; "
+                          f"keep it to {LATEST_TITLE_MAX} characters (it has {len(latest['text']) - 1})")
+        status_as_of = overview.get("status", {}).get("as_of", "")
+        if status_as_of < latest["date"]:
+            errors.append(f"overview status: revised {status_as_of or 'on no date'}, before the latest milestone "
+                          f"({latest['event']}); revise the status points and set status.as_of")
     step = overview.get("next")
-    if step and (step.get("date") or step.get("until") or "") < day:
-        return {k: v for k, v in overview.items() if k != "next"}
-    return overview
+    if step and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", step.get("as_of", "")):
+        errors.append("overview next: needs as_of, the day it was written, so a newer milestone retires it")
+    if step:
+        passed = (step.get("date") or step.get("until") or "") < day
+        overtaken = latest is not None and step.get("as_of", "") < latest["date"]
+        if not (passed or overtaken):
+            out["next"] = step
+    return out
 
 
 def llms_txt(core: dict) -> str:
@@ -1459,14 +1518,18 @@ def main() -> int:
         date = (html.escape(record["date"]) + ": ") if record.get("date") else ""
         return f'{date}{html.escape(record["text"])} <a href="{html.escape(source["url"])}">{html.escape(source["label"])}</a>'
 
-    content = [f'<h1>{html.escape(core["meta"]["short_title"])}</h1>']
-    content += [f"<p>{sourced(record)}</p>" for record in (summary, latest, upcoming) if record]
+    content = [f'<h1>{html.escape(core["meta"]["short_title"])}</h1>', f"<p>{sourced(summary)}</p>"]
+    if latest:
+        content.append(f'<p><strong>Latest, {html.escape(latest["date"])}:</strong> <a href="timeline.html#{html.escape(latest["event"])}">'
+                       f'{html.escape(latest["text"])}</a> <a href="{html.escape(latest["source"]["url"])}">{html.escape(latest["source"]["label"])}</a></p>')
+    if upcoming:
+        content.append(f"<p><strong>Next:</strong> {sourced(upcoming)}</p>")
     content += ["<h2>Status</h2>", "<ul>", *(f"<li>{sourced(p)}</li>" for p in overview["status"]["points"]), "</ul>"]
     hs = core["house"]
     content += ["<h2>House vote</h2>",
-                f'<p>{hs["voting"] - hs["silent"]} of {hs["voting"]} voting members have a statement on record; {hs["vote_stated"]} say how they will vote: '
-                + html.escape("; ".join(f"{g[1].lower()}: {g[3]}" for g in hs["summary"] if g[3]))
-                + '. <a href="votes.html#house">Each member\'s words</a></p>']
+                f'<p>{hs["voting"] - hs["silent"]} of {hs["voting"]} voting members have a statement on record: '
+                + html.escape(", ".join(f"{g[3]} {g[1].lower()}" for g in hs["summary"] if g[3]))
+                + f'. {hs["vote_stated"]} of them say how they will vote. <a href="votes.html#house">Each member\'s words</a></p>']
     content += ["<h2>Senate votes</h2>", "<ul>",
                 *(f'<li>{html.escape(rc["date"])}: {html.escape(rc["question"])}. {rc["yeas"]} yea, {rc["nays"]} nay, {rc["not_voting"]} not voting. '
                   f'<a href="{html.escape(rc["url"])}">Senate roll call {rc["number"]}</a> · <a href="votes.html#vote-{rc["number"]}">every senator\'s vote</a></li>'

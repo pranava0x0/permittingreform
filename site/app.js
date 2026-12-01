@@ -275,16 +275,20 @@
     return new Date().toLocaleDateString("sv"); // Swedish format is YYYY-MM-DD
   }
 
-  /* Where the bill stands, on the Overview and above the roll calls: the last floor action with its
-     result, then the next vote while its date (or, with no date known, its `until`) is today or later. A past "next" is dropped rather than
-     shown as "previously scheduled" with no outcome; the latest action already says what happened. */
+  /* Where the bill stands, on the Overview and above the roll calls. The latest step is the newest timeline
+     milestone, chosen at build time (tools/build.py latest_step), and links to that event and its sources. The
+     next vote follows on its own line while its date (or, with no date known, its `until`) is today or later. A
+     past "next" is dropped rather than shown as "previously scheduled" with no outcome; the latest step already
+     says what happened. Two lines each at 375 px keep four provisions on the first phone screen. */
   function nextStep() {
     const l = D.overview.latest;
     const n = D.overview.next;
     const upcoming = n && (n.date || n.until) >= localToday() ? n : null;
     if (!l && !upcoming) return null;
     return el("p", { class: "next-step" },
-      l ? [el("strong", null, "Latest, " + S.formatDate(l.date).replace(/, \d{4}$/, "") + ": "), l.text + " ", ext(l.source.url, l.source.label), upcoming ? " " : null] : null,
+      l ? [el("strong", null, "Latest, " + S.formatDate(l.date).replace(/, \d{4}$/, "") + ": "),
+        el("a", { href: "#/timeline/" + monthKey(l) + "/" + l.event }, l.text)] : null,
+      l && upcoming ? el("br") : null,
       upcoming ? [el("strong", null, "Next: "), upcoming.text + " ", ext(upcoming.source.url, upcoming.source.label)] : null);
   }
 

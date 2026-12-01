@@ -130,16 +130,73 @@ class Build(unittest.TestCase):
         # A rebuild on a later day must not ship a notice whose week or date has passed.
         import copy
         source = {"label": "House schedule", "url": "https://docs.house.gov/floor/"}
-        week = {**CORE["overview"], "next": {"until": "2099-01-09", "text": "The House may take it up this week.", "source": source}}
-        self.assertIn("next", build.current_overview(week, "2099-01-09"))
-        self.assertNotIn("next", build.current_overview(week, "2099-01-10"))
-        dated = {**CORE["overview"], "next": {"date": "2099-01-06", "text": "The House votes.", "source": source}}
-        self.assertIn("next", build.current_overview(dated, "2099-01-06"))
-        self.assertNotIn("next", build.current_overview(dated, "2099-01-07"))
+        raw = json.loads((ROOT / "data/overview.json").read_text(encoding="utf-8"))
+        week = {**raw, "next": {"until": "2099-01-09", "as_of": "2099-01-05", "text": "The House may take it up this week.", "source": source}}
+        self.assertIn("next", build.current_overview(week, [], "2099-01-09"))
+        self.assertNotIn("next", build.current_overview(week, [], "2099-01-10"))
+        dated = {**raw, "next": {"date": "2099-01-06", "as_of": "2099-01-05", "text": "The House votes.", "source": source}}
+        self.assertIn("next", build.current_overview(dated, [], "2099-01-06"))
+        self.assertNotIn("next", build.current_overview(dated, [], "2099-01-07"))
         core = copy.deepcopy(CORE)
-        core["overview"] = build.current_overview(week, "2099-01-10")
+        core["overview"] = build.current_overview(week, [], "2099-01-10")
         for text in (build.llms_txt(core), build.reader_html(core, "votes")):
             self.assertNotIn("The House may take it up this week.", text)
+
+    def test_the_latest_step_is_the_newest_milestone(self):
+        # Where the bill stands is read from the timeline on every build, never written by hand.
+        src = lambda u: [{"title": "T", "publisher": "U.S. Senate (senate.gov)", "url": u, "date": "2099-01-01", "verified": True}]
+        timeline = [
+            {"id": "2099-01-02-a", "date": "2099-01-02", "title": "Senate votes", "milestone": True, "sources": src("https://a.example/")},
+            {"id": "2099-01-03-b", "date": "2099-01-03", "title": "Senate passes it", "milestone": True, "sources": src("https://b.example/")},
+            {"id": "2099-01-03-c", "date": "2099-01-03", "title": "Senate passes it, later that day", "milestone": True, "sources": src("https://c.example/")},
+            {"id": "2099-01-05-d", "date": "2099-01-05", "title": "A statement", "milestone": False, "sources": src("https://d.example/")},
+        ]
+        latest = build.latest_step(timeline, "2099-01-04")
+        self.assertEqual(latest["event"], "2099-01-03-c")
+        self.assertEqual(latest["text"], "Senate passes it, later that day.")
+        self.assertEqual(latest["source"], {"label": "U.S. Senate", "url": "https://c.example/"})
+        self.assertEqual(build.latest_step(timeline, "2099-01-02")["event"], "2099-01-02-a")
+        self.assertIsNone(build.latest_step(timeline, "2099-01-01"))
+        newest = max((e for e in CORE["timeline"] if e.get("milestone")), key=lambda e: e["date"])
+        self.assertEqual(CORE["overview"]["latest"]["date"], newest["date"])
+
+    def test_a_newer_milestone_retires_next_and_flags_the_status(self):
+        source = {"label": "House schedule", "url": "https://docs.house.gov/floor/"}
+        raw = json.loads((ROOT / "data/overview.json").read_text(encoding="utf-8"))
+        timeline = [{"id": "2099-01-03-x", "date": "2099-01-03", "title": "House votes", "milestone": True,
+                     "sources": [{"title": "T", "publisher": "Clerk", "url": "https://x.example/"}]}]
+        before = {**raw, "status": {**raw["status"], "as_of": "2099-01-01"},
+                  "next": {"until": "2099-01-09", "as_of": "2099-01-01", "text": "The House may vote.", "source": source}}
+        errors: list[str] = []
+        out = build.current_overview(before, timeline, "2099-01-04", errors)
+        self.assertNotIn("next", out)
+        self.assertTrue(any(e.startswith("overview status") for e in errors), errors)
+        after = {**before, "status": {**raw["status"], "as_of": "2099-01-03"}, "next": {**before["next"], "as_of": "2099-01-03"}}
+        errors = []
+        self.assertIn("next", build.current_overview(after, timeline, "2099-01-04", errors))
+        self.assertEqual(errors, [])
+        errors = []
+        build.current_overview({**after, "latest": {"date": "2099-01-03"}}, timeline, "2099-01-04", errors)
+        self.assertTrue(any(e.startswith("overview latest") for e in errors), errors)
+        errors = []
+        long_title = [{**timeline[0], "title": "x" * (build.LATEST_TITLE_MAX + 1)}]
+        build.current_overview(after, long_title, "2099-01-04", errors)
+        self.assertTrue(any("characters" in e for e in errors), errors)
+
+    def test_every_roll_call_has_a_timeline_event(self):
+        self.assertEqual(build.roll_calls_without_events(CORE["votes"], CORE["timeline"]), [])
+        last = CORE["votes"]["roll_calls"][-1]
+        rest = [e for e in CORE["timeline"] if all(s["url"] != last["url"] for s in e.get("sources", []))]
+        self.assertEqual(len(build.roll_calls_without_events(CORE["votes"], rest)), 1)
+
+    def test_the_house_counts_add_up(self):
+        h = CORE["house"]
+        self.assertEqual(sum(g[3] for g in h["summary"]), len(h["members"]))
+        self.assertEqual(sum(h["seats"].values()), h["voting"])
+        for party, seats in h["seats"].items():
+            on_record = sum(g[4].get(party, 0) for g in h["summary"])
+            self.assertEqual(on_record, sum(1 for m in h["members"] if m["party"] == party))
+            self.assertLessEqual(on_record, seats)
 
     def test_a_committed_build_is_dated_to_the_data(self):
         # ci rebuilds and diffs against the committed site, so only the deploy may date a build to the day it runs.
