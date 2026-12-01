@@ -7,7 +7,7 @@
   "label": "House Rules Committee",
   "read": "2026-11-30",
   "meeting": "2026-11-30",
-  "text": "The Rules Committee meets November 30 at 4:00 p.m. on the Senate amendment to H.R. 2347. Members have sent it eight amendments, and it has not said which will get a vote.",
+  "text": "The Rules Committee met November 30 at 4:00 p.m. on the Senate amendment to H.R. 2347. Members sent it 111 amendments: 93 from Democrats, 15 from Republicans and 3 from members of both parties. By the evening of November 30 it had not reported a rule saying which, if any, will get a vote.",
   "amendments": [
    {
     "n": 1,
@@ -23,13 +23,13 @@
    },
    {
     "n": 3,
-    "sponsors": "Huffman (CA), Pallone (NJ), Larsen (WA)",
+    "sponsors": "Huffman (CA), Pallone (NJ), Larsen (WA), Ansari (AZ), Friedman (CA), Salinas (OR), Amo (RI)",
     "party": "D",
     "summary": "Expressly exempts the government’s issuance, application, and enforcement of statutes and regulations (including environmental standards) from Section 1401."
    },
    {
     "n": 4,
-    "sponsors": "Huffman (CA), Pallone (NJ), Larsen (WA)",
+    "sponsors": "Huffman (CA), Pallone (NJ), Larsen (WA), Ansari (AZ), Salinas (OR)",
     "party": "D",
     "summary": "Limits Sec. 1401’s permit protections to permits that are final and made public, and permits for energy projects, and prohibits taxpayer dollars in the Judgment Fund from going to “compromise settlements.”"
    },
@@ -41,21 +41,639 @@
    },
    {
     "n": 6,
-    "sponsors": "Leger Fernández (NM), Huffman (CA), Larsen (WA)",
+    "sponsors": "Leger Fernández (NM), Huffman (CA), Larsen (WA), Davids (KS), Tonko (NY), Stanton (AZ), Barragán (CA), Krishnamoorthi (IL), Lee (NV), McCollum (MN), Pettersen (CO), Elfreth (MD), Salinas (OR), Vasquez (NM), Randall (WA), Tokuda (HI), Kaptur (OH), Amo (RI), Mannion (NY), Cohen (TN), Horsford (NV), Dexter (OR), Case (HI), Ansari (AZ), Tran (CA), McClellan (VA), Friedman (CA), Titus (NV), McDonald Rivet (MI)",
     "party": "D",
     "summary": "Strikes the bill's historic preservation title in full (Title III of Division B)."
    },
    {
     "n": 7,
-    "sponsors": "Davids (KS)",
+    "sponsors": "Davids (KS), Friedman (CA), Stanton (AZ), Mannion (NY), Walkinshaw (VA), Tran (CA)",
     "party": "D",
     "summary": "Amends a provision under changes to the National Historic Preservation Act to ensure Federal agencies can modify reviews/consultation if a property of traditional, religious, or cultural importance to Tribes or Native Hawaiian organizations is identified after the agencies begin review."
    },
    {
     "n": 8,
-    "sponsors": "Davids (KS)",
+    "sponsors": "Davids (KS), Stanton (AZ), Amo (RI)",
     "party": "D",
     "summary": "Prevents Federal agencies from determining, in their sole discretion, that other considerations outweigh the consideration of historic preservation under the National Historic Preservation Act before completing consultation with State Historic Preservation Officers, Tribal Historic Preservation Officers, and other required parties."
+   },
+   {
+    "n": 9,
+    "sponsors": "Krishnamoorthi (IL), Huffman (CA), Beyer (VA), Doggett (TX), Cohen (TN), Dingell (MI), Dexter (OR), Takano (CA)",
+    "party": "D",
+    "summary": "Makes changes to the Endangered Species Act Title of the bill (Title III) and strikes sections 1301 through 1306, as well as section 1309."
+   },
+   {
+    "n": 10,
+    "sponsors": "Grijalva, Adelita (AZ), Stanton (AZ)",
+    "party": "D",
+    "summary": "Strikes Sec. 2215, the Mining Regulatory Clarity Act."
+   },
+   {
+    "n": 11,
+    "sponsors": "Davids (KS), Randall (WA), Stanton (AZ), Friedman (CA), Tran (CA)",
+    "party": "D",
+    "summary": "Temporarily halts parts of an undertaking that are under remand to a Federal agency under the bill's judicial review provisions for the National Historic Preservation Act."
+   },
+   {
+    "n": 12,
+    "sponsors": "Huffman (CA), Ansari (AZ), Salinas (OR)",
+    "party": "D",
+    "summary": "Amends Sec. 1110 to preserve meaningful judicial review. Extends the statute of limitations from 150 days to two years, protects standing for plaintiffs with indirect harms, restores courts' ability to provide effective remedies by codifying the Allied-Signal test, and strengthens protections for Tribes. Restores the two-year statute of limitations for FAST-41 projects."
+   },
+   {
+    "n": 13,
+    "sponsors": "Titus (NV)",
+    "party": "D",
+    "summary": "Strikes title III of division B."
+   },
+   {
+    "n": 14,
+    "sponsors": "Titus (NV), Amo (RI)",
+    "party": "D",
+    "summary": "Tightens the federal permitting process for building hyperscale data centers on BLM land to protect public input and account for impact on regional water supply (text of H.R.10465)."
+   },
+   {
+    "n": 15,
+    "sponsors": "Barragán (CA), Ansari (AZ), Pettersen (CO), Friedman (CA), Amo (RI)",
+    "party": "D",
+    "summary": "Ensures that the construction or retrofitting of DHS immigration detention and processing facilities is subject to NEPA environmental review. Also exempts challenges involving these facilities from the bill's new judicial-review restrictions, preserving the ability of communities to challenge and halt projects with inadequate environmental reviews."
+   },
+   {
+    "n": 16,
+    "sponsors": "Barragán (CA), Ansari (AZ)",
+    "party": "D",
+    "summary": "Excludes projects in areas failing federal air quality standards from the bill's additional permit protections if they increase emissions of pollutants contributing to the area's failure to meet those standards."
+   },
+   {
+    "n": 17,
+    "sponsors": "Tonko (NY), Huffman (CA), Walkinshaw (VA), McClellan (VA)",
+    "party": "D",
+    "summary": "Extends the cutoff date for when federal agencies may be required to consider new scientific information during environmental reviews under NEPA, changing the cutoff from the publication of the notice of intent or decision to prepare an environmental document to the close of the public comment period on a draft environmental document."
+   },
+   {
+    "n": 18,
+    "sponsors": "McCollum (MN)",
+    "party": "D",
+    "summary": "Clarifies that Section 1401 guarantees do not apply to initial authorizations that still require permits. Clarifies that an authorization can be revoked or changed if the agency finds that the authorization exceeded that agency's legal authority."
+   },
+   {
+    "n": 19,
+    "sponsors": "McCollum (MN)",
+    "party": "D",
+    "summary": "Clarifies that a covered project or action can not include a project or action located within the lands withdrawn under Public Land Order No. 7917."
+   },
+   {
+    "n": 20,
+    "sponsors": "Titus (NV)",
+    "party": "D",
+    "summary": "Strikes language in the nuclear hearing section to protect the role of formal hearings."
+   },
+   {
+    "n": 21,
+    "sponsors": "Bell (MO)",
+    "party": "D",
+    "summary": "Directs the Secretary of the Army, in consultation with the EPA, States, and Tribal governments, to develop standardized protocols for using remote sensing and geospatial data to identify and assess aquatic resources, prioritizing existing data while requiring field verification where necessary and maintaining scientific and environmental standards."
+   },
+   {
+    "n": 22,
+    "sponsors": "Barragán (CA), Ansari (AZ), Amo (RI), Goodlander (NH)",
+    "party": "D",
+    "summary": "Requires FERC to establish a methodology for determining increases in wholesale electricity energy and capacity costs attributable to data center demand. Ensures those additional costs are borne by the responsible data center owner or operator rather than other electricity customers."
+   },
+   {
+    "n": 23,
+    "sponsors": "Roy (TX), Perry (PA), Subramanyam (VA), Schmidt (KS)",
+    "party": "R and D",
+    "summary": "Makes changes to provide FERC with discretion to not exercise backstop authority, extends timeline on FERC action related to backstop authority, and raises minimum voltage threshold which FERC can act on."
+   },
+   {
+    "n": 24,
+    "sponsors": "Davids (KS)",
+    "party": "D",
+    "summary": "Exempts Tribes and Native Hawaiian organizations from judicial review limitations under the National Historic Preservation Act and extend their deadline for claims by 150 days."
+   },
+   {
+    "n": 25,
+    "sponsors": "Huffman (CA), Ansari (AZ)",
+    "party": "D",
+    "summary": "Clarifies that a project or action covered under Sec. 1401 cannot include any project or action located within the Arctic Refuge or the NPR-A."
+   },
+   {
+    "n": 26,
+    "sponsors": "Beyer (VA), Huffman (CA), Krishnamoorthi (IL), Pettersen (CO), Dingell (MI)",
+    "party": "D",
+    "summary": "Prohibits the Secretary from assigning ESA Section 7 consultation responsibilities to States in the case that projects or affected species cross state boundaries, or tribal land is involved."
+   },
+   {
+    "n": 27,
+    "sponsors": "Pettersen (CO), Huffman (CA), Quigley (IL), Krishnamoorthi (IL), Beyer (VA), Salinas (OR), Mannion (NY), Tonko (NY), Dingell (MI), Walkinshaw (VA), Amo (RI)",
+    "party": "D",
+    "summary": "Amends the definition of \"best scientific and commercial data available\" and \"best scientific data available\" under the Endangered Species Act Title to protect consideration of scientific data during ESA consultations."
+   },
+   {
+    "n": 28,
+    "sponsors": "Pettersen (CO)",
+    "party": "D",
+    "summary": "Adds a requirement for mandatory public review after 5 years under the new 10-year permit term for NPDES permits."
+   },
+   {
+    "n": 29,
+    "sponsors": "Scanlon (PA)",
+    "party": "D",
+    "summary": "Strikes Sec. 1110, the judicial review provision that would weaken a court's ability to issue a preliminary injunction if NEPA or NHPA are violated."
+   },
+   {
+    "n": 30,
+    "sponsors": "Boebert (CO)",
+    "party": "R",
+    "summary": "Reduces payments that communities within the Arkansas River Valley must pay to the Bureau of Reclamation for the construction of the Arkansas Valley Conduit, a pipeline in Colorado for delivering water from the Pueblo Reservoir to such communities."
+   },
+   {
+    "n": 31,
+    "sponsors": "Lee (NV), Horsford (NV)",
+    "party": "D",
+    "summary": "Adds provisions advancing bipartisan public lands priorities in Nevada."
+   },
+   {
+    "n": 32,
+    "sponsors": "Lee (NV), McCollum (MN), Dexter (OR), Huffman (CA), Salinas (OR), Vasquez (NM), Friedman (CA)",
+    "party": "D",
+    "summary": "Adds provisions advancing bipartisan public lands priorities nationwide."
+   },
+   {
+    "n": 33,
+    "sponsors": "Dexter (OR), Ocasio-Cortez (NY), Krishnamoorthi (IL), Min (CA), Pettersen (CO), Huffman (CA), Randall (WA), Ansari (AZ), Cohen (TN), Tran (CA), Mannion (NY)",
+    "party": "D",
+    "summary": "Adds the Protecting Our Public Lands from Data Centers Act of 2026, to prohibit the construction of data centers on Department of Interior and U.S. Forest Service lands."
+   },
+   {
+    "n": 34,
+    "sponsors": "Carbajal (CA), Levin (CA), Min (CA), Panetta (CA)",
+    "party": "D",
+    "summary": "Prohibits future oil and gas drilling or related activities in federal waters off the coast of California, and protects California's coastline and coastal communities from the risks associated with expanded offshore oil and gas development."
+   },
+   {
+    "n": 35,
+    "sponsors": "Davids (KS), Vasquez (NM)",
+    "party": "D",
+    "summary": "Increases mandatory funding for the Historic Preservation Fund, improves protection of Tribal resources under the grant program for Tribal Historic Preservation Officers (THPOs), expands funding and uses for said grant program, and allows for voluntary contributions from project developers."
+   },
+   {
+    "n": 36,
+    "sponsors": "Mejia (NJ), Scholten (MI), Tonko (NY)",
+    "party": "D",
+    "summary": "Ensures states with approved Clean Water Act (CWA) Section 404 permitting programs can keep stricter standards, require individual permits even for smaller discharges, and review broader environmental impacts. It also specifies that states already administering an approved CWA Section 404 program do not have to revise their laws, regulations, or general permits to match expanded general permit thresholds or narrowed review criteria in the underlying section."
+   },
+   {
+    "n": 37,
+    "sponsors": "Davids (KS)",
+    "party": "D",
+    "summary": "Ensures consulting parties are engaged before an agency determines an area of potential effects, historic properties, or adverse effects in the National Historic Preservation Act process, extends deadlines for consulting parties to meet, and requires the head of an agency to respond to ACHP comment when consulting parties disagree."
+   },
+   {
+    "n": 38,
+    "sponsors": "Casten (IL)",
+    "party": "D",
+    "summary": "Adds a provision that directs FERC to establish a standardized “shared savings” framework that allows transmission utilities to earn a portion of the verified savings they deliver to ratepayers through specific actions. Also creates a state-level grant program, implemented by the Department of Energy, to provide states technical support to create shared savings programs for their grids."
+   },
+   {
+    "n": 39,
+    "sponsors": "Casten (IL), Huffman (CA)",
+    "party": "D",
+    "summary": "Clarifies that a single district court judge cannot effectively dictate agency policy or interfere with otherwise lawful federal activities."
+   },
+   {
+    "n": 40,
+    "sponsors": "Casten (IL), Huffman (CA)",
+    "party": "D",
+    "summary": "Removes the provisions in sections 1401 and 1402 that allow courts to award punitive damages in order to reduce incentives for litigation and limit excessive taxpayer-funded financial penalties."
+   },
+   {
+    "n": 41,
+    "sponsors": "Casten (IL), Huffman (CA)",
+    "party": "D",
+    "summary": "Requires plaintiffs to show that an agency acted in bad faith before recovering costs or obtaining certain remedies based on permitting delays. Preserves agency discretion to require more extensive environmental review for types of projects when appropriate, without creating liability simply because project timelines change."
+   },
+   {
+    "n": 42,
+    "sponsors": "Larsen (WA), Scholten (MI)",
+    "party": "D",
+    "summary": "Revises Section 1205 to repeal a provision that would have limited the ability of local communities to challenge projects that have an adverse human health and environmental impact"
+   },
+   {
+    "n": 43,
+    "sponsors": "Cole (OK), Davids (KS), Gallagher (CA), Stanton (AZ), Diaz-Balart (FL), Randall (WA), Ellzey (TX), Vasquez (NM)",
+    "party": "R and D",
+    "summary": "Modifies certain provisions relating to Tribal Historic Preservation Officers and consultation requirements within the Section 106 National Historic Preservation Act process."
+   },
+   {
+    "n": 44,
+    "sponsors": "Larsen (WA), Scholten (MI), Walkinshaw (VA)",
+    "party": "D",
+    "summary": "Revises Section 1204 to limit a provision that, as originally drafted, would expand the destruction of critical waters and wetlands for projects unrelated to energy transmission or energy pipelines"
+   },
+   {
+    "n": 45,
+    "sponsors": "Larsen (WA), Scholten (MI)",
+    "party": "D",
+    "summary": "Strikes the provision that would make it more difficult for states and tribes to set their own water quality standards for pollutants, such as the “forever chemicals” known as PFAS."
+   },
+   {
+    "n": 46,
+    "sponsors": "Bean (FL)",
+    "party": "R",
+    "summary": "Codifies the dredge and fill permitting programs administered by the States of Florida, Michigan, and New Jersey and clarifies the law so that other states may successfully navigate the process to assume this authority."
+   },
+   {
+    "n": 47,
+    "sponsors": "Stansbury (NM), Huffman (CA), Grijalva, Adelita (AZ)",
+    "party": "D",
+    "summary": "Strikes the Senate bill's rewrites of NEPA, the CWA, and the ESA, its Section 106 changes to the NHPA, and its energy permitting title; retains digital permitting tools, electric transmission reforms, and historic preservation funding (including Tribal grants); and restores clean energy tax credits."
+   },
+   {
+    "n": 48,
+    "sponsors": "Larsen (WA), Kaptur (OH), Scholten (MI), Walkinshaw (VA), Amo (RI)",
+    "party": "D",
+    "summary": "Strikes the provision that would undermine state and tribal authority to rigorously evaluate and address the impacts of federally permitted projects on local water quality."
+   },
+   {
+    "n": 49,
+    "sponsors": "Dexter (OR), Randall (WA), Ansari (AZ)",
+    "party": "D",
+    "summary": "Adds tribal consultation requirements for states assuming Section 7 ESA consultation responsibilities."
+   },
+   {
+    "n": 50,
+    "sponsors": "Castor (FL)",
+    "party": "D",
+    "summary": "Incorporates consideration of grid utilization metrics in transmission planning processes."
+   },
+   {
+    "n": 51,
+    "sponsors": "Castor (FL)",
+    "party": "D",
+    "summary": "Applies ratepayer protections to ensure that the full cost of natural gas infrastructure to serve large load customers is paid for by those customers."
+   },
+   {
+    "n": 52,
+    "sponsors": "Mejia (NJ), Ansari (AZ), Takano (CA), Torres (CA)",
+    "party": "D",
+    "summary": "Excludes permits for immigration detention facilities from permitting-certainty rules (e.g., locked-in permits) while preserving federal agencies' authority to revoke, suspend, modify, or halt work on those permits at any time."
+   },
+   {
+    "n": 53,
+    "sponsors": "Mejia (NJ), Ansari (AZ), Takano (CA), Torres (CA)",
+    "party": "D",
+    "summary": "Prohibits federal agencies from establishing, adopting, or applying a categorical exclusion for constructing, acquiring, converting, modifying, or operating federal, contracted, or state-and local-run immigration detention facilities."
+   },
+   {
+    "n": 54,
+    "sponsors": "Salinas (OR), Ansari (AZ)",
+    "party": "D",
+    "summary": "Codifies the 2001 Roadless Area Conservation Rule to provide lasting protection for inventoried roadless areas within the National Forest System."
+   },
+   {
+    "n": 55,
+    "sponsors": "Mejia (NJ), Ansari (AZ), Bell (MO), Takano (CA), Torres (CA)",
+    "party": "D",
+    "summary": "Exempts judicial review claims over authorizations for federal, contracted, or state- and local- run immigration detention facilities from the underlying judicial review restrictions in Sec. 111"
+   },
+   {
+    "n": 56,
+    "sponsors": "Salinas (OR)",
+    "party": "D",
+    "summary": "Creates a new tax on data centers and directs the funds to existing federal trust funds that support affordable housing, protect public lands and waterways, clean up hazardous waste sites, fund clean energy projects, and repair critical infrastructure."
+   },
+   {
+    "n": 57,
+    "sponsors": "Salinas (OR)",
+    "party": "D",
+    "summary": "Doubles funding for the Permitting Improvement Fund and authorizes the hiring of experts to support environmental reviews."
+   },
+   {
+    "n": 58,
+    "sponsors": "Castor (FL)",
+    "party": "D",
+    "summary": "Requires the Secretary of Energy to adopt model standards and best practices to support effective virtual power plant adoption. Substantively identical to H.R. 11012 (119th Congress)."
+   },
+   {
+    "n": 59,
+    "sponsors": "Pettersen (CO)",
+    "party": "D",
+    "summary": "Adds language under the NEPA title to ensure that action on a project under remand can be stopped to prevent irreparable environmental harm."
+   },
+   {
+    "n": 60,
+    "sponsors": "Levin (CA), Casten (IL)",
+    "party": "D",
+    "summary": "Excludes permits issued illegally or under emergency procedures from the permit protections under Sec. 1401."
+   },
+   {
+    "n": 61,
+    "sponsors": "Levin (CA), Carbajal (CA), Casten (IL), Panetta (CA)",
+    "party": "D",
+    "summary": "Excludes offshore drilling off the coast of California from the permit protections under Sec. 1401."
+   },
+   {
+    "n": 62,
+    "sponsors": "Levin (CA), Casten (IL)",
+    "party": "D",
+    "summary": "Limits Sec. 1401’s permit protections to permits that are final and made public."
+   },
+   {
+    "n": 63,
+    "sponsors": "Friedman (CA)",
+    "party": "D",
+    "summary": "Inserts “including mortgage insurance,” after “loan guarantee” in the NEPA “major federal action” exclusion to align the NEPA exemption for federal mortgage insurance (such as FHA-insured loans) with existing exemptions for federal loan guarantees."
+   },
+   {
+    "n": 64,
+    "sponsors": "Levin (CA), Casten (IL)",
+    "party": "D",
+    "summary": "Discourages corruption in permitting processes by requiring that before a Judgement Fund payment can be issued under Sec. 1402, the developer must disclose the following to the public: the ultimate beneficial owner of the relevant development, all financial stakeholders in the development, any third-party arrangements that may be contingent on a permitting decision, and any known financial interests involving federal officials connected to the development or permitting decision."
+   },
+   {
+    "n": 65,
+    "sponsors": "Menendez (NJ), Pou (NJ), McIver (NJ), Soto (FL)",
+    "party": "D",
+    "summary": "Clarifies that the construction, retrofitting, acquisition, conversion, and expansion of detention center facilities are covered under \"major Federal action\" and \"claim\" for the purposes of NEPA - including project that receive federal grants or financial assistance but for which the federal government may not exercise predominant control. Excludes immigration detention and processing facilities from Section 1401's project certainty provisions."
+   },
+   {
+    "n": 66,
+    "sponsors": "Ruiz (CA), Krishnamoorthi (IL), Barragán (CA), Randall (WA), Landsman (OH), Kelly (IL)",
+    "party": "D",
+    "summary": "Strikes the Title 3 Provision of the legislation."
+   },
+   {
+    "n": 67,
+    "sponsors": "Menendez (NJ)",
+    "party": "D",
+    "summary": "Requires EPA to collect data and issue a report every 6 months detailing data centers' environmental impacts, including their total water consumption, impacts on public water systems and nearby surface waters, and noise and air pollution. Also requires the EIA to collect data and issue a report every 6 months detailing data centers' total energy consumption and the energy resources used for data centers on the grid and behind the meter."
+   },
+   {
+    "n": 68,
+    "sponsors": "Min (CA), Krishnamoorthi (IL)",
+    "party": "D",
+    "summary": "Modifies the U.S. Bankruptcy Code to prohibit fossil fuel company debtors from using bankruptcy to evade environmental cleanup obligations."
+   },
+   {
+    "n": 69,
+    "sponsors": "Min (CA), Kaptur (OH), Krishnamoorthi (IL)",
+    "party": "D",
+    "summary": "Preserves the authority of the U.S. Army Corps of Engineers to consider the full range of environmental impacts when issuing Section 404(e) general permits."
+   },
+   {
+    "n": 70,
+    "sponsors": "Min (CA)",
+    "party": "D",
+    "summary": "Establishes a comprehensive federal framework to protect ratepayers from the energy affordability and grid reliability challenges of data centers and other large load users."
+   },
+   {
+    "n": 71,
+    "sponsors": "Quigley (IL)",
+    "party": "D",
+    "summary": "Amendment to the ESA state-assumption provisions in Sec. 1304 of BAAJA. The intent is to preserve the ability of states to participate in ESA Section 7 consultations while ensuring that state-led reviews remain at least as protective as the current federal process."
+   },
+   {
+    "n": 72,
+    "sponsors": "Davis (NC)",
+    "party": "D",
+    "summary": "Adds one clause so that every wetland or stream impact under 2 acres must consider any mitigation required under Army Corps rules."
+   },
+   {
+    "n": 73,
+    "sponsors": "Quigley (IL)",
+    "party": "D",
+    "summary": "The intent is to restore state and Tribal authority to fully evaluate and address water-quality impacts associated with federally permitted projects while leaving the bill's broader permitting and transmission reforms intact."
+   },
+   {
+    "n": 74,
+    "sponsors": "Scholten (MI), McIver (NJ), Titus (NV), Torres (CA), Kaptur (OH), Mannion (NY)",
+    "party": "D",
+    "summary": "Directs NTIA to establish an annual survey of data center operators on their energy and water use, publish the results on a public dashboard, and solicit public comment on submissions. Identical to H.R. 10005 (119th Congress)."
+   },
+   {
+    "n": 75,
+    "sponsors": "Scholten (MI), Torres (CA), Kaptur (OH), Mannion (NY)",
+    "party": "D",
+    "summary": "Directs the Office of Electronic Government to revise minimum requirements for new data centers to include water-resource protections, including the most water-efficient cooling systems, and to identify and integrate water efficiency technology at those facilities. Identical to H.R. 10004 (119th Congress)."
+   },
+   {
+    "n": 76,
+    "sponsors": "Ansari (AZ)",
+    "party": "D",
+    "summary": "Strikes title III of division B, which rolls back tribal authority provided by the National Historic Preservation Act and replaces it with an expansion of the Low Income Home Energy Assistance Program (LIHEAP). Substantively identical to H.R.2486 (119th Congress)."
+   },
+   {
+    "n": 77,
+    "sponsors": "Olszewski (MD)",
+    "party": "D",
+    "summary": "Addresses major concerns with parts of the CWA section of the bill that create needless uncertainty and hamstring state authority to effectively regulate their waters – which may actually result in a two-tiered state and federal system that causes additional delay."
+   },
+   {
+    "n": 78,
+    "sponsors": "Mfume (MD)",
+    "party": "D",
+    "summary": "Amends section 1401(b) by limiting the circumstances in which a court can grant a pending remand requested by a Federal department or agency for a project that already has a Federal authorization or permit on the date of enactment. This Amendment will help prevent agencies from unduly delaying already-approved projects via voluntary remand."
+   },
+   {
+    "n": 79,
+    "sponsors": "Dingell (MI), Huffman (CA), Beyer (VA)",
+    "party": "D",
+    "summary": "Strike Section 1303, which is the ESA exemption for existing rights-of-way"
+   },
+   {
+    "n": 80,
+    "sponsors": "Scholten (MI), Mannion (NY)",
+    "party": "D",
+    "summary": "Directs the Secretary of the Army to study how new commercial and industrial water users– such as data centers– affect water use and water levels in USACE reservoirs. Identical to H.R. 9484 (119th Congress)."
+   },
+   {
+    "n": 81,
+    "sponsors": "Gray (CA), Costa (CA)",
+    "party": "D",
+    "summary": "Clarifies Sec. 7 state consultation opt-out authority to ensure there is an adequate balance between State and Federal operation of water infrastructure."
+   },
+   {
+    "n": 82,
+    "sponsors": "Dingell (MI)",
+    "party": "D",
+    "summary": "Protects the Greenhouse Gas Reduction Fund"
+   },
+   {
+    "n": 83,
+    "sponsors": "Stanton (AZ)",
+    "party": "D",
+    "summary": "Amends Sec. 2301 to clarify that federally funded projects must still be considered federal undertakings subject to Section 106 if the funding agency retains predominant control of the use of funds and the project could directly or indirectly adversely affect historically significant properties of traditional religious or cultural importance to Indian tribes or Native Hawaiian organizations."
+   },
+   {
+    "n": 84,
+    "sponsors": "Dingell (MI)",
+    "party": "D",
+    "summary": "Strikes provisions that would narrow community input for NEPA reviews"
+   },
+   {
+    "n": 85,
+    "sponsors": "Stanton (AZ)",
+    "party": "D",
+    "summary": "Modifies Division A - Title II - Clean Water Act provisions to preserve Tribal and state authority to protect their water quality through certification procedure."
+   },
+   {
+    "n": 86,
+    "sponsors": "Elfreth (MD)",
+    "party": "D",
+    "summary": "Revises Clean Water Act section 401 requirements."
+   },
+   {
+    "n": 87,
+    "sponsors": "Radewagen (AS), Moylan (GU), Case (HI)",
+    "party": "R and D",
+    "summary": "Clarifies that a project or action covered under Sec. 1401 cannot include deep-sea mining in the US EEZ in the Pacific Ocean"
+   },
+   {
+    "n": 88,
+    "sponsors": "Elfreth (MD)",
+    "party": "D",
+    "summary": "Revises Clean Water Act section 401 provisions with regard to PFAS."
+   },
+   {
+    "n": 89,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "Eminent Domain Protections: Preserves existing statutory protections for property owners, state-owned property, and just compensation."
+   },
+   {
+    "n": 90,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "Ratepayer Protection: Requires large-load facilities to bear their full incremental infrastructure costs and prevents cost shifting to existing ratepayers."
+   },
+   {
+    "n": 91,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "Private Property Rights: Restricts eminent domain for private commercial use, strengthens landowner protections, and expands compensation and judicial remedies."
+   },
+   {
+    "n": 92,
+    "sponsors": "Amo (RI)",
+    "party": "D",
+    "summary": "Directs the FCC to certify that a data center will not harm the public interest before construction can begin."
+   },
+   {
+    "n": 93,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "4. Public Transparency: Requires comprehensive public disclosure, independent audits, and financial reconciliation of generation and transmission costs, financing, and cost allocation."
+   },
+   {
+    "n": 94,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "Competitive Procurement: Requires competitive bidding, evaluation of least-cost alternatives, and safeguards against unnecessary expenditures and unjustified no-bid contracts."
+   },
+   {
+    "n": 95,
+    "sponsors": "Ansari (AZ), Mejia (NJ)",
+    "party": "D",
+    "summary": "Modifies the definitions of a “major Federal action” under NEPA to include federal funding, grants, contracts, and other assistance provided by or on behalf of ICE, Customs and Border Protection (CBP), and DHS when specified conditions are met. Prohibits these agencies from structuring, delegating, or transferring projects to state, local, Tribal, or private entities to circumvent NEPA environmental review requirements, and requires written, publicly available justifications when determining that an action is not subject to review. Also narrows the definition of a “claim” by excluding certain legal challenges to projects, actions, or facilities proposed, funded, operated, approved, permitted, or contracted by or on behalf of ICE or CBP for immigration enforcement or detention purposes."
+   },
+   {
+    "n": 96,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "Grid Reliability: Requires sufficient operational generation and transmission capacity before connecting large-load facilities to protect existing customers."
+   },
+   {
+    "n": 97,
+    "sponsors": "Sorensen (IL)",
+    "party": "D",
+    "summary": "Directs FERC to provide technical and financial assistance to help states create and operate state transmission authorities that can finance and build transmission infrastructure. States are incentivized to consult with applicable RTOs/ISOs and to consider lines of regional and national importance within their state. Adds the utilization of existing rail and highway rights of way for co-location as a mandatory feature under the State Energy Plans statute."
+   },
+   {
+    "n": 98,
+    "sponsors": "Kaptur (OH)",
+    "party": "D",
+    "summary": "Requires a portion of Federal permitting fees and other revenues generated under the Act, after administrative and operational expenses are recovered, to be deposited into an Energy Ratepayer Rebate Fund to provide annual direct rebates to residential ratepayers and help lower energy bills."
+   },
+   {
+    "n": 99,
+    "sponsors": "Kaptur (OH)",
+    "party": "D",
+    "summary": "Strengthens ratepayer protections by requiring a portion of revenues collected from data center owners and savings achieved through permitting reform to be passed through to ratepayers in the form of lower energy bills."
+   },
+   {
+    "n": 100,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "RTO and ISO Governance: Strengthens regional transmission organization governance, transparency, consumer representation, conflict-of-interest safeguards, and independent oversight."
+   },
+   {
+    "n": 101,
+    "sponsors": "Beyer (VA), Titus (NV), Walkinshaw (VA), McClain Delaney (MD)",
+    "party": "D",
+    "summary": "Excludes projects on National Park Service lands in the National Capital Region from new treatment related to project certainty and judicial review."
+   },
+   {
+    "n": 102,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "State and Local Authority: Restricts federal preemption and preserves state and local authority over permitting, energy planning, land use, and natural resources."
+   },
+   {
+    "n": 103,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "Water and Community Protection: Protects existing water users and communities while requiring developers to bear incremental public infrastructure costs."
+   },
+   {
+    "n": 104,
+    "sponsors": "Amo (RI)",
+    "party": "D",
+    "summary": "Excludes data centers from the definition of a “covered project or action”"
+   },
+   {
+    "n": 105,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "Taxpayer Protection: Restricts federal subsidies benefiting private commercial developments and establishes financial accountability, repayment, and clawback requirements."
+   },
+   {
+    "n": 106,
+    "sponsors": "Elfreth (MD)",
+    "party": "D",
+    "summary": "Establishes minimum staffing levels for staff who process permits."
+   },
+   {
+    "n": 107,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "Due Process and Enforcement: Preserves meaningful judicial review, due process, and government authority to investigate, prevent, and remedy substantial harm."
+   },
+   {
+    "n": 108,
+    "sponsors": "Spartz (IN)",
+    "party": "R",
+    "summary": "Market Integrity and Congressional Oversight: Prevents utility affiliate abuse, stranded cost shifting, market manipulation, and misuse of permitting exemptions while strengthening congressional and GAO oversight."
+   },
+   {
+    "n": 109,
+    "sponsors": "Panetta (CA)",
+    "party": "D",
+    "summary": "Contains the text of the Central Coast of California Conervation Act, prohibiting the issuance of a lease for the exploration, development, or production of oil or gas in any area of the Central California Planning Area."
+   },
+   {
+    "n": 110,
+    "sponsors": "Waters (CA)",
+    "party": "D",
+    "summary": "Excludes from the bill assistance administered by HUD and housing assistance administered by other lead agencies and prohibits altering related provisions to the 21st Century ROAD to Housing Act (PL 119-101)."
+   },
+   {
+    "n": 111,
+    "sponsors": "DeSaulnier (CA)",
+    "party": "D",
+    "summary": "Strikes provisions in Sections 1102 and 2102 that exempt certain interstate natural gas pipeline activities, including pipeline expansions and capacity increases, from environmental and historic preservation review, while retaining exemptions for electric transmission infrastructure."
    }
   ]
  },
@@ -310,13 +928,12 @@
   },
   {
    "id": "T000469",
-   "says": "against",
-   "basis": "reported",
-   "date": "2026-11-23",
-   "quote": "The office of fellow vice chair Don Beyer (D-Va.) also confirmed today that Beyer opposes BAAJA, as did the office of SEEC co-chair Paul Tonko (D-N.Y.).",
-   "speaker": "Hill Heat",
-   "url": "https://hillheat.com/2026/11/23/democratic-clean-tech-leaders-mike-levin-and-sean-casten-oppose-baaja",
-   "outlet": "Hill Heat"
+   "says": "no",
+   "basis": "stated",
+   "date": "2026-11-30",
+   "quote": "For these reasons, I plan to vote NO.",
+   "url": "https://tonko.house.gov/news/documentsingle.aspx?DocumentID=4683",
+   "outlet": "Office of Rep. Paul Tonko"
   },
   {
    "id": "T000486",
@@ -554,6 +1171,55 @@
    "quote": "“Ranking Member Pallone cannot support the bill in its current form,” a E&C Democratic spokesman said.",
    "url": "https://x.com/NicoPortuondo/status/2127176555608642005",
    "outlet": "X"
+  },
+  {
+   "id": "P000048",
+   "says": "yes",
+   "basis": "reported",
+   "speaker": "Joshua Siegel",
+   "date": "2026-11-30",
+   "quote": "Chair of @RepublicanStudy Committee @RepPfluger tells me exclusively he'll vote for BAAJA.",
+   "url": "https://x.com/SiegelScribe/status/2127513011434967332",
+   "outlet": "X"
+  },
+  {
+   "id": "G000558",
+   "says": "for",
+   "basis": "reported",
+   "speaker": "Joshua Siegel",
+   "date": "2026-11-30",
+   "quote": "SCOOP: House Energy and Commerce Committee Chair @RepGuthrie is supporting the Senate-passed bipartisan energy permitting reform bill.",
+   "url": "https://x.com/SiegelScribe/status/2127488836662108573",
+   "outlet": "X"
+  },
+  {
+   "id": "A000148",
+   "says": "yes",
+   "basis": "reported",
+   "speaker": "Nico Portuondo",
+   "date": "2026-11-30",
+   "quote": "Jake Auchincloss, an Energy and Commerce member, is a yes on the Senate permitting reform deal, BAAJA.",
+   "url": "https://x.com/NicoPortuondo/status/2127515046049689646",
+   "outlet": "X"
+  },
+  {
+   "id": "R000305",
+   "says": "not_as_written",
+   "basis": "stated",
+   "date": "2026-11-30",
+   "quote": "I cannot support this bill in its current form.",
+   "url": "https://x.com/RepDeborahRoss/status/2127533415448670606",
+   "outlet": "X"
+  },
+  {
+   "id": "N000190",
+   "says": "for",
+   "basis": "reported",
+   "speaker": "Joshua Siegel",
+   "date": "2026-11-30",
+   "quote": "Walking into Rules Committee, @RepRalphNorman , a Freedom Caucus leader who I reported supports the bill, tells me the “good outweighs the bad” on BAAJA, and says if it doesn’t pass this year, permitting reform won’t happen.",
+   "url": "https://x.com/SiegelScribe/status/2127505706026766621",
+   "outlet": "X"
   }
  ],
  "groups": [
@@ -679,6 +1345,57 @@
    "quote": "We urge the House to pass this legislation swiftly",
    "url": "https://nabtu.org/press_releases/after-senate-approval-nabtu-calls-on-house-to-deliver-bipartisan-permitting-reform/",
    "outlet": "NABTU"
+  },
+  {
+   "id": "club-for-growth",
+   "name": "Club for Growth",
+   "kind": "organization",
+   "says": "for",
+   "date": "2026-11-30",
+   "quote": "The bill offers the most robust federal permitting reform in generations",
+   "url": "https://www.clubforgrowth.org/key-vote-alert-house-yes-on-the-rule-providing-for-consideration-of-the-senate-amendment-to-hr-2347-the-bipartisan-american-affordability-and-jobs-act-of-2026-baaja/",
+   "outlet": "Club for Growth"
+  },
+  {
+   "id": "lcv",
+   "name": "League of Conservation Voters",
+   "kind": "organization",
+   "says": "not_as_written",
+   "date": "2026-11-30",
+   "quote": "LCV urges you to VOTE NO on any closed rule for H.R. 2347, the Bipartisan American Affordability and Jobs Act (BAAJA) and to VOTE NO on BAAJA if it is not amended.",
+   "url": "https://www.lcv.org/media-center/letter-vote-no-on-closed-rule-h-r-2347-baaja-if-not-amended/",
+   "outlet": "League of Conservation Voters"
+  },
+  {
+   "id": "ctclusi",
+   "name": "Confederated Tribes of Coos, Lower Umpqua and Siuslaw Indians",
+   "kind": "organization",
+   "says": "not_as_written",
+   "date": "2026-11-30",
+   "quote": "We urge the House of Representatives to oppose BAAJA if it comes before the House without significant amendments that protect Tribal sovereignty and preserve meaningful Tribal participation in the Section 106 process,",
+   "url": "https://theworldlink.com/news/confederated-tribes-oppose-baaja/article_1cb7cfcd-41c3-4722-bc79-f33506a54b11.html",
+   "outlet": "The World (Coos Bay)"
+  },
+  {
+   "id": "nam",
+   "name": "National Association of Manufacturers",
+   "kind": "organization",
+   "says": "for",
+   "date": "2026-11-30",
+   "quote": "The National Association of Manufacturers recently launched a television advertising campaign in approximately 30 congressional districts to build public support for the bill before the vote.",
+   "speaker": "The Well News",
+   "url": "https://thewellnews.com/congress/house-rules-committee-weighs-path-for-bipartisan-permitting-reform-bill/",
+   "outlet": "The Well News"
+  },
+  {
+   "id": "axpc",
+   "name": "American Exploration and Production Council",
+   "kind": "organization",
+   "says": "for",
+   "date": "2026-11-30",
+   "quote": "AXPC is calling on House members to vote YES on the rule and YES on final passage of BAAJA.",
+   "url": "https://x.com/TheAXPC/status/2127531746417946754",
+   "outlet": "X"
   }
  ],
  "counts": [
@@ -690,7 +1407,7 @@
    "url": "https://bommaritollc.com/insights/baaja-house-vote/",
    "read": "2026-11-30",
    "text": "A dated list of House members' public statements. It counts each member once, on the earliest entry for or against. The count covers a rolling ten-day window, so it changes as entries age out.",
-   "quote": "In our dated House record: 1 supporting passage and 15 opposing the current bill."
+   "quote": "In our dated House record: 4 supporting passage and 16 opposing the current bill."
   },
   {
    "id": "abundance-donors",
@@ -709,8 +1426,8 @@
    "title": "The Permitting Bill (BAAJA): what comes next and how every member of Congress voted",
    "url": "https://morethanjustparks.com/bill-tracker/baaja",
    "read": "2026-11-30",
-   "text": "A seat-by-seat chart of the House. It colors a seat by the member's own statement where there is one and by the site's reading of past votes where there is not.",
-   "quote": "Solid seats are members who’ve said so themselves. Pale seats are our lean from past votes."
+   "text": "A seat-by-seat chart of the House. It colors a seat by the member's own statement where there is one and by the site's estimate from votes and scores where there is not.",
+   "quote": "Solid seats are members who’ve said so themselves. Pale seats are our estimate from votes and scores."
   }
  ]
 }
