@@ -276,12 +276,12 @@
   }
 
   /* Where the bill stands, on the Overview and above the roll calls: the last floor action with its
-     result, then the next vote while its date is today or later. A past "next" is dropped rather than
+     result, then the next vote while its date (or, with no date known, its `until`) is today or later. A past "next" is dropped rather than
      shown as "previously scheduled" with no outcome; the latest action already says what happened. */
   function nextStep() {
     const l = D.overview.latest;
     const n = D.overview.next;
-    const upcoming = n && n.date >= localToday() ? n : null;
+    const upcoming = n && (n.date || n.until) >= localToday() ? n : null;
     if (!l && !upcoming) return null;
     return el("p", { class: "next-step" },
       l ? [el("strong", null, "Latest, " + S.formatDate(l.date).replace(/, \d{4}$/, "") + ": "), l.text + " ", ext(l.source.url, l.source.label), upcoming ? " " : null] : null,

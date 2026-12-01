@@ -882,7 +882,7 @@ def llms_txt(core: dict) -> str:
         "",
         *(f"- {p['text']} (source: {p['source']['label']}, {p['source']['url']})" for p in core["overview"]["status"]["points"]),
         *([f"- Latest, {core['overview']['latest']['date']}: {core['overview']['latest']['text']} (source: {core['overview']['latest']['source']['url']})"] if core["overview"].get("latest") else []),
-        *([f"- Next step, {core['overview']['next']['date']}: {core['overview']['next']['text']} (source: {core['overview']['next']['source']['url']})"] if core["overview"].get("next") else []),
+        *([f"- Next step{', ' + core['overview']['next']['date'] if core['overview']['next'].get('date') else ''}: {core['overview']['next']['text']} (source: {core['overview']['next']['source']['url']})"] if core["overview"].get("next") else []),
         "",
         "## Reading and retrieval",
         "",
@@ -1234,7 +1234,7 @@ def reader_html(core: dict, page: str) -> str:
         if latest:
             out.append(f'<p><strong>Latest:</strong> {esc(latest["date"])}: {esc(latest["text"])} ' + link(latest["source"]["url"], latest["source"]["label"]) + '</p>')
         if upcoming:
-            out.append(f'<p><strong>Next:</strong> {esc(upcoming["date"])}: {esc(upcoming["text"])} ' + link(upcoming["source"]["url"], upcoming["source"]["label"]) + '</p>')
+            out.append(f'<p><strong>Next:</strong> {esc(upcoming["date"]) + ": " if upcoming.get("date") else ""}{esc(upcoming["text"])} ' + link(upcoming["source"]["url"], upcoming["source"]["label"]) + '</p>')
         h = core["house"]
         labels = {k: label for k, label, _ in HOUSE_SAYS}
         out.append(f'<section id="house"><h2>House: what members have said</h2><p>{esc(h["note"])}</p>'

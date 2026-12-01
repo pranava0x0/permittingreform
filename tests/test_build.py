@@ -112,6 +112,19 @@ class Build(unittest.TestCase):
             self.assertIn("9 unchecked", text)
             self.assertIn("not enacted law" if text.startswith("# Bipartisan") else "proposed" if text.startswith("# Sec.") else "Proposed", text)
 
+    def test_next_step_until_is_never_printed_as_a_date(self):
+        # `until` only hides a week-only notice; printing it would state an action date no source gives.
+        import copy
+        core = copy.deepcopy(CORE)
+        source = {"label": "House schedule", "url": "https://docs.house.gov/floor/"}
+        core["overview"]["next"] = {"until": "2099-01-09", "text": "The House may take it up this week.", "source": source}
+        for text in (build.llms_txt(core), build.reader_html(core, "votes")):
+            self.assertIn("The House may take it up this week.", text)
+            self.assertNotIn("2099-01-09", text)
+        core["overview"]["next"] = {"date": "2099-01-09", "text": "The House votes.", "source": source}
+        for text in (build.llms_txt(core), build.reader_html(core, "votes")):
+            self.assertIn("2099-01-09", text)
+
     def test_every_quote_cite_falls_inside_its_section(self):
         checked = 0
         for s in CORE["sections"]:
