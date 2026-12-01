@@ -7,19 +7,20 @@
   }
  },
  "status": {
+  "as_of": "2026-11-30",
   "points": [
+   {
+    "text": "On November 30 the House Rules Committee reported a rule, 8 to 5, for a House vote on agreeing to the Senate amendment. The rule allows one hour of debate and no amendments.",
+    "source": {
+     "label": "House Rules Committee",
+     "url": "https://rules.house.gov/bill/119/hr-2347"
+    }
+   },
    {
     "text": "On November 19 the Senate passed the bill, 62 to 33. It passed without the managers' amendment: Sen. Jeff Merkley objected when the sponsors asked to vote on it and on a list of 19 amendments.",
     "source": {
      "label": "Congressional Record, November 19",
      "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-19/html/CREC-2026-11-19-pt1-PgS5797-2.htm"
-    }
-   },
-   {
-    "text": "The bill is back in the House, which lists the Senate amendment among items it may consider under a rule the week of November 30.",
-    "source": {
-     "label": "House floor schedule, week of November 30",
-     "url": "https://docs.house.gov/floor/Default.aspx?date=20261130"
     }
    },
    {
@@ -168,37 +169,16 @@
      "label": "Institute for Progress",
      "url": "https://ifp.org/wp-content/uploads/econ-policy-national-security-officials-endorse-baaja.pdf"
     }
-   },
-   {
-    "text": "Senate Majority Leader Thune filed cloture on November 11 on both the substitute, SA 6883, and the bill, H.R. 2347.",
-    "source": {
-     "label": "Senate floor log, November 11",
-     "url": "https://www.dailypress.senate.gov/wednesday-november-11-2026/"
-    }
-   },
-   {
-    "text": "Under Senate rules, cloture allows up to 30 more hours on the substitute before the vote to adopt it; the cloture motion on the bill is then pending, and invoking it would lead to a vote on passage.",
-    "source": {
-     "label": "Congressional Research Service, Filibusters and Cloture in the Senate",
-     "url": "https://www.everycrsreport.com/reports/RL30360.html"
-    }
    }
   ]
  },
- "latest": {
-  "date": "2026-11-19",
-  "text": "The Senate passed it, 62 to 33, without the managers' amendment.",
-  "source": {
-   "label": "Roll call 270",
-   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.htm"
-  }
- },
  "next": {
   "until": "2026-12-04",
-  "text": "Rules reported a rule 8 to 5; a House vote may follow.",
+  "as_of": "2026-11-30",
+  "text": "The House may vote this week; no day is set.",
   "source": {
-   "label": "House Rules",
-   "url": "https://rules.house.gov/bill/119/hr-2347"
+   "label": "House floor schedule",
+   "url": "https://docs.house.gov/floor/Default.aspx?date=20261130"
   }
  },
  "headlines": [
