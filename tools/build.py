@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 import re
 import unicodedata
 import sys
@@ -44,6 +45,13 @@ REPO_URL = "https://github.com/pranava0x0/permittingreform"
 PDF_NAME = "bill.pdf"
 # The date the datasets were last captured and checked. Bump on a data refresh, not on a rebuild.
 DATA_AS_OF = "2026-11-30"
+# The day a build is for. Anything dated (overview.next) whose day has passed is left out of every
+# output: core data, llms.txt, llms-full.txt and the no-script pages. A committed build is dated to
+# DATA_AS_OF, so it stays deterministic and ci can prove it matches data/; the Pages deploy sets
+# SITE_TODAY to the day it runs, and runs daily, so the live site drops a passed notice on its own.
+BUILD_DAY = os.environ.get("SITE_TODAY") or DATA_AS_OF
+if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", BUILD_DAY):
+    raise SystemExit(f"build: SITE_TODAY must be YYYY-MM-DD, got {BUILD_DAY!r}")
 
 PRIOR_BILLS = [
     {"label": "SPEED Act (H.R. 4776), engrossed in House", "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr4776eh/html/BILLS-119hr4776eh.htm"},
@@ -848,7 +856,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "meta": meta,
         "topics": topics,
         "sections": sections,
-        "overview": overview,
+        "overview": current_overview(overview, BUILD_DAY),
         "compare": compare,
         "communities": communities,
         "datacenters": datacenters,
@@ -865,6 +873,16 @@ def build() -> tuple[dict, dict, list[str]]:
         "amend": amendments.build(errors),
     }
     return core, paras, errors
+
+
+def current_overview(overview: dict, day: str) -> dict:
+    """The overview as of `day`: `next` is dropped once its date, or with no date its `until`, is
+    before that day, so no output states a step that has already passed. site/app.js nextStep()
+    applies the same rule in the reader's browser."""
+    step = overview.get("next")
+    if step and (step.get("date") or step.get("until") or "") < day:
+        return {k: v for k, v in overview.items() if k != "next"}
+    return overview
 
 
 def llms_txt(core: dict) -> str:
