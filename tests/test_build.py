@@ -1,6 +1,7 @@
 """The build: no dangling references, and the committed site data matches its sources."""
 import html
 import json
+import os
 import re
 import sys
 import tempfile
@@ -124,6 +125,26 @@ class Build(unittest.TestCase):
         core["overview"]["next"] = {"date": "2099-01-09", "text": "The House votes.", "source": source}
         for text in (build.llms_txt(core), build.reader_html(core, "votes")):
             self.assertIn("2099-01-09", text)
+
+    def test_a_passed_next_step_leaves_every_output(self):
+        # A rebuild on a later day must not ship a notice whose week or date has passed.
+        import copy
+        source = {"label": "House schedule", "url": "https://docs.house.gov/floor/"}
+        week = {**CORE["overview"], "next": {"until": "2099-01-09", "text": "The House may take it up this week.", "source": source}}
+        self.assertIn("next", build.current_overview(week, "2099-01-09"))
+        self.assertNotIn("next", build.current_overview(week, "2099-01-10"))
+        dated = {**CORE["overview"], "next": {"date": "2099-01-06", "text": "The House votes.", "source": source}}
+        self.assertIn("next", build.current_overview(dated, "2099-01-06"))
+        self.assertNotIn("next", build.current_overview(dated, "2099-01-07"))
+        core = copy.deepcopy(CORE)
+        core["overview"] = build.current_overview(week, "2099-01-10")
+        for text in (build.llms_txt(core), build.reader_html(core, "votes")):
+            self.assertNotIn("The House may take it up this week.", text)
+
+    def test_a_committed_build_is_dated_to_the_data(self):
+        # ci rebuilds and diffs against the committed site, so only the deploy may date a build to the day it runs.
+        if not os.environ.get("SITE_TODAY"):
+            self.assertEqual(build.BUILD_DAY, build.DATA_AS_OF)
 
     def test_every_quote_cite_falls_inside_its_section(self):
         checked = 0
