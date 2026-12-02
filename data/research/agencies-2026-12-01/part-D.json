@@ -12,7 +12,7 @@
      "deadline": "not later than 3 days after that final agency action is taken",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "a final agency action granting or denying an authorization shall be made public not later than 3 days after that final agency action is taken"
       }
      ],
@@ -29,7 +29,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "The head of the Federal agency to which a court remands a final Federal agency action under paragraph (1) shall take such actions as may be necessary to provide for the expeditious disposition of the action on remand"
       }
      ],
@@ -54,7 +54,7 @@
      "deadline": "Not later than 30 days after the date on which an agency is served a copy of a petition for review or a complaint in a civil action described in subsection (b)",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the head of the agency shall notify the project sponsor of the filing of the petition or complaint"
       }
      ],
@@ -2482,7 +2482,7 @@
      "deadline": "Not later than 30 days after the date of receipt of a request for review of a proposed project, activity, or program under this section",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official shall determine whether the proposed project, activity, or program is an undertaking subject to the requirements of this section",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2504,7 +2504,7 @@
      "kind": "study",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official shall prepare a report that includes",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2522,7 +2522,7 @@
      "kind": "consultation",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official shall seek, discuss, as appropriate, and incorporate, as applicable, information from each applicable State Historic Preservation Officer",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2553,7 +2553,7 @@
      "deadline": "not later than 60 days after the date of the determination under subparagraph (A)",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official shall complete the report in accordance with subclause (II) and initiate consultation by submitting the report for review",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2572,7 +2572,7 @@
      "deadline": "Not later than 90 days after the date of submission of a report under paragraph (2)(B)(iii)(I)",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official, in consultation with the applicable State Historic Preservation Officer and Tribal Historic Preservation Officer, Indian tribe, Native Hawaiian organization, and local government under this division, shall—",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2602,7 +2602,7 @@
      "kind": "consultation",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the head of the Federal agency shall request formal advisory comments from the Council with respect to the applicable undertaking",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2635,7 +2635,7 @@
      "deadline": "Not later than 30 days after the date on which the head of the Federal agency receives the formal advisory comments from the Council under subclause (II)",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the head of the Federal agency (or an agency official delegated by the head of the Federal agency) shall make a final determination on the undertaking",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2654,7 +2654,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the 1 or more applicable Federal agencies shall designate a lead Federal agency to comply with the requirements of this subsection",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2698,7 +2698,7 @@
      "kind": "consultation",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "any consultation with respect to the project, activity, or program required for purposes of this subsection shall initiate not later than the date of initiation of the environmental review",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2730,7 +2730,7 @@
      "kind": "staffing",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "each employee within the Senior Executive Service (as defined in section 2101a of title 5) that has supervisory authority over personnel in a relevant Federal agency",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2749,7 +2749,7 @@
      "deadline": "not later than 30 days after the date of receipt of the objections",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official— “(I) shall provide a response explaining how the Federal agency has considered the substantive objections in the report",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2762,7 +2762,7 @@
      "deadline": "within 30 days of receipt of a request for review of any report or finding",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "fails to respond within 30 days of receipt of a request for review of any report or finding by the applicable Federal official, the applicable Federal official shall proceed to the determination under paragraph (3)(A)",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2780,7 +2780,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official may enter into the agreement with the Council in lieu of the State Historic Preservation Officer or Tribal Historic Preservation Officer",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2799,7 +2799,7 @@
      "kind": "other",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official that completed the report and conducted consultation pursuant to that paragraph shall notify",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2824,7 +2824,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official may use the preparation of a draft environmental document that the Federal agency prepares under that Act to comply with the report required under paragraph (2)(B)",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -2849,7 +2849,7 @@
      "kind": "program",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "The head of any Federal agency shall, in consultation with the Council, develop and implement program alternatives",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }

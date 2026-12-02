@@ -82,6 +82,7 @@ def due_date(enacted: str, c: dict) -> str:
 
 # A closer reading of which office inside an agency would take what: DOE, FERC and Interior first
 # (deep.json), then every other agency the text names to lead or support (deep-*.json).
+OFFICE_SOURCES = ROOT / "data/office_sources.json"
 DEEP_FILES = ("deep.json", "deep-regulators.json", "deep-coordinators.json", "deep-shared.json")
 
 
@@ -122,6 +123,23 @@ def merge() -> int:
                 if a["id"] in overrides:
                     keep = [o for o in a.get("offices", []) if top(o["agency"]) not in covered]
                     a["offices"] = keep + [o for o in overrides[a["id"]] if top(o["agency"]) in covered]
+    # Only offices an official page or statute names (data/office_sources.json) reach the site; a name that
+    # could not be confirmed is dropped, and one printed under a fuller name takes that name.
+    srcs = load(OFFICE_SOURCES)["offices"] if OFFICE_SOURCES.exists() else {}
+    def keep(o: dict) -> dict | None:
+        s_ = srcs.get(o["office"])
+        if not s_ or not s_.get("verified"):
+            return None
+        return dict(o, office=s_.get("official_name") or o["office"])
+    for s in sections:
+        for a in s["actions"]:
+            offs = [k for k in (keep(o) for o in a.get("offices", [])) if k]
+            if offs:
+                a["offices"] = offs
+            else:
+                a.pop("offices", None)
+    for d in deep_all.values():
+        d["offices"] = [k for k in (keep(o) for o in d.get("offices", [])) if k]
     doc = {
         "_about": __doc__.split("\n\n", 2)[2].split("\n\nResearch input")[0].replace("\n", " "),
         "text": "Senate-passed text of H.R. 2347 (SA 6883 as adopted November 18, 2026)",
@@ -145,6 +163,9 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
     doc.pop("_about", None)
     sub_path = ROOT / "data/bill/substitute_sections.json"
     clean_heads = {x["number"]: x["heading"] for x in load(sub_path)["sections"]} if sub_path.exists() else {}
+    office_srcs = load(OFFICE_SOURCES)["offices"] if OFFICE_SOURCES.exists() else {}
+    official = {v.get("official_name") or k for k, v in office_srcs.items() if v.get("verified") and v.get("url") and v.get("quote")}
+    office_ok = lambda name: name in official
     seen_ids: set[str] = set()
     seen_secs: set[str] = set()
     index: dict[str, dict[str, list[str]]] = {}
@@ -192,7 +213,7 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
                     if ag not in registry:
                         errors.append(f"{where}: unknown agency {ag!r} in {role}")
                         continue
-                    if role == "lead" and registry[ag]["kind"] == "other" and ag != "all_agencies":
+                    if role == "lead" and registry[ag]["kind"] == "other":
                         errors.append(f"{where}: {ag} cannot lead; the text gives actions to federal agencies")
                     if role == "support" and x.get("role") not in ROLES:
                         errors.append(f"{where}: unknown support role {x.get('role')!r}")
@@ -216,6 +237,8 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
                     add(ag, "equity", a["id"])
             for x in a.get("offices", []):
                 ag = x.get("agency")
+                if not office_ok(x.get("office")):
+                    errors.append(f"{where}: office {x.get('office')!r} has no verified source in data/office_sources.json")
                 if ag not in registry:
                     errors.append(f"{where}: unknown agency {ag!r} in offices")
                 elif not (x.get("office") and x.get("why")):
@@ -226,6 +249,8 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
         if ag not in registry or registry[ag].get("parent"):
             errors.append(f"agencies deep: {ag} is not a department or agency in the registry")
         for o in d.get("offices", []):
+            if not office_ok(o.get("office")):
+                errors.append(f"agencies deep {ag}: office {o.get('office')!r} has no verified source in data/office_sources.json")
             for aid in o.get("actions", []):
                 if aid not in seen_ids:
                     errors.append(f"agencies deep {ag} {o.get('office')}: action {aid} does not exist")

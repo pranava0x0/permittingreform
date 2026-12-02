@@ -86,7 +86,8 @@ def section_owners(a: dict | None) -> dict:
     if not a:
         return {}
     reg = a["registry"]
-    name = lambda k: "Every agency" if k == "all_agencies" else reg[reg[k].get("parent", k)]["short"]
+    name = lambda k: reg[reg[k].get("parent", k)]["short"]
+    roles = {v["short"] for v in reg.values() if v.get("kind") == "role"}
     out = {}
     for sec in a["sections"]:
         lead, support, led = [], [], {}
@@ -98,7 +99,7 @@ def section_owners(a: dict | None) -> dict:
             for n in x.get("support", []):
                 if reg[n["agency"]]["kind"] not in ("other",) and name(n["agency"]) not in support:
                     support.append(name(n["agency"]))
-        lead.sort(key=lambda k: (k == "Every agency", -led[k]))
+        lead.sort(key=lambda k: (k in roles, -led[k]))
         out[sec["section"]] = {"lead": lead, "support": [x for x in support if x not in lead], "actions": len(sec["actions"])}
     return out
 
@@ -1514,7 +1515,7 @@ def agency_order(a: dict) -> list[str]:
     top = [k for k in a["index"] if "parent" not in reg[k] and reg[k]["kind"] != "other"]
     # Duties the text gives every agency (or whichever leads a review) come last, so the static page and
     # llms-full.txt carry every action the browser view does.
-    shared = ["all_agencies"] if "all_agencies" in a["index"] else []
+    shared = [k for k in ("all_agencies", "lead_agency", "acting_agency", "no_agency") if k in a["index"]]
     return sorted(top, key=lambda k: (-len(a["index"][k]["lead"]), -len(a["index"][k]["support"]), -len(a["index"][k]["equity"]), k)) + shared
 
 

@@ -17,7 +17,7 @@
      "kind": "staffing",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "as appointed by the head of the key permitting agency"
       }
      ],
@@ -85,7 +85,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the agency carrying out the proposed agency action determines is subject to substantial Federal control and responsibility"
       }
      ],
@@ -114,7 +114,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "no_agency",
        "span": "The term ‘major Federal action’ does not include"
       }
      ],
@@ -167,7 +167,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "if the head of the relevant Federal agency determines the repair, reconstruction, restoration, retrofit, or replacement is in the immediate vicinity of the lifeline infrastructure"
       }
      ],
@@ -292,7 +292,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "in the matter preceding clause (i), by striking “responsible official” and inserting “lead agency”"
       }
      ],
@@ -315,7 +315,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "(i) by striking “one of the agency’s categorical exclusions”"
       }
      ],
@@ -344,7 +344,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency determines that the review serves a similar function as Federal agency compliance with this Act"
       }
      ],
@@ -369,7 +369,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the agency determines the proposed agency action is an action for which compliance by the agency with the requirements of another Federal law serves a similar function"
       }
      ],
@@ -394,7 +394,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall discontinue the preparation of the environmental assessment and proceed to the preparation of an environmental impact statement"
       }
      ],
@@ -446,7 +446,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "The Federal agency that proposed the proposed agency action shall be the lead agency."
       }
      ]
@@ -457,7 +457,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "those agencies shall determine, by letter or memorandum, which Federal agency shall be the lead agency for that environmental review"
       }
      ],
@@ -500,7 +500,7 @@
      "kind": "program",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "supervise the preparation of an environmental document if, with respect to such proposed agency action, there is more than 1 Federal agency participating in the environmental review"
       }
      ],
@@ -526,13 +526,13 @@
      "deadline": "Not later than 30 days after the date described in clause (iii) of subsection (a)(2)(A) with respect to each agency invited to be a cooperating agency",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall develop the schedule under subsection (a)(1)(C)(iv) for the applicable proposed agency action"
       }
      ],
      "support": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "role": "consulted",
        "span": "develop a schedule, in consultation with each cooperating agency, the project sponsor, and such other entities as the lead agency determines appropriate"
       }
@@ -554,7 +554,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "define and determine, as appropriate, the purpose and need, the reasonable alternatives, and the reasonably foreseeable environmental effects"
       }
      ],
@@ -575,7 +575,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "eliminate from consideration any alternative (except for a no-action alternative) that does not"
       }
      ],
@@ -596,7 +596,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "presume that the effects of a no-action alternative will be negative for any proposed agency action carried out on, or directly affecting, Tribal trust resources"
       }
      ],
@@ -617,7 +617,7 @@
      "kind": "report",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "submit a notification of any authorization or action by another Federal agency responsible for the possible failure to meet that schedule to the Chairman"
       }
      ],
@@ -636,7 +636,7 @@
      "deadline": "Not later than 30 days after the date on which the lead agency issues, consistent with section 110, a notice of intent to prepare an environmental impact statement or informs the project sponsor that an environmental assessment is necessary",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "identify all Federal and non-Federal agencies and governmental entities likely to require or provide authorization with respect to a proposed agency action"
       }
      ],
@@ -662,7 +662,7 @@
      "deadline": "not later than 7 days after the date on which the agency receives the invitation",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "An agency invited under clause (ii)(II) shall accept or deny the invitation not later than 7 days after the date on which the agency receives the invitation"
       }
      ],
@@ -684,7 +684,7 @@
      "deadline": "by not later than 7 days after becoming aware that the agency has jurisdiction by law with respect to the proposed agency action",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "invite such unidentified agency to become a cooperating agency by not later than 7 days after becoming aware that the agency has jurisdiction by law with respect to the proposed agency action"
       }
      ]
@@ -695,7 +695,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "Comments submitted by a cooperating agency under clause (i) shall be limited to matters relating to the jurisdiction by law of the cooperating agency"
       }
      ],
@@ -712,7 +712,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "a cooperating agency shall be bound by the purpose and need of the proposed agency action and consider only those alternatives"
       }
      ],
@@ -733,7 +733,7 @@
      "kind": "program",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "evaluate the proposed agency action in a single environmental document"
       }
      ],
@@ -783,7 +783,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "A Federal agency may not delay the issuance of an environmental document or authorization beyond the deadline for the proposed agency action under subsection (g)"
       }
      ],
@@ -808,7 +808,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "shall be published by the lead agency in the Federal Register"
       }
      ],
@@ -825,7 +825,7 @@
      "kind": "deadline",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "The lead agency shall establish a comment period of not less than 45 days and not more than 60 days"
       }
      ]
@@ -836,7 +836,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "On the request of a project sponsor, a lead agency shall consider and, as appropriate, adopt, tier to, or incorporate by reference"
       }
      ],
@@ -858,7 +858,7 @@
      "deadline": "not later than the date that is 1 year after the earlier of, as applicable",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "a lead agency shall complete and make public the environmental assessment, if applicable, not later than the date that is 1 year after the earlier of, as applicable"
       }
      ]
@@ -870,7 +870,7 @@
      "deadline": "not later than 7 days after the date on which the lead agency completes and makes public the environmental assessment",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall issue a finding of no significant impact"
       }
      ]
@@ -882,7 +882,7 @@
      "deadline": "not later than 7 days after the date on which the lead agency completes the environmental assessment",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall publish a notice of intent to prepare an environmental impact statement"
       }
      ]
@@ -928,7 +928,7 @@
      "deadline": "not later than the date that is 2 years after the earlier of, as applicable",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall publish an environmental impact statement, if applicable, not later than the date that is 2 years after the earlier of, as applicable"
       }
      ]
@@ -940,7 +940,7 @@
      "deadline": "Not later than 45 days after the date on which the lead agency publishes an environmental impact statement for a proposed agency action",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall issue a record of decision"
       }
      ]
@@ -1046,7 +1046,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "by striking “in consultation with the applicant” and inserting “with the approval of the project sponsor”"
       }
      ]
@@ -1058,7 +1058,7 @@
      "deadline": "after 30 days have passed from the date on which the Chairman determines that a key permitting agency has not acted",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "shall spend not less than 50 percent of the workweek, as determined pursuant to title 5, United States Code, or other applicable law, to remedy the failure"
       }
      ],
@@ -1083,7 +1083,7 @@
      "deadline": "after 60 days have passed from the date on which a deadline described in paragraph (1) or (2) was failed to be met",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the head of the relevant key permitting agency shall not travel more than 25 miles from their official duty station for the purposes of official business"
       }
      ],
@@ -1117,7 +1117,7 @@
      "deadline": "not later than April 15 of each year",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the Chairman, not later than April 15 of each year,",
        "via": "compile the reports received by the heads of lead agencies under paragraph (1) each year"
       }
@@ -1168,7 +1168,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "no_agency",
        "span": "by striking “5 years” and inserting “10 years”",
        "via": "Section 108 of the National Environmental Policy Act of 1969 (42 U.S.C. 4336b) is amended"
       }
@@ -1230,7 +1230,7 @@
      "deadline": "Not later than 7 days after the date on which a Federal agency administratively creates a categorical exclusion",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Federal agency shall submit to the Chairman a notification of the creation, establishment, or adoption, as applicable, of that categorical exclusion"
       }
      ],
@@ -1266,13 +1266,13 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "A Federal agency may adopt a categorical exclusion of another Federal agency listed in the record required under subsection (b)"
       }
      ],
      "support": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "role": "consulted",
        "span": "consult with the Federal agency that established the categorical exclusion or carries out a categorical exclusion established by Congress"
       }
@@ -1301,7 +1301,7 @@
      "deadline": "not later than 60 days after the date on which the project sponsor submits the application",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "not later than 60 days after the date on which the project sponsor submits the application, the Federal agency shall"
       }
      ],
@@ -1331,7 +1331,7 @@
      "deadline": "not later than 60 days after the date on which the Federal agency makes that determination, unless a shorter period is provided for by law",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Federal agency shall, not later than 60 days after the date on which the Federal agency makes that determination, unless a shorter period is provided for by law"
       }
      ],
@@ -1352,7 +1352,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Federal agency shall commence its reviews under sections 106 and 107 and paragraph (2)(A) on receipt of a notice of staking or similar pre-permit submission notification"
       }
      ],
@@ -1380,7 +1380,7 @@
      "deadline": "which shall not exceed 180 days after the date on which the order of the court was entered",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "a reasonable schedule and deadline for the agency to act on remand, which shall not exceed 180 days after the date on which the order of the court was entered"
       }
      ],
@@ -1433,7 +1433,7 @@
        "span": "the Chairman, in consultation with the Chief Information Officers Council, the Office of Management and Budget, the Federal Permitting Improvement Steering Council, and each key permitting agency, shall develop, publish, and iteratively update data standards"
       },
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "role": "consulted",
        "span": "the Chairman, in consultation with the Chief Information Officers Council, the Office of Management and Budget, the Federal Permitting Improvement Steering Council, and each key permitting agency, shall develop, publish, and iteratively update data standards"
       }
@@ -1475,7 +1475,7 @@
      "deadline": "not later than 90 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "The head of each key permitting agency shall— “(A) not later than 90 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026"
       }
      ],
@@ -1521,7 +1521,7 @@
      "kind": "report",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Chief Information Officer of each key permitting agency, in consultation with the CERPO of each key permitting agency, shall submit to the Chairman and the Director of the Office of Management and Budget a report"
       }
      ],
@@ -1585,7 +1585,7 @@
        "via": "the recommendations of the Chairman included in the study entitled ‘Council on Environmental Quality Report to Congress"
       },
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Chairman and the head of each key permitting agency shall iteratively develop and maintain a unified interagency data system"
       }
      ],
@@ -1847,7 +1847,7 @@
      ],
      "support": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "role": "provides",
        "span": "the lead agency or the Executive Director receives the information"
       }
@@ -1916,7 +1916,7 @@
      "kind": "program",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "Amounts transferred under subsection (c) shall be used by a key permitting agency"
       }
      ],
