@@ -2120,7 +2120,7 @@
     const others = (x.lead || []).concat(x.support || []).filter((p) => !fam(p.agency));
     const offices = (x.offices || []).filter((o) => fam(o.agency));
     const bureau = mine.map((p) => p.agency).filter((k) => k !== ag);
-    return el("li", { class: "voice ag-action", id: "ag-" + x.id },
+    return el("li", { class: "voice ag-action", id: "ag-" + role + "-" + x.id, "data-action": x.id },
       el("p", { class: "voice-who" }, el("a", { href: "#/amendments/sec/" + sec.section }, "Sec. " + sec.section), " · " + (AG_KIND[x.kind] || x.kind),
         bureau.length ? " · " + [...new Set(bureau)].map((k) => reg[k].short).join(", ") : null,
         role === "support" ? " · " + [...new Set(mine.map((p) => AG_ROLE[p.role] || p.role))].join(", ") : null),
@@ -2159,7 +2159,7 @@
         el("ul", { class: "house-list" }, (d.offices || []).map((o) => el("li", { class: "voice" },
           el("p", { class: "voice-who" }, el("strong", null, o.office), o.actions && o.actions.length ? " · " + plural(o.actions.length, "action", "actions") : null),
           el("p", null, o.what),
-          o.actions && o.actions.length ? el("p", { class: "facts" }, o.actions.map((id, i) => [i ? ", " : null, el("a", { href: "#ag-" + id, onclick: (ev) => { ev.preventDefault(); const t = document.getElementById("ag-" + id); if (t) { const r = t.closest(".pos-row"); if (r && !r.classList.contains("open")) r.querySelector(".event-toggle").click(); t.scrollIntoView(); } } }, "Sec. " + id.split("-")[0] + " (" + id + ")")])) : null))),
+          o.actions && o.actions.length ? el("p", { class: "facts" }, o.actions.map((id, i) => [i ? ", " : null, el("a", { href: "#ag-" + id, onclick: (ev) => { ev.preventDefault(); const t = view.querySelector('[data-action="' + id + '"]'); if (t) { const r = t.closest(".pos-row"); if (r && !r.classList.contains("open")) r.querySelector(".event-toggle").click(); t.scrollIntoView(); } } }, "Sec. " + id.split("-")[0] + " (" + id + ")")])) : null))),
         (d.gaps || []).length ? el("p", { class: "facts" }, "Hard to place: " + d.gaps.join(" ")) : null) : null,
       el("section", { class: "block", "aria-labelledby": "h-ag-acts" },
         el("h2", { id: "h-ag-acts" }, "Actions"),
