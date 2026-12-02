@@ -143,6 +143,8 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
     registry = registry if registry is not None else load(REGISTRY)["agencies"]
     passed = passed if passed is not None else {s["number"]: s for s in load(SECTIONS)["sections"]}
     doc.pop("_about", None)
+    sub_path = ROOT / "data/bill/substitute_sections.json"
+    clean_heads = {x["number"]: x["heading"] for x in load(sub_path)["sections"]} if sub_path.exists() else {}
     seen_ids: set[str] = set()
     seen_secs: set[str] = set()
     index: dict[str, dict[str, list[str]]] = {}
@@ -167,7 +169,9 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
         if num in seen_secs:
             errors.append(f"agencies: Sec. {num} is listed twice")
         seen_secs.add(num)
-        s["heading"] = sec["heading"]
+        # The engrossed print's contents page breaks long headings with hyphens; the substitute's headings are clean.
+        s["heading"] = clean_heads.get(num, sec["heading"])
+        s["title"] = " ".join(x for x in (sec.get("title"), sec.get("title_heading")) if x)
         if not s["actions"] and not s.get("none"):
             errors.append(f"agencies Sec. {num}: no actions and no sentence saying why")
         for a in s["actions"]:
