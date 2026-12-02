@@ -50,9 +50,20 @@ def clock(deadline: str | None) -> dict | None:
         return {"type": "enactment", "n": n, "unit": m[2].lower()}
     m = re.search(r"(" + "|".join(MONTHS) + r") (\d{1,2}), (\d{4})", deadline)
     if m:
-        return {"type": "date", "date": f"{m[3]}-{MONTHS.index(m[1]) + 1:02d}-{int(m[2]):02d}"}
-    if re.search(r"each year|annually|every \d+ years|once every|of each year|biennial", deadline, re.I):
+        day = f"{m[3]}-{MONTHS.index(m[1]) + 1:02d}-{int(m[2]):02d}"
+        # "During the period ... ending September 30, 2033" limits how long an authority lasts; it is not a due date.
+        if re.match(r"\s*during the period|through|until", deadline, re.I) or re.search(r"\bending\b", deadline, re.I):
+            return {"type": "sunset", "date": day}
+        return {"type": "date", "date": day}
+    if re.search(r"each year|annually|every \d+ years|once every|of each year|applicable year|biennial|each of fiscal years", deadline, re.I):
         return {"type": "recurring"}
+    # A one-time duty whose clock starts at another implementation step (a proposed rule, guidelines the
+    # agency must first identify, an appropriation, an investigation it opens): tracked, but with no date
+    # until that step happens. Clocks that start with each application, permit, filing or document are
+    # standing rules for every review.
+    if re.search(r"proposed rul|proposed revisions|notice of proposed rulemaking|after identifying|appropriation is made|"
+                 r"initiation of an investigation|first April 1 after the date of enactment", deadline, re.I):
+        return {"type": "after_event"}
     return {"type": "review"}
 
 
@@ -234,7 +245,7 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
             c = clock(a.get("deadline"))
             if c:
                 a["clock"] = c
-            a["tracked"] = a["kind"] in TRACKED_KINDS or bool(c and c["type"] in ("enactment", "date", "recurring"))
+            a["tracked"] = a["kind"] in TRACKED_KINDS or bool(c and c["type"] in ("enactment", "date", "recurring", "after_event", "sunset"))
             if c and c["type"] == "enactment" and track.get("enacted"):
                 a["due"] = due_date(track["enacted"]["date"], c)
     doc["implementation"] = track

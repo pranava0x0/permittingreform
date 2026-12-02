@@ -1433,7 +1433,9 @@ def clock_text(x: dict) -> str:
         return f"{c['n']} {c['unit']}{'' if c['n'] == 1 else 's'} after enactment"
     if c["type"] == "date":
         return f"by {c['date']}"
-    return ("recurring: " if c["type"] == "recurring" else "per review: ") + x["deadline"]
+    if c["type"] == "sunset":
+        return f"authority runs through {c['date']}"
+    return {"recurring": "recurring: ", "after_event": "counted from an earlier step: "}.get(c["type"], "per review: ") + x["deadline"]
 
 
 def action_status(a: dict, x: dict) -> str:

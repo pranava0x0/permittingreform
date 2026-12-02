@@ -133,6 +133,11 @@ class Tracker(unittest.TestCase):
         self.assertEqual(agencies.clock("not later than April 15 of each year"), {"type": "recurring"})
         self.assertEqual(agencies.clock("not later than 60 days after the date on which the project sponsor submits the application"), {"type": "review"})
         self.assertIsNone(agencies.clock(None))
+        # Codex, PR #38: a sunset is not a due date, and a duty counted from a proposed rule is one-time, not per review.
+        self.assertEqual(agencies.clock("During the period beginning on the date of enactment and ending on September 30, 2033")["type"], "sunset")
+        self.assertEqual(agencies.clock("Not later than 1 year after the date on which the notice of proposed rulemaking is issued")["type"], "after_event")
+        self.assertEqual(agencies.clock("Not later than 270 days after identifying standard procedures and guidelines under subsection (a)")["type"], "after_event")
+        self.assertEqual(agencies.clock("Not later than 7 days after the date on which a Federal agency administratively creates a categorical exclusion")["type"], "review")
 
     def test_due_dates_count_from_enactment(self):
         self.assertEqual(agencies.due_date("2026-12-15", {"n": 180, "unit": "day"}), "2027-06-13")

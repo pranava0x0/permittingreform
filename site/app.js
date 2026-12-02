@@ -2093,6 +2093,8 @@
     if (c.type === "enactment") return c.n + " " + UNIT[c.unit][c.n === 1 ? 0 : 1] + " after enactment" + (x.due ? " (" + S.formatDate(x.due) + ")" : "");
     if (c.type === "date") return "By " + S.formatDate(c.date);
     if (c.type === "recurring") return "Recurring: " + x.deadline;
+    if (c.type === "after_event") return "Counted from an earlier step: " + x.deadline;
+    if (c.type === "sunset") return "Authority runs through " + S.formatDate(c.date);
     return "Runs per review: " + x.deadline;
   }
   function statusOf(A, x) {
@@ -2120,7 +2122,9 @@
       ["t-90", "Due within 90 days of enactment", ([, x]) => days(x) !== null && days(x) <= 90],
       ["t-365", "Due within a year of enactment", ([, x]) => days(x) > 90 && days(x) <= 366],
       ["t-later", "Due more than a year after enactment", ([, x]) => days(x) > 366],
+      ["t-after", "Due after an earlier step (a proposed rule, for one)", ([, x]) => x.clock && x.clock.type === "after_event"],
       ["t-date", "Due on a set date", ([, x]) => x.clock && x.clock.type === "date"],
+      ["t-sunset", "Authority with an end date", ([, x]) => x.clock && x.clock.type === "sunset"],
       ["t-cycle", "Recurring", ([, x]) => x.clock && x.clock.type === "recurring"],
       ["t-none", "No deadline in the text", ([, x]) => !x.clock || x.clock.type === "review"]];
     const enacted = A.implementation.enacted;
