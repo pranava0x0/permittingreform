@@ -413,6 +413,26 @@ def votes_markdown(core: dict) -> list[str]:
     return out
 
 
+def agencies_markdown(core: dict) -> list[str]:
+    """The agency map as text: each department or agency, then each action it leads, supports or has a stake in."""
+    a = core.get("agencies")
+    if not a:
+        return []
+    reg = a["registry"]
+    acts = {x["id"]: (sec, x) for sec in a["sections"] for x in sec["actions"]}
+    out = ["", "## Agencies: what the passed text asks of them", "", AGENCIES_NOTE, ""]
+    for ag in agency_order(a):
+        ix = a["index"][ag]
+        out += [f"### {reg[ag]['name']}", "", f"Leads {len(ix['lead'])}; named in support of {len(ix['support'])}; a stake in {len(ix['equity'])} (this site's reading).", ""]
+        d = a.get("deep", {}).get(ag)
+        if d:
+            out += [d.get("overview", ""), "", *(f"- {o['office']}: {o['what']}" for o in d.get("offices", [])), ""]
+        for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Not named, with a stake (this site's reading)")):
+            if ix[role]:
+                out += [f"{label}:", "", *(f"- Sec. {acts[i][0]['section']} ({i}): {acts[i][1]['action']}" + agency_detail_html(acts[i][1], ag, role, reg, lambda t: t) for i in ix[role]), ""]
+    return out
+
+
 def house_seat(m: dict) -> str:
     return f"{m['party']}-{m['state']}" + ("" if m["district"] == "AL" else f"-{m['district']}")
 
@@ -1100,6 +1120,10 @@ def llms_txt(core: dict) -> str:
             f"- [Contested provisions]({m['site_url']}issues.html#debate): contested questions, each with the bill passage it turns on and critics' and supporters' readings quoted from their sources.",
             f"- [House members on the vote]({m['site_url']}votes.html#house): {core['house']['voting'] - core['house']['silent']} of {core['house']['voting']} voting members have a statement on record; "
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
+            *([f"- [House passage]({m['site_url']}votes.html#hvote-{rc['number']}): {rc['date']}, {rc['yeas']} to {rc['nays']} (roll call {rc['number']}); every member's vote, with members' own words where held."
+               for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
+            *([f"- [Agencies]({m['site_url']}agencies.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support (each with the text's words), and this site's reading of which agencies have a stake and which office would likely take point."]
+              if core.get("agencies") else []),
             f"- [Senate votes]({m['site_url']}votes.html): " + "; ".join(f"{rc['date']}, {rc['question'][0].lower() + rc['question'][1:]}, {rc['yeas']} to {rc['nays']}" for rc in core["votes"]["roll_calls"]) + ". Every senator's vote is listed.",
             f"- [Published estimates]({m['site_url']}issues.html#estimates): {len(core['estimates']['estimates'])} figures from {len({e['publisher'] for e in core['estimates']['estimates']})} publishers on " + ", ".join(x["title"].lower() if x["id"] != "lng" else x["title"] for x in core["estimates"]["metrics"]) + ", each with its scenario, the provisions it covers and the sentence it was copied from.",
             f"- [Method and check status]({m['site_url']}#/method): browser view; equivalent checks are in data/core.json.",
@@ -1287,6 +1311,7 @@ def llms_full(core: dict, paras: dict) -> str:
     out += disputes_markdown(core)
     out += house_markdown(core)
     out += votes_markdown(core)
+    out += agencies_markdown(core)
     out += estimates_markdown(core)
     out += ["", "## Added and dropped provisions", "", "```json", json.dumps({k: core["compare"][k] for k in ("added", "dropped")}, ensure_ascii=False), "```", ""]
     for label, rows in (("Timeline", core["timeline"]), ("People", core["people"]), ("Media", core["media"])):
