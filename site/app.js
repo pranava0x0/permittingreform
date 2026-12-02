@@ -2278,13 +2278,14 @@
         el("p", { class: "facts" }, el("a", { href: "#/agencies" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
           " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"))),
       d ? el("section", { class: "block", "aria-labelledby": "h-ag-deep" },
-        el("h2", { id: "h-ag-deep" }, "Inside " + reg[ag].short + ": who would take what"),
-        d.overview ? el("p", null, d.overview) : null,
-        el("ul", { class: "house-list" }, (d.offices || []).map((o) => el("li", { class: "voice" },
-          el("p", { class: "voice-who" }, el("strong", null, o.office), o.actions && o.actions.length ? " · " + plural(o.actions.length, "action", "actions") : null),
-          el("p", null, o.what),
-          o.actions && o.actions.length ? el("p", { class: "facts" }, o.actions.map((id, i) => [i ? ", " : null, el("a", { href: "#ag-" + id, onclick: (ev) => { ev.preventDefault(); const t = view.querySelector('[data-action="' + id + '"]'); if (t) { const r = t.closest(".pos-row"); if (r && !r.classList.contains("open")) r.querySelector(".event-toggle").click(); t.scrollIntoView(); } } }, "Sec. " + id.split("-")[0] + " (" + id + ")")])) : null))),
-        (d.gaps || []).length ? el("p", { class: "facts" }, "Hard to place: " + d.gaps.join(" ")) : null) : null,
+        el("h2", { id: "h-ag-deep" }, "Offices"),
+        el("ul", { class: "house-list" }, (d.offices || []).map((o) => {
+          const secs = (o.actions || []).map((id) => id.split("-")[0]).filter((v, i, a) => a.indexOf(v) === i);
+          return el("li", { class: "voice" },
+            el("p", { class: "voice-who" }, el("strong", null, o.office)),
+            el("p", null, o.what),
+            secs.length ? el("p", { class: "facts" }, "Secs. ", secs.map((n, i) => [i ? ", " : null, el("a", { href: "#/implementation/" + n }, n)])) : null);
+        }))) : null,
       el("section", { class: "block", "aria-labelledby": "h-ag-acts" },
         el("h2", { id: "h-ag-acts" }, "Actions"),
         el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Has a stake"), group("office", "Office only")))];

@@ -143,8 +143,6 @@ def prose_fields(core: dict) -> list[tuple[str, str]]:
             out += [(f"agencies {x['id']} stake {e['agency']}", e["why"]) for e in x.get("equities", [])]
             out += [(f"agencies {x['id']} office {o['agency']}", o["why"]) for o in x.get("offices", [])]
     for k, d in ag.get("deep", {}).items():
-        if d.get("overview"):
-            out.append((f"agencies deep {k} overview", d["overview"]))
         out += [(f"agencies deep {k} {o['office']}", o["what"]) for o in d.get("offices", [])]
         out += [(f"agencies deep {k} gap", g) for g in d.get("gaps", [])]
     return out
