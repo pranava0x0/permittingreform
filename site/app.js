@@ -328,7 +328,7 @@
       ix ? card("#/amendments/reactions", "Reactions to the substitute", ix.reactions.supports + " support · " + ix.reactions.opposes + " oppose") : null,
       D.recent.implementation ? card("#/implementation", "Implementation", D.recent.implementation.actions + " agency actions · " + D.recent.implementation.tracked + " duties tracked") : null,
       card("#/compare", "Compare with other bills", "Current law, SPEED Act, 2024 Senate bill"),
-      (D.recent.house_votes || []).length ? card("#/votes", "House passage", D.recent.house_votes.map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays + ", with each member's vote").join(" · "))
+      (D.recent.house_votes || []).length ? card("#/votes", "House passage", D.recent.house_votes.map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · "))
         : rh && rh.tally.length ? card("#/votes", "House vote: what members say", rh.tally.map((t) => t[1] + " " + t[0].toLowerCase()).join(" · ")) : null,
       rv.length ? card("#/votes/senate", "Senate votes", rv.slice().reverse().map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · ")) : null,
       re && re.count ? card("#/positions/estimates", "Published estimates", re.count + " figures from " + re.publishers + " publishers") : null);
@@ -859,7 +859,7 @@
         el("span", { class: "event-title" }, "House bills on BPC Action's list"),
         el("span", { class: "pos-tally" }, inc.bills.filter((b) => b.group === "incorporated").length + " incorporated, " + inc.bills.filter((b) => b.group === "overlapping").length + " overlapping")), [
       el("p", { class: "facts" }, "The list, each bill's description and its House status come from ", ext(inc.source.url, inc.source.label),
-        ". The share is this site's count: how many of the bill's " + inc.phrase_words + "-word phrases appear word for word in the Senate-passed text, overall and by section (sections under " + pct(inc.floor) + " are left out). It measures carried-over text, not whether the provisions have the same effect."),
+        ". Text carried: share of the bill's " + inc.phrase_words + "-word phrases found word for word in the passed text."),
       el("div", { class: "table-wrap" }, el("table", { class: "tally included-bills" },
         el("thead", null, el("tr", null, el("th", { scope: "col" }, "Bill"), el("th", { scope: "col" }, "BPC Action's list"),
           el("th", { scope: "col", class: "n" }, "Text carried"), el("th", { scope: "col" }, "Where in BAAJA"))),
@@ -1034,7 +1034,7 @@
           el("figcaption", null, "Sec. " + p.section, p.c ? [" · ", claimCite(p.section, p.c)] : null))),
         b.sections.length
           ? el("p", { class: "where" }, secLinks(b.sections), readingsLinks(b.sections))
-          : el("p", { class: "muted" }, "This site found no section aimed at this cause.")),
+          : el("p", { class: "muted" }, "No section is aimed at this cause.")),
       readings]);
   }
 
@@ -1430,7 +1430,7 @@
      against it. The site points at the text; it does not say whether the claim holds (data/claims.json). */
   function claimChecks(list) {
     return el("div", { class: "claims" },
-      el("p", { class: "claims-note" }, "Where to check " + (list.length > 1 ? "these claims" : "this claim") + " in the Senate-passed text. This site does not rate claims."),
+      el("p", { class: "claims-note" }, "Where to check " + (list.length > 1 ? "these claims" : "this claim") + " in the passed text."),
       list.map((c) => el("div", { class: "claim" },
         el("p", null, el("strong", null, c.about + ": "), el("q", null, c.quote), " (" + c.speaker + ")"),
         el("ul", null, c.review.map((r) => el("li", null,
@@ -1786,7 +1786,7 @@
     const silent = silentList.length ? openRow("pos-house", "house-silent", el("span", { class: "event-head" },
       el("span", { class: "pos-count" }, String(silentList.length)), " ",
       el("span", { class: "event-title" }, "Nothing on record"),
-      el("span", { class: "pos-tally" }, "Members with no statement this page holds")),
+      el("span", { class: "pos-tally" }, "No statement found")),
       el("ul", { class: "plain-list silent-list" }, states.map((st) => el("li", null, el("strong", null, st + ": "),
         silentList.filter((m) => m[2] === st).map((m) => m[0] + " (" + m[1] + (m[3] === "AL" ? "" : "-" + m[3]) + ")").join(", "))))) : null;
     const r = h.rules;
@@ -1808,7 +1808,6 @@
       el("span", { class: "pos-count" }, String(h.counts.length)), " ",
       el("span", { class: "event-title" }, "Counts published elsewhere"),
       el("span", { class: "pos-tally" }, "Who runs each one and what it counts")), [
-      el("p", { class: "facts" }, "These sites keep their own lists and use their own rules. Some count a member from party or past votes; this page does not."),
       el("ul", { class: "house-list" }, h.counts.map((c) => el("li", { class: "voice", id: "house-" + c.id },
         el("p", { class: "voice-who" }, ext(c.url, c.title), " · " + c.publisher + ", " + c.about + " · read " + shortDate(c.read)),
         el("p", null, c.text),
@@ -1885,7 +1884,6 @@
       el("h2", { id: "h-house-roll" }, "House passage"),
       el("p", { class: "facts", role: "status" }, datedShort(pass.date) + " · " + pass.official_question + ": " + pass.result.toLowerCase() + ", " + pass.yeas + " to " + pass.nays + ", " + pass.not_voting + " not voting · ", ext(pass.url, "Roll call " + pass.number)),
       el("div", { class: "house-roll-tally" }, partyTable(pass, HCAST)),
-      el("p", { class: "facts" }, "Members' words come from their statements after the vote, else before it. Nothing is filled in from party."),
       el("div", { class: "pos-list" }, byCast, others));
   }
 
@@ -2084,7 +2082,6 @@
 
   const AG_KIND = { rule: "Rule", report: "Report", decision: "Decision", program: "Program", funding: "Funding", deadline: "Deadline", consultation: "Consultation", study: "Study", data: "Data", staffing: "Staffing", other: "Other" };
   const AG_ROLE = { consulted: "consulted", concurs: "concurs", coordinates: "coordinates", jointly: "acts jointly", receives: "receives it", provides: "provides input", reviews: "reviews", other: "named" };
-  const AG_NOTE = "Stakes and likely offices are this site's reading.";
 
   /* ---------- implementation tracker ---------- */
 
@@ -2173,8 +2170,7 @@
     };
     return [
       el("div", { class: "lede" }, el("h1", null, "Implementation"),
-        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),
-        el("p", { class: "facts" }, AG_NOTE)),
+        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),),
       titles.map((g) => el("section", { class: "block" }, el("h2", null, titleCase(g.title)), el("div", { class: "pos-list" }, g.secs.map(row))))];
   }
 
@@ -2191,8 +2187,7 @@
     const shared = A.index.all_agencies;
     return [
       el("div", { class: "lede" }, el("h1", null, "By agency"),
-        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),
-        el("p", { class: "facts" }, AG_NOTE)),
+        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),),
       el("section", { class: "block", "aria-labelledby": "h-ag-list" },
         el("div", { class: "table-wrap" }, el("table", { class: "tally agency-table" },
           el("thead", null, el("tr", null, el("th", { scope: "col" }, "Agency"), el("th", { scope: "col", class: "n" }, "Leads"),
@@ -2247,12 +2242,11 @@
     };
     return [
       el("div", { class: "lede" }, el("h1", null, reg[ag].name),
-        el("p", null, "Leads " + ix.lead.length + " · named in support of " + ix.support.length + " · a stake in " + ix.equity.length + ", in this site's reading"),
+        el("p", null, "Leads " + ix.lead.length + " · supports " + ix.support.length + " · stake in " + ix.equity.length),
         el("p", { class: "facts" }, el("a", { href: "#/agencies" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
           " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"))),
       d ? el("section", { class: "block", "aria-labelledby": "h-ag-deep" },
         el("h2", { id: "h-ag-deep" }, "Inside " + reg[ag].short + ": who would take what"),
-        el("p", { class: "facts" }, AG_NOTE),
         d.overview ? el("p", null, d.overview) : null,
         el("ul", { class: "house-list" }, (d.offices || []).map((o) => el("li", { class: "voice" },
           el("p", { class: "voice-who" }, el("strong", null, o.office), o.actions && o.actions.length ? " · " + plural(o.actions.length, "action", "actions") : null),

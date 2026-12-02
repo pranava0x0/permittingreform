@@ -501,11 +501,11 @@ def agencies_markdown(core: dict) -> list[str]:
     out = ["", "## Implementation: what the passed text asks of each agency", "", AGENCIES_NOTE, ""]
     for ag in agency_order(a):
         ix = agency_lists(a["index"][ag])
-        out += [f"### {reg[ag]['name']}", "", f"Leads {len(ix['lead'])}; named in support of {len(ix['support'])}; a stake in {len(ix['equity'])} (this site's reading).", ""]
+        out += [f"### {reg[ag]['name']}", "", f"Leads {len(ix['lead'])}; supports {len(ix['support'])}; stake in {len(ix['equity'])}.", ""]
         d = a.get("deep", {}).get(ag)
         if d:
             out += [d.get("overview", ""), "", *(f"- {o['office']}: {o['what']}" for o in d.get("offices", [])), ""]
-        for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Not named, with a stake (this site's reading)"), ("office", "Only an office call (this site's reading)")):
+        for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Has a stake"), ("office", "Office only")):
             if ix[role]:
                 out += [f"{label}:", "", *(f"- Sec. {acts[i][0]['section']} ({i}): {acts[i][1]['action']}" + agency_detail_html(acts[i][1], ag, role, reg, lambda t: t) for i in ix[role]), ""]
     return out
@@ -1205,7 +1205,7 @@ def llms_txt(core: dict) -> str:
                for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
             *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake, the likely office and the deadline."]
               if core.get("agencies") else []),
-            *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support (each with the text's words), and this site's reading of which agencies have a stake and which office would likely take point."]
+            *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support, agencies with a stake and the likely office."]
               if core.get("agencies") else []),
             f"- [Senate votes]({m['site_url']}votes.html): " + "; ".join(f"{rc['date']}, {rc['question'][0].lower() + rc['question'][1:]}, {rc['yeas']} to {rc['nays']}" for rc in core["votes"]["roll_calls"]) + ". Every senator's vote is listed.",
             f"- [Published estimates]({m['site_url']}issues.html#estimates): {len(core['estimates']['estimates'])} figures from {len({e['publisher'] for e in core['estimates']['estimates']})} publishers on " + ", ".join(x["title"].lower() if x["id"] != "lng" else x["title"] for x in core["estimates"]["metrics"]) + ", each with its scenario, the provisions it covers and the sentence it was copied from.",
@@ -1415,7 +1415,7 @@ LAZY_BUNDLES = ("bill", "news", "takes", "amend", "agencies")
 READER_PAGES = {
     "comparisons": ("Data center and digital permitting bills compared", "Compare BAAJA with data center siting and disclosure proposals, current E-NEPA law and the House and Senate ePermit bills."),
     "issues": ("Key issues in permitting reform", "What S. 5653 would change, the bill sections behind each provision, and how supporters and critics read them."),
-    "votes": ("Votes on the permitting bill", "How every House member voted on final passage of H.R. 2347, with each member's own words where the tracker holds them, and every Senate roll call on the bill with how each senator voted."),
+    "votes": ("Votes on the permitting bill", "How every House member voted on final passage of H.R. 2347, with members' statements, and every Senate roll call on the bill with how each senator voted."),
     "implementation": ("Implementing the permitting bill", "Each action the Senate-passed text gives a federal agency, the agency it names to lead, the agencies it names in support, which others have a stake, and which office would likely take point."),
     "timeline": ("Permitting reform timeline", "Dated legislative, legal and agency events, with source records for each event."),
     "coverage": ("Permitting reform news and coverage", "Reporting, analysis and statements about the permitting bill, with publication dates and links to the originals."),
@@ -1443,8 +1443,7 @@ def static_head(core: dict, page: str, title: str, description: str) -> str:
         '</head>'])
 
 
-AGENCIES_NOTE = ("Who the Senate-passed text puts to work. \"Named to lead\" and \"named in support\" come from the text, each with the words "
-                 "that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's own reading; the text names neither.")
+AGENCIES_NOTE = "Each action in the passed text, the agencies it names, agencies with a stake, and the likely office."
 
 
 AGENCY_CSV_FIELDS = ("section", "section_heading", "provision_id", "provision", "clause", "passed_text_page", "lead_agency",
@@ -1623,18 +1622,18 @@ def reader_html(core: dict, page: str) -> str:
         a = core["agencies"]
         reg = a["registry"]
         acts = {x["id"]: (sec, x) for sec in a["sections"] for x in sec["actions"]}
-        out.append(f'<p>{esc(AGENCIES_NOTE)} ' + link("data/implementation.csv", "Download every row as a spreadsheet (CSV)") + '</p>')
+        out.append(f'<p>{esc(AGENCIES_NOTE)} ' + link("data/implementation.csv", "CSV") + '</p>')
         tracked = [(sec, x) for sec in a["sections"] for x in sec["actions"] if x.get("tracked")]
         out.append(f'<section id="tracker"><h2>Tracker</h2><p>{len(tracked)} one-time duties. ' + (f'Signed {esc(a["implementation"]["enacted"]["date"])}.' if a["implementation"].get("enacted") else "The President has not signed the bill, so no clock has started.") + '</p><ul>'
                    + ''.join(f'<li>Sec. {esc(sec["section"])}: {esc(x["action"])} ({esc(clock_text(x))}; {esc(action_status(a, x))})</li>' for sec, x in tracked) + '</ul></section>')
         for ag in agency_order(a):
             ix = agency_lists(a["index"][ag])
             out.append(f'<section id="agency-{esc(ag)}"><h2>{esc(reg[ag]["name"])}</h2><p>Leads {len(ix["lead"])} · named in support of {len(ix["support"])} · '
-                       f'a stake in {len(ix["equity"])}, in this site\'s reading</p>')
+                       f'stake in {len(ix["equity"])}</p>')
             d = a.get("deep", {}).get(ag)
             if d:
                 out.append(f'<p>{esc(d.get("overview", ""))}</p><ul>' + ''.join(f'<li><strong>{esc(o["office"])}</strong>: {esc(o["what"])}</li>' for o in d.get("offices", [])) + '</ul>')
-            for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Not named, with a stake (this site's reading)"), ("office", "Only an office call (this site's reading)")):
+            for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Has a stake"), ("office", "Office only")):
                 if ix[role]:
                     out.append(f'<h3>{label} ({len(ix[role])})</h3><ul>' + ''.join(
                         f'<li>Sec. {esc(acts[i][0]["section"])}: {esc(acts[i][1]["action"])}' + agency_detail_html(acts[i][1], ag, role, reg, esc) + '</li>' for i in ix[role]) + '</ul>')
@@ -1706,7 +1705,7 @@ def reader_html(core: dict, page: str) -> str:
                     look = f' Check {esc(r["look"])}.' if r.get("look") else ""
                     lis.append(f'<li>Sec. {esc(r["n"])}{esc(r["at"])}, {esc(r["h"])} ({pdf}): &ldquo;{esc(r["t"])}&rdquo;{look}</li>')
                 checks_html += (f'<p>{esc(c["about"])}: &ldquo;{esc(c["quote"])}&rdquo; ({esc(c["speaker"])}). '
-                                'Where to check it in the Senate-passed text (this site does not rate claims):</p>'
+                                'Where to check it in the passed text:</p>'
                                 '<ul>' + "".join(lis) + '</ul>')
             secs_html = ""
             if row.get("secs"):

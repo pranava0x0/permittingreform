@@ -44,7 +44,7 @@ PDF citations use printed bill pages and lines. A matching quote proves occurren
 - [Amendments JSON](https://pranava0x0.github.io/permittingreform/data/amend.json): every section's status in the November 7 substitute, change notes with page-and-line cites in either PDF, word-level redlines, floor amendments, every amendment filed in the Congressional Record, and reactions with sources.
 - [Data center and digital permitting bills compared](https://pranava0x0.github.io/permittingreform/comparisons.html): Compare BAAJA with data center siting and disclosure proposals, current E-NEPA law and the House and Senate ePermit bills.
 - [Key issues in permitting reform](https://pranava0x0.github.io/permittingreform/issues.html): What S. 5653 would change, the bill sections behind each provision, and how supporters and critics read them.
-- [Votes on the permitting bill](https://pranava0x0.github.io/permittingreform/votes.html): How every House member voted on final passage of H.R. 2347, with each member's own words where the tracker holds them, and every Senate roll call on the bill with how each senator voted.
+- [Votes on the permitting bill](https://pranava0x0.github.io/permittingreform/votes.html): How every House member voted on final passage of H.R. 2347, with members' statements, and every Senate roll call on the bill with how each senator voted.
 - [Implementing the permitting bill](https://pranava0x0.github.io/permittingreform/implementation.html): Each action the Senate-passed text gives a federal agency, the agency it names to lead, the agencies it names in support, which others have a stake, and which office would likely take point.
 - [Permitting reform timeline](https://pranava0x0.github.io/permittingreform/timeline.html): Dated legislative, legal and agency events, with source records for each event.
 - [Permitting reform news and coverage](https://pranava0x0.github.io/permittingreform/coverage.html): Reporting, analysis and statements about the permitting bill, with publication dates and links to the originals.
@@ -145,7 +145,7 @@ Saved AI review: 794 supported, 0 flagged, 18 unchecked of 812 statements; check
 - [House members on the vote](https://pranava0x0.github.io/permittingreform/votes.html#house): 59 of 433 voting members have a statement on record; support: 33; undecided: 13; oppose: 13. Each row quotes the sentence it rests on.
 - [House passage](https://pranava0x0.github.io/permittingreform/votes.html#hvote-332): 2026-12-01, 249 to 176 (roll call 332); every member's vote, with members' own words where held.
 - [Implementation table as CSV](https://pranava0x0.github.io/permittingreform/data/implementation.csv): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake, the likely office and the deadline.
-- [Implementation](https://pranava0x0.github.io/permittingreform/implementation.html): 356 actions the passed text gives federal agencies, with the agency named to lead, those named in support (each with the text's words), and this site's reading of which agencies have a stake and which office would likely take point.
+- [Implementation](https://pranava0x0.github.io/permittingreform/implementation.html): 356 actions the passed text gives federal agencies, with the agency named to lead, those named in support, agencies with a stake and the likely office.
 - [Senate votes](https://pranava0x0.github.io/permittingreform/votes.html): 2026-11-09, ending debate on the motion to proceed to H.R. 2347, 73 to 25; 2026-11-10, the motion to proceed to H.R. 2347, 62 to 21; 2026-11-16, ending debate on the substitute, SA 6883, 70 to 27; 2026-11-18, waiving the budget point of order against the substitute, SA 6883, 70 to 26; 2026-11-18, adopting the sponsors' substitute, SA 6883, 69 to 27; 2026-11-18, ending debate on H.R. 2347, as amended, 65 to 31; 2026-11-19, passing H.R. 2347, as amended, 62 to 33. Every senator's vote is listed.
 - [Published estimates](https://pranava0x0.github.io/permittingreform/issues.html#estimates): 18 figures from 8 publishers on emissions, electricity costs, generation and transmission built, LNG exports, economic output, review time, each with its scenario, the provisions it covers and the sentence it was copied from.
 - [Method and check status](https://pranava0x0.github.io/permittingreform/#/method): browser view; equivalent checks are in data/core.json.
@@ -16923,11 +16923,11 @@ What senators said about this vote:
 
 ## Implementation: what the passed text asks of each agency
 
-Who the Senate-passed text puts to work. "Named to lead" and "named in support" come from the text, each with the words that name the agency. Agencies "with a stake" and the office that would likely take point are this site's own reading; the text names neither.
+Each action in the passed text, the agencies it names, agencies with a stake, and the likely office.
 
 ### Department of the Interior
 
-Leads 91; named in support of 6; a stake in 59 (this site's reading).
+Leads 91; supports 6; stake in 59.
 
 Interior appears in 134 of the actions, more than DOE or FERC. It would run a program for States to take over ESA section 7 consultation. It would review State and Tribal historic preservation programs every 2 years. BLM's geothermal leasing and permitting are rewritten, renewable energy rights-of-way get 30-day clocks, and Interior leads permitting for offshore transmission. FWS, BLM, BOEM and the National Park Service would likely do most of the work.
 
@@ -17054,7 +17054,7 @@ Named in support:
 - Sec. 2228 (2228-3): Consult other Federal agencies, BLM field offices, developers and other experts before publishing the updated Gold Book. “including field offices of the Bureau of Land Management” Likely point office: BLM Division of Fluid Minerals. It would consult field offices, other agencies and developers.
 - Sec. 2301 (2301-11): Conduct fiscal audits of Tribal programs at least every 4 years and check that they meet accountability standards; an ISDEAA audit counts if sent to the Director, the BIA Director and the Advisory Council. “audit shall be submitted to each of the Director” “the Director of the Bureau of Indian Affairs” Likely point office: NPS State, Tribal, Local, Plans and Grants Division. It would run Tribal fiscal audits, with BIA and ACHP receiving ISDEAA audits. Likely point office: BIA Division of Environmental and Cultural Resources Management. The BIA Director receives ISDEAA audits that count for the Tribal program audit.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-4): Decide whether a proposed agency action is a major Federal action by asking whether it is subject to substantial Federal control and responsibility. Interior: BLM and Bureau of Reclamation authorizations for private projects depend on how Federal control is read. Likely point office: Office of Environmental Policy and Compliance. It sets Interior's NEPA policy (516 DM and the 43 CFR part 46 rules) and would issue the department's reading of the substantial Federal control test for BLM and Reclamation authorizations.
 - Sec. 1102 (1102-5): Treat the listed categories of action as outside the definition of major Federal action, including loan-only involvement, non-discretionary decisions, enforcement, small administrative actions up to $10,000,000, certain transmission and natural gas activities, and small Corps continuing authority projects. BLM: Clause (xi) removes geothermal observation test projects under the Geothermal Steam Act, which BLM administers. Likely point office: BLM Division of Fluid Minerals. It runs geothermal leasing and permitting, so it would apply clause (xi), which takes geothermal observation test projects out of NEPA.
@@ -17118,7 +17118,7 @@ Not named, with a stake (this site's reading):
 
 ### Federal Energy Regulatory Commission
 
-Leads 71; named in support of 0; a stake in 25 (this site's reading).
+Leads 71; supports 0; stake in 25.
 
 FERC would become the permitting agency for interstate transmission under a rewritten FPA section 216(b), and the lead agency for the other federal permits those lines need. It would write rules on regional and interregional planning, interconnection, grid-enhancing technologies, grid data and data center transmission rates. It also gains hydropower licensing changes. The Office of Energy Market Regulation would likely own the rate and planning rules. The Office of Energy Projects would likely own permits and licenses.
 
@@ -17204,7 +17204,7 @@ Named to lead:
 - Sec. 2241 (2241-2): Review and update the FERC pay plan each year, weighing vacancies, hiring and retention, market pay, internal pay equity and available funds. “Annually, the Chairman shall review and update, as appropriate, the compensation plan” Deadline: “Annually”. Likely point office: Office of the Executive Director. It holds FERC's workforce and budget data the annual review weighs.
 - Sec. 2242 (2242-1): Authorize FERC employees to perform law enforcement duties, and use the powers those duties need, to protect the Chairman and Commissioners in their official duties. “The Federal Energy Regulatory Commission may authorize employees of the Federal Energy Regulatory Commission to perform law enforcement duties” Likely point office: Office of the Executive Director. It runs FERC's physical security and would set up the protective detail.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-5): Treat the listed categories of action as outside the definition of major Federal action, including loan-only involvement, non-discretionary decisions, enforcement, small administrative actions up to $10,000,000, certain transmission and natural gas activities, and small Corps continuing authority projects. FERC: Clauses (xii) and (xiii) take FERC-related transmission and natural gas activities outside NEPA review. Likely point office: Office of Energy Projects. Its gas certificate and environmental staff would apply clause (xiii), which takes covered pipeline work in existing corridors out of NEPA, and would stop preparing NEPA documents for it.
 - Sec. 1106 (1106-28): After an environmental impact statement, decide all outstanding authorizations within 90 days if the agency took part in the review. FERC: FERC certificate and license decisions that rely on the document would be tied to the window. Deadline: “Not later than 90 days after the date on which the lead agency publishes an environmental impact statement for a proposed agency action”. Likely point office: Office of Energy Projects. It issues the hydropower licenses and gas certificates that would have to follow the environmental impact statement within 90 days.
@@ -17234,7 +17234,7 @@ Not named, with a stake (this site's reading):
 
 ### Department of Energy
 
-Leads 31; named in support of 4; a stake in 40 (this site's reading).
+Leads 31; supports 4; stake in 40.
 
 DOE gains one recurring duty: a study of transmission constraints and congestion every 3 years, under new FPA section 224. It loses two: designating national interest corridors, and leading the coordination of federal transmission permits under FPA section 216(h). The rest is programs, including distributed energy permitting, Data Center Community Assistance, a data center line in EIA surveys and offshore cable routes with Interior. The Office of Electricity would likely take the largest share.
 
@@ -17292,7 +17292,7 @@ Named in support:
 - Sec. 2112 (2112-2): Develop an initial compensation plan in consultation with the OPM Director, subject to the Secretary of Energy's approval, then implement it within a further year. “subject to confirmation and approval by the Secretary of Energy, which shall not be unreasonably withheld” Deadline: “Not later than 1 year after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026”. Likely point office: Administrators of the four power marketing administrations. Each Administrator would draft its initial plan with OPM. Likely point office: Office of the Under Secretary of Energy. The power marketing administrations report to the Under Secretary of Energy after the 2025 reorganization, so the Secretary's approval would likely run through this office, with the Office of the Chief Human Capital Officer supporting.
 - Sec. 2231 (2231-1): Report to Congress on market barriers to developing and fairly paying conventional, storage, conduit and emerging hydropower, with recommendations, the mechanisms that would fix them and ownership models that would lower them. “in consultation with the Secretary of Energy” Deadline: “Not later than 270 days after the date of enactment of this Act”. Likely point office: Office of Critical Minerals and Energy Innovation. It holds the Water Power Technologies Office, which runs DOE's hydropower and pumped storage research and market work that FERC would consult.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-4): Decide whether a proposed agency action is a major Federal action by asking whether it is subject to substantial Federal control and responsibility. DOE: DOE loan and grant programs fund non-Federal projects whose NEPA status turns on this definition. Likely point office: Office of Energy Dominance Financing. It runs DOE's loan programs (the former Loan Programs Office), whose borrowers' projects are the non-Federal projects whose NEPA coverage turns on the substantial Federal control test; the Office of NEPA Policy and Compliance would likely write the department's reading of it.
 - Sec. 1102 (1102-5): Treat the listed categories of action as outside the definition of major Federal action, including loan-only involvement, non-discretionary decisions, enforcement, small administrative actions up to $10,000,000, certain transmission and natural gas activities, and small Corps continuing authority projects. PMAs: Bonneville and Western Area Power Administration own transmission lines and prepare their own NEPA documents for work in existing rights-of-way, which clause (xii) reaches. Likely point office: Office of Energy Dominance Financing. The definition's loan-only exclusion would take the projects this office finances out of NEPA when DOE's only involvement is the loan or loan guarantee. Likely point office: Bonneville Power Administration. Clause (xii) covers work in existing rights-of-way under new FPA section 216A, and Bonneville prepares its own NEPA documents today for rebuilds and reconductoring on the Federal transmission system it owns. Likely point office: Western Area Power Administration. WAPA owns and maintains Federal transmission lines across 15 western and central States and does its own NEPA for line rebuilds that clause (xii) would exclude.
@@ -17335,13 +17335,13 @@ Not named, with a stake (this site's reading):
 - Sec. 2214 (2214-1): Develop or adopt NEPA categorical exclusions, with extraordinary-circumstance exceptions, for transmission or distribution lines in an approved corridor, for repair, upgrade, reconductoring and grid-enhancing work on existing lines and substations in existing rights-of-way, and for battery storage on disturbed land. DOE: DOE co-designated the section 368 energy corridors named in the text and funds reconductoring and storage. Deadline: “Not later than 180 days after the date of enactment of this Act”. Likely point office: Office of Electricity. DOE co-designated the section 368 energy corridors with Interior and USDA in 2009, and this office ran DOE's part.
 - Sec. 2231 (2231-1): Report to Congress on market barriers to developing and fairly paying conventional, storage, conduit and emerging hydropower, with recommendations, the mechanisms that would fix them and ownership models that would lower them. PMAs: Bonneville, Western, Southwestern and Southeastern market the output of federal hydropower plants, whose grid services the report would value. Deadline: “Not later than 270 days after the date of enactment of this Act”. Likely point office: Office of Critical Minerals and Energy Innovation. It holds the Water Power Technologies Office, which runs DOE's hydropower and pumped storage research and market work that FERC would consult.
 
-Only an office call (this site's reading):
+Office only:
 
 - Sec. 1602 (1602-4): Rank grant applications on the extent they would reuse a former military installation or support activities described in FAST Act section 41001(6)(A). Likely point office: Office of NEPA Policy and Compliance. DOE's stake is thin: the ranking is EPA's brownfield grant scoring, and DOE would at most comment through its NEPA and permitting staff.
 
 ### Environmental Protection Agency
 
-Leads 25; named in support of 0; a stake in 35 (this site's reading).
+Leads 25; supports 0; stake in 35.
 
 EPA leads three parts of the bill. The Clean Water Act title changes criteria, section 401 certification, NPDES permit terms and the section 404(c) veto window. The wildfire title adds prescribed fire to the exceptional events rule and funds smoke grants. The brownfields title raises grant caps and authorizes $200 million a year. The Office of Water would likely take the Clean Water Act changes. Most EPA permits are exempt from NEPA, so they would fall under the 1-year clock in section 1403.
 
@@ -17385,7 +17385,7 @@ Named to lead:
 - Sec. 1602 (1602-13): Report on whether a brownfield loan program would be feasible and useful, with recommended law changes if it would, after consulting other agencies, entities, owners and developers. “the Administrator shall submit to the Committee on Energy and Commerce of the House of Representatives and the Committee on Environment and Public Works of the Senate a report containing” Deadline: “Not later than 2 years after the date of enactment of this Act”. Likely point office: Office of Land and Emergency Management, Office of Brownfields and Land Revitalization. It would study a larger brownfield loan program, consulting other agencies, grantees, owners and developers.
 - Sec. 1602 (1602-15): Write guidance to help Federal agencies issue authorizations and run environmental reviews faster for projects on brownfield sites, and update it periodically. “the Administrator shall develop guidance to assist Federal agencies in more efficiently issuing Federal authorizations” Deadline: “Not later than 1 year after the date of enactment of this Act”. Likely point office: Office of Land and Emergency Management, Office of Brownfields and Land Revitalization. It would write the brownfield permitting guidance within 1 year, drawing on assessment data from its grants, with the Office of Federal Activities on the NEPA parts.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-3): Decide whether to treat other similar programs as environmental infrastructure programs or authorities for the NEPA major Federal action exclusion. EPA: EPA funds water infrastructure through its own State Revolving Fund and grant programs that overlap these Corps assistance authorities. Likely point office: Office of Water, Office of Wastewater Management. It runs the Clean Water State Revolving Fund, which funds the same wastewater and stormwater projects as the Corps environmental infrastructure authorities the Secretary of the Army could add to the list.
 - Sec. 1102 (1102-4): Decide whether a proposed agency action is a major Federal action by asking whether it is subject to substantial Federal control and responsibility. EPA: EPA reviews environmental impact statements under Clean Air Act section 309, so fewer major Federal actions means fewer documents it reviews. Likely point office: Office of Enforcement and Compliance Assurance, Office of Federal Activities. Every action that falls out of the major Federal action definition is one fewer document it reviews under section 309.
@@ -17425,7 +17425,7 @@ Not named, with a stake (this site's reading):
 
 ### Council on Environmental Quality
 
-Leads 20; named in support of 9; a stake in 16 (this site's reading).
+Leads 20; supports 9; stake in 16.
 
 CEQ comes out of the bill with three jobs it does not have today: referee of NEPA lead-agency fights and interagency disputes (with final, unreviewable orders), builder of the eNEPA data standards, prototype tools and ePermit system, and keeper of a deadline-performance record it reports to Congress. It also creates the Tracker entries the Permitting Council fills, and transfers money from a new $20 million a year Permitting Improvement Fund. Its NEPA and permitting staff would likely carry the referee, reporting and procedure work; the Permitting Innovation Center it set up in April 2025 would likely carry the technology work.
 
@@ -17467,7 +17467,7 @@ Named in support:
 - Sec. 1121 (1121-5): Send the Chairman and the OMB Director a progress report at least twice a year, prepared by the agency's chief information officer with its CERPO. “shall submit to the Chairman and the Director of the Office of Management and Budget a report” Likely point office: Permitting Innovation Center. The twice-yearly CIO progress reports would land with the Center, which tracks agency technology adoption.
 - Sec. 1132 (1132-1): Maintain, as part of the Permitting Dashboard, an online Environmental Review and Permitting Tracker that follows every transparency project. “in coordination with the Chairman and the General Services Administration” Likely point office: Permitting Innovation Center. The Chairman coordinates with the Executive Director on the Tracker; the Center's data standards and portal would feed it.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1121 (1121-15): Fund NEPA work with $5,000,000 a year in authorized appropriations. CEQ: The Council is the agency that administers NEPA and the new eNEPA duties. Likely point office: NEPA and permitting staff (Principal Deputy Director for NEPA). The $5 million a year authorization covers carrying out NEPA generally, which is the NEPA staff's work and the Center's.
 - Sec. 1302 (1302-3): Complete the consultation by the date the NEPA environmental document is done, unless the Secretary approves an extension for extraordinary circumstances. CEQ: It oversees the NEPA document timelines the consultation is now tied to. Likely point office: NEPA and permitting staff (Principal Deputy Director for NEPA). Tying ESA consultation to the NEPA document's completion date puts consultation inside the deadlines the NEPA staff tracks.
@@ -17488,7 +17488,7 @@ Not named, with a stake (this site's reading):
 
 ### Department of Agriculture
 
-Leads 9; named in support of 1; a stake in 17 (this site's reading).
+Leads 9; supports 1; stake in 17.
 
 USDA's work is mostly Forest Service land management. The Forest Service gets clocks on renewable energy rights-of-way, new categorical exclusions for low-impact renewable, grid and geothermal work, and NEPA exemptions for some oil, gas and geothermal activities. Lands and Realty Management would likely own the right-of-way clocks. Ecosystem Management Coordination would likely own the categorical exclusions. The Forest Service is reorganizing, so the officials who sign may change.
 
@@ -17515,7 +17515,7 @@ Named in support:
 
 - Sec. 1601 (1601-1): Publish proposed revisions to the exceptional events rule that cut States' burden, clarify that prescribed fires qualify, and set the procedure for reviewing State petitions. “after consultation with Federal land managers” Deadline: “Not later than 270 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026”. Likely point office: Forest Service, Fire and Aviation Management. As a Federal land manager the text requires EPA to consult, it would press for prescribed fire eligibility that lets States exclude burn-influenced data without heavy demonstrations.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-4): Decide whether a proposed agency action is a major Federal action by asking whether it is subject to substantial Federal control and responsibility. USDA: USDA rural loan and grant programs fall under the loan, grant and cost-share exclusions. Likely point office: Rural Development, Rural Utilities Service (Electric Program). Its electric loans and other Rural Development financing would be tested against the substantial Federal control standard, and loan-only involvement falls out of NEPA.
 - Sec. 1105 (1105-1): Decide that no environmental document is needed when a proposed action fits one categorical exclusion or a combination of several, including exclusions set by Congress. Forest Service: The Forest Service uses a large set of categorical exclusions at 36 CFR 220.6. Likely point office: Forest Service, Ecosystem Management Coordination. The Forest Service uses one of the largest sets of categorical exclusions in government and could combine them under the new authority.
@@ -17537,7 +17537,7 @@ Not named, with a stake (this site's reading):
 
 ### Department of Commerce
 
-Leads 7; named in support of 2; a stake in 19 (this site's reading).
+Leads 7; supports 2; stake in 19.
 
 Commerce's work falls to NOAA, mostly NOAA Fisheries as one of the two ESA consulting agencies. Section 7 consultations would be cut to 60 days, or 100 by agreement, and must finish when the NEPA document does. Biological opinions would be posted in one place, which starts a 150-day clock to sue. The Office of Protected Resources would likely own these changes, with regional offices doing most consultations. State assumption of section 7 does not reach NOAA Fisheries.
 
@@ -17566,7 +17566,7 @@ Named in support:
 - Sec. 1308 (1308-2): Divide each year's money 70 percent equally among coastal States, 15 percent by tidal shoreline length and 15 percent by coastal county population density, with no State over 5 percent. “based on the most recently available data from or accepted by the Office of Coast Survey of the National Oceanic and Atmospheric Administration” “based on the most recent data available from the Bureau of the Census” Likely point office: NOAA Office for Coastal Management. NOAA's list of coastal counties, used for the population-density share, comes from this office. Likely point office: NOAA Office of Coast Survey. The text names its data as the source for tidal shoreline length. Likely point office: Census Bureau. The text bases the population-density share on the most recent Census Bureau data.
 - Sec. 2251 (2251-1): Grant rights-of-way on the outer Continental Shelf inside National Marine Sanctuary System units for electricity transmission, in consultation with the Secretary of Commerce; the rest of section 8(p) still does not apply inside park, refuge, sanctuary and monument boundaries. “in consultation with the Secretary of Commerce under section 304(d) of the National Marine Sanctuaries Act (16 U.S.C. 1434(d))” Likely point office: NOAA Office of National Marine Sanctuaries. It runs National Marine Sanctuaries Act section 304(d) consultations, which would now precede any BOEM right-of-way for transmission inside a sanctuary.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1106 (1106-4): As lead agency, supervise preparation of the environmental document when more than one Federal agency takes part, request cooperating agencies at the earliest time, consider their analysis and meet with them on request. NMFS: NOAA Fisheries is a frequent cooperating agency on marine and anadromous species. Likely point office: NOAA Fisheries regional offices. Regional offices serve as cooperating agencies on EISs for coastal, offshore and in-water projects that affect marine and anadromous species.
 - Sec. 1106 (1106-16): Agencies need not consider research made public after the notice of intent or the decision to prepare an environmental document. NOAA: NOAA science, such as new stock assessments, would be cut off by the publication date. Likely point office: NOAA Fisheries, Office of Science and Technology. New stock assessments and protected species surveys published after a notice of intent would not need to be considered.
@@ -17588,13 +17588,13 @@ Not named, with a stake (this site's reading):
 - Sec. 2252 (2252-1): Identify preferred routes on the outer Continental Shelf for transmission cables and sub-seabed infrastructure between offshore generation facilities and to onshore interconnection points, weighing existing rights-of-way, interconnection points and marine impacts. NOAA: NOAA's fisheries and sanctuary programs weigh in on the marine environment considerations. Deadline: “Not later than 2 years after the date of enactment of this Act, the Secretary and the Secretary of Energy”. Likely point office: NOAA Office of National Marine Sanctuaries. Preferred cable routes would avoid or cross sanctuaries it manages, and NOAA's Office for Coastal Management co-runs MarineCadastre.gov with BOEM, the main data source for route mapping.
 - Sec. 2252 (2252-3): Act as lead agency for coordinating all Federal authorizations and environmental reviews of an offshore transmission facility. NMFS: NMFS consults on cable effects on protected species and fisheries. Likely point office: NOAA Fisheries, Office of Habitat Conservation. Cable routes and landfalls need EFH consultation, which would be set on Interior's lead-agency schedule.
 
-Only an office call (this site's reading):
+Office only:
 
 - Sec. 1403 (1403-1): Decide every covered application for a permit that needs no EIS or EA within 1 year of the latest application. Deadline: “not later than 1 year after the date on which the latest of the covered applications was submitted”. Likely point office: NOAA Fisheries, Office of Protected Resources. Biological opinions are Federal authorizations, so consultations on actions that need no environmental document would fall under the 1-year clock.
 
 ### Department of Defense
 
-Leads 7; named in support of 1; a stake in 40 (this site's reading).
+Leads 7; supports 1; stake in 40.
 
 In Defense, the work falls to the Army Corps of Engineers. It leads the section 404 changes: 10-year general permits, a water-quality test for minimal effects, six nationwide permits kept in place for fills under 2 acres, and a 180-day clock after a court remand. As a permitting agency, the Corps also faces most of the new NEPA deadlines. The Corps Regulatory Program would likely write the general permit changes, and district offices would meet the clocks.
 
@@ -17618,7 +17618,7 @@ Named in support:
 
 - Sec. 1204 (1204-1): Use the section 404(c) veto only between a complete permit application and permit issuance. “ends on the date on which the Secretary issues the permit” Likely point office: Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works). It issues the permit that closes EPA's section 404(c) window, so its issuance date becomes the end of EPA's veto authority.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-5): Treat the listed categories of action as outside the definition of major Federal action, including loan-only involvement, non-discretionary decisions, enforcement, small administrative actions up to $10,000,000, certain transmission and natural gas activities, and small Corps continuing authority projects. Army Corps: Clause (xv) removes continuing authority and environmental infrastructure projects with a Federal share of $50,000,000 or less. Likely point office: Corps district regulatory offices. Clause (xv) takes continuing authorities program and environmental infrastructure projects with a Federal share of $50,000,000 or less out of NEPA, which districts now review with environmental assessments.
 - Sec. 1103 (1103-1): Change each agency's NEPA regulations, guidance, procedures and policies as needed to carry out the amended Act. Army Corps: Corps NEPA procedures are at 33 CFR part 325 appendix B. Deadline: “Not later than 180 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026”. Likely point office: Corps Headquarters Planning and Policy Division (Directorate of Civil Works). It owns Corps civil works NEPA procedures (33 CFR part 230, Engineer Regulation 200-2-2), and the Regulatory Program owns the permit procedures at 33 CFR part 325 appendix B; both would need conforming revisions.
@@ -17663,7 +17663,7 @@ Not named, with a stake (this site's reading):
 
 ### Nuclear Regulatory Commission
 
-Leads 7; named in support of 0; a stake in 4 (this site's reading).
+Leads 7; supports 0; stake in 4.
 
 Title V is the NRC's part of the bill. It ends the mandatory hearing on reactor licenses when no one asks for one, and makes any hearing informal. Uranium enrichment plants could start construction before licensing. NRC licenses are left out of the new NEPA and 1-year permit deadlines. The Chairman could pay career executives up to 110 percent of the Senior Executive Service maximum. The Office of Nuclear Reactor Regulation would likely take the reactor changes.
 
@@ -17682,7 +17682,7 @@ Named to lead:
 - Sec. 1503 (1503-1): Exclude licenses for reactors, uranium and fuel facilities and waste sites from the NEPA 107(g) deadlines and the new 1-year permit deadline. “the covered deadlines shall not apply with respect to certifications, permits, approvals, licenses, license amendments” Likely point office: Office of Nuclear Reactor Regulation. It sets the generic milestone schedules for reactor reviews under NEIMA section 102, the section this amendment edits, and would keep using them in place of the NEPA 107(g) and section 1403 deadlines; the Office of Nuclear Material Safety and Safeguards applies the same exclusion to fuel facilities and Part 60 and 61 waste sites.
 - Sec. 1504 (1504-1): Set career Senior Executive Service appointees' pay up to 110 percent of the Commission's SES maximum, including appointees already serving. “the Chairman may fix the compensation of a career appointee at an annual rate of basic pay” Likely point office: Office of the Chief Human Capital Officer. It administers NRC's SES pay system and the ADVANCE Act section 161B hiring and pay flexibilities that this new subsection (d) extends.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1202 (1202-3): Set a reasonable period of up to 1 year, for each certification or by category, within which the certifying authority must take final action. NRC: Reactor construction permits and combined licenses need a section 401 certification, so NRC would set the reasonable period as a licensing agency. Deadline: “not to exceed 1 year from the date of receipt of the certification application”. Likely point office: Office of Nuclear Reactor Regulation. Reactor construction permits and combined licenses need a section 401 certification, so as the licensing agency it would set the reasonable period of up to 1 year in consultation with the State, as its environmental review staff now track the certification in each review schedule.
 - Sec. 1402 (1402-1): When an applicant makes a prima facie case of disparate treatment, give the applicant and the court raw statistical data for the current year and the prior 10 on approvals, denials and applications pending more than 60 days past deadline for that type of project. NRC: It keeps nuclear licensing records. Likely point office: Office of Nuclear Reactor Regulation. Fission reactor projects (type H) and fusion projects (type DD) are listed covered project types, and it holds the licensing records for them; NMSS would supply the data for enrichment, conversion and fuel fabrication (type FF).
@@ -17691,7 +17691,7 @@ Not named, with a stake (this site's reading):
 
 ### Department of the Treasury
 
-Leads 4; named in support of 0; a stake in 6 (this site's reading).
+Leads 4; supports 0; stake in 6.
 
 Treasury has two concrete jobs: pay court awards under the bill's project certainty sections from the Judgment Fund without appropriations, and send appropriated Coastal State Fund money to the National Fish and Wildlife Foundation within 60 days. The Bureau of the Fiscal Service does both. The IRS, as the Secretary's delegate, would likely run the public awareness program for the new tax exclusion for damages from sexual acts or contact.
 
@@ -17705,7 +17705,7 @@ Named to lead:
 - Sec. 1402 (1402-2): Pay court-awarded damages of 50 to 100 percent of expected project cost, plus fees and delay costs, from the Judgment Fund without waiting for appropriations. “shall be paid from the fund described in section 1304 of title 31, United States Code” Likely point office: Bureau of the Fiscal Service. Same for disparate-treatment damages of 50 to 100 percent of expected project cost.
 - Sec. 3001 (3001-1): Run a program to raise public awareness of the new income tax exclusion for damages received on account of a sexual act or sexual contact, in consultation with DOJ's Office on Violence Against Women and other agencies. “The Secretary of the Treasury (or the Secretary’s delegate), in consultation with the Department of Justice Office on Violence Against Women and other relevant Federal agencies, shall conduct a program to promote public awareness” Likely point office: Internal Revenue Service (Communications and Liaison, with the Office of Chief Counsel). The IRS is the Secretary's delegate for taxpayer outreach; its Communications and Liaison division runs public awareness campaigns, with Chief Counsel updating guidance on section 104.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1133 (1133-1): Transfer amounts from the Permitting Improvement Fund to key permitting agencies for detailees, professional development, project manager support, standardized processes, public engagement or other uses the Chairman decides fit the Fund's purpose. Treasury: The fund would be an account in the Treasury, kept by the Bureau of the Fiscal Service; Treasury takes no action in the Chairman's transfers. Likely point office: Bureau of the Fiscal Service. It would keep the Permitting Improvement Fund account the Chairman transfers from; it takes no decisions.
 - Sec. 1133 (1133-3): Fund the Permitting Improvement Fund with $20,000,000 a year in authorized appropriations for fiscal years 2027 through 2033. Treasury: Treasury would hold the Fund and make transfers. Likely point office: Bureau of the Fiscal Service. It would record the account and any appropriations to it.
@@ -17716,7 +17716,7 @@ Not named, with a stake (this site's reading):
 
 ### Federal Permitting Improvement Steering Council
 
-Leads 3; named in support of 4; a stake in 11 (this site's reading).
+Leads 3; supports 4; stake in 11.
 
 The bill gives the Permitting Council one new job: run the Environmental Review and Permitting Tracker as part of its Permitting Dashboard, covering every EIS and every late EA, not only FAST-41 covered projects. It is also consulted on the eNEPA standards, tools and annual report, and the BLM Geothermal Ombudsman must coordinate with it. All of this would likely sit in the Executive Director's office, which already runs the Dashboard; there is no other office to name.
 
@@ -17735,7 +17735,7 @@ Named in support:
 - Sec. 1121 (1121-14): Report to the Senate and House committees at least once a year on progress toward the ePermit system and each key permitting agency's performance compared to the prior year. “the Federal Permitting Improvement Steering Council, and other relevant Federal agencies, as determined by the Chairman” Deadline: “Not less frequently than annually”. Likely point office: Office of the Executive Director. CEQ consults the Council on the annual ePermit and performance report.
 - Sec. 2224 (2224-3): Act as liaison among BLM field, district and State offices, the Renewable Energy Coordination Office and the Director; resolve disputes with applicants; monitor permit timelines; develop best practices; and coordinate with the Permitting Council. “coordinate with the Federal Permitting Improvement Steering Council” Likely point office: Office of the Executive Director. The Geothermal Ombudsman coordinates with the Council; the Executive Director's staff would be the contact, especially for geothermal projects on the Dashboard.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-1): Appoint a chief environmental review and permitting officer (agency CERPO) for each key permitting agency. Permitting Council: The Permitting Council already convenes agency CERPOs for FAST-41 covered projects. Likely point office: Office of the Executive Director. It convenes agency CERPO-level officials for FAST-41 projects and would deal with the new CERPOs.
 - Sec. 1102 (1102-2): Decide whether to add any other Federal agency to the list of key permitting agencies. Permitting Council: Permitting Council member agencies are the existing core of the permitting community the list would extend. Likely point office: Office of the Executive Director. Council member agencies are the core of the key permitting agency list the Chairman can extend.
@@ -17751,7 +17751,7 @@ Not named, with a stake (this site's reading):
 
 ### National Fish and Wildlife Foundation
 
-Leads 3; named in support of 0; a stake in 0 (this site's reading).
+Leads 3; supports 0; stake in 0.
 
 The Foundation must set up a Coastal State Fund within a year (subject to appropriations) and give grants to coastal States by a fixed formula, with no State over 5 percent; Congress authorizes $50 million a year for 2028 through 2032. It already runs the National Coastal Resilience Fund with NOAA, so its coastal program staff would likely run this one too.
 
@@ -17765,7 +17765,7 @@ Named to lead:
 
 ### Government Accountability Office
 
-Leads 2; named in support of 0; a stake in 0 (this site's reading).
+Leads 2; supports 0; stake in 0.
 
 GAO owes two brownfield studies: a report by September 30, 2028 on revolving loan funds capitalized with brownfield grants in fiscal years 2015 to 2025, and an undated study of barriers to deleting sites from the National Priorities List. Both would sit with its Natural Resources and Environment team, which audits EPA's Superfund and brownfields programs.
 
@@ -17778,7 +17778,7 @@ Named to lead:
 
 ### Advisory Council on Historic Preservation
 
-Leads 1; named in support of 7; a stake in 20 (this site's reading).
+Leads 1; supports 7; stake in 20.
 
 The bill shortens and restructures section 106 review: agencies run their own clocks, ACHP gives formal advisory comments within 45 days when consultation fails, and its comments close the agency's obligations. ACHP also becomes a named key permitting agency under NEPA, which brings a CERPO and the eNEPA reporting duties, and it loses consultation on several new NEPA exclusions and on nationwide permit reissuance. Its Office of Federal Agency Programs would likely carry nearly all of it; the Office of Native American Affairs would take the Tribal program pieces.
 
@@ -17799,7 +17799,7 @@ Named in support:
 - Sec. 2301 (2301-29): Use a draft NEPA environmental document in place of the Section 106 report if it has all the required parts and the Council and consulting parties were told. “local government, and the Council of the intent to use the environmental document for that purpose” Likely point office: Office of Federal Agency Programs. It would receive notice when an agency uses a draft NEPA document as the section 106 report.
 - Sec. 2301 (2301-30): Develop and implement program alternatives, such as programmatic agreements, exempted categories and program comments, for undertakings that normally have no adverse effect, are repetitive, or are routine management activities. “in consultation with the Council, develop and implement program alternatives” Likely point office: Office of Federal Agency Programs. It negotiates programmatic agreements, exempted categories and program comments today under 36 CFR 800.14.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1105 (1105-3): Decide that no environmental document is needed when compliance with another Federal law serves a similar function as NEPA. ACHP: National Historic Preservation Act section 106 review could be cited as a similar function. Likely point office: Office of Federal Agency Programs. Section 106 compliance could be cited as a similar process that ends NEPA review.
 - Sec. 1106 (1106-10): Identify every agency likely to require or provide an authorization and invite each to be a cooperating agency, within 30 days of the notice of intent or the environmental assessment determination. ACHP: Section 106 historic preservation consultation is a recurring authorization the lead agency would have to identify. Deadline: “Not later than 30 days after the date on which the lead agency issues, consistent with section 110, a notice of intent to prepare an environmental impact statement or informs the project sponsor that an environmental assessment is necessary”. Likely point office: Office of Federal Agency Programs. Section 106 consultation is an authorization lead agencies would have to identify within 30 days.
@@ -17824,7 +17824,7 @@ Not named, with a stake (this site's reading):
 
 ### General Services Administration
 
-Leads 1; named in support of 2; a stake in 8 (this site's reading).
+Leads 1; supports 2; stake in 8.
 
 GSA must host the authorization portal as a shared service and is consulted on prototype tools and the Tracker. Technology Transformation Services, part of the Federal Acquisition Service, already supports CEQ's Permitting Innovation Center and runs the Digital Analytics Program the text names, so it would likely carry all of this.
 
@@ -17840,7 +17840,7 @@ Named in support:
 - Sec. 1121 (1121-6): Design, test and build prototype tools that help agencies meet the minimum functional requirements. “in consultation with the Administrator of General Services” Likely point office: Technology Transformation Services (Federal Acquisition Service). The Administrator is a named consultee, and its staff already support CEQ's Permitting Innovation Center.
 - Sec. 1132 (1132-1): Maintain, as part of the Permitting Dashboard, an online Environmental Review and Permitting Tracker that follows every transparency project. “in coordination with the Chairman and the General Services Administration” Likely point office: Technology Transformation Services (Federal Acquisition Service). The Executive Director maintains the Tracker in coordination with GSA, whose staff support the Dashboard's web infrastructure.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-2): Decide whether to add any other Federal agency to the list of key permitting agencies. GSA: GSA hosts shared services whose obligations (the eNEPA portal and data standards) attach to key permitting agencies. Likely point office: Technology Transformation Services (Federal Acquisition Service). Each agency added to the key permitting list becomes another user of the shared portal.
 - Sec. 1104 (1104-1): Identify and develop methods and procedures to carry out NEPA that give weight to unquantified environmental values and meet the eNEPA minimum functional requirements and data standards. GSA: GSA hosts the shared authorization portal the standards are meant to feed. Likely point office: Technology Transformation Services (Federal Acquisition Service). Agency methods must meet standards built to feed the portal it hosts.
@@ -17853,7 +17853,7 @@ Not named, with a stake (this site's reading):
 
 ### Department of Transportation
 
-Leads 1; named in support of 0; a stake in 10 (this site's reading).
+Leads 1; supports 0; stake in 10.
 
 DOT gets one rule written for it: projects with more than $10 million of DOT financial assistance count as under DOT's predominant control, so they stay major Federal actions. Its other stakes are as a heavy NEPA user: FHWA, FTA and FRA share the NEPA rule at 23 CFR part 771, run the largest categorical exclusion lists and the State NEPA assignment program, and lead many of the EISs the Tracker would list. FHWA's Office of Project Development and Environmental Review would likely carry most of it; FAA's Office of Airports and PHMSA's Office of Pipeline Safety each have one stake.
 
@@ -17866,7 +17866,7 @@ Named to lead:
 
 - Sec. 1102 (1102-6): Treat Department of Transportation financial assistance above $10,000,000 per project as under predominant DOT control for purposes of the grant exclusion. “the Department of Transportation shall be considered to have predominant control and responsibility over the subsequent use of financial assistance described in that clause” Likely point office: Federal Highway Administration Office of Project Development and Environmental Review. It applies the joint NEPA rule to FHWA- and FTA-funded projects and would decide which grants cross the $10 million line, with the General Counsel issuing a department-wide reading.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-7): Decide whether a repair or replacement of lifeline infrastructure is in the immediate vicinity and within the 20 percent capacity limit, so it is not a major Federal action. DOT: Highways, bridges and transit are lifeline infrastructure and DOT funds most of their repair. Likely point office: Federal Highway Administration Office of Project Development and Environmental Review. Highways and bridges are lifeline infrastructure; it would apply the 20 percent capacity and no-new-through-lane limits.
 - Sec. 1103 (1103-1): Change each agency's NEPA regulations, guidance, procedures and policies as needed to carry out the amended Act. DOT: FHWA, FTA and FRA share the joint NEPA rule at 23 CFR part 771. Deadline: “Not later than 180 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026”. Likely point office: Federal Highway Administration Office of Project Development and Environmental Review. It would revise 23 CFR part 771 with FTA and FRA within 180 days.
@@ -17881,7 +17881,7 @@ Not named, with a stake (this site's reading):
 
 ### Office of Management and Budget
 
-Leads 0; named in support of 4; a stake in 22 (this site's reading).
+Leads 0; supports 4; stake in 22.
 
 OMB is consulted rather than in charge: on CEQ's eNEPA data standards and prototype tools, on performance measures, and as a recipient of each key permitting agency's twice-yearly eNEPA progress report. Its other stakes are the usual ones: budget requests for the new authorizations, Paperwork Reduction Act clearance, and review of agency procedures. The Office of the Federal Chief Information Officer would likely carry the eNEPA work, which also chairs the Chief Information Officers Council the bill names.
 
@@ -17897,7 +17897,7 @@ Named in support:
 - Sec. 1121 (1121-6): Design, test and build prototype tools that help agencies meet the minimum functional requirements. “the Director of the Office of Management and Budget, the Federal Permitting Improvement Steering Council” Likely point office: Office of the Federal Chief Information Officer. The OMB Director is a named consultee on prototype tools.
 - Sec. 1121 (1121-12): Develop outcome-based performance measures for agency and agency personnel performance on environmental reviews and authorizations. “the Director of the Office of Management and Budget; and “(B) consider how eNEPA technologies assist” Likely point office: Office of Performance and Personnel Management. The OMB Director is a named coordinator on the outcome-based performance measures.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-1): Appoint a chief environmental review and permitting officer (agency CERPO) for each key permitting agency. OMB: OMB oversees agency permitting performance and would see a new senior officer in each listed agency. Likely point office: Office of Performance and Personnel Management. CERPOs would be new senior performance owners inside each agency's performance framework.
 - Sec. 1103 (1103-2): Work to standardize the NEPA procedures of all agencies. OMB: OMB's Office of Information and Regulatory Affairs would see common procedures change what agencies send it for review. Likely point office: Office of Information and Regulatory Affairs. Standardized agency NEPA procedures would change what agencies send it for review.
@@ -17924,7 +17924,7 @@ Not named, with a stake (this site's reading):
 
 ### Department of Justice
 
-Leads 0; named in support of 1; a stake in 20 (this site's reading).
+Leads 0; supports 1; stake in 20.
 
 DOJ is named once, as a consultee: its Office on Violence Against Women advises Treasury on the tax exclusion awareness program. Its bigger stake is defense: the Environment and Natural Resources Division would likely defend agencies under the new remand clocks, 150-day filing windows, the burden of proof in the project certainty sections, and the damages suits whose awards the Judgment Fund pays. The first pass also gives DOJ a stake in four FERC enforcement actions where FERC litigates for itself.
 
@@ -17936,7 +17936,7 @@ Named in support:
 
 - Sec. 3001 (3001-1): Run a program to raise public awareness of the new income tax exclusion for damages received on account of a sexual act or sexual contact, in consultation with DOJ's Office on Violence Against Women and other agencies. “in consultation with the Department of Justice Office on Violence Against Women” Likely point office: Office on Violence Against Women. Treasury must consult this office by name on the awareness program.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1110 (1110-1): On a court remand of an authorization for a NEPA violation, correct the errors on the court's schedule of no more than 180 days, while the authorization stays in effect and the project may proceed. Justice: The Environment and Natural Resources Division defends NEPA claims against agencies and would handle remand schedules. Deadline: “which shall not exceed 180 days after the date on which the order of the court was entered”. Likely point office: Environment and Natural Resources Division. It defends NEPA claims and would negotiate the 180-day remand schedule.
 - Sec. 1132 (1132-3): Post each project's location, purpose and need, sponsor and lead agency contacts, quarterly schedule compliance, and litigation status, within 7 days of receiving the information. Justice: Litigation status for each project would come from court dockets and the Environment and Natural Resources Division. Deadline: “not later than 7 days after the date on which the lead agency or the Executive Director receives the information”. Likely point office: Environment and Natural Resources Division. The litigation status posted for each project would come from its case files and court dockets.
@@ -17961,7 +17961,7 @@ Not named, with a stake (this site's reading):
 
 ### Office of Personnel Management
 
-Leads 0; named in support of 1; a stake in 13 (this site's reading).
+Leads 0; supports 1; stake in 13.
 
 OPM has one named role: the power marketing administrations develop their new pay plans in consultation with the OPM Director. Everything else is equity: the bill moves pay, hiring, SES time and retention rules for several agencies outside the title 5 systems OPM runs. Workforce Policy and Innovation, which writes pay, SES and performance policy, would likely field all of it.
 
@@ -17971,7 +17971,7 @@ Named in support:
 
 - Sec. 2112 (2112-2): Develop an initial compensation plan in consultation with the OPM Director, subject to the Secretary of Energy's approval, then implement it within a further year. “in consultation with the Director of the Office of Personnel Management” Deadline: “Not later than 1 year after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026”. Likely point office: Workforce Policy and Innovation. Each Administrator develops the initial plan in consultation with the OPM Director; this office would conduct that consultation.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1106 (1106-33): Require each career Senior Executive Service employee with a substantive review role, and each agency CERPO, to spend at least half the workweek on a late document after the Chairman finds the agency did not act on a dispute resolution. OPM: OPM sets Senior Executive Service duty and performance rules that a 50 percent assignment would cut across. Deadline: “after 30 days have passed from the date on which the Chairman determines that a key permitting agency has not acted”. Likely point office: Workforce Policy and Innovation. A 50 percent workweek assignment for SES members and CERPOs cuts across SES duty and appraisal rules it sets.
 - Sec. 1121 (1121-12): Develop outcome-based performance measures for agency and agency personnel performance on environmental reviews and authorizations. OPM: OPM sets federal performance appraisal and Senior Executive Service rules that personnel measures must fit. Likely point office: Workforce Policy and Innovation. Personnel performance measures must fit appraisal rules it sets; agency Chief Human Capital Officers are named coordinators.
@@ -17989,9 +17989,9 @@ Not named, with a stake (this site's reading):
 
 ### Department of Homeland Security
 
-Leads 0; named in support of 0; a stake in 4 (this site's reading).
+Leads 0; supports 0; stake in 4.
 
-Not named, with a stake (this site's reading):
+Has a stake:
 
 - Sec. 1102 (1102-7): Decide whether a repair or replacement of lifeline infrastructure is in the immediate vicinity and within the 20 percent capacity limit, so it is not a major Federal action. DHS: FEMA public assistance funds repair of damaged lifeline infrastructure.
 - Sec. 1121 (1121-7): Iteratively develop and maintain the ePermit unified interagency data system and its common cloud-based authorization portal. DHS: CISA reviews security for portal projects that coordinate with agencies with stringent security requirements.
@@ -18000,7 +18000,7 @@ Not named, with a stake (this site's reading):
 
 ### Every federal agency
 
-Leads 92; named in support of 12; a stake in 0 (this site's reading).
+Leads 92; supports 12; stake in 0.
 
 These are duties the text gives to every agency, or to whichever agency leads a review. No single office holds them. In each agency they would likely fall to the NEPA office for review duties, to the office that issued a permit for duties tied to that permit, and to the Federal Preservation Officer for the Section 106 steps in section 2301.
 
