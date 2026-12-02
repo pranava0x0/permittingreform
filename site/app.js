@@ -1683,16 +1683,25 @@
         el("thead", null, el("tr", null, el("th", { scope: "col" }, "Party"), CAST.map((c) => el("th", { scope: "col", class: "n" }, c[1])))),
         el("tbody", null, rc.parties.map((p) => el("tr", null, el("th", { scope: "row" }, PARTY[p[0]]),
           [1, 2, 3].map((i) => el("td", { class: "n" }, String(p[i])))))))),
-      (rc.said || []).length ? [el("h4", null, "What senators said about this vote (" + rc.said.length + ")"),
-        el("ul", { class: "house-list" }, rc.said.map((st) => el("li", { class: "voice" },
-          el("p", { class: "voice-who" }, el("strong", null, st.name), " (" + st.party + "-" + st.state + ") · voted " + (CAST.filter((c) => c[0] === st.vote)[0] || ["", st.vote])[1].toLowerCase() + " · " + shortDate(st.date) + " · ",
-            st.basis === "reported" ? "as reported by " + st.speaker + ", " : null, ext(st.url, st.outlet)),
-          el("blockquote", { class: "voice-quote" }, st.quote))))] : null,
       CAST.map((c) => {
         const names = rc.members.filter((m) => m[3] === c[0]);
         return names.length ? el("div", { class: "vote-names" }, el("h4", null, c[1] + " (" + names.length + ")"),
           el("p", null, names.map((m) => m[0] + " (" + m[1] + "-" + m[2] + ")").join(", "))) : null;
       })]);
+  }
+
+  /* What senators said about one roll call, in its own row so the vote's name lists stay one tap away. */
+  function saidRow(rc) {
+    if (!(rc.said || []).length) return null;
+    const head = el("span", { class: "event-head" },
+      el("span", { class: "pos-count" }, String(rc.said.length)), " ",
+      el("span", { class: "event-title" }, "What senators said about vote " + rc.number),
+      el("span", { class: "pos-tally" }, CAST.map((c) => [c[1].toLowerCase(), rc.said.filter((st) => st.vote === c[0]).length]).filter((x) => x[1]).map((x) => x[1] + " voted " + x[0]).join(", ")));
+    return openRow("pos-house", "said-" + rc.number, head,
+      el("ul", { class: "house-list" }, rc.said.map((st) => el("li", { class: "voice" },
+        el("p", { class: "voice-who" }, el("strong", null, st.name), " (" + st.party + "-" + st.state + ") · voted " + (CAST.filter((c) => c[0] === st.vote)[0] || ["", st.vote])[1].toLowerCase() + " · " + shortDate(st.date) + " · ",
+          st.basis === "reported" ? "as reported by " + st.speaker + ", " : null, ext(st.url, st.outlet)),
+        el("blockquote", { class: "voice-quote" }, st.quote)))));
   }
 
   /* Senators the People page holds a stated position for, beside how each voted. A stated position and a
@@ -1790,7 +1799,8 @@
       el("span", { class: "event-title" }, "Caucuses and groups on the House vote"),
       el("span", { class: "pos-tally" }, h.summary.map((s) => [s[1], h.groups.filter((g) => s[5].indexOf(g.says) >= 0).length]).filter((x) => x[1]).map((x) => x[1] + " " + x[0].toLowerCase()).join(", "))),
       el("ul", { class: "house-list" }, h.groups.map((g) => houseGroup(g, says)))) : null;
-    const counts = (h.counts || []).length ? openRow("pos-house", "house-counts", el("span", { class: "event-head" },
+    /* Outside whip counts answered "how will the House vote"; once the roll call exists they are history, kept in llms-full.txt. */
+    const counts = (h.counts || []).length && !((D.votes || {}).house_roll_calls || []).length ? openRow("pos-house", "house-counts", el("span", { class: "event-head" },
       el("span", { class: "pos-count" }, String(h.counts.length)), " ",
       el("span", { class: "event-title" }, "Counts published elsewhere"),
       el("span", { class: "pos-tally" }, "Who runs each one and what it counts")), [
@@ -1899,7 +1909,7 @@
         el("h2", { id: "h-votes" }, "Senate roll calls"),
         el("p", { class: "facts", role: "status" }, plural(v.roll_calls.length, "roll call", "roll calls") + " on H.R. 2347 · as of " + S.formatDate(v.as_of)),
         v.note ? el("p", { class: "facts" }, v.note) : null,
-        el("div", { class: "pos-list" }, v.roll_calls.slice().reverse().map(voteRow), statedRow(v))) : null];
+        el("div", { class: "pos-list" }, v.roll_calls.slice().reverse().map(voteRow), v.roll_calls.slice().reverse().map(saidRow), statedRow(v))) : null];
   }
 
   const PUB_STANCE = { supports: "Supports the bill", opposes: "Opposes the bill", mixed: "Mixed on the bill" };

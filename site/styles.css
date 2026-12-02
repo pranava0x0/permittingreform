@@ -670,7 +670,8 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
 
 @media (max-width: 639px) {
   .masthead-top { gap: 6px; padding-top: 6px; padding-bottom: 2px; }
-  .tabs { display: grid; grid-template-columns: repeat(5, auto); gap: 0; }
+  /* Six subjects in two rows of three: "Implementation" (2026-12-02) does not fit a single row at 320 px. */
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
   .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
   .filters .chip, .filters .inline-filter { white-space: nowrap; flex: 0 0 auto; }
   .filters .filter-gap { display: none; }

@@ -32,6 +32,21 @@
    "note": "Release says he voted against the Senate's transmission bill; does not name BAAJA."
   },
   {
+   "name": "Mazie Hirono",
+   "party": "D",
+   "state": "HI",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "This bill does not stop the Trump regime from stacking the deck for fossil energy at the expense of renewable energy development. While I will evaluate any changes made as discussions continue, I do not support the bill in its current form.",
+    "speaker": "Mazie Hirono"
+   },
+   "url": "https://www.hirono.senate.gov/news/press-releases/hirono-statement-on-bipartisan-american-affordability-and-jobs-act",
+   "outlet": "Office of Sen. Mazie Hirono",
+   "date": "2026-11-09"
+  },
+  {
    "name": "Jeff Merkley",
    "party": "D",
    "state": "OR",
@@ -47,20 +62,549 @@
    "date": "2026-11-20"
   },
   {
-   "name": "Mazie Hirono",
+   "name": "Andy Kim",
    "party": "D",
-   "state": "HI",
+   "state": "NJ",
+   "vote": "Nay",
+   "basis": "reported",
+   "kind": "x_post",
+   "quote": {
+    "text": "Unfortunately those improvements, which would rein in the worst impulses of the Trump administration, were not made, and the potential consequences for New Jersey are unacceptable",
+    "speaker": "Andy Kim"
+   },
+   "url": "https://www.commondreams.org/news/senate-passes-baaja",
+   "outlet": "Common Dreams",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Angela Alsobrooks",
+   "party": "D",
+   "state": "MD",
    "vote": "Nay",
    "basis": "stated",
    "kind": "release",
    "quote": {
-    "text": "This bill does not stop the Trump regime from stacking the deck for fossil energy at the expense of renewable energy development. While I will evaluate any changes made as discussions continue, I do not support the bill in its current form.",
-    "speaker": "Mazie Hirono"
+    "text": "I believe our country needs smart permitting reform—to build projects faster, support job creation, and get more energy on the grid to lower costs for consumers. But we should not do it at the expense of clean water and community engagement.",
+    "speaker": "Angela Alsobrooks"
    },
-   "url": "https://www.hirono.senate.gov/news/press-releases/hirono-statement-on-bipartisan-american-affordability-and-jobs-act",
-   "outlet": "Office of Sen. Mazie Hirono",
+   "url": "https://www.alsobrooks.senate.gov/news/press-releases/alsobrooks-votes-no-on-bipartisan-american-affordability-and-jobs-act/",
+   "outlet": "Office of Sen. Angela Alsobrooks",
    "date": "2026-11-09"
+  },
+  {
+   "name": "Tammy Baldwin",
+   "party": "D",
+   "state": "WI",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "But, we need to do it the Wisconsin way, and that means making sure local communities, states and tribes continue to have the final say on protecting their land and water. This bill did not go far enough to do right by Wisconsin.",
+    "speaker": "Tammy Baldwin"
+   },
+   "url": "https://www.baldwin.senate.gov/news/press-releases/baldwin-statement-on-permitting-reform-bill",
+   "outlet": "Office of Sen. Tammy Baldwin",
+   "date": "2026-11-19"
+  },
+  {
+   "name": "Maria Cantwell",
+   "party": "D",
+   "state": "WA",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "We all need new sources of energy and power. I've been committed to that my whole time in the United States Senate. But this bill, as it's currently drafted, is not the answer.",
+    "speaker": "Maria Cantwell"
+   },
+   "url": "https://www.cantwell.senate.gov/news/press-releases/cantwell-joins-tribal-business-and-conservation-leaders-to-sound-the-alarm-on-permitting-reform-proposal",
+   "outlet": "Office of Sen. Maria Cantwell",
+   "date": "2026-11-17"
+  },
+  {
+   "name": "Catherine Cortez Masto",
+   "party": "D",
+   "state": "NV",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "The version of the Bipartisan American Affordability and Jobs Act that passed the Senate today ignores Tribal input and makes changes to the National Historic Preservation Act that Tribes across the country do not support.",
+    "speaker": "Catherine Cortez Masto"
+   },
+   "url": "https://www.cortezmasto.senate.gov/news/press-releases/cortez-masto-statement-on-senate-passage-of-permitting-reform-bill/",
+   "outlet": "Office of Sen. Catherine Cortez Masto",
+   "date": "2026-11-19"
+  },
+  {
+   "name": "Michael Bennet",
+   "party": "D",
+   "state": "CO",
+   "vote": "Nay",
+   "basis": "reported",
+   "kind": "release",
+   "quote": {
+    "text": "As drafted, the bill does not do enough to ensure sovereign tribal governments can protect their cultural resources and ancestral homelands, which they have stewarded since time immemorial. The bill also fundamentally overhauls how the federal government engages with the public and local communities as projects move through the permitting process.",
+    "speaker": "Michael Bennet"
+   },
+   "url": "https://www.kunc.org/news/2026-11-16/a-golden-opportunity-or-fatally-flawed-colorado-environmental-groups-sound-the-alarm-on-federal-permitting-reform-raising-concerns-about-development-on-public-lands",
+   "outlet": "KUNC",
+   "date": "2026-11-16"
+  },
+  {
+   "name": "Richard Blumenthal",
+   "party": "D",
+   "state": "CT",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "Today, I voted against this measure that would weaken protections for Connecticut’s water quality, including Long Island Sound, as well as threaten historic sites.",
+    "speaker": "Richard Blumenthal"
+   },
+   "url": "https://www.blumenthal.senate.gov/newsroom/press/release/blumenthal-statement-onpermitting-reform-legislation",
+   "outlet": "Office of Sen. Richard Blumenthal",
+   "date": "2026-11-19"
+  },
+  {
+   "name": "Lisa Blunt Rochester",
+   "party": "D",
+   "state": "DE",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "I concur with 17 Attorneys General across the country, including Delaware’s, that more time is needed to strengthen this bill. I’m especially concerned about provisions in this package that will actively weaken environmental protections.",
+    "speaker": "Lisa Blunt Rochester"
+   },
+   "url": "https://www.bluntrochester.senate.gov/news/press-releases/statement-senator-blunt-rochester-opposes-senate-permitting-reform-bill/",
+   "outlet": "Office of Sen. Lisa Blunt Rochester",
+   "date": "2026-11-09"
+  },
+  {
+   "name": "Tammy Duckworth",
+   "party": "D",
+   "state": "IL",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "While I appreciate some of the changes in the latest version put forward by committee leadership, the bill still isn’t good enough. Not for Illinois, not for the communities who won’t have a say in data centers and development coming into their neighborhoods and not for the entire nation.",
+    "speaker": "Tammy Duckworth"
+   },
+   "url": "https://www.duckworth.senate.gov/news/press-releases/duckworth-to-vote-against-permitting-reform-bill",
+   "outlet": "Office of Sen. Tammy Duckworth",
+   "date": "2026-11-09"
+  },
+  {
+   "name": "Timothy Kaine",
+   "party": "D",
+   "state": "VA",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "I applaud the bipartisan work to find a permitting reform bill and see much good in it. But, I have serious concerns about the section of the bill that makes significant changes to the National Historic Preservation Act.",
+    "speaker": "Tim Kaine"
+   },
+   "url": "https://www.kaine.senate.gov/press-releases/kaine-statement-on-permitting-reform-legislation",
+   "outlet": "Office of Sen. Tim Kaine",
+   "date": "2026-11-09"
+  },
+  {
+   "name": "Ben Lujan",
+   "party": "D",
+   "state": "NM",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "I still believe that New Mexico and our nation need a more efficient process to build clean energy and critical infrastructure projects. However, I am disappointed that necessary changes were not made to address these concerns.",
+    "speaker": "Ben Ray Luján"
+   },
+   "url": "https://www.lujan.senate.gov/newsroom/press-releases/lujan-statement-on-vote-against-passage-of-permitting-reform-legislation/",
+   "outlet": "Office of Sen. Ben Ray Luján",
+   "date": "2026-11-19"
+  },
+  {
+   "name": "Edward Markey",
+   "party": "D",
+   "state": "MA",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "The Senate just passed an energy permitting bill that will let Donald Trump approve mines, pipelines, power plants, and data centers in communities across the country without concern for public health or public consent. It attacks tribal sovereignty and our states’ right to protect clean water.",
+    "speaker": "Edward Markey"
+   },
+   "url": "https://www.markey.senate.gov/news/press-releases/senator-markey-blasts-senate-passage-of-wolf-in-sheeps-clothing-permitting-bill",
+   "outlet": "Office of Sen. Edward Markey",
+   "date": "2026-11-19"
+  },
+  {
+   "name": "Alex Padilla",
+   "party": "D",
+   "state": "CA",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "The bill threatens Tribal sovereignty, and I am deeply concerned that it could allow the destruction of ancestral lands, sacred places, and cultural resources without adequate legal recourse for the communities that have relied on them for generations.",
+    "speaker": "Alex Padilla"
+   },
+   "url": "https://www.padilla.senate.gov/newsroom/press-releases/padilla-statement-on-vote-against-permitting-bill/",
+   "outlet": "Office of Sen. Alex Padilla",
+   "date": "2026-11-19"
+  },
+  {
+   "name": "Adam Schiff",
+   "party": "D",
+   "state": "CA",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "Nevertheless, the bill needs further improvement before I can support it.",
+    "speaker": "Adam Schiff"
+   },
+   "url": "https://www.schiff.senate.gov/news/press-releases/statement-sen-schiff-statement-on-permitting-reform-legislation/",
+   "outlet": "Office of Sen. Adam Schiff",
+   "date": "2026-11-09"
+  },
+  {
+   "name": "Jeanne Shaheen",
+   "party": "D",
+   "state": "NH",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "I share their fears that this federal legislation would limit Granite Staters’ say in protecting places they care about and weaken New Hampshire’s longstanding role in safeguarding our rivers, lakes, streams and wetlands.",
+    "speaker": "Jeanne Shaheen"
+   },
+   "url": "https://www.shaheen.senate.gov/news/press/11/20/2026/shaheen-statement-on-bipartisan-american-affordability-and-jobs-act",
+   "outlet": "Office of Sen. Jeanne Shaheen",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Tina Smith",
+   "party": "D",
+   "state": "MN",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "Language in this bill would not only make it much easier for Antofagasta to build its copper-sulfide mine in the watershed of our precious Boundary Waters, but also put sacred historical sites of Tribal Nations at risk and violate their sovereignty.",
+    "speaker": "Tina Smith"
+   },
+   "url": "https://www.smith.senate.gov/u-s-senator-tina-smiths-statement-in-opposition-to-permitting-reform-legislation/",
+   "outlet": "Office of Sen. Tina Smith",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Chris Van Hollen",
+   "party": "D",
+   "state": "MD",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "What’s more, this bill undermines critical provisions that protect the Chesapeake Bay and its tributaries – an economic and environmental lifeline for folks across our state.",
+    "speaker": "Chris Van Hollen"
+   },
+   "url": "https://www.vanhollen.senate.gov/news/press-releases/van-hollen-statement-on-current-opposition-to-moving-forward-with-permitting-reform-legislation",
+   "outlet": "Office of Sen. Chris Van Hollen",
+   "date": "2026-11-09"
+  },
+  {
+   "name": "Raphael Warnock",
+   "party": "D",
+   "state": "GA",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "At the same time, we must protect our air and water and protect local communities from closed door processes that enable the building of data centers without local input.",
+    "speaker": "Raphael Warnock"
+   },
+   "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-statement-on-permitting-reform-bill/",
+   "outlet": "Office of Sen. Raphael Warnock",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Peter Welch",
+   "party": "D",
+   "state": "VT",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "Unfortunately, the Senate failed to address several outstanding issues in the Bipartisan American Affordability and Jobs Act, including provisions that could open the government up to unprecedented financial liability and changes that undercut states’ ability to protect their clean water resources",
+    "speaker": "Peter Welch"
+   },
+   "url": "https://www.welch.senate.gov/welch-statement-on-senates-permitting-reform-bill/",
+   "outlet": "Office of Sen. Peter Welch",
+   "date": "2026-11-19"
+  },
+  {
+   "name": "Ron Wyden",
+   "party": "D",
+   "state": "OR",
+   "vote": "Nay",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "I cannot support a bill that relies on a handshake promise from the same administration that’s spent the last two years waging a war on new clean energy projects to hold up its end of the bargain, and continues to do so even after negotiating the reform proposal.",
+    "speaker": "Ron Wyden"
+   },
+   "url": "https://www.wyden.senate.gov/news/press-releases/wyden-statement-on-permitting-reform",
+   "outlet": "Office of Sen. Ron Wyden",
+   "date": "2026-11-06",
+   "note": "Release is about the negotiated permitting reform proposal; does not name BAAJA."
+  },
+  {
+   "name": "Christopher Coons",
+   "party": "D",
+   "state": "DE",
+   "vote": "Yea",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "This bill is not perfect, and I fought for several amendments to try and improve the environmental and historic preservation provisions, and I am disappointed those efforts were unsuccessful.",
+    "speaker": "Chris Coons"
+   },
+   "url": "https://www.coons.senate.gov/news/press-releases/senator-coons-statement-on-final-passage-of-permitting-reform-bill/",
+   "outlet": "Office of Sen. Chris Coons",
+   "date": "2026-11-19"
+  },
+  {
+   "name": "Jacky Rosen",
+   "party": "D",
+   "state": "NV",
+   "vote": "Yea",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "While we fought to strengthen this bill, Senate Republicans refused to accept any changes and I believed we couldn’t squander this opportunity to lower energy costs for hardworking Nevada families.",
+    "speaker": "Jacky Rosen"
+   },
+   "url": "https://www.rosen.senate.gov/2026/11/20/rosen-votes-in-senate-to-pass-bipartisan-bill-to-reform-permitting-processes-lower-energy-costs/",
+   "outlet": "Office of Sen. Jacky Rosen",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Brian Schatz",
+   "party": "D",
+   "state": "HI",
+   "vote": "Yea",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "The Bipartisan American Affordability and Jobs Act is a historic bill that reflects years of bipartisan work to reform our outdated permitting processes while protecting the environment.",
+    "speaker": "Brian Schatz"
+   },
+   "url": "https://www.schatz.senate.gov/news/press-releases/schatz-statement-on-bipartisan-american-affordability-and-jobs-act",
+   "outlet": "Office of Sen. Brian Schatz",
+   "date": "2026-11-09"
+  },
+  {
+   "name": "Elissa Slotkin",
+   "party": "D",
+   "state": "MI",
+   "vote": "Yea",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "And we cannot meaningfully lower utility costs without legislation that reforms federal permitting laws. This bill does just that.",
+    "speaker": "Elissa Slotkin"
+   },
+   "url": "https://www.slotkin.senate.gov/2026/11/21/slotkin-statement-on-voting-yes-on-permitting-reform-bill/",
+   "outlet": "Office of Sen. Elissa Slotkin",
+   "date": "2026-11-21"
+  },
+  {
+   "name": "Martin Heinrich",
+   "party": "D",
+   "state": "NM",
+   "vote": "Yea",
+   "basis": "stated",
+   "kind": "interview",
+   "quote": {
+    "text": "We can make a big difference in people's energy costs — particularly their electric bill.",
+    "speaker": "Martin Heinrich"
+   },
+   "url": "https://www.heinrich.senate.gov/newsroom/press-releases/heinrich-baaja-will-make-a-big-difference-in-peoples-energy-costs",
+   "outlet": "Office of Sen. Martin Heinrich (interview with The Hill)",
+   "date": "2026-11-17"
+  },
+  {
+   "name": "Sheldon Whitehouse",
+   "party": "D",
+   "state": "RI",
+   "vote": "Yea",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "I believe the Bipartisan Affordability and Jobs Act will do a world of good.",
+    "speaker": "Sheldon Whitehouse"
+   },
+   "url": "https://www.whitehouse.senate.gov/blogs/the-bipartisan-affordability-and-jobs-act-will-do-a-world-of-good/",
+   "outlet": "Office of Sen. Sheldon Whitehouse",
+   "date": "2026-11-30"
+  },
+  {
+   "name": "John Hickenlooper",
+   "party": "D",
+   "state": "CO",
+   "vote": "Yea",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "Bipartisan bills like this are rare. Where we’ve landed isn’t perfection. But it is progress toward delivering on our promise to bring down prices, hold Big Tech accountable, and stop the Trump administration’s attacks on clean energy.",
+    "speaker": "John Hickenlooper"
+   },
+   "url": "https://www.hickenlooper.senate.gov/press_releases/hickenlooper-welcomes-senate-passage-of-much-needed-permitting-reform-bill/",
+   "outlet": "Office of Sen. John Hickenlooper",
+   "date": "2026-11-19"
+  },
+  {
+   "name": "Ruben Gallego",
+   "party": "D",
+   "state": "AZ",
+   "vote": "Yea",
+   "basis": "stated",
+   "kind": "release",
+   "quote": {
+    "text": "But, on the whole, this bill is an important step forward.",
+    "speaker": "Ruben Gallego"
+   },
+   "url": "https://www.gallego.senate.gov/news/press-releases/senator-gallego-statement-on-the-passage-of-the-bipartisan-american-affordability-and-jobs-act/",
+   "outlet": "Office of Sen. Ruben Gallego",
+   "date": "2026-11-20"
+  },
+  {
+   "name": "Mark Kelly",
+   "party": "D",
+   "state": "AZ",
+   "vote": "Nay",
+   "basis": "reported",
+   "kind": "interview",
+   "quote": {
+    "text": "Take out Title III",
+    "speaker": "Mark Kelly"
+   },
+   "url": "https://www.csmonitor.com/USA/Politics/2026/1118/permitting-reform-energy-projects-congress",
+   "outlet": "Christian Science Monitor",
+   "date": "2026-11-18",
+   "note": "Asked what it would take for him to vote yes."
+  },
+  {
+   "name": "Charles Schumer",
+   "party": "D",
+   "state": "NY",
+   "vote": "Yea",
+   "basis": "reported",
+   "kind": "release",
+   "quote": {
+    "text": "Americans are paying too much for energy, and we need to do something about it",
+    "speaker": "Chuck Schumer"
+   },
+   "url": "https://www.commondreams.org/news/schumer-baaja",
+   "outlet": "Common Dreams",
+   "date": "2026-11-18",
+   "note": "Quoted from a Schumer statement on the procedural vote."
   }
  ],
- "not_found": []
+ "not_found": [
+  {
+   "name": "Cory Booker",
+   "vote": "Nay",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Richard Durbin",
+   "vote": "Nay",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Kirsten Gillibrand",
+   "vote": "Nay",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Maggie Hassan",
+   "vote": "Nay",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Patty Murray",
+   "vote": "Nay",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Jon Ossoff",
+   "vote": "Nay",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Bernie Sanders",
+   "vote": "Nay",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Elizabeth Warren",
+   "vote": "Nay",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "John Fetterman",
+   "vote": "Yea",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Amy Klobuchar",
+   "vote": "Yea",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Gary Peters",
+   "vote": "Yea",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "John Reed",
+   "vote": "Yea",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Mark Warner",
+   "vote": "Yea",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Bill Cassidy",
+   "vote": "Not Voting",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "John Cornyn",
+   "vote": "Not Voting",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Mitch McConnell",
+   "vote": "Not Voting",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Christopher Murphy",
+   "vote": "Not Voting",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  },
+  {
+   "name": "Tommy Tuberville",
+   "vote": "Not Voting",
+   "tried": "senate.gov press-release listing and site search; web searches by name + BAAJA/permitting; Nov 2026 coverage (Common Dreams, CSM, KUNC, Maine/Vermont Public, Heatmap)"
+  }
+ ]
 }
