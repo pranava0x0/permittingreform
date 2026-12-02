@@ -1,0 +1,811 @@
+{
+ "agencies": {
+  "nrc": {
+   "overview": "Title V is the NRC's part of the bill: it ends the mandatory hearing on reactor construction permits and combined licenses when nobody asks for one, makes any hearing informal, lets uranium enrichment plants start construction before licensing on the same at-risk terms as other fuel cycle facilities, takes NRC licenses out of the new NEPA and 1-year permit deadlines, and lets the Chairman pay career executives up to 110 percent of the SES maximum. The Office of Nuclear Reactor Regulation would likely carry the reactor pieces, the Office of Nuclear Material Safety and Safeguards the enrichment rule, the Atomic Safety and Licensing Board Panel the hearing change, and the Office of the Chief Human Capital Officer the pay authority. Its other stakes are as a licensing agency that needs Clean Water Act section 401 certifications and as a holder of licensing data under the disparate-treatment section.",
+   "offices": [
+    {
+     "office": "Office of Nuclear Reactor Regulation",
+     "what": "It would likely issue reactor construction permits, operating licenses and combined licenses after a 30-day Federal Register notice in place of the mandatory uncontested hearing, and would run reactor schedules now that NEPA section 107(g) and the section 1403 one-year clock no longer reach them. It already reviews every power and research reactor application, since the 2019 merger with the Office of New Reactors.",
+     "actions": [
+      "1501-1",
+      "1503-1",
+      "1402-1",
+      "1202-3",
+      "1403-1",
+      "2261-3"
+     ]
+    },
+    {
+     "office": "Office of Nuclear Material Safety and Safeguards",
+     "what": "It would likely write the 180-day rule for at-risk construction of enrichment facilities and the new certification that applicants notify the Governor, local governments and certain Tribes 15 days before construction. Its Division of Fuel Management licenses enrichment and other fuel cycle facilities under 10 CFR Part 70, and its Division of Rulemaking, Environmental, and Financial Support runs NRC rulemakings.",
+     "actions": [
+      "1502-1",
+      "1502-2",
+      "1502-3"
+     ]
+    },
+    {
+     "office": "Atomic Safety and Licensing Board Panel",
+     "what": "It would likely conduct every contested licensing hearing under informal procedures once formal adjudication under 10 CFR Part 2 Subpart G is gone for these actions. The Office of the General Counsel would draft the conforming Part 2 rule.",
+     "actions": [
+      "1501-2"
+     ]
+    },
+    {
+     "office": "Office of the Chief Human Capital Officer",
+     "what": "It would likely set up and run the Chairman's authority to pay career SES appointees up to 110 percent of the Commission's SES maximum, and report the count of appointees paid under it in the ADVANCE Act workforce report.",
+     "actions": [
+      "1504-1"
+     ]
+    }
+   ],
+   "gaps": [
+    "1501-1 has no rulemaking action, but 10 CFR Part 2 and Part 52 still describe a mandatory hearing, so the Office of the General Counsel would need a conforming rule even though the change applies to pending proceedings on enactment.",
+    "The 2261 equities are weak: NRC has no authority over DOE-authorized facilities under Atomic Energy Act section 110a, so only the authorization announcements (2261-3) bear on any NRC work.",
+    "1503 excludes NRC licenses from the deadlines but not from section 1402's disparate-treatment test, so NRC licensing delays could still be pled as a pattern for nuclear project types."
+   ]
+  },
+  "epa": {
+   "overview": "EPA leads three blocks: the Clean Water Act title (criteria by rulemaking, the section 401 certification rewrite where EPA certifies when no State can, 10-year NPDES terms, a narrower section 404(c) veto window and the 180-day remand clock), the wildfire title (an exceptional events rule that counts prescribed fire and deems State petitions approved after a year, plus wildfire smoke grants for community buildings), and a brownfields reauthorization with higher grant caps, $200 million a year and new permitting guidance. The Office of Water would likely carry the Clean Water Act changes, the Office of Air and Radiation the exceptional events and smoke grant work, and the Office of Land and Emergency Management's Office of Brownfields and Land Revitalization the brownfields program. Its NEPA-side stake runs through the Office of Federal Activities, which files and rates environmental impact statements under Clean Air Act section 309 and would see fewer documents and tighter comment windows across the NEPA title. Because most EPA permits are exempt from NEPA by statute, nearly every EPA-issued permit (NPDES in non-delegated States, Class VI wells, PSD) would fall under the section 1403 one-year clock.",
+   "offices": [
+    {
+     "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+     "what": "It would likely own the section 401 rewrite on EPA's side: acting as certifying authority where no State or Tribe can certify, revising the 40 CFR part 121 certification rule to match the new completeness, denial and timing limits, and using the narrowed section 404(c) window. It already writes the section 401 rule and runs section 404(c) reviews with the regional offices.",
+     "actions": [
+      "1202-2",
+      "1202-3",
+      "1204-1",
+      "1204-2",
+      "1204-3",
+      "1204-4",
+      "1204-5",
+      "1205-1",
+      "2101-8",
+      "2102-2"
+     ]
+    },
+    {
+     "office": "Office of Water",
+     "what": "It would likely have to turn the section 304(a) recommended criteria into notice-and-comment rules, reviewable in the courts of appeals. The Office of Science and Technology that wrote criteria was dissolved in the 2025 reorganization and its criteria staff spread across the Office of Water, so the Assistant Administrator's office would assign this work.",
+     "actions": [
+      "1201-1"
+     ]
+    },
+    {
+     "office": "Office of Water, Office of Wastewater Management",
+     "what": "It would likely revise the NPDES regulations to allow 10-year permit terms and apply them to the permits EPA regions issue in non-delegated States, and it carries EPA's stake in the Corps environmental infrastructure exclusion through the Clean Water State Revolving Fund.",
+     "actions": [
+      "1203-1",
+      "1202-6",
+      "1102-3",
+      "1502-1",
+      "1401-1"
+     ]
+    },
+    {
+     "office": "Office of Water, Office of Ground Water and Drinking Water",
+     "what": "It runs the Underground Injection Control program, including Class VI carbon storage permits that EPA issues directly in most States, so it would feel the section 1403 one-year clock and the section 1402 disparate-treatment test for carbon storage projects.",
+     "actions": [
+      "1403-1",
+      "1402-1",
+      "2223-3"
+     ]
+    },
+    {
+     "office": "Office of Air and Radiation, Office of State Air Partnerships",
+     "what": "It would likely write the revised exceptional events rule (proposed within 270 days, final 180 days later), review State petitions against the new 1-year deemed-approval clock, keep exceptional-event data out of designations and attainment findings, and lead multistate demonstrations. The 2025 reorganization moved State implementation plans, monitoring and air quality assessment from the Office of Air Quality Planning and Standards to this new office; regional offices still concur on most State demonstrations.",
+     "actions": [
+      "1601-1",
+      "1601-2",
+      "1601-3",
+      "1601-4",
+      "1601-5",
+      "2117-1",
+      "2117-3"
+     ]
+    },
+    {
+     "office": "Office of Air and Radiation, Office of Radiation and Indoor Air",
+     "what": "It would likely run the Smoke Ready Communities grants for wildfire smoke in community buildings and schools, with the 90 percent Federal share, the distressed-community waiver and the 25 percent State cap. It already runs the Wildfire Smoke Preparedness in Community Buildings grants under section 103(b)(3) (notice EPA-OAR-ORIA-25-03).",
+     "actions": [
+      "1601-6",
+      "1601-7"
+     ]
+    },
+    {
+     "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+     "what": "It would likely run the reauthorized brownfields program: $1 million cleanup grants per site, $2 million multipurpose grants, the $500,000 per-site assessment cap, demolition spending, the new ranking criteria, the technical assistance grant for small communities, the section 128(a) State and Tribal grants, the loan program report and the permitting guidance for brownfield projects. It runs the section 104(k) grants and section 128(a) grants today.",
+     "actions": [
+      "1602-1",
+      "1602-2",
+      "1602-3",
+      "1602-4",
+      "1602-5",
+      "1602-6",
+      "1602-8",
+      "1602-9",
+      "1602-10",
+      "1602-11",
+      "1602-12",
+      "1602-13",
+      "1602-15"
+     ]
+    },
+    {
+     "office": "Office of Land and Emergency Management, Office of Superfund Remediation and Technology Innovation",
+     "what": "It runs the National Priorities List and Superfund cleanups, so it would be GAO's counterpart on the deletion study and carries EPA's overlap with Interior's abandoned hardrock mine fund.",
+     "actions": [
+      "1602-14",
+      "2215-4"
+     ]
+    },
+    {
+     "office": "Office of Inspector General",
+     "what": "It would audit or review EPA's brownfield funds, grants and loans and the State and Tribal grants every 2 years, funded by the 0.5 percent oversight set-aside.",
+     "actions": [
+      "1602-7"
+     ]
+    },
+    {
+     "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+     "what": "It would see the NEPA title as a reviewer: fewer environmental impact statements to file and rate under Clean Air Act section 309, comments limited to EPA's jurisdiction and due on the lead agency's schedule, and no hold on a document for late comments. It runs the EIS filing system, publishes the weekly notice of availability and coordinates the regional NEPA reviewers.",
+     "actions": [
+      "1102-4",
+      "1104-2",
+      "1105-3",
+      "1105-5",
+      "1106-6",
+      "1106-13",
+      "1106-15",
+      "1106-16",
+      "1106-17",
+      "1106-18",
+      "1106-31",
+      "2103-14",
+      "2213-2",
+      "2229-1",
+      "1403-1"
+     ]
+    },
+    {
+     "office": "EPA regional offices",
+     "what": "The regional offices issue the permits EPA writes directly and would carry much of the casework: outer continental shelf air permits, certifications where no State certifies, Class VI and NPDES permits in non-delegated States.",
+     "actions": [
+      "2252-3",
+      "1202-2"
+     ]
+    }
+   ],
+   "gaps": [
+    "The Office of Science and Technology no longer exists, so it is unclear which Office of Water unit would write criteria rules; section 1201 also sends challenges to the definition of waters of the United States to the courts of appeals, a change with no action row, though the Office of Water writes that rule with the Army.",
+    "The exceptional events rule could sit with either new air office: the Office of State Air Partnerships took monitoring and State plans, but the Office of Clean Air Programs kept standard-setting, and 40 CFR 50.14 sits inside the standards rules.",
+    "Section 1203 changes a State-program provision (section 402(b)(1)(B)); EPA-issued permits follow through section 402(a)(3), but nothing in the bill tells EPA to revise 40 CFR 122.46, so 10-year terms would need a rule nobody is told to write.",
+    "1202-2 places EPA as certifying authority, but the text does not say who certifies for interstate projects where several States each certify only their own discharges."
+   ]
+  }
+ },
+ "action_offices": {
+  "1501-1": [
+   {
+    "agency": "nrc",
+    "office": "Office of Nuclear Reactor Regulation",
+    "why": "It reviews construction permit, operating license and combined license applications under Atomic Energy Act sections 103 and 104 and would issue them after the 30-day notice when no one requests a hearing; the Office of the Secretary would publish the notice and the Commission would no longer hold the mandatory uncontested hearing it now holds itself.",
+    "_dept": "nrc"
+   }
+  ],
+  "1503-1": [
+   {
+    "agency": "nrc",
+    "office": "Office of Nuclear Reactor Regulation",
+    "why": "It sets the generic milestone schedules for reactor reviews under NEIMA section 102, the section this amendment edits, and would keep using them in place of the NEPA 107(g) and section 1403 deadlines; the Office of Nuclear Material Safety and Safeguards applies the same exclusion to fuel facilities and Part 60 and 61 waste sites.",
+    "_dept": "nrc"
+   }
+  ],
+  "1402-1": [
+   {
+    "agency": "nrc",
+    "office": "Office of Nuclear Reactor Regulation",
+    "why": "Fission reactor projects (type H) and fusion projects (type DD) are listed covered project types, and it holds the licensing records for them; NMSS would supply the data for enrichment, conversion and fuel fabrication (type FF).",
+    "_dept": "nrc"
+   },
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Ground Water and Drinking Water",
+    "why": "Geologic carbon dioxide storage projects including injection wells (type LL) are a listed project type, and it holds the Class VI permitting record such a pattern claim would draw on.",
+    "_dept": "epa"
+   }
+  ],
+  "1202-3": [
+   {
+    "agency": "nrc",
+    "office": "Office of Nuclear Reactor Regulation",
+    "why": "Reactor construction permits and combined licenses need a section 401 certification, so as the licensing agency it would set the reasonable period of up to 1 year in consultation with the State, as its environmental review staff now track the certification in each review schedule.",
+    "_dept": "nrc"
+   },
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "Its part 121 rule now lets the Federal agency set the reasonable period; the new statutory 1-year cap and the 9-month cap for lines and pipelines would require revising that rule.",
+    "_dept": "epa"
+   }
+  ],
+  "1403-1": [
+   {
+    "agency": "nrc",
+    "office": "Office of Nuclear Reactor Regulation",
+    "why": "Section 1503 takes reactor, fuel facility and Part 60 and 61 licenses out of this deadline, so its stake is the exclusion itself; NRC actions outside that list, such as some byproduct material licenses, would still fall under the 1-year clock.",
+    "_dept": "nrc"
+   },
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Ground Water and Drinking Water",
+    "why": "Class VI well permits need no environmental document and EPA issues them directly outside primacy States, so they would have to be decided within 1 year; EPA reviews have often run 2 years or more.",
+    "_dept": "epa"
+   },
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "It reviews nothing for permits that need no document, but EPA's own NEPA-exempt permits fall under the clock; the Office of Ground Water and Drinking Water and Office of Wastewater Management carry those.",
+    "_dept": "epa"
+   }
+  ],
+  "2261-3": [
+   {
+    "agency": "nrc",
+    "office": "Office of Nuclear Reactor Regulation",
+    "why": "Reactors that DOE authorizes under its Reactor Pilot Program may later seek commercial NRC licenses, so the conditions DOE posts would show what operating history and safety basis such an applicant brings to NRC.",
+    "_dept": "nrc"
+   }
+  ],
+  "1502-1": [
+   {
+    "agency": "nrc",
+    "office": "Office of Nuclear Material Safety and Safeguards",
+    "why": "Its Division of Fuel Management licenses enrichment plants under sections 53 and 63 and already applies the 10 CFR 70.4 commencement-of-construction rule that lets other fuel cycle facilities build at risk before licensing.",
+    "_dept": "nrc"
+   },
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wastewater Management",
+    "why": "Construction at an enrichment site before licensing would need stormwater coverage under the NPDES construction general permit or a State equivalent.",
+    "_dept": "epa"
+   }
+  ],
+  "1502-2": [
+   {
+    "agency": "nrc",
+    "office": "Office of Nuclear Material Safety and Safeguards",
+    "why": "It would add the 15-day notification certification to enrichment license application requirements and check it during the review.",
+    "_dept": "nrc"
+   }
+  ],
+  "1502-3": [
+   {
+    "agency": "nrc",
+    "office": "Office of Nuclear Material Safety and Safeguards",
+    "why": "Its Division of Rulemaking, Environmental, and Financial Support would draft the Part 70 revisions within 180 days, with the Office of the General Counsel.",
+    "_dept": "nrc"
+   }
+  ],
+  "1501-2": [
+   {
+    "agency": "nrc",
+    "office": "Atomic Safety and Licensing Board Panel",
+    "why": "It presides over contested licensing hearings today, mostly under the informal Subpart L procedures, and would drop the formal Subpart G option the amendment strikes.",
+    "_dept": "nrc"
+   }
+  ],
+  "1504-1": [
+   {
+    "agency": "nrc",
+    "office": "Office of the Chief Human Capital Officer",
+    "why": "It administers NRC's SES pay system and the ADVANCE Act section 161B hiring and pay flexibilities that this new subsection (d) extends.",
+    "_dept": "nrc"
+   }
+  ],
+  "1202-2": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "It writes the 40 CFR part 121 certification rule and backs the regional offices that act as certifying authority on Tribal lands without treatment-as-a-State status and other areas no State covers.",
+    "_dept": "epa"
+   },
+   {
+    "agency": "epa",
+    "office": "EPA regional offices",
+    "why": "Regional offices sign certifications today for Tribal lands without treatment-as-a-State status; this entry pairs with the Office of Wetlands, Oceans, and Watersheds, which sets the rule.",
+    "_dept": "epa"
+   }
+  ],
+  "1204-1": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "It runs section 404(c) actions with the Regional Administrators who start them under 40 CFR part 231, and would be limited to the window between a complete application and permit issuance.",
+    "_dept": "epa"
+   }
+  ],
+  "1204-2": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "It reviews and comments on Corps general permits under the section 404(q) memorandum of agreement and would see each nationwide permit run 10 years.",
+    "_dept": "epa"
+   }
+  ],
+  "1204-3": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "It would get notice of mid-term general permit changes through the same section 404(q) coordination it uses for reissuance.",
+    "_dept": "epa"
+   }
+  ],
+  "1204-4": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "It co-wrote the section 404(b)(1) guidelines that weigh more than water quality, and the new minimal-effects rule for general permits sets those guidelines aside for discharges under 2 acres.",
+    "_dept": "epa"
+   }
+  ],
+  "1204-5": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "Its section 404(b)(1) guidelines and 404(c) authority still apply to the six protected nationwide permits, but the 2-acre floor would bound what EPA can ask the Corps to condition.",
+    "_dept": "epa"
+   }
+  ],
+  "1205-1": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "It approves State section 404 assumption programs under section 404(g) and would act on a remanded program approval within the court's schedule of up to 180 days.",
+    "_dept": "epa"
+   }
+  ],
+  "2101-8": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "Section 401 certifications for transmission lines are Federal authorizations on the lead agency's schedule, and EPA is the certifying authority wherever no State or Tribe certifies.",
+    "_dept": "epa"
+   }
+  ],
+  "2102-2": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
+    "why": "The exclusion keeps Clean Water Act requirements in place, so section 401 certifications and section 404 permits for pipeline work in existing corridors stay in the path.",
+    "_dept": "epa"
+   }
+  ],
+  "1201-1": [
+   {
+    "agency": "epa",
+    "office": "Office of Water",
+    "why": "Section 304(a) criteria were published as guidance by the former Office of Science and Technology; each new or revised criterion would now need a section 553 rulemaking from the Office of Water.",
+    "_dept": "epa"
+   }
+  ],
+  "1203-1": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wastewater Management",
+    "why": "Its Water Permits Division writes the NPDES rules, including the 5-year cap at 40 CFR 122.46 that would need revising, and oversees the 47 States that issue most permits.",
+    "_dept": "epa"
+   }
+  ],
+  "1202-6": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wastewater Management",
+    "why": "Its NPDES effluent guidelines and permits supply the effluent limits and monitoring requirements a linear-infrastructure certification would set out.",
+    "_dept": "epa"
+   }
+  ],
+  "1102-3": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wastewater Management",
+    "why": "It runs the Clean Water State Revolving Fund, which funds the same wastewater and stormwater projects as the Corps environmental infrastructure authorities the Secretary of the Army could add to the list.",
+    "_dept": "epa"
+   }
+  ],
+  "1401-1": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Wastewater Management",
+    "why": "NPDES permits for completed projects are covered authorizations, and reopening one under 40 CFR 122.62 would need to fit an exception such as action under applicable regulation.",
+    "_dept": "epa"
+   }
+  ],
+  "2223-3": [
+   {
+    "agency": "epa",
+    "office": "Office of Water, Office of Ground Water and Drinking Water",
+    "why": "It regulates geothermal injection wells under the Underground Injection Control program, a separate authorization from the BLM drilling permit on the new 30-day clock.",
+    "_dept": "epa"
+   }
+  ],
+  "1601-1": [
+   {
+    "agency": "epa",
+    "office": "Office of Air and Radiation, Office of State Air Partnerships",
+    "why": "It took over the State implementation and air quality assessment work that the exceptional events rule at 40 CFR 50.14 governs, and would consult Federal land managers, State foresters and Tribes on the revisions.",
+    "_dept": "epa"
+   }
+  ],
+  "1601-2": [
+   {
+    "agency": "epa",
+    "office": "Office of Air and Radiation, Office of State Air Partnerships",
+    "why": "It would finalize the revisions within 180 days of the proposal after the oral presentations the section requires.",
+    "_dept": "epa"
+   }
+  ],
+  "1601-3": [
+   {
+    "agency": "epa",
+    "office": "Office of Air and Radiation, Office of State Air Partnerships",
+    "why": "It reviews State exceptional event demonstrations with the regional offices and would be the office whose inaction for 1 year lets a petition be deemed approved.",
+    "_dept": "epa"
+   }
+  ],
+  "1601-4": [
+   {
+    "agency": "epa",
+    "office": "Office of Air and Radiation, Office of State Air Partnerships",
+    "why": "It runs area designations and attainment determinations, from which event-influenced data would be excluded.",
+    "_dept": "epa"
+   }
+  ],
+  "1601-5": [
+   {
+    "agency": "epa",
+    "office": "Office of Air and Radiation, Office of State Air Partnerships",
+    "why": "It would analyze or lead regional, national or international demonstrations when several States, local agencies or Tribes ask, building on its smoke and dust analysis for multistate events.",
+    "_dept": "epa"
+   }
+  ],
+  "2117-1": [
+   {
+    "agency": "epa",
+    "office": "Office of Air and Radiation, Office of State Air Partnerships",
+    "why": "Its air permitting work covers the diesel backup generators that are the main air permit question for data centers, an issue EPA has been asked to clarify as data center load grows.",
+    "_dept": "epa"
+   }
+  ],
+  "2117-3": [
+   {
+    "agency": "epa",
+    "office": "Office of Air and Radiation, Office of State Air Partnerships",
+    "why": "Developers' emissions projections for backup generators overlap with the air permit data its State partners collect.",
+    "_dept": "epa"
+   }
+  ],
+  "1601-6": [
+   {
+    "agency": "epa",
+    "office": "Office of Air and Radiation, Office of Radiation and Indoor Air",
+    "why": "It runs the Wildfire Smoke Preparedness in Community Buildings grant program under Clean Air Act section 103(b)(3), which this program would put into statute.",
+    "_dept": "epa"
+   }
+  ],
+  "1601-7": [
+   {
+    "agency": "epa",
+    "office": "Office of Air and Radiation, Office of Radiation and Indoor Air",
+    "why": "It would apply the cost-share waiver for economically distressed communities in its grant notices and award decisions.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-1": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It awards the section 104(k)(3) cleanup grants and would apply the $1,000,000 per-site cap.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-2": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It awards multipurpose grants under section 104(k)(4) and would apply the $2,000,000 cap.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-3": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It sets assessment grant terms and would approve demolition spending of up to 10 percent.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-4": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It writes the annual grant guidelines and ranking criteria and would add the former military installation and FAST-41 project criteria.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-5": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It would pick the covered entity and the 5 small-community applicants for the noncompetitive technical assistance grant in fiscal years 2028 and 2029.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-6": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It applies the matching share waiver and would grant it automatically for small communities and disadvantaged areas.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-8": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It runs the section 104(k) appropriation, with 0.5 percent set aside for the Inspector General's audits.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-9": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It awards the section 128(a) State and Tribal response program grants and would oversee the new public brownfields inventory each grantee must keep.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-10": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It administers the cleanup grants that capitalized the revolving loan funds GAO would review, and holds the grant records GAO would need.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-11": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It would report on the technical assistance grant and how the assisted applicants fared by September 30, 2030.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-12": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It would send the updated report by September 30, 2032.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-13": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It would study a larger brownfield loan program, consulting other agencies, grantees, owners and developers.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-15": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
+    "why": "It would write the brownfield permitting guidance within 1 year, drawing on assessment data from its grants, with the Office of Federal Activities on the NEPA parts.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-14": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Superfund Remediation and Technology Innovation",
+    "why": "It proposes and approves deletions and partial deletions from the National Priorities List with the regional offices and States.",
+    "_dept": "epa"
+   }
+  ],
+  "2215-4": [
+   {
+    "agency": "epa",
+    "office": "Office of Land and Emergency Management, Office of Superfund Remediation and Technology Innovation",
+    "why": "Superfund cleans up many abandoned hardrock mine sites, and its Abandoned Mine Lands team coordinates with Interior on which sites each program takes.",
+    "_dept": "epa"
+   }
+  ],
+  "1602-7": [
+   {
+    "agency": "epa",
+    "office": "Office of Inspector General",
+    "why": "The text assigns the reviews to EPA's Inspector General, which audits EPA grant programs today.",
+    "_dept": "epa"
+   }
+  ],
+  "1102-4": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "Every action that falls out of the major Federal action definition is one fewer document it reviews under section 309.",
+    "_dept": "epa"
+   }
+  ],
+  "1104-2": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "It receives and files the detailed statements that lead agencies would now supply.",
+    "_dept": "epa"
+   }
+  ],
+  "1105-3": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "Clean Air Act and Clean Water Act processes are the usual functional-equivalence candidates, a doctrine EPA has long relied on for its own regulatory actions.",
+    "_dept": "epa"
+   }
+  ],
+  "1105-5": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "No document means no section 309 review for that action.",
+    "_dept": "epa"
+   }
+  ],
+  "1106-6": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "Its section 309 comments often address the range of alternatives, which the lead agency would now define.",
+    "_dept": "epa"
+   }
+  ],
+  "1106-13": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "Its comments as a cooperating agency would be limited to matters within EPA's jurisdiction and due by the lead agency's date.",
+    "_dept": "epa"
+   }
+  ],
+  "1106-15": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "Its section 309 review would run alongside other agencies' reviews in the single document.",
+    "_dept": "epa"
+   }
+  ],
+  "1106-16": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "Research EPA publishes after a notice of intent, now produced by the Office of Applied Science and Environmental Solutions that replaced the Office of Research and Development, would not need to be considered.",
+    "_dept": "epa"
+   }
+  ],
+  "1106-17": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "A missing section 309 comment could no longer delay a document past its deadline.",
+    "_dept": "epa"
+   }
+  ],
+  "1106-18": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "It publishes the weekly notice of availability and would see the new notice-of-intent format in the filings.",
+    "_dept": "epa"
+   }
+  ],
+  "1106-31": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "It handles EPA's referrals of environmentally unsatisfactory documents to CEQ under section 309(b), which a 14-day CEQ order could now settle.",
+    "_dept": "epa"
+   }
+  ],
+  "2103-14": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "Planning approvals would leave its review, while section 216(b) permits for interregional projects would come in.",
+    "_dept": "epa"
+   }
+  ],
+  "2213-2": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "It files and rates the draft environmental impact statements that follow the 90-day notices of intent for renewable rights-of-way.",
+    "_dept": "epa"
+   }
+  ],
+  "2229-1": [
+   {
+    "agency": "epa",
+    "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+    "why": "The listed oil, gas and geothermal activities would produce no documents for it to review.",
+    "_dept": "epa"
+   }
+  ],
+  "2252-3": [
+   {
+    "agency": "epa",
+    "office": "EPA regional offices",
+    "why": "The Atlantic regional offices issue the Clean Air Act section 328 outer continental shelf air permits for offshore construction, which would fall under Interior's lead-agency schedule.",
+    "_dept": "epa"
+   }
+  ]
+ },
+ "corrections": [
+  {
+   "action": "1202-3",
+   "field": "equities",
+   "change": "Add nrc: reactor construction permits and combined licenses require a section 401 certification, so NRC is a licensing agency that sets the reasonable period.",
+   "why": "Section 401(e)(4)(A) gives the period-setting duty to every licensing or permitting agency, and NRC licenses are Federal licenses for activities that may result in a discharge.",
+   "_dept": "nrc"
+  },
+  {
+   "action": "1403-1",
+   "field": "equities",
+   "change": "Add nrc, with the reason that section 1503 takes its reactor, fuel facility and waste licenses out of this deadline.",
+   "why": "Section 1503 amends NEIMA section 102 to name section 1403(b) as a covered deadline that does not apply to those NRC licenses.",
+   "_dept": "nrc"
+  },
+  {
+   "action": "2261-1",
+   "field": "equities",
+   "change": "Drop nrc.",
+   "why": "NRC does not regulate DOE nuclear facilities held under Atomic Energy Act section 110a and does not track DOE directives against its own standards.",
+   "_dept": "nrc"
+  },
+  {
+   "action": "2261-2",
+   "field": "equities",
+   "change": "Drop nrc, or rewrite to say only that a DOE documented safety analysis could later inform an NRC application for the same design.",
+   "why": "NRC has no review role over DOE documented safety analyses under 10 CFR Part 830.",
+   "_dept": "nrc"
+  },
+  {
+   "action": "1203-1",
+   "field": "support",
+   "change": "Add states as support (move from equities).",
+   "why": "The amendment changes the State-program term limit in section 402(b)(1)(B), and the 47 authorized States issue most NPDES permits and would choose whether to use 10-year terms.",
+   "_dept": "epa"
+  },
+  {
+   "action": "1403-1",
+   "field": "equities",
+   "change": "Rewrite the epa reason to name Class VI injection well permits and EPA-issued NPDES and PSD permits, which are NEPA-exempt by statute and so always fall under the 1-year clock.",
+   "why": "Clean Water Act section 511(c) and the Energy Supply and Environmental Coordination Act exempt most EPA permits from NEPA, so the covered group includes essentially every permit EPA issues.",
+   "_dept": "epa"
+  },
+  {
+   "action": "1402-1",
+   "field": "equities",
+   "change": "Add epa: geologic carbon storage including injection wells (type LL) is a listed project type and EPA issues the Class VI permits.",
+   "why": "The disparate-treatment data duty applies to the agency that holds the permit records for that project type.",
+   "_dept": "epa"
+  },
+  {
+   "action": "1401-1",
+   "field": "equities",
+   "change": "Add epa: NPDES and Class VI permits for completed projects are covered authorizations whose reopening would need a listed exception.",
+   "why": "The definition of Federal authorization or permit is not limited to land agencies and reaches EPA permits for projects with non-Federal sponsors.",
+   "_dept": "epa"
+  }
+ ]
+}

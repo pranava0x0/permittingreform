@@ -871,10 +871,6 @@
      ],
      "equities": [
       {
-       "agency": "doj",
-       "why": "DOJ would defend FERC in court if a civil penalty order is challenged under section 31(d)."
-      },
-      {
        "agency": "rtos",
        "why": "Regional planning bodies see any local process found to interfere with their plans."
       }
@@ -1214,12 +1210,7 @@
        "via": "WHOLESALE MARKET ACCESS FOR QUALIFYING BTM DES AGGREGATIONS. “(a) DEFINITIONS.—In this section: “(1) COMMISSION.—The term ‘Commission’ means the Federal Energy Regulatory Commission"
       }
      ],
-     "equities": [
-      {
-       "agency": "doj",
-       "why": "DOJ would defend FERC if a disgorgement order is challenged in court."
-      }
-     ],
+     "equities": [],
      "offices": [
       {
        "agency": "ferc",
@@ -1334,12 +1325,7 @@
        "span": "organizations representing State, local, and Tribal governments engaged in permitting"
       }
      ],
-     "equities": [
-      {
-       "agency": "dot",
-       "why": "DOT's EV charger infrastructure programs depend on the same local permitting and inspection steps."
-      }
-     ]
+     "equities": []
     },
     {
      "id": "2108-10",
@@ -1352,12 +1338,7 @@
        "via": "The term “Secretary” means the Secretary of Energy"
       }
      ],
-     "equities": [
-      {
-       "agency": "dot",
-       "why": "Local permits for EV charging are within the program's scope."
-      }
-     ]
+     "equities": []
     },
     {
      "id": "2108-11",
@@ -1526,12 +1507,7 @@
        "via": "In issuing an order or rule under paragraph (1), the Commission shall"
       }
      ],
-     "equities": [
-      {
-       "agency": "doj",
-       "why": "DOJ would be the litigation counterpart if a penalty is challenged."
-      }
-     ],
+     "equities": [],
      "offices": [
       {
        "agency": "ferc",
@@ -1690,12 +1666,7 @@
        "via": "‘Commission’ means the Federal Energy Regulatory Commission"
       }
      ],
-     "equities": [
-      {
-       "agency": "doj",
-       "why": "DOJ would defend FERC compliance orders if challenged in court."
-      }
-     ],
+     "equities": [],
      "offices": [
       {
        "agency": "ferc",

@@ -1631,7 +1631,7 @@
       },
       {
        "agency": "omb",
-       "why": "OMB oversees federal cloud authorization (FedRAMP) the portal must satisfy."
+       "why": "OMB sets federal cloud authorization policy that the portal would have to meet; the FedRAMP program office sits in GSA."
       }
      ],
      "offices": [
@@ -1882,13 +1882,7 @@
        "via": "required under the National Environmental Policy Act of 1969 (42 U.S.C. 4321 et seq.)"
       }
      ],
-     "support": [
-      {
-       "agency": "treasury",
-       "role": "other",
-       "span": "There is established in the Treasury of the United States a fund"
-      }
-     ],
+     "support": [],
      "equities": [
       {
        "agency": "omb",
@@ -1897,6 +1891,10 @@
       {
        "agency": "opm",
        "why": "OPM runs government-wide detail and rotation programs the detailee use would draw on."
+      },
+      {
+       "agency": "treasury",
+       "why": "The fund would be an account in the Treasury, kept by the Bureau of the Fiscal Service; Treasury takes no action in the Chairman's transfers."
       }
      ]
     },
