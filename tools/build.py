@@ -440,12 +440,12 @@ def agencies_markdown(core: dict) -> list[str]:
     acts = {x["id"]: (sec, x) for sec in a["sections"] for x in sec["actions"]}
     out = ["", "## Implementation: what the passed text asks of each agency", "", AGENCIES_NOTE, ""]
     for ag in agency_order(a):
-        ix = a["index"][ag]
+        ix = agency_lists(a["index"][ag])
         out += [f"### {reg[ag]['name']}", "", f"Leads {len(ix['lead'])}; named in support of {len(ix['support'])}; a stake in {len(ix['equity'])} (this site's reading).", ""]
         d = a.get("deep", {}).get(ag)
         if d:
             out += [d.get("overview", ""), "", *(f"- {o['office']}: {o['what']}" for o in d.get("offices", [])), ""]
-        for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Not named, with a stake (this site's reading)")):
+        for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Not named, with a stake (this site's reading)"), ("office", "Only an office call (this site's reading)")):
             if ix[role]:
                 out += [f"{label}:", "", *(f"- Sec. {acts[i][0]['section']} ({i}): {acts[i][1]['action']}" + agency_detail_html(acts[i][1], ag, role, reg, lambda t: t) for i in ix[role]), ""]
     return out
@@ -1459,6 +1459,12 @@ def agency_order(a: dict) -> list[str]:
     return sorted(top, key=lambda k: (-len(a["index"][k]["lead"]), -len(a["index"][k]["support"]), -len(a["index"][k]["equity"]), k)) + shared
 
 
+def agency_lists(ix: dict) -> dict:
+    """An agency's actions by role, with office calls only where no other role already lists the action (Codex, PR #38)."""
+    listed = set(ix["lead"]) | set(ix["support"]) | set(ix["equity"])
+    return {**ix, "office": [i for i in ix["office"] if i not in listed]}
+
+
 def agency_detail_html(x: dict, ag: str, role: str, reg: dict, esc) -> str:
     """One action's line on an agency's page: the words that name the agency, the deadline, and the office call."""
     fam = lambda k: k == ag or reg.get(k, {}).get("parent") == ag
@@ -1562,13 +1568,13 @@ def reader_html(core: dict, page: str) -> str:
         out.append(f'<section id="tracker"><h2>Tracker</h2><p>{len(tracked)} one-time duties. ' + (f'Signed {esc(a["implementation"]["enacted"]["date"])}.' if a["implementation"].get("enacted") else "The President has not signed the bill, so no clock has started.") + '</p><ul>'
                    + ''.join(f'<li>Sec. {esc(sec["section"])}: {esc(x["action"])} ({esc(clock_text(x))}; {esc(action_status(a, x))})</li>' for sec, x in tracked) + '</ul></section>')
         for ag in agency_order(a):
-            ix = a["index"][ag]
+            ix = agency_lists(a["index"][ag])
             out.append(f'<section id="agency-{esc(ag)}"><h2>{esc(reg[ag]["name"])}</h2><p>Leads {len(ix["lead"])} · named in support of {len(ix["support"])} · '
                        f'a stake in {len(ix["equity"])}, in this site\'s reading</p>')
             d = a.get("deep", {}).get(ag)
             if d:
                 out.append(f'<p>{esc(d.get("overview", ""))}</p><ul>' + ''.join(f'<li><strong>{esc(o["office"])}</strong>: {esc(o["what"])}</li>' for o in d.get("offices", [])) + '</ul>')
-            for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Not named, with a stake (this site's reading)")):
+            for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Not named, with a stake (this site's reading)"), ("office", "Only an office call (this site's reading)")):
                 if ix[role]:
                     out.append(f'<h3>{label} ({len(ix[role])})</h3><ul>' + ''.join(
                         f'<li>Sec. {esc(acts[i][0]["section"])}: {esc(acts[i][1]["action"])}' + agency_detail_html(acts[i][1], ag, role, reg, esc) + '</li>' for i in ix[role]) + '</ul>')

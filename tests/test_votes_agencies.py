@@ -117,6 +117,13 @@ class AgencyMap(unittest.TestCase):
         missing = [(a["id"], o["office"]) for s in doc["sections"] for a in s["actions"] for o in a.get("offices", []) if o["office"] not in offices.get(a["id"], set())]
         self.assertEqual(missing, [])
 
+    def test_static_exports_carry_every_office_call(self):
+        # Codex, PR #38: office-only calls (DOE on 1602-4, NOAA Fisheries on 1403-1) were missing from both exports.
+        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
+        full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
+        missing = [(a["id"], o["agency"]) for s in doc["sections"] for a in s["actions"] for o in a.get("offices", []) if o["why"] not in full]
+        self.assertEqual(missing, [])
+
     def test_committed_map_is_clean(self):
         errors = []
         agencies.build(errors)
