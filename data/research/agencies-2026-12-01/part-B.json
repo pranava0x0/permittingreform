@@ -133,6 +133,10 @@
       {
        "agency": "epa",
        "why": "EPA's section 401 rules currently frame how long a certifying authority has to act."
+      },
+      {
+       "agency": "nrc",
+       "why": "Reactor construction permits and combined licenses need a section 401 certification, so NRC would set the reasonable period as a licensing agency."
       }
      ]
     },
@@ -1226,6 +1230,14 @@
       {
        "agency": "doj",
        "why": "It defends agency actions and would carry the burden of proof the section sets."
+      },
+      {
+       "agency": "epa",
+       "why": "EPA's NPDES and Class VI permits for completed projects are covered authorizations whose reopening would need a listed exception."
+      },
+      {
+       "agency": "nmfs",
+       "why": "Reinitiating consultation on a completed project would reopen a biological opinion, a covered authorization."
       }
      ]
     },
@@ -1328,6 +1340,14 @@
       {
        "agency": "fpisc",
        "why": "The Permitting Dashboard holds years of covered-project schedules a court could ask for."
+      },
+      {
+       "agency": "epa",
+       "why": "Geologic carbon storage is a listed project type, and EPA issues the Class VI permits whose records the data duty reaches."
+      },
+      {
+       "agency": "nmfs",
+       "why": "Biological opinions and incidental take statements are listed authorizations whose records the data duty reaches."
       }
      ]
     },
@@ -1387,7 +1407,11 @@
       },
       {
        "agency": "epa",
-       "why": "Air and water permits that need no environmental document fall in the covered group."
+       "why": "Most EPA permits (EPA-issued NPDES and PSD permits, Class VI injection wells) are exempt from NEPA by statute, so they would fall under the 1-year clock."
+      },
+      {
+       "agency": "nrc",
+       "why": "Section 1503 takes NRC's reactor, fuel facility and waste licenses out of this deadline."
       }
      ]
     },
@@ -1664,7 +1688,6 @@
        "span": "State foresters, State fish and wildlife agencies, and Indian tribes"
       }
      ],
-     "equities": [],
      "offices": [
       {
        "agency": "epa",
