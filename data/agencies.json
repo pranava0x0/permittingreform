@@ -18,7 +18,7 @@
      "kind": "staffing",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "as appointed by the head of the key permitting agency"
       }
      ],
@@ -39,13 +39,8 @@
        "why": "It convenes agency CERPO-level officials for FAST-41 projects and would deal with the new CERPOs."
       },
       {
-       "agency": "omb",
-       "office": "Office of Performance and Personnel Management",
-       "why": "CERPOs would be new senior performance owners inside each agency's performance framework."
-      },
-      {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -72,11 +67,6 @@
       }
      ],
      "offices": [
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The Chairman decides which other agencies become key permitting agencies; the NEPA staff tracks which agencies run reviews today and would draft the designation."
-      },
       {
        "agency": "fpisc",
        "office": "Office of the Executive Director",
@@ -114,11 +104,6 @@
       },
       {
        "agency": "usace",
-       "office": "Corps Headquarters Planning and Policy Division (Directorate of Civil Works)",
-       "why": "It would draft the Secretary's determination of other similar programs for the environmental infrastructure list, for the Assistant Secretary's signature."
-      },
-      {
-       "agency": "usace",
        "office": "Office of the Assistant Secretary of the Army (Civil Works)",
        "why": "The text leaves the determination to the Secretary of the Army, whose civil works authority is delegated to this office."
       }
@@ -130,7 +115,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the agency carrying out the proposed agency action determines is subject to substantial Federal control and responsibility"
       }
      ],
@@ -165,17 +150,17 @@
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "Every action that falls out of the major Federal action definition is one fewer document it reviews under section 309."
       },
       {
        "agency": "usda",
-       "office": "Rural Development, Rural Utilities Service (Electric Program)",
+       "office": "Rural Utilities Service, Electric Programs",
        "why": "Its electric loans and other Rural Development financing would be tested against the substantial Federal control standard, and loan-only involvement falls out of NEPA."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -186,7 +171,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "no_agency",
        "span": "The term ‘major Federal action’ does not include"
       }
      ],
@@ -241,7 +226,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -265,7 +250,7 @@
      "offices": [
       {
        "agency": "dot",
-       "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+       "office": "FHWA Office of Project Development and Environmental Review",
        "why": "It applies the joint NEPA rule to FHWA- and FTA-funded projects and would decide which grants cross the $10 million line, with the General Counsel issuing a department-wide reading."
       }
      ]
@@ -276,7 +261,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "if the head of the relevant Federal agency determines the repair, reconstruction, restoration, retrofit, or replacement is in the immediate vicinity of the lifeline infrastructure"
       }
      ],
@@ -302,12 +287,12 @@
       },
       {
        "agency": "dot",
-       "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+       "office": "FHWA Office of Project Development and Environmental Review",
        "why": "Highways and bridges are lifeline infrastructure; it would apply the 20 percent capacity and no-new-through-lane limits."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -359,18 +344,13 @@
        "why": "It owns 43 CFR part 46 and the departmental NEPA manual and would draft the revisions, with each bureau revising its own handbook."
       },
       {
-       "agency": "usace",
-       "office": "Corps Headquarters Planning and Policy Division (Directorate of Civil Works)",
-       "why": "It owns Corps civil works NEPA procedures (33 CFR part 230, Engineer Regulation 200-2-2), and the Regulatory Program owns the permit procedures at 33 CFR part 325 appendix B; both would need conforming revisions."
-      },
-      {
        "agency": "dot",
-       "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+       "office": "FHWA Office of Project Development and Environmental Review",
        "why": "It would revise 23 CFR part 771 with FTA and FRA within 180 days."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -394,11 +374,6 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "It already reviews agency NEPA procedures under CEQ's 2025 implementation guidance and would run the push to standardize them."
-      },
-      {
        "agency": "omb",
        "office": "Office of Information and Regulatory Affairs",
        "why": "Standardized agency NEPA procedures would change what agencies send it for review."
@@ -414,13 +389,6 @@
        "agency": "ceq",
        "span": "the Chairman may provide technical assistance to that agency in carrying out subsection (b)",
        "via": "Section 103 of the National Environmental Policy Act of 1969 (42 U.S.C. 4333) is amended"
-      }
-     ],
-     "offices": [
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "It is the staff agencies consult today when they revise NEPA procedures, so requested technical assistance would come from it."
       }
      ]
     }
@@ -459,11 +427,6 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Agencies develop the methods 'in consultation with the Chairman'; the NEPA staff would handle that consultation, with the Permitting Innovation Center on the eNEPA standards part."
-      },
-      {
        "agency": "omb",
        "office": "Office of the Federal Chief Information Officer",
        "why": "Agency methods must meet the eNEPA standards and minimum requirements, which have to fit Federal IT policy this office sets."
@@ -475,7 +438,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -486,7 +449,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "in the matter preceding clause (i), by striking “responsible official” and inserting “lead agency”"
       }
      ],
@@ -499,12 +462,12 @@
      "offices": [
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "It receives and files the detailed statements that lead agencies would now supply."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -521,7 +484,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "(i) by striking “one of the agency’s categorical exclusions”"
       }
      ],
@@ -561,12 +524,12 @@
       },
       {
        "agency": "dot",
-       "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+       "office": "FHWA Office of Project Development and Environmental Review",
        "why": "Its categorical exclusion lists at 23 CFR 771.116 to 771.118 could be combined."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -577,7 +540,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency determines that the review serves a similar function as Federal agency compliance with this Act"
       }
      ],
@@ -598,12 +561,12 @@
      "offices": [
       {
        "agency": "dot",
-       "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+       "office": "FHWA Office of Project Development and Environmental Review",
        "why": "It runs the 23 U.S.C. 327 NEPA assignment program with States, the closest model for State review standing in."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -614,7 +577,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the agency determines the proposed agency action is an action for which compliance by the agency with the requirements of another Federal law serves a similar function"
       }
      ],
@@ -635,12 +598,12 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It runs ESA section 7 consultation, which an action agency could cite as serving a function similar to NEPA."
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "Clean Air Act and Clean Water Act processes are the usual functional-equivalence candidates, a doctrine EPA has long relied on for its own regulatory actions."
       },
       {
@@ -650,7 +613,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -661,7 +624,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall discontinue the preparation of the environmental assessment and proceed to the preparation of an environmental impact statement"
       }
      ],
@@ -688,7 +651,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -720,12 +683,12 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Its consultations follow the lead agency's threshold finding and would proceed with no NEPA document beside them."
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "No document means no section 309 review for that action."
       },
       {
@@ -735,7 +698,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -752,14 +715,14 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "The Federal agency that proposed the proposed agency action shall be the lead agency."
       }
      ],
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -770,7 +733,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "those agencies shall determine, by letter or memorandum, which Federal agency shall be the lead agency for that environmental review"
       }
      ],
@@ -788,7 +751,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -820,11 +783,6 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "It would draft the Chairman's lead-agency designation within 21 days, with the General Counsel reviewing because the designation is final and unreviewable."
-      },
-      {
        "agency": "fpisc",
        "office": "Office of the Executive Director",
        "why": "A Chairman designation could differ from the Council's facilitating-agency choice on a covered project."
@@ -837,7 +795,7 @@
      "kind": "program",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "supervise the preparation of an environmental document if, with respect to such proposed agency action, there is more than 1 Federal agency participating in the environmental review"
       }
      ],
@@ -858,7 +816,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Its field offices are frequent cooperating agencies on endangered species issues in other agencies' environmental documents."
       },
       {
@@ -873,7 +831,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -885,13 +843,13 @@
      "deadline": "Not later than 30 days after the date described in clause (iii) of subsection (a)(2)(A) with respect to each agency invited to be a cooperating agency",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall develop the schedule under subsection (a)(1)(C)(iv) for the applicable proposed agency action"
       }
      ],
      "support": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "role": "consulted",
        "span": "develop a schedule, in consultation with each cooperating agency, the project sponsor, and such other entities as the lead agency determines appropriate"
       }
@@ -919,7 +877,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -930,7 +888,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "define and determine, as appropriate, the purpose and need, the reasonable alternatives, and the reasonably foreseeable environmental effects"
       }
      ],
@@ -947,7 +905,7 @@
      "offices": [
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "Its section 309 comments often address the range of alternatives, which the lead agency would now define."
       },
       {
@@ -957,7 +915,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -968,7 +926,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "eliminate from consideration any alternative (except for a no-action alternative) that does not"
       }
      ],
@@ -995,7 +953,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1006,7 +964,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "presume that the effects of a no-action alternative will be negative for any proposed agency action carried out on, or directly affecting, Tribal trust resources"
       }
      ],
@@ -1023,12 +981,12 @@
      "offices": [
       {
        "agency": "bia",
-       "office": "BIA Division of Environmental and Cultural Resources Management",
+       "office": "BIA Division of Environmental Services and Cultural Resources Management",
        "why": "It runs NEPA compliance for BIA approvals of leases, rights-of-way and mineral agreements on trust land, where the presumption would apply."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1039,7 +997,7 @@
      "kind": "report",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "submit a notification of any authorization or action by another Federal agency responsible for the possible failure to meet that schedule to the Chairman"
       }
      ],
@@ -1052,13 +1010,8 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Lead-agency notices of schedule failures would land with the NEPA staff, which would use them in the deadline compilation and in dispute orders."
-      },
-      {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1070,7 +1023,7 @@
      "deadline": "Not later than 30 days after the date on which the lead agency issues, consistent with section 110, a notice of intent to prepare an environmental impact statement or informs the project sponsor that an environmental assessment is necessary",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "identify all Federal and non-Federal agencies and governmental entities likely to require or provide authorization with respect to a proposed agency action"
       }
      ],
@@ -1091,7 +1044,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Section 7 consultation and incidental take permits are the authorizations that would draw cooperating-agency invitations."
       },
       {
@@ -1106,7 +1059,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1118,7 +1071,7 @@
      "deadline": "not later than 7 days after the date on which the agency receives the invitation",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "An agency invited under clause (ii)(II) shall accept or deny the invitation not later than 7 days after the date on which the agency receives the invitation"
       }
      ],
@@ -1135,7 +1088,7 @@
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1147,14 +1100,14 @@
      "deadline": "by not later than 7 days after becoming aware that the agency has jurisdiction by law with respect to the proposed agency action",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "invite such unidentified agency to become a cooperating agency by not later than 7 days after becoming aware that the agency has jurisdiction by law with respect to the proposed agency action"
       }
      ],
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1165,7 +1118,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "Comments submitted by a cooperating agency under clause (i) shall be limited to matters relating to the jurisdiction by law of the cooperating agency"
       }
      ],
@@ -1178,12 +1131,12 @@
      "offices": [
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "Its comments as a cooperating agency would be limited to matters within EPA's jurisdiction and due by the lead agency's date."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1194,7 +1147,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "a cooperating agency shall be bound by the purpose and need of the proposed agency action and consider only those alternatives"
       }
      ],
@@ -1221,7 +1174,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1232,7 +1185,7 @@
      "kind": "program",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "evaluate the proposed agency action in a single environmental document"
       }
      ],
@@ -1253,12 +1206,12 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Its section 7 consultation would run alongside the single environmental document."
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "Its section 309 review would run alongside other agencies' reviews in the single document."
       },
       {
@@ -1268,7 +1221,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1305,7 +1258,7 @@
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "Research EPA publishes after a notice of intent, now produced by the Office of Applied Science and Environmental Solutions that replaced the Office of Research and Development, would not need to be considered."
       },
       {
@@ -1315,7 +1268,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1326,7 +1279,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "A Federal agency may not delay the issuance of an environmental document or authorization beyond the deadline for the proposed agency action under subsection (g)"
       }
      ],
@@ -1347,12 +1300,12 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Biological opinions could no longer hold an authorization past its deadline."
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "A missing section 309 comment could no longer delay a document past its deadline."
       },
       {
@@ -1362,7 +1315,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1373,7 +1326,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "shall be published by the lead agency in the Federal Register"
       }
      ],
@@ -1386,12 +1339,12 @@
      "offices": [
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "It publishes the weekly notice of availability and would see the new notice-of-intent format in the filings."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1402,14 +1355,14 @@
      "kind": "deadline",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "The lead agency shall establish a comment period of not less than 45 days and not more than 60 days"
       }
      ],
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1420,7 +1373,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "On the request of a project sponsor, a lead agency shall consider and, as appropriate, adopt, tier to, or incorporate by reference"
       }
      ],
@@ -1437,7 +1390,7 @@
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1449,14 +1402,14 @@
      "deadline": "not later than the date that is 1 year after the earlier of, as applicable",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "a lead agency shall complete and make public the environmental assessment, if applicable, not later than the date that is 1 year after the earlier of, as applicable"
       }
      ],
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1468,14 +1421,14 @@
      "deadline": "not later than 7 days after the date on which the lead agency completes and makes public the environmental assessment",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall issue a finding of no significant impact"
       }
      ],
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1487,14 +1440,14 @@
      "deadline": "not later than 7 days after the date on which the lead agency completes the environmental assessment",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall publish a notice of intent to prepare an environmental impact statement"
       }
      ],
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1523,7 +1476,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Incidental take statements and permits would need to issue within 90 days of the environmental assessment."
       },
       {
@@ -1533,7 +1486,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1552,7 +1505,7 @@
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1564,14 +1517,14 @@
      "deadline": "not later than the date that is 2 years after the earlier of, as applicable",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall publish an environmental impact statement, if applicable, not later than the date that is 2 years after the earlier of, as applicable"
       }
      ],
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1583,14 +1536,14 @@
      "deadline": "Not later than 45 days after the date on which the lead agency publishes an environmental impact statement for a proposed agency action",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the lead agency shall issue a record of decision"
       }
      ],
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1628,7 +1581,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Incidental take statements and permits would need to issue within 90 days of the environmental impact statement."
       },
       {
@@ -1638,7 +1591,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1657,7 +1610,7 @@
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1688,11 +1641,6 @@
       }
      ],
      "offices": [
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "It would run the 30-day facilitation of disputes and delays between agencies after a sponsor's notice."
-      },
       {
        "agency": "fpisc",
        "office": "Office of the Executive Director",
@@ -1733,23 +1681,18 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "A CEQ order could treat an open section 7 consultation as satisfied, so its consultation staff would bear the outcome."
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "It handles EPA's referrals of environmentally unsatisfactory documents to CEQ under section 309(b), which a 14-day CEQ order could now settle."
       },
       {
        "agency": "nmfs",
        "office": "NOAA Fisheries, Office of Protected Resources",
        "why": "A CEQ order could treat a disputed section 7 consultation as complete without a biological opinion."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "It would draft the Chairman's 14-day resolution order with the General Counsel; the order stands in for interagency consultation duties under other laws."
       },
       {
        "agency": "achp",
@@ -1764,14 +1707,14 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "by striking “in consultation with the applicant” and inserting “with the approval of the project sponsor”"
       }
      ],
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1783,7 +1726,7 @@
      "deadline": "after 30 days have passed from the date on which the Chairman determines that a key permitting agency has not acted",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "shall spend not less than 50 percent of the workweek, as determined pursuant to title 5, United States Code, or other applicable law, to remedy the failure"
       }
      ],
@@ -1802,18 +1745,13 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The Chairman's finding that an agency ignored a dispute order triggers the 50 percent workweek rule for SES staff and CERPOs; the NEPA staff would make that finding."
-      },
-      {
        "agency": "opm",
        "office": "Workforce Policy and Innovation",
        "why": "A 50 percent workweek assignment for SES members and CERPOs cuts across SES duty and appraisal rules it sets."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1825,7 +1763,7 @@
      "deadline": "after 60 days have passed from the date on which a deadline described in paragraph (1) or (2) was failed to be met",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the head of the relevant key permitting agency shall not travel more than 25 miles from their official duty station for the purposes of official business"
       }
      ],
@@ -1859,12 +1797,12 @@
       },
       {
        "agency": "dod",
-       "office": "Office of the Assistant Secretary of Defense for Energy, Installations, and Environment",
+       "office": "Assistant Secretary of War for Energy, Installations, and Environment",
        "why": "The Secretary of Defense is exempt from the travel bar."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1876,7 +1814,7 @@
      "deadline": "not later than April 15 of each year",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "span": "the Chairman, not later than April 15 of each year,",
        "via": "compile the reports received by the heads of lead agencies under paragraph (1) each year"
       }
@@ -1896,18 +1834,8 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The annual April 15 deadline reports now go to the Chairman instead of the committees, so the NEPA staff would receive them."
-      },
-      {
-       "agency": "omb",
-       "office": "Office of Performance and Personnel Management",
-       "why": "The on-time completion rates would feed agency performance reviews."
-      },
-      {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -1930,13 +1858,6 @@
        "role": "receives",
        "span": "submit that compilation of those reports and those recommendations to the Committee on Environment and Public Works of the Senate and Committee on Natural Resources of the House of Representatives"
       }
-     ],
-     "offices": [
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "It would compile the reports, write the recommendations and send them to the committees by June 15."
-      }
      ]
     }
    ]
@@ -1951,7 +1872,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "no_agency",
        "span": "by striking “5 years” and inserting “10 years”",
        "via": "Section 108 of the National Environmental Policy Act of 1969 (42 U.S.C. 4336b) is amended"
       }
@@ -1988,7 +1909,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2039,13 +1960,8 @@
        "why": "It would send the Council the list of Forest Service exclusions and say which were created, enacted or adopted."
       },
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "It would receive every agency's list of categorical exclusions within 30 days and pass them to the Permitting Innovation Center for the public record."
-      },
-      {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2057,7 +1973,7 @@
      "deadline": "Not later than 7 days after the date on which a Federal agency administratively creates a categorical exclusion",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Federal agency shall submit to the Chairman a notification of the creation, establishment, or adoption, as applicable, of that categorical exclusion"
       }
      ],
@@ -2070,13 +1986,8 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "It would receive the 7-day notices of new, adopted or statutory categorical exclusions."
-      },
-      {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2117,13 +2028,13 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "A Federal agency may adopt a categorical exclusion of another Federal agency listed in the record required under subsection (b)"
       }
      ],
      "support": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "role": "consulted",
        "span": "consult with the Federal agency that established the categorical exclusion or carries out a categorical exclusion established by Congress"
       }
@@ -2146,12 +2057,12 @@
       },
       {
        "agency": "dot",
-       "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+       "office": "FHWA Office of Project Development and Environmental Review",
        "why": "Its categorical exclusions would be on CEQ's record for other agencies to adopt."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2169,7 +2080,7 @@
      "deadline": "not later than 60 days after the date on which the project sponsor submits the application",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "not later than 60 days after the date on which the project sponsor submits the application, the Federal agency shall"
       }
      ],
@@ -2204,7 +2115,7 @@
       },
       {
        "agency": "blm",
-       "office": "BLM Division of Lands and Realty",
+       "office": "BLM Division of Lands, Realty and Cadastral Survey",
        "why": "It reviews right-of-way applications for completeness, with the Division of Solid Minerals doing the same for mining plans of operations."
       },
       {
@@ -2214,7 +2125,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2226,7 +2137,7 @@
      "deadline": "not later than 60 days after the date on which the Federal agency makes that determination, unless a shorter period is provided for by law",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Federal agency shall, not later than 60 days after the date on which the Federal agency makes that determination, unless a shorter period is provided for by law"
       }
      ],
@@ -2248,12 +2159,12 @@
       },
       {
        "agency": "faa",
-       "office": "FAA Office of Airports (Airport Planning and Environmental Division)",
+       "office": "FAA Airports Planning and Environmental Division",
        "why": "It runs NEPA for airport improvement projects and would have to decide the level of review within 60 days of a complete application."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2264,7 +2175,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Federal agency shall commence its reviews under sections 106 and 107 and paragraph (2)(A) on receipt of a notice of staking or similar pre-permit submission notification"
       }
      ],
@@ -2291,7 +2202,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2309,7 +2220,7 @@
      "deadline": "which shall not exceed 180 days after the date on which the order of the court was entered",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "a reasonable schedule and deadline for the agency to act on remand, which shall not exceed 180 days after the date on which the order of the court was entered"
       }
      ],
@@ -2339,7 +2250,7 @@
       },
       {
        "agency": "bia",
-       "office": "BIA Division of Environmental and Cultural Resources Management",
+       "office": "BIA Division of Environmental Services and Cultural Resources Management",
        "why": "It prepares BIA's NEPA documents for trust actions, which would face NEPA claims only from the Tribe or for effects outside trust land; the Office of the Solicitor would handle remands."
       },
       {
@@ -2349,12 +2260,12 @@
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It defends NEPA claims and would negotiate the 180-day remand schedule."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2389,7 +2300,7 @@
        "span": "the Chairman, in consultation with the Chief Information Officers Council, the Office of Management and Budget, the Federal Permitting Improvement Steering Council, and each key permitting agency, shall develop, publish, and iteratively update data standards"
       },
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "role": "consulted",
        "span": "the Chairman, in consultation with the Chief Information Officers Council, the Office of Management and Budget, the Federal Permitting Improvement Steering Council, and each key permitting agency, shall develop, publish, and iteratively update data standards"
       }
@@ -2470,7 +2381,7 @@
      "deadline": "not later than 90 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "The head of each key permitting agency shall— “(A) not later than 90 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026"
       }
      ],
@@ -2509,7 +2420,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2539,7 +2450,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2550,7 +2461,7 @@
      "kind": "report",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Chief Information Officer of each key permitting agency, in consultation with the CERPO of each key permitting agency, shall submit to the Chairman and the Director of the Office of Management and Budget a report"
       }
      ],
@@ -2579,7 +2490,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2646,7 +2557,7 @@
        "via": "the recommendations of the Chairman included in the study entitled ‘Council on Environmental Quality Report to Congress"
       },
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Chairman and the head of each key permitting agency shall iteratively develop and maintain a unified interagency data system"
       }
      ],
@@ -2673,7 +2584,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -2807,19 +2718,9 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Performance measures rest on deadline data the NEPA staff collects; it would coordinate with CERPOs, Performance Improvement Officers, Chief Human Capital Officers and OMB."
-      },
-      {
        "agency": "fpisc",
        "office": "Office of the Executive Director",
        "why": "Its FAST-41 performance reporting would overlap CEQ's outcome measures."
-      },
-      {
-       "agency": "omb",
-       "office": "Office of Performance and Personnel Management",
-       "why": "The OMB Director is a named coordinator on the outcome-based performance measures."
       },
       {
        "agency": "opm",
@@ -2884,11 +2785,6 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The annual report covers both ePermit progress (from the Permitting Innovation Center) and agency performance (from the NEPA staff); the NEPA staff would likely assemble it."
-      },
-      {
        "agency": "fpisc",
        "office": "Office of the Executive Director",
        "why": "CEQ consults the Council on the annual ePermit and performance report."
@@ -2910,11 +2806,6 @@
       }
      ],
      "offices": [
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The $5 million a year authorization covers carrying out NEPA generally, which is the NEPA staff's work and the Center's."
-      },
       {
        "agency": "omb",
        "office": "Resource Management Offices",
@@ -3058,7 +2949,7 @@
      ],
      "support": [
       {
-       "agency": "all_agencies",
+       "agency": "lead_agency",
        "role": "provides",
        "span": "the lead agency or the Executive Director receives the information"
       }
@@ -3077,7 +2968,7 @@
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "The litigation status posted for each project would come from its case files and court dockets."
       }
      ]
@@ -3146,11 +3037,6 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The Chairman decides Fund transfers; the NEPA staff would tie them to the performance measures under section 209(e)."
-      },
-      {
        "agency": "omb",
        "office": "Resource Management Offices",
        "why": "It would apportion the Fund and the transfers from it."
@@ -3173,7 +3059,7 @@
      "kind": "program",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "Amounts transferred under subsection (c) shall be used by a key permitting agency"
       }
      ],
@@ -3188,11 +3074,6 @@
        "agency": "opm",
        "office": "Workforce Policy and Innovation",
        "why": "Professional development and detail spending must follow its rules."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -3261,11 +3142,6 @@
        "agency": "epa",
        "office": "Office of Water",
        "why": "Section 304(a) criteria were published as guidance by the former Office of Science and Technology; each new or revised criterion would now need a section 553 rulemaking from the Office of Water."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "Its section 404 and section 10 decisions rely on State water quality standards built from EPA's section 304(a) criteria, which would now be rules."
       }
      ]
     }
@@ -3281,7 +3157,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "or if a certifying authority waives the certification requirement for a certification application, the agency with jurisdiction over the Federal license or permit",
        "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
       }
@@ -3308,18 +3184,8 @@
       },
       {
        "agency": "blm",
-       "office": "BLM Division of Lands and Realty",
+       "office": "BLM Division of Lands, Realty and Cadastral Survey",
        "why": "Rights-of-way for projects that discharge to waters would wait on the State section 401 step."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "Its permits wait on State or Tribal section 401 certification, and it would treat water quality requirements as met once a State grants or waives."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -3361,11 +3227,6 @@
        "agency": "epa",
        "office": "EPA regional offices",
        "why": "Regional offices sign certifications today for Tribal lands without treatment-as-a-State status; this entry pairs with the Office of Wetlands, Oceans, and Watersheds, which sets the rule."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "On Tribal lands without a State-like certifier, its permits would depend on EPA's certification under the new limits."
       }
      ]
     },
@@ -3376,7 +3237,7 @@
      "deadline": "not to exceed 1 year from the date of receipt of the certification application",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "a licensing or permitting agency shall, categorically or on a case-by-case basis for each certification application, establish a reasonable period of time (not to exceed 1 year",
        "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
       }
@@ -3421,16 +3282,6 @@
        "agency": "epa",
        "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
        "why": "Its part 121 rule now lets the Federal agency set the reasonable period; the new statutory 1-year cap and the 9-month cap for lines and pipelines would require revising that rule."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "Its regulations at 33 CFR 325.2(b)(1)(ii) set a default 60-day section 401 period; it would set periods of up to 1 year in consultation with each certifying authority."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -3441,7 +3292,7 @@
      "deadline": "not to exceed 9 months from the date of receipt of the certification application",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "a licensing or permitting agency shall, categorically or on a case-by-case basis for each certification application, establish a reasonable period of time (not to exceed 9 months",
        "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
       }
@@ -3461,16 +3312,6 @@
        "agency": "ferc",
        "office": "Office of Energy Projects",
        "why": "Its gas certificate staff would set the 9-month period for interstate pipelines, and its transmission siting staff for lines permitted under section 216(b)."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "Section 404 permits for interstate transmission line and gas pipeline crossings would carry the 9-month period."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -3480,7 +3321,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal agency may, after public hearing, suspend the Federal license or permit",
        "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
       }
@@ -3505,11 +3346,6 @@
        "agency": "usace",
        "office": "Corps district regulatory offices",
        "why": "If a certifying authority reports that a permitted activity would violate water quality limits, the district that issued the section 404 permit would hold the public hearing and decide whether to suspend it, a step its permit suspension rules at 33 CFR 325.7 already provide."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -3519,7 +3355,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "shall be imposed by the licensing or permitting agency as a condition on any Federal license or permit subject to the provisions of this section",
        "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
       }
@@ -3548,16 +3384,6 @@
        "agency": "epa",
        "office": "Office of Water, Office of Wastewater Management",
        "why": "Its NPDES effluent guidelines and permits supply the effluent limits and monitoring requirements a linear-infrastructure certification would set out."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "Section 404 permits for line and pipeline crossings would carry the certifying authority's effluent limits and monitoring requirements as conditions."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     }
@@ -3593,11 +3419,6 @@
        "agency": "epa",
        "office": "Office of Water, Office of Wastewater Management",
        "why": "Its Water Permits Division writes the NPDES rules, including the 5-year cap at 40 CFR 122.46 that would need revising, and oversees the 47 States that issue most permits."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "Projects that need both a section 404 permit and an NPDES permit would see the two permits run on different terms."
       }
      ]
     }
@@ -3636,11 +3457,6 @@
        "agency": "epa",
        "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
        "why": "It runs section 404(c) actions with the Regional Administrators who start them under 40 CFR part 231, and would be limited to the window between a complete application and permit issuance."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "It issues the permit that closes EPA's section 404(c) window, so its issuance date becomes the end of EPA's veto authority."
       }
      ]
     },
@@ -3666,11 +3482,6 @@
        "agency": "epa",
        "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
        "why": "It reviews and comments on Corps general permits under the section 404(q) memorandum of agreement and would see each nationwide permit run 10 years."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "It issues the nationwide permits, now on 5-year cycles (the last reissuance took effect in 2026), and would set 10-year terms."
       }
      ]
     },
@@ -3696,11 +3507,6 @@
        "agency": "epa",
        "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
        "why": "It would get notice of mid-term general permit changes through the same section 404(q) coordination it uses for reissuance."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "It would use the new authority to modify a general permit mid-term instead of waiting for a full reissuance."
       }
      ]
     },
@@ -3732,18 +3538,13 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Endangered species and habitat effects would drop out of the Corps' general permit finding that its staff comment on."
       },
       {
        "agency": "epa",
        "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
        "why": "It co-wrote the section 404(b)(1) guidelines that weigh more than water quality, and the new minimal-effects rule for general permits sets those guidelines aside for discharges under 2 acres."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "Its minimal-effects findings for each nationwide permit now weigh all aquatic effects under the section 404(b)(1) guidelines; it would narrow them to water quality requirements and treat fills under 2 acres as minimal."
       },
       {
        "agency": "nmfs",
@@ -3780,13 +3581,8 @@
        "why": "Its section 404(b)(1) guidelines and 404(c) authority still apply to the six protected nationwide permits, but the 2-acre floor would bound what EPA can ask the Corps to condition."
       },
       {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "It would maintain the six nationwide permits for utility lines, linear transportation, restoration, stormwater, utility line repair and renewable generation activities that fill under 2 acres per single and complete project."
-      },
-      {
        "agency": "dot",
-       "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+       "office": "FHWA Office of Project Development and Environmental Review",
        "why": "Nationwide permit 14 covers linear transportation crossings it funds."
       }
      ]
@@ -3819,13 +3615,8 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would no longer be consulted on nationwide permit reissuance."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "It would prepare a programmatic environmental assessment in place of the nationwide permit decision documents and skip the programmatic ESA consultation it has done on recent reissuances, such as the one behind NMFS's 2021 biological opinion on the nationwide permits, so long as preconstruction notification thresholds stay where they are."
       },
       {
        "agency": "nmfs",
@@ -3879,13 +3670,8 @@
        "why": "It approves State section 404 assumption programs under section 404(g) and would act on a remanded program approval within the court's schedule of up to 180 days."
       },
       {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "It would act on a remanded individual or general permit within the court's schedule of up to 180 days, with the districts doing the case work."
-      },
-      {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It defends section 404 permits and State program approvals and would handle the remand schedule."
       }
      ]
@@ -3940,12 +3726,12 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It runs section 7 consultation and would work to the 60-day clock."
       },
       {
        "agency": "blm",
-       "office": "BLM Division of Lands and Realty",
+       "office": "BLM Division of Lands, Realty and Cadastral Survey",
        "why": "BLM requests consultation on rights-of-way and leases and would get answers on the shorter clock."
       },
       {
@@ -3986,7 +3772,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Its field offices would send the 145-day statement or seek the applicant's consent."
       },
       {
@@ -3996,7 +3782,7 @@
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It would defend suits under APA section 706(1) when a consultation runs past 145 days."
       }
      ]
@@ -4030,7 +3816,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would finish consultation by the date the NEPA document is complete, with the Director or Secretary approving extensions."
       },
       {
@@ -4042,11 +3828,6 @@
        "agency": "nmfs",
        "office": "NOAA Fisheries, Office of Protected Resources",
        "why": "Consultations would have to finish by the date the lead agency completes the NEPA document, unless the Secretary of Commerce approves an extension for extraordinary circumstances."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Tying ESA consultation to the NEPA document's completion date puts consultation inside the deadlines the NEPA staff tracks."
       }
      ]
     }
@@ -4085,7 +3866,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would drop section 7 consultation for MAP-21 section 1316 projects in the operational right-of-way."
       },
       {
@@ -4095,7 +3876,7 @@
       },
       {
        "agency": "dot",
-       "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+       "office": "FHWA Office of Project Development and Environmental Review",
        "why": "It applies the MAP-21 section 1316 categorical exclusion for work in operational right-of-way."
       }
      ]
@@ -4142,12 +3923,12 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It runs section 7 consultation for the Secretary and would draft the State assumption rule, with the Office of the Solicitor."
       },
       {
        "agency": "blm",
-       "office": "BLM Division of Lands and Realty",
+       "office": "BLM Division of Lands, Realty and Cadastral Survey",
        "why": "BLM would consult with State agencies in place of FWS on rights-of-way and land use actions within one State."
       },
       {
@@ -4186,7 +3967,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would run the State assumption program, since the duties assigned are the Secretary's consultation duties it performs."
       },
       {
@@ -4223,12 +4004,12 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would negotiate each memorandum of understanding with the State wildlife or environmental agency."
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It would defend the Federal side of suits over State-assumed consultations."
       }
      ]
@@ -4254,7 +4035,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would set and check the application requirements, with the Office of the Solicitor on sovereign immunity waivers."
       }
      ]
@@ -4280,13 +4061,8 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would decide applications within 180 days."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Missing the 180-day State decision counts as a failure to act under NEPA section 107(g)(3), which the NEPA staff oversees."
       }
      ]
     },
@@ -4309,7 +4085,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would review each State's legal, financial and staff capability and give written reasons and help on denial."
       }
      ]
@@ -4335,7 +4111,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would prepare each agreement for the Secretary's personal signature and Federal Register publication."
       }
      ]
@@ -4355,7 +4131,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Its regional offices would meet each State within 180 days."
       }
      ]
@@ -4385,7 +4161,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would run the annual audits for the first 4 years."
       }
      ]
@@ -4405,7 +4181,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would answer public comments on each audit within 60 days."
       }
      ]
@@ -4424,7 +4200,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would monitor State compliance and funding after year 4."
       }
      ]
@@ -4450,7 +4226,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would write the annual report to Congress."
       }
      ]
@@ -4483,12 +4259,12 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would recommend termination after notice and a corrective period, with the Office of the Solicitor."
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It would defend a termination of a State's participation."
       }
      ]
@@ -4519,7 +4295,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "The text names the FWS Director for outreach and training and lets the Director delegate it to field and regional offices."
       }
      ]
@@ -4537,7 +4313,7 @@
      "deadline": "not later than 150 days after the date on which the opinion is made public",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the opinion is published in a single location on the primary website of the applicable Federal agency"
       }
      ],
@@ -4558,7 +4334,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It issues most biological opinions and would post them where the lead agency's clock can start."
       },
       {
@@ -4568,13 +4344,8 @@
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It defends biological opinions in court, where the publication rule would make the record easier to reach."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     }
@@ -4610,7 +4381,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It runs listing and delisting decisions and would weigh State data."
       },
       {
@@ -4653,7 +4424,7 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "The $150,000,000 a year would fund its section 7 staff and State program support."
       },
       {
@@ -4703,18 +4474,13 @@
      "offices": [
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "FWS works with the National Fish and Wildlife Foundation on coastal habitat grant programs and would likely partner on the new fund."
       },
       {
        "agency": "noaa",
        "office": "NOAA Office for Coastal Management",
        "why": "It funds the National Coastal Resilience Fund that NFWF administers, which covers nature-based infrastructure and habitat restoration like the new Fund."
-      },
-      {
-       "agency": "nfwf",
-       "office": "Conservation programs staff (coastal resilience programs)",
-       "why": "It runs the National Coastal Resilience Fund for nature-based coastal projects today and would set up the State fund."
       }
      ]
     },
@@ -4755,11 +4521,6 @@
        "agency": "doc",
        "office": "Census Bureau",
        "why": "The text bases the population-density share on the most recent Census Bureau data."
-      },
-      {
-       "agency": "nfwf",
-       "office": "Conservation programs staff (coastal resilience programs)",
-       "why": "It would compute the 70/15/15 split from NOAA shoreline and Census population data and apply the 5 percent cap."
       }
      ]
     },
@@ -4771,13 +4532,6 @@
       {
        "agency": "nfwf",
        "span": "There is authorized to be appropriated to the Foundation to carry out the program $50,000,000 for each of fiscal years 2028 through 2032"
-      }
-     ],
-     "offices": [
-      {
-       "agency": "nfwf",
-       "office": "Conservation programs staff (coastal resilience programs)",
-       "why": "It would receive and manage the $50 million a year authorized for 2028 through 2032."
       }
      ]
     },
@@ -4949,13 +4703,8 @@
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It defends agency actions and would carry the burden the section places on the Government."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -4968,13 +4717,6 @@
        "agency": "all_agencies",
        "span": "the action shall be narrowly tailored in scope, duration, and degree only so much as is necessary"
       }
-     ],
-     "offices": [
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-      }
      ]
     },
     {
@@ -4983,15 +4725,8 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Federal department or agency shall notify the holder of the Federal authorization or permit for a covered project or action, in writing"
-      }
-     ],
-     "offices": [
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -5001,7 +4736,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the head of the Federal department or agency shall submit that portion of the information to the applicable court under seal or in camera"
       }
      ],
@@ -5014,13 +4749,8 @@
      "offices": [
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It would run the litigation and the sealed or in camera filings."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -5048,7 +4778,7 @@
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It would submit the Judgment Fund payment requests for awards in its cases."
       }
      ]
@@ -5065,7 +4795,7 @@
      "kind": "data",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Federal Government shall have the burden to provide to the applicant and the court raw statistical data"
       }
      ],
@@ -5127,13 +4857,8 @@
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It would assemble 11 years of raw permit data from the defendant agencies for the court."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -5161,7 +4886,7 @@
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "Same Judgment Fund role for disparate-treatment damages."
       }
      ]
@@ -5213,7 +4938,7 @@
       },
       {
        "agency": "blm",
-       "office": "BLM Division of Lands and Realty",
+       "office": "BLM Division of Lands, Realty and Cadastral Survey",
        "why": "Rights-of-way and lease actions that need no environmental document would face the 1-year clock."
       },
       {
@@ -5228,7 +4953,7 @@
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "It reviews nothing for permits that need no document, but EPA's own NEPA-exempt permits fall under the clock; the Office of Ground Water and Drinking Water and Office of Wastewater Management carry those."
       },
       {
@@ -5240,11 +4965,6 @@
        "agency": "nmfs",
        "office": "NOAA Fisheries, Office of Protected Resources",
        "why": "Biological opinions are Federal authorizations, so consultations on actions that need no environmental document would fall under the 1-year clock."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -5254,7 +4974,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the Federal department or agency proves by clear and convincing evidence that the failure was caused by"
       }
      ],
@@ -5267,13 +4987,8 @@
      "offices": [
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It would carry the clear and convincing showing for a missed deadline."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -5284,7 +4999,7 @@
      "deadline": "not later than 60 days after the date on which the order is issued",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "shall issue an order requiring a decision on the covered application not later than 60 days after the date on which the order is issued"
       }
      ],
@@ -5297,13 +5012,8 @@
      "offices": [
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It would handle the 60-day decision order and any request to extend."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     }
@@ -5486,11 +5196,6 @@
        "agency": "nrc",
        "office": "Office of Nuclear Reactor Regulation",
        "why": "It sets the generic milestone schedules for reactor reviews under NEIMA section 102, the section this amendment edits, and would keep using them in place of the NEPA 107(g) and section 1403 deadlines; the Office of Nuclear Material Safety and Safeguards applies the same exclusion to fuel facilities and Part 60 and 61 waste sites."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The NRC carve-out from the section 107(g) deadlines would show up as an exception in the deadline reports it compiles."
       }
      ]
     }
@@ -5845,7 +5550,7 @@
       },
       {
        "agency": "dod",
-       "office": "Office of the Assistant Secretary of Defense for Energy, Installations, and Environment",
+       "office": "Assistant Secretary of War for Energy, Installations, and Environment",
        "why": "Its Office of Local Defense Community Cooperation and the military departments' base closure offices work with communities reusing former installations, which the new ranking criterion favors."
       }
      ]
@@ -6128,7 +5833,7 @@
      "offices": [
       {
        "agency": "epa",
-       "office": "Office of Land and Emergency Management, Office of Superfund Remediation and Technology Innovation",
+       "office": "Office of Superfund and Emergency Management",
        "why": "It proposes and approves deletions and partial deletions from the National Priorities List with the regional offices and States."
       },
       {
@@ -6174,16 +5879,6 @@
        "agency": "epa",
        "office": "Office of Land and Emergency Management, Office of Brownfields and Land Revitalization",
        "why": "It would write the brownfield permitting guidance within 1 year, drawing on assessment data from its grants, with the Office of Federal Activities on the NEPA parts."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "Section 404 and section 10 permits are among the Federal authorizations EPA's brownfield permitting guidance would address."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "EPA's brownfield guidance on faster reviews would need to fit the NEPA staff's government-wide guidance."
       }
      ]
     }
@@ -6235,12 +5930,12 @@
       },
       {
        "agency": "blm",
-       "office": "BLM Division of Lands and Realty",
+       "office": "BLM Division of Lands, Realty and Cadastral Survey",
        "why": "It grants the rights-of-way across public land that a FERC-permitted line would need."
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would consult on routes through listed-species habitat."
       },
       {
@@ -6303,7 +5998,7 @@
        "span": "each affected Federal agency and Indian Tribe, private property owners, and other interested persons"
       },
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "role": "other",
        "span": "each affected Federal agency and Indian Tribe"
       }
@@ -6438,7 +6133,7 @@
       },
       {
        "agency": "usda",
-       "office": "Rural Development, Rural Utilities Service (Electric Program)",
+       "office": "Rural Utilities Service, Electric Programs",
        "why": "Its borrowers include the small cooperatives that are exempt transmitting utilities and could be required to provide service under section 211A for a covered facility."
       }
      ]
@@ -6546,7 +6241,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "any Federal agency action authorizing such activities shall not be considered to be"
       }
      ],
@@ -6580,7 +6275,7 @@
       },
       {
        "agency": "blm",
-       "office": "BLM Division of Lands and Realty",
+       "office": "BLM Division of Lands, Realty and Cadastral Survey",
        "why": "It authorizes work on existing rights-of-way across public land and would drop NEPA for covered upgrades."
       },
       {
@@ -6595,7 +6290,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -6606,7 +6301,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "A covered activity and any Federal agency action authorizing that covered activity"
       }
      ],
@@ -6651,7 +6346,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+       "office": "The agency's chief environmental review and permitting officer",
        "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
       }
      ]
@@ -6709,11 +6404,6 @@
        "agency": "doe",
        "office": "Office of Electricity",
        "why": "It inherited the National Transmission Needs Study from the Grid Deployment Office, which is the nearest existing product to the new 3-year study."
-      },
-      {
-       "agency": "eia",
-       "office": "Office of Energy Statistics",
-       "why": "EIA's electricity surveys and wholesale price data would be the study's base data."
       },
       {
        "agency": "wapa",
@@ -6819,7 +6509,7 @@
       },
       {
        "agency": "blm",
-       "office": "BLM Division of Lands and Realty",
+       "office": "BLM Division of Lands, Realty and Cadastral Survey",
        "why": "It manages section 368 corridors and would see which areas DOE identifies as constrained."
       }
      ]
@@ -6888,11 +6578,6 @@
        "agency": "doe",
        "office": "Office of Electricity",
        "why": "It would run the Alaska part of the study, with the Arctic Energy Office and the Regulatory Commission of Alaska consulted."
-      },
-      {
-       "agency": "eia",
-       "office": "Office of Energy Statistics",
-       "why": "EIA publishes Alaska electricity data, including the Railbelt, that the review would use."
       }
      ]
     },
@@ -7044,7 +6729,7 @@
       },
       {
        "agency": "usda",
-       "office": "Rural Development, Rural Utilities Service (Electric Program)",
+       "office": "Rural Utilities Service, Electric Programs",
        "why": "Cooperatives it finances could own selected facilities and be required to provide transmission service under section 211A."
       }
      ]
@@ -7134,13 +6819,8 @@
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "Planning approvals would leave its review, while section 216(b) permits for interregional projects would come in."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "It would field questions on whether FERC's 'not a major Federal action' treatment fits the statutory definition."
       }
      ]
     }
@@ -7209,7 +6889,7 @@
      "offices": [
       {
        "agency": "ferc",
-       "office": "Office of Enforcement",
+       "office": "Office of Enforcement and Regulatory Accounting",
        "why": "Its Division of Audits and Accounting already audits transmission owners' practices with non-decisional staff, which makes it the natural home for the investigative team, with the Office of Energy Market Regulation supporting."
       }
      ]
@@ -7229,7 +6909,7 @@
      "offices": [
       {
        "agency": "ferc",
-       "office": "Office of Enforcement",
+       "office": "Office of Enforcement and Regulatory Accounting",
        "why": "The investigative team would issue the preliminary and final reports."
       }
      ]
@@ -7334,11 +7014,6 @@
        "agency": "doe",
        "office": "Office of Electricity",
        "why": "It runs DOE's interconnection and resource adequacy work inherited from the Grid Deployment Office and would comment on the 20-year consolidated process."
-      },
-      {
-       "agency": "eia",
-       "office": "Office of Energy Statistics",
-       "why": "EIA's generator inventory (Form 860) and load data would be common inputs to the 20-year evaluation."
       },
       {
        "agency": "wapa",
@@ -7525,11 +7200,6 @@
        "agency": "ferc",
        "office": "Office of Energy Market Regulation",
        "why": "It would define eligible computational load customers in the rule."
-      },
-      {
-       "agency": "eia",
-       "office": "Office of Energy Statistics",
-       "why": "EIA's new Form 861 data center line under section 2114 would define the set of sites FERC's definition would likely track."
       }
      ]
     }
@@ -7640,7 +7310,7 @@
      "offices": [
       {
        "agency": "ferc",
-       "office": "Office of Enforcement",
+       "office": "Office of Enforcement and Regulatory Accounting",
        "why": "Disgorgement of unjust gains is a remedy its enforcement staff pursue today."
       }
      ]
@@ -7659,7 +7329,7 @@
      "offices": [
       {
        "agency": "ferc",
-       "office": "Office of Enforcement",
+       "office": "Office of Enforcement and Regulatory Accounting",
        "why": "It would investigate knowing retention and recommend penalties up to 3 times the amount."
       }
      ]
@@ -7703,7 +7373,7 @@
      "offices": [
       {
        "agency": "ferc",
-       "office": "Office of Enforcement",
+       "office": "Office of Enforcement and Regulatory Accounting",
        "why": "It would enforce distribution utility interconnection and metering data obligations."
       }
      ]
@@ -8147,7 +7817,7 @@
      "offices": [
       {
        "agency": "ferc",
-       "office": "Office of Enforcement",
+       "office": "Office of Enforcement and Regulatory Accounting",
        "why": "It would recommend compliance orders against persons who withhold grid data."
       }
      ]
@@ -8246,11 +7916,6 @@
        "agency": "doe",
        "office": "Office of Electricity",
        "why": "DOE co-publishes the reference specification with FERC, and this office directs the laboratory work on automated interconnection studies."
-      },
-      {
-       "agency": "eia",
-       "office": "Office of Energy Statistics",
-       "why": "EIA's generator and grid data formats would feed the specification."
       }
      ]
     },
@@ -8300,11 +7965,6 @@
      ],
      "offices": [
       {
-       "agency": "pmas",
-       "office": "Administrators of the four power marketing administrations",
-       "why": "Each Administrator would develop and run its own plan; Bonneville already sets pay outside the General Schedule under its own statutes, so the others would likely follow its survey method."
-      },
-      {
        "agency": "omb",
        "office": "Resource Management Offices",
        "why": "PMA pay plans must fit each administration's budget, which it reviews."
@@ -8347,11 +8007,6 @@
      ],
      "offices": [
       {
-       "agency": "pmas",
-       "office": "Administrators of the four power marketing administrations",
-       "why": "Each Administrator would draft its initial plan with OPM."
-      },
-      {
        "agency": "doe",
        "office": "Office of the Under Secretary of Energy",
        "why": "The power marketing administrations report to the Under Secretary of Energy after the 2025 reorganization, so the Secretary's approval would likely run through this office, with the Office of the Chief Human Capital Officer supporting."
@@ -8376,13 +8031,6 @@
       {
        "agency": "pmas",
        "span": "Annually, each Administrator shall review and update, as appropriate, the compensation plan"
-      }
-     ],
-     "offices": [
-      {
-       "agency": "pmas",
-       "office": "Administrators of the four power marketing administrations",
-       "why": "Each Administrator would run the annual review against the prevailing-pay survey."
       }
      ]
     },
@@ -8424,13 +8072,6 @@
        "agency": "pmas",
        "span": "Each Administrator shall include in the quarterly public business review of the Administrator or any other appropriate public review"
       }
-     ],
-     "offices": [
-      {
-       "agency": "pmas",
-       "office": "Administrators of the four power marketing administrations",
-       "why": "Each Administrator already holds quarterly public business reviews where the plan and salaries above Executive Level IV would be reported."
-      }
      ]
     },
     {
@@ -8450,11 +8091,6 @@
       }
      ],
      "offices": [
-      {
-       "agency": "pmas",
-       "office": "Administrators of the four power marketing administrations",
-       "why": "Each Administrator would hire and set pay under the plan, outside the listed civil service chapters, through its own human resources office."
-      },
       {
        "agency": "opm",
        "office": "Workforce Policy and Innovation",
@@ -8479,11 +8115,6 @@
       }
      ],
      "offices": [
-      {
-       "agency": "pmas",
-       "office": "Administrators of the four power marketing administrations",
-       "why": "Each Administrator would keep bargaining under title 5 chapter 71 as it stood on March 26, 2025, and honor existing agreements."
-      },
       {
        "agency": "opm",
        "office": "Workforce Policy and Innovation",
@@ -8594,11 +8225,6 @@
        "agency": "ferc",
        "office": "Office of Energy Market Regulation",
        "why": "Its large-load pricing and interconnection work under section 2107 would use the new EIA data."
-      },
-      {
-       "agency": "eia",
-       "office": "Office of Energy Statistics",
-       "why": "EIA's electricity survey staff maintain Form 861 and would add the data center line."
       },
       {
        "agency": "omb",
@@ -8733,11 +8359,6 @@
        "why": "It holds the State and local grid technical assistance work inherited from the Grid Deployment Office; water and economic analysis would come from national laboratories it can task."
       },
       {
-       "agency": "eia",
-       "office": "Office of Energy Statistics",
-       "why": "EIA's demand and price data would feed the projected-demand analysis the program offers."
-      },
-      {
        "agency": "usgs",
        "office": "USGS Water Resources Mission Area",
        "why": "It holds the water supply and use data local officials and DOE would rely on."
@@ -8849,7 +8470,7 @@
      "deadline": "not later than 3 days after that final agency action is taken",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "a final agency action granting or denying an authorization shall be made public not later than 3 days after that final agency action is taken"
       }
      ],
@@ -8862,13 +8483,8 @@
      "offices": [
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It would litigate inside the new 150-day filing window."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -8878,7 +8494,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "The head of the Federal agency to which a court remands a final Federal agency action under paragraph (1) shall take such actions as may be necessary to provide for the expeditious disposition of the action on remand"
       }
      ],
@@ -8898,13 +8514,8 @@
      "offices": [
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It negotiates remand schedules with the court."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     },
@@ -8915,7 +8526,7 @@
      "deadline": "Not later than 30 days after the date on which an agency is served a copy of a petition for review or a complaint in a civil action described in subsection (b)",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the head of the agency shall notify the project sponsor of the filing of the petition or complaint"
       }
      ],
@@ -8928,13 +8539,8 @@
      "offices": [
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It is usually served first and would pass notice to the agency to tell the sponsor."
-      },
-      {
-       "agency": "all_agencies",
-       "office": "The program office that issued the permit or authorization",
-       "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
       }
      ]
     }
@@ -9039,7 +8645,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "ESA consultation would no longer attach to the approval."
       }
      ]
@@ -9069,11 +8675,6 @@
        "agency": "bia",
        "office": "BIA Division of Real Estate Services",
        "why": "It would check each regulation against 25 CFR part 169 and the environmental review requirement."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Approval of Tribal right-of-way regulations drops a NEPA review, which narrows what the NEPA staff oversees."
       },
       {
        "agency": "achp",
@@ -9251,18 +8852,13 @@
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "It files and rates the draft environmental impact statements that follow the 90-day notices of intent for renewable rights-of-way."
       },
       {
        "agency": "usfs",
        "office": "Forest Service, Lands and Realty Management",
        "why": "Forest supervisors issue notices of intent for EISs on special use proposals, with its staff tracking the 90-day limit."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The 90-day notice-of-intent clock would feed the Tracker entries and deadline reports the NEPA staff handles."
       }
      ]
     },
@@ -9321,7 +8917,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "ESA consultation often decides whether a 30-day grant is possible."
       },
       {
@@ -9371,11 +8967,6 @@
        "agency": "usfs",
        "office": "Forest Service, Ecosystem Management Coordination",
        "why": "It owns the agency's categorical exclusions and would write or adopt the ones for small disturbances, rooftop and small solar, meteorological towers and geotechnical work."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Interior and USDA would develop the categorical exclusions in consultation with the Chairman under NEPA section 102(2)(B)."
       }
      ]
     },
@@ -9408,7 +8999,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Standard reviews would set the terms of ESA consultations on solar and wind sites."
       },
       {
@@ -9461,23 +9052,18 @@
       },
       {
        "agency": "blm",
-       "office": "BLM Division of Lands and Realty",
+       "office": "BLM Division of Lands, Realty and Cadastral Survey",
        "why": "It manages section 368 corridors and would write the categorical exclusions for line work in them."
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Line work in corridors still touches listed species and migratory bird habitat."
       },
       {
        "agency": "usfs",
        "office": "Forest Service, Ecosystem Management Coordination",
        "why": "It would write or adopt exclusions for lines in approved corridors, reconductoring and upgrades in existing rights-of-way, and storage on disturbed land."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Same consultation on new transmission categorical exclusions under section 102(2)(B)."
       }
      ]
     }
@@ -9597,7 +9183,7 @@
       },
       {
        "agency": "epa",
-       "office": "Office of Land and Emergency Management, Office of Superfund Remediation and Technology Innovation",
+       "office": "Office of Superfund and Emergency Management",
        "why": "Superfund cleans up many abandoned hardrock mine sites, and its Abandoned Mine Lands team coordinates with Interior on which sites each program takes."
       }
      ]
@@ -9643,18 +9229,13 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Test wells would still need ESA review where listed species occur."
       },
       {
        "agency": "usfs",
        "office": "Forest Service, Ecosystem Management Coordination",
        "why": "It would draft the geothermal observation test project exclusion with Minerals and Geology Management, applying the Interior extraordinary-circumstance list the text names."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Same consultation on the geothermal observation-well categorical exclusion."
       }
      ]
     },
@@ -9776,7 +9357,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "Annual sale parcels would need habitat screening every year."
       }
      ]
@@ -9831,7 +9412,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "ESA consultation decides whether the permit can issue within 30 days."
       },
       {
@@ -9955,7 +9536,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "ESA consultation is one of the steps the Ombudsman would monitor."
       },
       {
@@ -10169,7 +9750,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "ESA consultation is a prerequisite and a frequent litigation issue."
       },
       {
@@ -10179,7 +9760,7 @@
       },
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "It defends geothermal lease decisions while litigation continues and the agency keeps processing."
       }
      ]
@@ -10384,23 +9965,18 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "With no NEPA review, ESA consultation would be the main remaining Federal check."
       },
       {
        "agency": "epa",
-       "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+       "office": "Office of Policy, Office of Federal Activities",
        "why": "The listed oil, gas and geothermal activities would produce no documents for it to review."
       },
       {
        "agency": "usfs",
        "office": "Forest Service, Minerals and Geology Management",
        "why": "It reviews surface use plans for oil, gas and geothermal on National Forest System land, which for the listed activities would carry no NEPA requirement."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Taking a set of oil, gas and geothermal actions out of NEPA would shrink the deadline and Tracker universe it reports on."
       }
      ]
     }
@@ -10532,7 +10108,7 @@
       },
       {
        "agency": "dod",
-       "office": "Office of the Assistant Secretary of Defense for Energy, Installations, and Environment",
+       "office": "Assistant Secretary of War for Energy, Installations, and Environment",
        "why": "Military reservations count as reservations under the Federal Power Act, so the military departments' conditions on hydropower licensed within them would be limited to those reasonably related to project effects."
       },
       {
@@ -10581,7 +10157,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It would lose a review point on alterations that no longer need a license amendment."
       },
       {
@@ -10635,7 +10211,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "It commented in FERC's inquiry on how alterations affect fish and wildlife conditions."
       }
      ]
@@ -10666,11 +10242,6 @@
        "agency": "ferc",
        "office": "Office of Energy Projects, Division of Hydropower Administration and Compliance",
        "why": "It would draft the final rule and the process for deciding whether an alteration is substantial."
-      },
-      {
-       "agency": "usace",
-       "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-       "why": "Many FERC-licensed hydropower projects sit at Corps dams, where changes to project works also need Corps approval under its section 408 and hydropower coordination process, so FERC's line between substantial and non-substantial alterations affects what the Corps reviews."
       },
       {
        "agency": "nmfs",
@@ -10754,7 +10325,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "ESA consultation has to fit in the 1-year clock."
       },
       {
@@ -10800,7 +10371,7 @@
       },
       {
        "agency": "fws",
-       "office": "FWS Ecological Services",
+       "office": "FWS Ecological Services Program",
        "why": "ESA consultation is typically on the joint schedule."
       },
       {
@@ -10833,11 +10404,6 @@
        "agency": "ferc",
        "office": "Office of Energy Projects, Division of Hydropower Licensing",
        "why": "It would draft the implementing rules and categorical exclusions."
-      },
-      {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "FERC's micro hydrokinetic categorical exclusions would be developed in consultation with the Chairman."
       }
      ]
     },
@@ -11044,7 +10610,7 @@
       },
       {
        "agency": "dod",
-       "office": "Office of the Assistant Secretary of Defense for Energy, Installations, and Environment",
+       "office": "Assistant Secretary of War for Energy, Installations, and Environment",
        "why": "The DoD Military Aviation and Installation Assurance Siting Clearinghouse reviews offshore wind areas with BOEM, and the new unreasonable-interference test would frame how military range conflicts are weighed."
       },
       {
@@ -11145,7 +10711,7 @@
       },
       {
        "agency": "dod",
-       "office": "Office of the Assistant Secretary of Defense for Energy, Installations, and Environment",
+       "office": "Assistant Secretary of War for Energy, Installations, and Environment",
        "why": "The Siting Clearinghouse would weigh in on preferred cable routes that cross offshore ranges, warning areas and testing areas."
       },
       {
@@ -11560,7 +11126,7 @@
       },
       {
        "agency": "bia",
-       "office": "BIA Division of Environmental and Cultural Resources Management",
+       "office": "BIA Division of Environmental Services and Cultural Resources Management",
        "why": "It works with Tribes on trust land cultural resources and receives the Tribal audits."
       },
       {
@@ -11721,7 +11287,7 @@
       },
       {
        "agency": "bia",
-       "office": "BIA Division of Environmental and Cultural Resources Management",
+       "office": "BIA Division of Environmental Services and Cultural Resources Management",
        "why": "The BIA Director receives ISDEAA audits that count for the Tribal program audit."
       },
       {
@@ -11738,7 +11304,7 @@
      "deadline": "Not later than 30 days after the date of receipt of a request for review of a proposed project, activity, or program under this section",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official shall determine whether the proposed project, activity, or program is an undertaking subject to the requirements of this section",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -11755,18 +11321,13 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The new section 106 clock runs beside NEPA reviews the NEPA staff tracks; questions about running them together would reach it."
-      },
-      {
        "agency": "achp",
        "office": "Office of Federal Agency Programs",
        "why": "The 30-day undertaking decision replaces the first step of the 36 CFR part 800 process it administers."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -11777,7 +11338,7 @@
      "kind": "study",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official shall prepare a report that includes",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -11796,7 +11357,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -11807,7 +11368,7 @@
      "kind": "consultation",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official shall seek, discuss, as appropriate, and incorporate, as applicable, information from each applicable State Historic Preservation Officer",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -11838,7 +11399,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -11850,7 +11411,7 @@
      "deadline": "not later than 60 days after the date of the determination under subparagraph (A)",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official shall complete the report in accordance with subclause (II) and initiate consultation by submitting the report for review",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -11869,7 +11430,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -11881,7 +11442,7 @@
      "deadline": "Not later than 90 days after the date of submission of a report under paragraph (2)(B)(iii)(I)",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official, in consultation with the applicable State Historic Preservation Officer and Tribal Historic Preservation Officer, Indian tribe, Native Hawaiian organization, and local government under this division, shall—",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -11912,7 +11473,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -11923,7 +11484,7 @@
      "kind": "consultation",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the head of the Federal agency shall request formal advisory comments from the Council with respect to the applicable undertaking",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -11943,7 +11504,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -11975,7 +11536,7 @@
      "deadline": "Not later than 30 days after the date on which the head of the Federal agency receives the formal advisory comments from the Council under subclause (II)",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the head of the Federal agency (or an agency official delegated by the head of the Federal agency) shall make a final determination on the undertaking",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -11995,7 +11556,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12006,7 +11567,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the 1 or more applicable Federal agencies shall designate a lead Federal agency to comply with the requirements of this subsection",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -12019,13 +11580,8 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "The section 106 lead is presumed to be the NEPA lead, so the Chairman's lead-agency designations under section 107(a)(1)(B) would carry over."
-      },
-      {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12067,7 +11623,7 @@
      "kind": "consultation",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "any consultation with respect to the project, activity, or program required for purposes of this subsection shall initiate not later than the date of initiation of the environmental review",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -12075,7 +11631,7 @@
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12106,7 +11662,7 @@
      "kind": "staffing",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "each employee within the Senior Executive Service (as defined in section 2101a of title 5) that has supervisory authority over personnel in a relevant Federal agency",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -12125,7 +11681,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12137,7 +11693,7 @@
      "deadline": "not later than 30 days after the date of receipt of the objections",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official— “(I) shall provide a response explaining how the Federal agency has considered the substantive objections in the report",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -12145,7 +11701,7 @@
      "offices": [
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12157,7 +11713,7 @@
      "deadline": "within 30 days of receipt of a request for review of any report or finding",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "fails to respond within 30 days of receipt of a request for review of any report or finding by the applicable Federal official, the applicable Federal official shall proceed to the determination under paragraph (3)(A)",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -12176,7 +11732,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12187,7 +11743,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official may enter into the agreement with the Council in lieu of the State Historic Preservation Officer or Tribal Historic Preservation Officer",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -12207,7 +11763,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12218,7 +11774,7 @@
      "kind": "other",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official that completed the report and conducted consultation pursuant to that paragraph shall notify",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -12239,12 +11795,12 @@
      "offices": [
       {
        "agency": "doj",
-       "office": "Environment and Natural Resources Division",
+       "office": "Energy and Natural Resources Division",
        "why": "The notice of final section 106 action starts a 150-day clock for claims it would defend."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12255,7 +11811,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "the applicable Federal official may use the preparation of a draft environmental document that the Federal agency prepares under that Act to comply with the report required under paragraph (2)(B)",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -12275,18 +11831,13 @@
      ],
      "offices": [
       {
-       "agency": "ceq",
-       "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-       "why": "Letting a draft NEPA document stand in for the section 106 report ties historic review to the NEPA documents it oversees."
-      },
-      {
        "agency": "achp",
        "office": "Office of Federal Agency Programs",
        "why": "It would receive notice when an agency uses a draft NEPA document as the section 106 report."
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12297,7 +11848,7 @@
      "kind": "program",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "The head of any Federal agency shall, in consultation with the Council, develop and implement program alternatives",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
@@ -12317,7 +11868,7 @@
       },
       {
        "agency": "all_agencies",
-       "office": "The agency's Federal Preservation Officer",
+       "office": "The agency's Preservation Officer",
        "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
       }
      ]
@@ -12408,7 +11959,7 @@
       },
       {
        "agency": "bia",
-       "office": "BIA Division of Environmental and Cultural Resources Management",
+       "office": "BIA Division of Environmental Services and Cultural Resources Management",
        "why": "It holds trust land records that overlap the databases."
       },
       {
@@ -12448,11 +11999,6 @@
       }
      ],
      "offices": [
-      {
-       "agency": "irs",
-       "office": "Internal Revenue Service (Communications and Liaison, with the Office of Chief Counsel)",
-       "why": "The IRS is the Secretary's delegate for taxpayer outreach; its Communications and Liaison division runs public awareness campaigns, with Chief Counsel updating guidance on section 104."
-      },
       {
        "agency": "doj",
        "office": "Office on Violence Against Women",
@@ -12571,31 +12117,6 @@
      "actions": [
       "2112-2",
       "2112-4"
-     ]
-    },
-    {
-     "office": "Office of Energy Statistics",
-     "what": "It would add a data center line to Form 861 (section 2114) and supply the electricity data under the congestion study, the data center program and the grid data specification.",
-     "actions": [
-      "2103-1",
-      "2103-6",
-      "2106-1",
-      "2107-5",
-      "2111-7",
-      "2114-1",
-      "2117-1"
-     ]
-    },
-    {
-     "office": "Administrators of the four power marketing administrations",
-     "what": "Each Administrator would build, publish and annually update a pay plan benchmarked to utilities in its interconnection and hire outside several civil service chapters (section 2112).",
-     "actions": [
-      "2112-1",
-      "2112-2",
-      "2112-3",
-      "2112-5",
-      "2112-6",
-      "2112-7"
      ]
     },
     {
@@ -12734,7 +12255,7 @@
      ]
     },
     {
-     "office": "Office of Enforcement",
+     "office": "Office of Enforcement and Regulatory Accounting",
      "what": "It would take the investigative team for State referrals on local planning, disgorgement and penalties for double compensation, and compliance orders under the grid data and distribution interconnection sections.",
      "actions": [
       "2104-2",
@@ -12777,7 +12298,7 @@
    "overview": "Interior appears in 134 of the actions, more than DOE or FERC. It would run a program for States to take over ESA section 7 consultation. It would review State and Tribal historic preservation programs every 2 years. BLM's geothermal leasing and permitting are rewritten, renewable energy rights-of-way get 30-day clocks, and Interior leads permitting for offshore transmission. FWS, BLM, BOEM and the National Park Service would likely do most of the work.",
    "offices": [
     {
-     "office": "FWS Ecological Services",
+     "office": "FWS Ecological Services Program",
      "what": "It runs ESA section 7 consultation and would build and run the State assumption program (section 1304), work to the shorter consultation clocks and appear in most energy permitting actions as the consulting agency.",
      "actions": [
       "1105-3",
@@ -12884,7 +12405,7 @@
      ]
     },
     {
-     "office": "BLM Division of Lands and Realty",
+     "office": "BLM Division of Lands, Realty and Cadastral Survey",
      "what": "It manages rights-of-way and section 368 corridors, so it would apply the existing right-of-way exclusion and corridor exclusions and grant rights-of-way for FERC-permitted lines.",
      "actions": [
       "1109-1",
@@ -12946,7 +12467,7 @@
      ]
     },
     {
-     "office": "BIA Division of Environmental and Cultural Resources Management",
+     "office": "BIA Division of Environmental Services and Cultural Resources Management",
      "what": "It runs NEPA and cultural resource compliance for BIA actions on trust land.",
      "actions": [
       "1106-8",
@@ -13182,7 +12703,7 @@
      ]
     },
     {
-     "office": "Office of Land and Emergency Management, Office of Superfund Remediation and Technology Innovation",
+     "office": "Office of Superfund and Emergency Management",
      "what": "It runs the National Priorities List and Superfund cleanups, so it would be GAO's counterpart on the deletion study and carries EPA's overlap with Interior's abandoned hardrock mine fund.",
      "actions": [
       "1602-14",
@@ -13197,7 +12718,7 @@
      ]
     },
     {
-     "office": "Office of Enforcement and Compliance Assurance, Office of Federal Activities",
+     "office": "Office of Policy, Office of Federal Activities",
      "what": "It would see the NEPA title as a reviewer: fewer environmental impact statements to file and rate under Clean Air Act section 309, comments limited to EPA's jurisdiction and due on the lead agency's schedule, and no hold on a document for late comments. It runs the EIS filing system, publishes the weekly notice of availability and coordinates the regional NEPA reviewers.",
      "actions": [
       "1102-4",
@@ -13237,28 +12758,6 @@
    "overview": "In Defense, the work falls to the Army Corps of Engineers. It leads the section 404 changes: 10-year general permits, a water-quality test for minimal effects, six nationwide permits kept in place for fills under 2 acres, and a 180-day clock after a court remand. As a permitting agency, the Corps also faces most of the new NEPA deadlines. The Corps Regulatory Program would likely write the general permit changes, and district offices would meet the clocks.",
    "offices": [
     {
-     "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
-     "what": "It would likely rewrite and reissue the nationwide and other general permits under the new 10-year term, mid-term modification authority, water-quality-only effects test and 2-acre floor, keep nationwide permits 12, 14, 27, 43, 57 and 58 in place, and prepare the programmatic environmental assessment that replaces ESA and section 106 consultation on reissuance. It wrote the January 2026 nationwide permit reissuance the text cites (91 Fed. Reg. 768) and sets national policy that the districts apply.",
-     "actions": [
-      "1204-2",
-      "1204-3",
-      "1204-4",
-      "1204-5",
-      "1204-6",
-      "1204-1",
-      "1205-1",
-      "1201-1",
-      "1202-1",
-      "1202-2",
-      "1202-3",
-      "1202-4",
-      "1202-6",
-      "1203-1",
-      "1602-15",
-      "2233-4"
-     ]
-    },
-    {
      "office": "Corps district regulatory offices",
      "what": "The 38 district regulatory offices take in applications, issue individual permits and nationwide permit verifications, and would carry the case-by-case clocks: the 60-day completeness notice, the 90-day window after a NEPA document, the 1-year clock for permits with no document, the 180-day remand schedule, and the new cooperating-agency duties.",
      "actions": [
@@ -13290,14 +12789,6 @@
      ]
     },
     {
-     "office": "Corps Headquarters Planning and Policy Division (Directorate of Civil Works)",
-     "what": "It sets Corps civil works NEPA procedures and policy for the continuing authorities program and environmental infrastructure assistance, so it would likely draft the revised Corps NEPA procedures and the guidance on which civil works projects fall outside NEPA.",
-     "actions": [
-      "1103-1",
-      "1102-3"
-     ]
-    },
-    {
      "office": "Office of the Assistant Secretary of the Army (Civil Works)",
      "what": "The Assistant Secretary sets civil works policy for the Secretary of the Army, would sign the determination adding environmental infrastructure programs to the NEPA exclusion, and is treated as head of the Corps for the travel bar when deadlines run 60 days late.",
      "actions": [
@@ -13306,7 +12797,7 @@
      ]
     },
     {
-     "office": "Office of the Assistant Secretary of Defense for Energy, Installations, and Environment",
+     "office": "Assistant Secretary of War for Energy, Installations, and Environment",
      "what": "Defense's non-Corps stakes run through this office: the DoD Siting Clearinghouse reviews offshore wind leases and cable routes for conflicts with ranges and training areas, the Office of Local Defense Community Cooperation works with communities reusing closed bases, and installation offices handle lands within military reservations. The Secretary of Defense is exempt from the travel bar.",
      "actions": [
       "2251-2",
@@ -13374,7 +12865,7 @@
      ]
     },
     {
-     "office": "Rural Development, Rural Utilities Service (Electric Program)",
+     "office": "Rural Utilities Service, Electric Programs",
      "what": "It lends to the generation and transmission cooperatives that the bill's exempt-utility provisions reach, and its borrowers' projects fall under the loan exclusions in the new major Federal action definition.",
      "actions": [
       "2101-7",
@@ -13492,44 +12983,6 @@
   "ceq": {
    "overview": "CEQ comes out of the bill with three jobs it does not have today: referee of NEPA lead-agency fights and interagency disputes (with final, unreviewable orders), builder of the eNEPA data standards, prototype tools and ePermit system, and keeper of a deadline-performance record it reports to Congress. It also creates the Tracker entries the Permitting Council fills, and transfers money from a new $20 million a year Permitting Improvement Fund. Its NEPA and permitting staff would likely carry the referee, reporting and procedure work; the Permitting Innovation Center it set up in April 2025 would likely carry the technology work.",
    "offices": [
-    {
-     "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
-     "what": "It would likely draft the Chairman's lead-agency designations and dispute orders (with the General Counsel), the annual deadline compilation and recommendations, the performance measures, the work to standardize agency procedures, and Fund transfers. It wrote CEQ's 2025 guidance telling agencies how to rewrite their procedures after CEQ removed its own NEPA regulations, so it is already the office agencies call.",
-     "actions": [
-      "1102-2",
-      "1103-2",
-      "1103-3",
-      "1104-1",
-      "1106-3",
-      "1106-9",
-      "1106-30",
-      "1106-31",
-      "1106-33",
-      "1106-35",
-      "1106-36",
-      "1108-1",
-      "1108-2",
-      "1121-12",
-      "1121-14",
-      "1121-15",
-      "1133-1",
-      "1302-3",
-      "1304-5",
-      "1503-1",
-      "1602-15",
-      "2103-14",
-      "2212-2",
-      "2213-2",
-      "2213-5",
-      "2214-1",
-      "2221-1",
-      "2229-1",
-      "2234-4",
-      "2301-12",
-      "2301-20",
-      "2301-29"
-     ]
-    },
     {
      "office": "Permitting Innovation Center",
      "what": "It would likely own section 209: data standards, implementation guidance, prototype tools, the shared-services pilot, the ePermit system and help to Congress on using the portal. CEQ created it under the April 2025 permitting technology memorandum, staffed with support from GSA's Technology Transformation Services, and its first tool (CE Explorer) is already a public list of agency categorical exclusions, which is close to the record section 109(b) now requires.",
@@ -13655,15 +13108,6 @@
      ]
     },
     {
-     "office": "Office of Performance and Personnel Management",
-     "what": "It runs the Performance Improvement Officer network and agency performance reviews, so it would likely be OMB's party to the outcome-based measures and the deadline data.",
-     "actions": [
-      "1102-1",
-      "1106-35",
-      "1121-12"
-     ]
-    },
-    {
      "office": "Office of Information and Regulatory Affairs",
      "what": "It clears information collections under the Paperwork Reduction Act and reviews significant rules and guidance.",
      "actions": [
@@ -13767,13 +13211,6 @@
       "2215-3",
       "2222-1"
      ]
-    },
-    {
-     "office": "Internal Revenue Service (Communications and Liaison, with the Office of Chief Counsel)",
-     "what": "It runs taxpayer outreach and writes forms and guidance, so it would likely run the awareness program and update guidance on section 104(a)(2).",
-     "actions": [
-      "3001-1"
-     ]
     }
    ],
    "gaps": [
@@ -13784,7 +13221,7 @@
    "overview": "DOJ is named once, as a consultee: its Office on Violence Against Women advises Treasury on the tax exclusion awareness program. Its bigger stake is defense: the Environment and Natural Resources Division would likely defend agencies under the new remand clocks, 150-day filing windows, the burden of proof in the project certainty sections, and the damages suits whose awards the Judgment Fund pays. The first pass also gives DOJ a stake in four FERC enforcement actions where FERC litigates for itself.",
    "offices": [
     {
-     "office": "Environment and Natural Resources Division",
+     "office": "Energy and Natural Resources Division",
      "what": "It defends NEPA, ESA, Clean Water Act and public-lands decisions in court today, so it would likely handle remand schedules, the 150-day limitation, the burden-shifting suits under sections 1401 to 1403 and the Judgment Fund paperwork for awards in its cases.",
      "actions": [
       "1110-1",
@@ -13831,7 +13268,7 @@
    "overview": "DOT gets one rule written for it: projects with more than $10 million of DOT financial assistance count as under DOT's predominant control, so they stay major Federal actions. Its other stakes are as a heavy NEPA user: FHWA, FTA and FRA share the NEPA rule at 23 CFR part 771, run the largest categorical exclusion lists and the State NEPA assignment program, and lead many of the EISs the Tracker would list. FHWA's Office of Project Development and Environmental Review would likely carry most of it; FAA's Office of Airports and PHMSA's Office of Pipeline Safety each have one stake.",
    "offices": [
     {
-     "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+     "office": "FHWA Office of Project Development and Environmental Review",
      "what": "It writes the joint FHWA-FTA-FRA NEPA rule and categorical exclusions and runs the 23 U.S.C. 327 assignment program, so it would likely apply the $10 million rule, the lifeline exclusion and the new procedure changes.",
      "actions": [
       "1102-6",
@@ -13852,7 +13289,7 @@
      ]
     },
     {
-     "office": "FAA Office of Airports (Airport Planning and Environmental Division)",
+     "office": "FAA Airports Planning and Environmental Division",
      "what": "It runs NEPA for airport projects and would face the 60-day decision on the level of review.",
      "actions": [
       "1109-2"
@@ -13888,27 +13325,17 @@
   },
   "nfwf": {
    "overview": "The Foundation must set up a Coastal State Fund within a year (subject to appropriations) and give grants to coastal States by a fixed formula, with no State over 5 percent; Congress authorizes $50 million a year for 2028 through 2032. It already runs the National Coastal Resilience Fund with NOAA, so its coastal program staff would likely run this one too.",
-   "offices": [
-    {
-     "office": "Conservation programs staff (coastal resilience programs)",
-     "what": "It runs competitive coastal grant programs such as the National Coastal Resilience Fund and would likely run this formula fund.",
-     "actions": [
-      "1308-1",
-      "1308-2",
-      "1308-3"
-     ]
-    }
-   ],
+   "offices": [],
    "gaps": [
     "1308-2: the allocation is a formula to States rather than the competitive grants NFWF usually runs, so the Foundation would mostly pass money through."
    ]
   },
   "all_agencies": {
-   "overview": "These are duties the text gives to every agency, or to whichever agency leads a review. No single office holds them. In each agency they would likely fall to the NEPA office for review duties, to the office that issued a permit for duties tied to that permit, and to the Federal Preservation Officer for the Section 106 steps in section 2301.",
+   "overview": "",
    "offices": [
     {
-     "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
-     "what": "Lead-agency duties, deadlines, page limits, schedules and reports under the amended NEPA.",
+     "office": "The agency's chief environmental review and permitting officer",
+     "what": "Section 1102 has each key permitting agency name one; the review deadlines, schedules and reports in the NEPA title would run through that officer.",
      "actions": [
       "1102-1",
       "1102-4",
@@ -13971,32 +13398,8 @@
      ]
     },
     {
-     "office": "The program office that issued the permit or authorization",
-     "what": "Duties tied to one permit, certification or claim: the bar on revoking permits (1401, 1402), decision clocks (1403), Clean Water Act certification periods (1202) and similar.",
-     "actions": [
-      "1133-2",
-      "1202-1",
-      "1202-3",
-      "1202-4",
-      "1202-5",
-      "1202-6",
-      "1305-1",
-      "1401-1",
-      "1401-2",
-      "1401-3",
-      "1401-4",
-      "1402-1",
-      "1403-1",
-      "1403-2",
-      "1403-3",
-      "2201-1",
-      "2201-2",
-      "2201-3"
-     ]
-    },
-    {
-     "office": "The agency's Federal Preservation Officer",
-     "what": "The Section 106 steps in section 2301: findings, consultation clocks and responses to objections.",
+     "office": "The agency's Preservation Officer",
+     "what": "Each agency already names one under 54 U.S.C. 306104 to coordinate its historic preservation work, including the Section 106 steps in section 2301.",
      "actions": [
       "2301-12",
       "2301-13",

@@ -2143,7 +2143,7 @@
   function renderImplTable(A, preset) {
     const reg = A.registry;
     const top = (k) => reg[k].parent || k;
-    const short = (k) => k === "all_agencies" ? "Every agency" : reg[top(k)].short;
+    const short = (k) => reg[top(k)].short;
     const uniq = (xs) => xs.filter((v, i, a) => a.indexOf(v) === i);
     if (preset && impState.preset !== preset) {
       impState.preset = preset;
@@ -2208,7 +2208,7 @@
 
   function agencyOrder(A) {
     const reg = A.registry;
-    return Object.keys(A.index).filter((k) => !reg[k].parent && reg[k].kind !== "other")
+    return Object.keys(A.index).filter((k) => !reg[k].parent && reg[k].kind !== "other" && reg[k].kind !== "role")
       .sort((a, b) => (A.index[b].lead.length - A.index[a].lead.length) || (A.index[b].support.length - A.index[a].support.length) || (A.index[b].equity.length - A.index[a].equity.length) || a.localeCompare(b));
   }
 
@@ -2216,7 +2216,6 @@
     const reg = A.registry;
     const order = agencyOrder(A);
     const n = A.sections.reduce((t, s) => t + s.actions.length, 0);
-    const shared = A.index.all_agencies;
     return [
       el("div", { class: "lede" }, el("h1", null, "By agency"),
         el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),),
@@ -2229,7 +2228,9 @@
             el("td", { class: "n" }, String(A.index[k].lead.length)),
             el("td", { class: "n" }, String(A.index[k].support.length)),
             el("td", { class: "n" }, String(A.index[k].equity.length)))))))),
-      shared ? el("p", { class: "facts" }, el("a", { href: "#/agencies/all_agencies" }, shared.lead.length + " more actions"), " fall to every agency, or to whichever agency leads a review.") : null];
+      el("p", { class: "facts" }, "Where the text names a role instead of an agency: ",
+        ["acting_agency", "lead_agency", "all_agencies", "no_agency"].filter((k) => A.index[k]).map((k, i) => [i ? " · " : null,
+          el("a", { href: "#/agencies/" + k }, reg[k].short + " (" + A.index[k].lead.length + ")")]))];
   }
 
   /* One action on an agency's page: section, kind, deadline, the words that name this agency, others named, the office call. */

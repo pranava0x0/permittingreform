@@ -90,7 +90,7 @@
        "span": "each affected Federal agency and Indian Tribe, private property owners, and other interested persons"
       },
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "role": "other",
        "span": "each affected Federal agency and Indian Tribe"
       }
@@ -293,7 +293,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "any Federal agency action authorizing such activities shall not be considered to be"
       }
      ],
@@ -326,7 +326,7 @@
      "kind": "decision",
      "lead": [
       {
-       "agency": "all_agencies",
+       "agency": "acting_agency",
        "span": "A covered activity and any Federal agency action authorizing that covered activity"
       }
      ],

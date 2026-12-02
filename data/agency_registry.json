@@ -1,5 +1,5 @@
 {
- "_about": "The agencies the Agencies view names, keyed by the ids used in data/agencies.json. parent rolls a bureau up into its department on the department's page. kind: department, bureau (inside a department), independent (an independent agency or commission), office (an Executive Office of the President office or a council), legislative (a legislative-branch agency), chartered (a congressionally chartered body the text gives duties), other (Congress, courts, non-federal actors). A department's offices are the sub-bureaus and offices this site's reading assigns actions to; they are not in the bill.",
+ "_about": "The agencies the Agencies view names, keyed by the ids used in data/agencies.json. parent rolls a bureau up into its department on the department's page. kind: department, bureau (inside a department), independent (an independent agency or commission), office (an Executive Office of the President office or a council), legislative (a legislative-branch agency), chartered (a congressionally chartered body the text gives duties), role (who acts when the text names a role, not an agency: every agency, the lead agency, the agency acting on the project, or none), other (Congress, courts, non-federal actors). A department's offices are the sub-bureaus and offices this site's reading assigns actions to; they are not in the bill.",
  "agencies": {
   "doe": {
    "name": "Department of Energy",
@@ -230,8 +230,8 @@
   },
   "all_agencies": {
    "name": "Every federal agency",
-   "short": "All agencies",
-   "kind": "other"
+   "short": "Every agency",
+   "kind": "role"
   },
   "congress": {
    "name": "Congress and its committees",
@@ -272,6 +272,21 @@
    "name": "Government Accountability Office",
    "short": "GAO",
    "kind": "legislative"
+  },
+  "lead_agency": {
+   "name": "The lead agency for the review",
+   "short": "Lead agency",
+   "kind": "role"
+  },
+  "acting_agency": {
+   "name": "The agency acting on the project",
+   "short": "Acting agency",
+   "kind": "role"
+  },
+  "no_agency": {
+   "name": "No agency named",
+   "short": "No agency named",
+   "kind": "role"
   }
  }
 }

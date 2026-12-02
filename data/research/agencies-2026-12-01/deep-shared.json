@@ -1,11 +1,11 @@
 {
  "agencies": {
   "all_agencies": {
-   "overview": "These are duties the text gives to every agency, or to whichever agency leads a review. No single office holds them. In each agency they would likely fall to the NEPA office for review duties, to the office that issued a permit for duties tied to that permit, and to the Federal Preservation Officer for the Section 106 steps in section 2301.",
+   "overview": "",
    "offices": [
     {
-     "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
-     "what": "Lead-agency duties, deadlines, page limits, schedules and reports under the amended NEPA.",
+     "office": "The agency's chief environmental review and permitting officer",
+     "what": "Section 1102 has each key permitting agency name one; the review deadlines, schedules and reports in the NEPA title would run through that officer.",
      "actions": [
       "1102-1",
       "1102-4",
@@ -68,32 +68,8 @@
      ]
     },
     {
-     "office": "The program office that issued the permit or authorization",
-     "what": "Duties tied to one permit, certification or claim: the bar on revoking permits (1401, 1402), decision clocks (1403), Clean Water Act certification periods (1202) and similar.",
-     "actions": [
-      "1133-2",
-      "1202-1",
-      "1202-3",
-      "1202-4",
-      "1202-5",
-      "1202-6",
-      "1305-1",
-      "1401-1",
-      "1401-2",
-      "1401-3",
-      "1401-4",
-      "1402-1",
-      "1403-1",
-      "1403-2",
-      "1403-3",
-      "2201-1",
-      "2201-2",
-      "2201-3"
-     ]
-    },
-    {
-     "office": "The agency's Federal Preservation Officer",
-     "what": "The Section 106 steps in section 2301: findings, consultation clocks and responses to objections.",
+     "office": "The agency's Preservation Officer",
+     "what": "Each agency already names one under 54 U.S.C. 306104 to coordinate its historic preservation work, including the Section 106 steps in section 2301.",
      "actions": [
       "2301-12",
       "2301-13",
@@ -120,644 +96,536 @@
   "1102-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1102-4": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1102-5": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1102-7": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1103-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1104-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1104-2": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1105-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1105-2": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1105-3": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1105-4": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1105-5": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-2": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-4": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-5": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-6": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-7": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-8": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-9": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-10": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-11": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-12": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-13": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-14": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-15": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-16": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-17": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-18": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-19": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-20": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-21": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-22": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-23": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-24": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-25": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-26": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-27": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-28": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-29": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-32": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-33": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-34": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1106-35": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1107-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1108-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1108-2": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1108-4": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1109-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1109-2": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1109-3": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1110-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1121-3": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1121-4": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1121-5": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "1121-7": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
-  "1133-2": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1202-1": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1202-3": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1202-4": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1202-5": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1202-6": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1305-1": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1401-1": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1401-2": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1401-3": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1401-4": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1402-1": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1403-1": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1403-2": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "1403-3": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
+  "1133-2": [],
+  "1202-1": [],
+  "1202-3": [],
+  "1202-4": [],
+  "1202-5": [],
+  "1202-6": [],
+  "1305-1": [],
+  "1401-1": [],
+  "1401-2": [],
+  "1401-3": [],
+  "1401-4": [],
+  "1402-1": [],
+  "1403-1": [],
+  "1403-2": [],
+  "1403-3": [],
   "2102-1": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
   "2102-2": [
    {
     "agency": "all_agencies",
-    "office": "The agency's NEPA office, under its Chief Environmental Review and Permitting Officer",
+    "office": "The agency's chief environmental review and permitting officer",
     "why": "Agencies that sit on the Permitting Council already name a chief permitting officer under FAST-41, and each agency's NEPA office writes its procedures and runs its reviews today."
    }
   ],
-  "2201-1": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "2201-2": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
-  "2201-3": [
-   {
-    "agency": "all_agencies",
-    "office": "The program office that issued the permit or authorization",
-    "why": "These duties attach to a specific permit, certification or claim, so the office that issued it would likely act, with the agency's general counsel on court steps."
-   }
-  ],
+  "2201-1": [],
+  "2201-2": [],
+  "2201-3": [],
   "2301-12": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-13": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-14": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-15": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-16": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-17": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-19": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-20": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-22": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-24": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-25": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-26": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-27": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-28": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-29": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ],
   "2301-30": [
    {
     "agency": "all_agencies",
-    "office": "The agency's Federal Preservation Officer",
+    "office": "The agency's Preservation Officer",
     "why": "Each agency names a Federal Preservation Officer under NHPA section 110 to run its Section 106 reviews, so that office would likely carry the new 30-, 45- and 60-day steps."
    }
   ]
