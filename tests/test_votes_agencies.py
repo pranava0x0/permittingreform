@@ -102,6 +102,14 @@ class AgencyMap(unittest.TestCase):
         self.assertEqual(sorted(i for i in ids if f"({i})" not in full), [])
         self.assertIn('id="agency-all_agencies"', (ROOT / "site/agencies.html").read_text(encoding="utf-8"))
 
+    def test_csv_has_every_action_and_every_named_role(self):
+        import csv
+        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
+        rows = list(csv.DictReader((ROOT / "site/data/agencies.csv").open(encoding="utf-8")))
+        self.assertEqual({r["action_id"] for r in rows}, {a["id"] for s in doc["sections"] for a in s["actions"]})
+        named = sum(len(a.get("lead", [])) + len(a.get("support", [])) for s in doc["sections"] for a in s["actions"])
+        self.assertEqual(sum(1 for r in rows if r["role"] in ("lead", "support")), named)
+
     def test_committed_map_is_clean(self):
         errors = []
         agencies.build(errors)

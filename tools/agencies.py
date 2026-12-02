@@ -32,7 +32,7 @@ KINDS = ("rule", "report", "decision", "program", "funding", "deadline", "consul
 ROLES = ("consulted", "concurs", "coordinates", "jointly", "receives", "provides", "reviews", "other")
 # A closer reading of which office inside an agency would take what: DOE, FERC and Interior first
 # (deep.json), then every other agency the text names to lead or support (deep-*.json).
-DEEP_FILES = ("deep.json", "deep-regulators.json", "deep-coordinators.json")
+DEEP_FILES = ("deep.json", "deep-regulators.json", "deep-coordinators.json", "deep-shared.json")
 
 
 def load(path: Path):

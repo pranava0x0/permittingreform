@@ -1122,6 +1122,8 @@ def llms_txt(core: dict) -> str:
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             *([f"- [House passage]({m['site_url']}votes.html#hvote-{rc['number']}): {rc['date']}, {rc['yeas']} to {rc['nays']} (roll call {rc['number']}); every member's vote, with members' own words where held."
                for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
+            *([f"- [Agencies table as CSV]({m['site_url']}data/agencies.csv): one row per action, agency and role, with the text's words, the reason for each stake and the likely office."]
+              if core.get("agencies") else []),
             *([f"- [Agencies]({m['site_url']}agencies.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support (each with the text's words), and this site's reading of which agencies have a stake and which office would likely take point."]
               if core.get("agencies") else []),
             f"- [Senate votes]({m['site_url']}votes.html): " + "; ".join(f"{rc['date']}, {rc['question'][0].lower() + rc['question'][1:]}, {rc['yeas']} to {rc['nays']}" for rc in core["votes"]["roll_calls"]) + ". Every senator's vote is listed.",
@@ -1359,6 +1361,41 @@ AGENCIES_NOTE = ("Who the Senate-passed text puts to work. \"Named to lead\" and
                  "that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's own reading; the text names neither.")
 
 
+AGENCY_CSV_FIELDS = ("section", "section_heading", "action_id", "action", "kind", "deadline", "role", "agency_id", "agency",
+                     "department", "support_role", "words_in_text", "stake_reason", "likely_office", "office_reason", "basis")
+
+
+def agencies_csv(a: dict) -> str:
+    """Every action as rows, one per agency and role: what the text names (with its words) and this site's reading
+    (stakes and likely offices), marked in `basis`. Opens in any spreadsheet."""
+    import csv
+    import io
+    reg = a["registry"]
+    dept = lambda k: reg[reg[k]["parent"]]["name"] if reg[k].get("parent") else reg[k]["name"]
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=AGENCY_CSV_FIELDS, lineterminator="\n")
+    w.writeheader()
+    for sec in a["sections"]:
+        for x in sec["actions"]:
+            base = {"section": sec["section"], "section_heading": sec["heading"], "action_id": x["id"], "action": x["action"],
+                    "kind": x["kind"], "deadline": x.get("deadline", "")}
+            offices = x.get("offices", [])
+            def office_for(k):
+                fam = [o for o in offices if o["agency"] == k or reg.get(o["agency"], {}).get("parent") == k
+                       or o["agency"] == reg[k].get("parent", k)]
+                return ("; ".join(o["office"] for o in fam), " ".join(o["why"] for o in fam))
+            for role, key in (("lead", "lead"), ("support", "support")):
+                for n in x.get(key, []):
+                    off, why = office_for(n["agency"])
+                    w.writerow({**base, "role": role, "agency_id": n["agency"], "agency": reg[n["agency"]]["name"], "department": dept(n["agency"]),
+                                "support_role": n.get("role", ""), "words_in_text": n["span"], "likely_office": off, "office_reason": why,
+                                "basis": "named in the text; office is this site's reading" if off else "named in the text"})
+            for e in x.get("equities", []):
+                w.writerow({**base, "role": "stake", "agency_id": e["agency"], "agency": reg[e["agency"]]["name"], "department": dept(e["agency"]),
+                            "stake_reason": e["why"], "basis": "this site's reading"})
+    return buf.getvalue()
+
+
 def agency_order(a: dict) -> list[str]:
     """Departments and agencies by how many actions they lead, then support; bureaus fold into their department's page."""
     reg = a["registry"]
@@ -1467,7 +1504,7 @@ def reader_html(core: dict, page: str) -> str:
         a = core["agencies"]
         reg = a["registry"]
         acts = {x["id"]: (sec, x) for sec in a["sections"] for x in sec["actions"]}
-        out.append(f'<p>{esc(AGENCIES_NOTE)}</p>')
+        out.append(f'<p>{esc(AGENCIES_NOTE)} ' + link("data/agencies.csv", "Download every row as a spreadsheet (CSV)") + '</p>')
         for ag in agency_order(a):
             ix = a["index"][ag]
             out.append(f'<section id="agency-{esc(ag)}"><h2>{esc(reg[ag]["name"])}</h2><p>Leads {len(ix["lead"])} · named in support of {len(ix["support"])} · '
@@ -1687,6 +1724,7 @@ def main() -> int:
     (SITE / "data/news.js").write_text(dump_js("PR_NEWS", browser_news(core)), encoding="utf-8")
     (SITE / "data/amend.js").write_text(dump_js("PR_AMEND", core["amend"]), encoding="utf-8")
     (SITE / "data/agencies.js").write_text(dump_js("PR_AGENCIES", core["agencies"]), encoding="utf-8")
+    (SITE / "data/agencies.csv").write_text(agencies_csv(core["agencies"]), encoding="utf-8")
     (SITE / "amendments.html").write_text(amendments_html(core), encoding="utf-8")
     (SITE / "llms.txt").write_text(llms_txt(core), encoding="utf-8")
     (SITE / "llms-full.txt").write_text(llms_full(core, paras), encoding="utf-8")

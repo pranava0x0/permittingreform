@@ -255,6 +255,31 @@
        "why": "It grants offshore rights-of-way under section 8(p) of the Outer Continental Shelf Lands Act."
       }
      ]
+    },
+    {
+     "id": "2101-9",
+     "action": "Make DOE transmission financing (IRA section 50151 loans, Energy Policy Act of 2005 section 1222 and the Transmission Facilitation Program under IIJA section 40106) available for facilities in areas identified under new Federal Power Act section 224, in place of national interest corridors.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "doe",
+       "span": "facilities in a geographic area identified under section 224 of the Federal Power Act",
+       "via": "Section 50151(b) of Public Law 117–169 (42 U.S.C. 18715(b)) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "pmas",
+       "why": "Section 1222 partnerships run through Western Area Power Administration and Southwestern Power Administration, so the new area test would decide which of their projects qualify."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doe",
+       "office": "Office of Energy Dominance Financing",
+       "why": "The renamed Loan Programs Office now holds the Transmission Facilitation Program and section 50151 lending, so it would likely apply the new eligibility test."
+      }
+     ]
     }
    ]
   },

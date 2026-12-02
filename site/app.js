@@ -2092,7 +2092,8 @@
     return [
       el("div", { class: "lede" }, el("h1", null, "Agencies"),
         el("p", null, "What the Senate-passed text asks of each federal agency: " + n + " actions in " + A.sections.filter((s) => s.actions.length).length + " sections."),
-        el("p", { class: "facts" }, AG_NOTE)),
+        el("p", { class: "facts" }, AG_NOTE),
+        el("p", null, el("a", { href: "data/agencies.csv", download: "baaja-agency-actions.csv" }, "Download the full table (CSV)"), ": one row per action, agency and role, with the text's words, stakes and likely offices.")),
       el("section", { class: "block", "aria-labelledby": "h-ag-list" },
         el("h2", { id: "h-ag-list" }, "By agency"),
         el("p", { class: "facts" }, "Bureaus count toward their department.",
@@ -2147,7 +2148,8 @@
     return [
       el("div", { class: "lede" }, el("h1", null, reg[ag].name),
         el("p", null, "Leads " + ix.lead.length + " · named in support of " + ix.support.length + " · a stake in " + ix.equity.length + ", in this site's reading"),
-        el("p", { class: "facts" }, el("a", { href: "#/agencies" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null)),
+        el("p", { class: "facts" }, el("a", { href: "#/agencies" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
+          " · ", el("a", { href: "data/agencies.csv", download: "baaja-agency-actions.csv" }, "Download the table (CSV)"))),
       d ? el("section", { class: "block", "aria-labelledby": "h-ag-deep" },
         el("h2", { id: "h-ag-deep" }, "Inside " + reg[ag].short + ": who would take what"),
         el("p", { class: "facts" }, "This site's reading of which office would likely take point on each action, from what each office does today. The bill names none of them."),

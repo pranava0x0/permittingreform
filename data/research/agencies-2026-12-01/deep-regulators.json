@@ -1,7 +1,7 @@
 {
  "agencies": {
   "nrc": {
-   "overview": "Title V is the NRC's part of the bill: it ends the mandatory hearing on reactor construction permits and combined licenses when nobody asks for one, makes any hearing informal, lets uranium enrichment plants start construction before licensing on the same at-risk terms as other fuel cycle facilities, takes NRC licenses out of the new NEPA and 1-year permit deadlines, and lets the Chairman pay career executives up to 110 percent of the SES maximum. The Office of Nuclear Reactor Regulation would likely carry the reactor pieces, the Office of Nuclear Material Safety and Safeguards the enrichment rule, the Atomic Safety and Licensing Board Panel the hearing change, and the Office of the Chief Human Capital Officer the pay authority. Its other stakes are as a licensing agency that needs Clean Water Act section 401 certifications and as a holder of licensing data under the disparate-treatment section.",
+   "overview": "Title V is the NRC's part of the bill. It ends the mandatory hearing on reactor licenses when no one asks for one, and makes any hearing informal. Uranium enrichment plants could start construction before licensing. NRC licenses are left out of the new NEPA and 1-year permit deadlines. The Chairman could pay career executives up to 110 percent of the Senior Executive Service maximum. The Office of Nuclear Reactor Regulation would likely take the reactor changes.",
    "offices": [
     {
      "office": "Office of Nuclear Reactor Regulation",
@@ -46,7 +46,7 @@
    ]
   },
   "epa": {
-   "overview": "EPA leads three blocks: the Clean Water Act title (criteria by rulemaking, the section 401 certification rewrite where EPA certifies when no State can, 10-year NPDES terms, a narrower section 404(c) veto window and the 180-day remand clock), the wildfire title (an exceptional events rule that counts prescribed fire and deems State petitions approved after a year, plus wildfire smoke grants for community buildings), and a brownfields reauthorization with higher grant caps, $200 million a year and new permitting guidance. The Office of Water would likely carry the Clean Water Act changes, the Office of Air and Radiation the exceptional events and smoke grant work, and the Office of Land and Emergency Management's Office of Brownfields and Land Revitalization the brownfields program. Its NEPA-side stake runs through the Office of Federal Activities, which files and rates environmental impact statements under Clean Air Act section 309 and would see fewer documents and tighter comment windows across the NEPA title. Because most EPA permits are exempt from NEPA by statute, nearly every EPA-issued permit (NPDES in non-delegated States, Class VI wells, PSD) would fall under the section 1403 one-year clock.",
+   "overview": "EPA leads three parts of the bill. The Clean Water Act title changes criteria, section 401 certification, NPDES permit terms and the section 404(c) veto window. The wildfire title adds prescribed fire to the exceptional events rule and funds smoke grants. The brownfields title raises grant caps and authorizes $200 million a year. The Office of Water would likely take the Clean Water Act changes. Most EPA permits are exempt from NEPA, so they would fall under the 1-year clock in section 1403.",
    "offices": [
     {
      "office": "Office of Water, Office of Wetlands, Oceans, and Watersheds",
@@ -184,7 +184,7 @@
    ]
   },
   "dod": {
-   "overview": "Inside Defense, nearly all of the bill lands on the Army Corps of Engineers. It leads the section 404 changes: 10-year general permits that can be changed mid-term, a water-quality-only minimal-effects test with a 2-acre floor, six nationwide permits held in place for fills under 2 acres, nationwide permit reissuance without ESA or historic preservation consultation, and a 180-day clock after remand. As the agency issuing section 404 and section 10 permits, it also sits inside almost every NEPA and project-certainty deadline as a cooperating or authorizing agency, and the Secretary of the Army decides which civil works assistance programs drop out of NEPA. The Corps headquarters Regulatory Program would likely write the general permit changes, the district regulatory offices would meet the case-by-case clocks, and the Assistant Secretary of the Army (Civil Works) signs policy and is named head of the Corps for the travel bar. The rest of Defense has narrow stakes: mission compatibility of offshore wind and cable routes through the DoD Siting Clearinghouse, brownfield grants on former bases, and conditions on licensed hydropower within military reservations.",
+   "overview": "In Defense, the work falls to the Army Corps of Engineers. It leads the section 404 changes: 10-year general permits, a water-quality test for minimal effects, six nationwide permits kept in place for fills under 2 acres, and a 180-day clock after a court remand. As a permitting agency, the Corps also faces most of the new NEPA deadlines. The Corps Regulatory Program would likely write the general permit changes, and district offices would meet the clocks.",
    "offices": [
     {
      "office": "Corps Headquarters Regulatory Program (Operations and Regulatory Division, Directorate of Civil Works)",
@@ -275,7 +275,7 @@
    ]
   },
   "usda": {
-   "overview": "USDA's work in the bill is almost all Forest Service land management in Division B: renewable energy right-of-way clocks (30-day completeness, cost recovery and decision-or-deferral notices, a 90-day notice of intent), new categorical exclusions for low-disturbance renewable work, grid projects and geothermal observation wells, and oil, gas and geothermal activities on National Forest System land taken out of NEPA. Lands and Realty Management would likely own the right-of-way clocks, Ecosystem Management Coordination the new categorical exclusions, and Minerals and Geology Management the geothermal and oil and gas changes. Outside the Forest Service, the Rural Utilities Service finances the electric cooperatives that the transmission sections reach, and the Forest Service's prescribed fire program has a direct stake in EPA's exceptional events rewrite. The Forest Service is mid-reorganization (headquarters to Salt Lake City, State offices in place of regions), so the signing officials below the national staffs may change.",
+   "overview": "USDA's work is mostly Forest Service land management. The Forest Service gets clocks on renewable energy rights-of-way, new categorical exclusions for low-impact renewable, grid and geothermal work, and NEPA exemptions for some oil, gas and geothermal activities. Lands and Realty Management would likely own the right-of-way clocks. Ecosystem Management Coordination would likely own the categorical exclusions. The Forest Service is reorganizing, so the officials who sign may change.",
    "offices": [
     {
      "office": "Forest Service, Lands and Realty Management",
@@ -347,7 +347,7 @@
    ]
   },
   "doc": {
-   "overview": "Commerce's work in the bill is NOAA's, and most of it falls on NOAA Fisheries as one of the two ESA consulting agencies: section 7 consultations shortened to 60 days (100 with agreement), finished by the date the NEPA document is done, relief for applicants past 145 days, an exemption for highway projects in the operational right-of-way, State data in listing decisions, and biological opinions posted in one place to start a 150-day D.C. Circuit clock. The Office of Protected Resources would likely own those changes, with the regional offices doing most consultations; the Office of Habitat Conservation carries the hydropower and essential fish habitat stakes. The Office of National Marine Sanctuaries would consult on and permit transmission cables through sanctuaries, with sanctuary permits running as long as Interior's right-of-way. Interior's State-assumption program for section 7 does not reach NOAA Fisheries, so marine and anadromous species consultation stays Federal.",
+   "overview": "Commerce's work falls to NOAA, mostly NOAA Fisheries as one of the two ESA consulting agencies. Section 7 consultations would be cut to 60 days, or 100 by agreement, and must finish when the NEPA document does. Biological opinions would be posted in one place, which starts a 150-day clock to sue. The Office of Protected Resources would likely own these changes, with regional offices doing most consultations. State assumption of section 7 does not reach NOAA Fisheries.",
    "offices": [
     {
      "office": "NOAA Fisheries, Office of Protected Resources",
@@ -436,7 +436,7 @@
    "gaps": [
     "Section 1302's completion-by-NEPA-date rule has no explicit consequence when NMFS misses it beyond the 145-day applicant relief, so it is unclear what happens to a project whose consultation runs past the NEPA document.",
     "Section 1305 says 'the applicable Federal agency' posts biological opinions without saying whether that is NMFS or the action agency.",
-    "The bill touches neither Marine Mammal Protection Act incidental take authorizations nor Coastal Zone Management Act consistency, which are the slowest NOAA steps for offshore wind and cables."
+    "The bill changes neither Marine Mammal Protection Act incidental take authorizations nor Coastal Zone Management Act consistency, which are the slowest NOAA steps for offshore wind and cables."
    ]
   }
  },
@@ -455,7 +455,7 @@
    {
     "agency": "usace",
     "office": "Office of the Assistant Secretary of the Army (Civil Works)",
-    "why": "The text gives the determination to the Secretary of the Army, whose civil works authority is delegated to this office."
+    "why": "The text leaves the determination to the Secretary of the Army, whose civil works authority is delegated to this office."
    }
   ],
   "1102-4": [

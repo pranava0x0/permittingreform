@@ -133,6 +133,20 @@ def prose_fields(core: dict) -> list[tuple[str, str]]:
     out += [(f"estimates metric {m['id']}", m["title"]) for m in est["metrics"]]
     for e in est["estimates"]:
         out += [(f"estimates {e['id']} {k}", e[k]) for k in ("figure", "text", "scenario", "covers")]
+    # The agency map: the action sentences, every stake and office reason, and the closer readings.
+    ag = core.get("agencies") or {"sections": [], "deep": {}}
+    for sec in ag["sections"]:
+        if sec.get("none"):
+            out.append((f"agencies {sec['section']} none", sec["none"]))
+        for x in sec["actions"]:
+            out.append((f"agencies {x['id']} action", x["action"]))
+            out += [(f"agencies {x['id']} stake {e['agency']}", e["why"]) for e in x.get("equities", [])]
+            out += [(f"agencies {x['id']} office {o['agency']}", o["why"]) for o in x.get("offices", [])]
+    for k, d in ag.get("deep", {}).items():
+        if d.get("overview"):
+            out.append((f"agencies deep {k} overview", d["overview"]))
+        out += [(f"agencies deep {k} {o['office']}", o["what"]) for o in d.get("offices", [])]
+        out += [(f"agencies deep {k} gap", g) for g in d.get("gaps", [])]
     return out
 
 
