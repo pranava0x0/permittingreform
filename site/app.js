@@ -2157,13 +2157,12 @@
       sec: sec.section, heading: sec.heading, x: x,
       lead: uniq((x.lead || []).map((p) => short(p.agency))),
       other: uniq((x.support || []).filter((p) => reg[p.agency].kind !== "other").map((p) => short(p.agency))),
-      office: uniq((x.offices || []).map((o) => o.office)),
       due: dueDays(x),
-      text: (sec.section + " " + sec.heading + " " + x.action + " " + (x.offices || []).map((o) => o.office).join(" ")).toLowerCase()})));
+      text: (sec.section + " " + sec.heading + " " + x.action).toLowerCase()})));
     const agencies = uniq(rows.flatMap((r) => r.lead.concat(r.other))).sort((a, b) => a.localeCompare(b));
-    const cols = [["sec", "Sec."], ["action", "Provision"], ["lead", "Lead"], ["other", "Also named"], ["due", "Deadline"], ["office", "Likely office"]];
+    const cols = [["sec", "Sec."], ["action", "Provision"], ["lead", "Lead"], ["other", "Also named"], ["due", "Deadline"]];
     const key = { sec: (r) => +r.sec + r.x.id.split("-")[1] / 1000, action: (r) => r.x.action, lead: (r) => r.lead.join(", ") || "~",
-      other: (r) => r.other.join(", ") || "~", due: (r) => r.due === null ? 1e9 : r.due, office: (r) => r.office.join("; ") || "~" };
+      other: (r) => r.other.join(", ") || "~", due: (r) => r.due === null ? 1e9 : r.due };
     const body = el("tbody");
     const count = el("p", { class: "facts", role: "status" });
     const draw = () => {
@@ -2178,8 +2177,7 @@
         el("td", null, r.x.action),
         el("td", null, r.lead.join(", ")),
         el("td", null, r.other.join(", ")),
-        el("td", { class: "imp-due" }, shortClock(r.x)),
-        el("td", null, r.office.join("; ")))));
+        el("td", { class: "imp-due" }, shortClock(r.x)))));
       head.querySelectorAll("th button").forEach((b) => {
         const on = b.dataset.col === impState.sort;
         b.parentNode.setAttribute("aria-sort", on ? (impState.dir > 0 ? "ascending" : "descending") : "none");
@@ -2195,7 +2193,7 @@
     const controls = el("div", { class: "imp-controls" },
       select("Agency", impState.agency, [["all", "All agencies"]].concat(agencies.map((a) => [a, a])), (v) => { impState.agency = v; }),
       select("Deadline", impState.band, BANDS, (v) => { impState.band = v; }),
-      el("label", { class: "imp-filter" }, "Search ", el("input", { type: "search", value: impState.q, placeholder: "Section, words, office", oninput: (ev) => { impState.q = ev.target.value; draw(); } })),
+      el("label", { class: "imp-filter" }, "Search ", el("input", { type: "search", value: impState.q, placeholder: "Section or words", oninput: (ev) => { impState.q = ev.target.value; draw(); } })),
       el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"));
     const table = el("div", { class: "table-wrap imp-wrap" }, el("table", { class: "imp-table" }, head, body));
     draw();
@@ -2233,13 +2231,12 @@
           el("a", { href: "#/agencies/" + k }, reg[k].short + " (" + A.index[k].lead.length + ")")]))];
   }
 
-  /* One action on an agency's page: section, kind, deadline, the words that name this agency, others named, the office call. */
+  /* One action on an agency's page: section, kind, deadline, the words that name this agency, others named. */
   function agencyAction(A, sec, x, ag, role) {
     const reg = A.registry;
     const fam = (k) => k === ag || reg[k].parent === ag;
     const mine = role === "equity" ? (x.equities || []).filter((e) => fam(e.agency)) : (x[role] || []).filter((p) => fam(p.agency));
     const others = (x.lead || []).concat(x.support || []).filter((p) => !fam(p.agency));
-    const offices = (x.offices || []).filter((o) => fam(o.agency));
     const bureau = mine.map((p) => p.agency).filter((k) => k !== ag);
     return el("li", { class: "voice ag-action", id: "ag-" + role + "-" + x.id, "data-action": x.id },
       el("p", { class: "voice-who" }, el("a", { href: "#/amendments/sec/" + sec.section }, "Sec. " + sec.section), " · " + (AG_KIND[x.kind] || x.kind),
@@ -2247,10 +2244,9 @@
         role === "support" ? " · " + [...new Set(mine.map((p) => AG_ROLE[p.role] || p.role))].join(", ") : null),
       el("p", null, x.action),
       role === "equity" ? mine.map((e) => el("p", { class: "facts" }, "Stake: " + e.why))
-        : role === "office" ? null : mine.map((p) => el("blockquote", { class: "voice-quote" }, p.span)),
+        : mine.map((p) => el("blockquote", { class: "voice-quote" }, p.span)),
       x.tracked ? statusLine(A, x) : x.deadline ? el("p", { class: "facts" }, "Deadline: “" + x.deadline + "”") : null,
-      others.length ? el("p", { class: "facts" }, "Also named: " + others.map((p) => reg[p.agency].short + (!p.role ? " (leads)" : p.role === "other" ? "" : " (" + (AG_ROLE[p.role] || p.role) + ")")).join(", ")) : null,
-      offices.map((o) => el("p", { class: "facts ag-office" }, "Likely office: ", el("strong", null, o.office), ". " + o.why)));
+      others.length ? el("p", { class: "facts" }, "Also named: " + others.map((p) => reg[p.agency].short + (!p.role ? " (leads)" : p.role === "other" ? "" : " (" + (AG_ROLE[p.role] || p.role) + ")")).join(", ")) : null);
   }
 
   function agencyPage(A, ag) {
@@ -2259,12 +2255,8 @@
     if (!ix) return [el("div", { class: "lede" }, el("h1", null, "Implementation"), el("p", null, "No agency with that name. "), el("a", { href: "#/implementation" }, "All of implementation"))];
     const acts = {};
     A.sections.forEach((s) => s.actions.forEach((x) => { acts[x.id] = [s, x]; }));
-    const d = A.deep[ag];
     const kids = Object.keys(reg).filter((k) => reg[k].parent === ag && A.index[k]);
-    /* An action can reach this agency only through an office call (an office named as likely to act, with no
-       lead, support or stake listed); it gets its own group so every office call has a row to land on. */
-    const listed = new Set(ix.lead.concat(ix.support, ix.equity));
-    const lists = { lead: ix.lead, support: ix.support, equity: ix.equity, office: ix.office.filter((id) => !listed.has(id)) };
+    const lists = { lead: ix.lead, support: ix.support, equity: ix.equity };
     const group = (role, title, open) => {
       if (!lists[role].length) return null;
       const row = openRow("pos-house", "ag-" + ag + "-" + role, el("span", { class: "event-head" },
@@ -2278,18 +2270,9 @@
         el("p", null, "Leads " + ix.lead.length + " · supports " + ix.support.length + " · stake in " + ix.equity.length),
         el("p", { class: "facts" }, el("a", { href: "#/agencies" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
           " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"))),
-      d ? el("section", { class: "block", "aria-labelledby": "h-ag-deep" },
-        el("h2", { id: "h-ag-deep" }, "Offices"),
-        el("ul", { class: "house-list" }, (d.offices || []).map((o) => {
-          const secs = (o.actions || []).map((id) => id.split("-")[0]).filter((v, i, a) => a.indexOf(v) === i);
-          return el("li", { class: "voice" },
-            el("p", { class: "voice-who" }, el("strong", null, o.office)),
-            el("p", null, o.what),
-            secs.length ? el("p", { class: "facts" }, "Secs. ", secs.map((n, i) => [i ? ", " : null, el("a", { href: "#/implementation/" + n }, n)])) : null);
-        }))) : null,
       el("section", { class: "block", "aria-labelledby": "h-ag-acts" },
         el("h2", { id: "h-ag-acts" }, "Actions"),
-        el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Has a stake"), group("office", "Office only")))];
+        el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Has a stake")))];
   }
 
   function renderAgencies(ag) {

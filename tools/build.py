@@ -501,12 +501,9 @@ def agencies_markdown(core: dict) -> list[str]:
     acts = {x["id"]: (sec, x) for sec in a["sections"] for x in sec["actions"]}
     out = ["", "## Implementation: what the passed text asks of each agency", "", AGENCIES_NOTE, ""]
     for ag in agency_order(a):
-        ix = agency_lists(a["index"][ag])
+        ix = a["index"][ag]
         out += [f"### {reg[ag]['name']}", "", f"Leads {len(ix['lead'])}; supports {len(ix['support'])}; stake in {len(ix['equity'])}.", ""]
-        d = a.get("deep", {}).get(ag)
-        if d:
-            out += ["Offices:", "", *(f"- {o['office']}: {o['what']}" for o in d.get("offices", [])), ""]
-        for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Has a stake"), ("office", "Office only")):
+        for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Has a stake")):
             if ix[role]:
                 out += [f"{label}:", "", *(f"- Sec. {acts[i][0]['section']} ({i}): {acts[i][1]['action']}" + agency_detail_html(acts[i][1], ag, role, reg, lambda t: t) for i in ix[role]), ""]
     return out
@@ -1204,9 +1201,9 @@ def llms_txt(core: dict) -> str:
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             *([f"- [House passage]({m['site_url']}votes.html#hvote-{rc['number']}): {rc['date']}, {rc['yeas']} to {rc['nays']} (roll call {rc['number']}); every member's vote, with members' own words where held."
                for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
-            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake, the likely office and the deadline."]
+            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake and the deadline."]
               if core.get("agencies") else []),
-            *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support, agencies with a stake and the likely office."]
+            *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support and agencies with a stake."]
               if core.get("agencies") else []),
             f"- [Senate votes]({m['site_url']}votes.html): " + "; ".join(f"{rc['date']}, {rc['question'][0].lower() + rc['question'][1:]}, {rc['yeas']} to {rc['nays']}" for rc in core["votes"]["roll_calls"]) + ". Every senator's vote is listed.",
             f"- [Published estimates]({m['site_url']}issues.html#estimates): {len(core['estimates']['estimates'])} figures from {len({e['publisher'] for e in core['estimates']['estimates']})} publishers on " + ", ".join(x["title"].lower() if x["id"] != "lng" else x["title"] for x in core["estimates"]["metrics"]) + ", each with its scenario, the provisions it covers and the sentence it was copied from.",
@@ -1417,7 +1414,7 @@ READER_PAGES = {
     "comparisons": ("Data center and digital permitting bills compared", "Compare BAAJA with data center siting and disclosure proposals, current E-NEPA law and the House and Senate ePermit bills."),
     "issues": ("Key issues in permitting reform", "What S. 5653 would change, the bill sections behind each provision, and how supporters and critics read them."),
     "votes": ("Votes on the permitting bill", "How every House member voted on final passage of H.R. 2347, with members' statements, and every Senate roll call on the bill with how each senator voted."),
-    "implementation": ("Implementing the permitting bill", "Each action the Senate-passed text gives a federal agency, the agency it names to lead, the agencies it names in support, which others have a stake, and which office would likely take point."),
+    "implementation": ("Implementing the permitting bill", "Each action the Senate-passed text gives a federal agency, the agency it names to lead, the agencies it names in support, and which others have a stake."),
     "timeline": ("Permitting reform timeline", "Dated legislative, legal and agency events, with source records for each event."),
     "coverage": ("Permitting reform news and coverage", "Reporting, analysis and statements about the permitting bill, with publication dates and links to the originals."),
 }
@@ -1444,18 +1441,18 @@ def static_head(core: dict, page: str, title: str, description: str) -> str:
         '</head>'])
 
 
-AGENCIES_NOTE = "Each action in the passed text, the agencies it names, agencies with a stake, and the likely office."
+AGENCIES_NOTE = "Each action in the passed text, the agencies it names, and agencies with a stake."
 
 
 AGENCY_CSV_FIELDS = ("section", "section_heading", "provision_id", "provision", "clause", "passed_text_page", "lead_agency",
-                     "other_named_agencies", "agencies_with_a_stake", "likely_office", "deadline", "kind")
+                     "other_named_agencies", "agencies_with_a_stake", "deadline", "kind")
 SUPPORT_ROLE = {"consulted": "consulted", "concurs": "concurs", "coordinates": "coordinates", "jointly": "jointly",
                 "receives": "receives", "provides": "provides", "reviews": "reviews", "other": "named"}
 
 
 def agencies_csv(a: dict) -> str:
     """One row per provision: what the text asks, the clause that asks it (verbatim, with its page in the passed
-    print), the agencies the text names, the agencies with a stake, the likely office and the deadline."""
+    print), the agencies the text names, the agencies with a stake and the deadline."""
     import csv
     import io
     reg = a["registry"]
@@ -1479,7 +1476,6 @@ def agencies_csv(a: dict) -> str:
                         "lead_agency": "; ".join(uniq(reg[n["agency"]]["name"] for n in lead)),
                         "other_named_agencies": "; ".join(uniq(f"{reg[n['agency']]['name']} ({SUPPORT_ROLE.get(n.get('role'), 'named')})" for n in x.get("support", []))),
                         "agencies_with_a_stake": "; ".join(uniq(reg[e["agency"]]["name"] for e in x.get("equities", []))),
-                        "likely_office": "; ".join(uniq(o["office"] for o in x.get("offices", []))),
                         "deadline": deadline, "kind": x["kind"]})
     return buf.getvalue()
 
@@ -1519,14 +1515,8 @@ def agency_order(a: dict) -> list[str]:
     return sorted(top, key=lambda k: (-len(a["index"][k]["lead"]), -len(a["index"][k]["support"]), -len(a["index"][k]["equity"]), k)) + shared
 
 
-def agency_lists(ix: dict) -> dict:
-    """An agency's actions by role, with office calls only where no other role already lists the action (Codex, PR #38)."""
-    listed = set(ix["lead"]) | set(ix["support"]) | set(ix["equity"])
-    return {**ix, "office": [i for i in ix["office"] if i not in listed]}
-
-
 def agency_detail_html(x: dict, ag: str, role: str, reg: dict, esc) -> str:
-    """One action's line on an agency's page: the words that name the agency, the deadline, and the office call."""
+    """One action's line on an agency's page: the words that name the agency, and the deadline."""
     fam = lambda k: k == ag or reg.get(k, {}).get("parent") == ag
     bits = []
     if role in ("lead", "support"):
@@ -1535,7 +1525,6 @@ def agency_detail_html(x: dict, ag: str, role: str, reg: dict, esc) -> str:
         bits += [f' {esc(reg[e["agency"]]["short"])}: {esc(e["why"])}' for e in x.get("equities", []) if fam(e["agency"])]
     if x.get("deadline"):
         bits.append(f' Deadline: “{esc(x["deadline"])}”.')
-    bits += [f' Likely point office: {esc(o["office"])}. {esc(o["why"])}' for o in x.get("offices", []) if fam(o["agency"])]
     return "".join(bits)
 
 
@@ -1628,13 +1617,10 @@ def reader_html(core: dict, page: str) -> str:
         out.append(f'<section id="tracker"><h2>Tracker</h2><p>{len(tracked)} one-time duties. ' + (f'Signed {esc(a["implementation"]["enacted"]["date"])}.' if a["implementation"].get("enacted") else "The President has not signed the bill, so no clock has started.") + '</p><ul>'
                    + ''.join(f'<li>Sec. {esc(sec["section"])}: {esc(x["action"])} ({esc(clock_text(x))}; {esc(action_status(a, x))})</li>' for sec, x in tracked) + '</ul></section>')
         for ag in agency_order(a):
-            ix = agency_lists(a["index"][ag])
+            ix = a["index"][ag]
             out.append(f'<section id="agency-{esc(ag)}"><h2>{esc(reg[ag]["name"])}</h2><p>Leads {len(ix["lead"])} · named in support of {len(ix["support"])} · '
                        f'stake in {len(ix["equity"])}</p>')
-            d = a.get("deep", {}).get(ag)
-            if d:
-                out.append('<h3>Offices</h3><ul>' + ''.join(f'<li><strong>{esc(o["office"])}</strong>: {esc(o["what"])}</li>' for o in d.get("offices", [])) + '</ul>')
-            for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Has a stake"), ("office", "Office only")):
+            for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Has a stake")):
                 if ix[role]:
                     out.append(f'<h3>{label} ({len(ix[role])})</h3><ul>' + ''.join(
                         f'<li>Sec. {esc(acts[i][0]["section"])}: {esc(acts[i][1]["action"])}' + agency_detail_html(acts[i][1], ag, role, reg, esc) + '</li>' for i in ix[role]) + '</ul>')

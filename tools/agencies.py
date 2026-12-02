@@ -6,12 +6,10 @@
 
 data/agencies.json lists, section by section, each action the passed text gives a federal actor:
 the agency the text names to lead it and the agencies it names in support, each with the words of the
-text that name them (a span the build finds exactly once in the section), then two readings that are
-this site's and not the text's: agencies with a stake in the action (`equities`, each with a reason)
-and the office inside a department that would likely take point (`offices`). `deep` holds a closer
-reading for the Department of Energy, FERC and the Department of the Interior.
+text that name them (a span the build finds exactly once in the section), and agencies the text does
+not name that have a stake in the action (`equities`, each with a reason).
 
-Research input: data/research/agencies-2026-12-01/ (CONTRACT.md, part-*.json, deep.json).
+Research input: data/research/agencies-2026-12-01/ (CONTRACT.md, part-*.json).
 """
 from __future__ import annotations
 
@@ -80,10 +78,6 @@ def due_date(enacted: str, c: dict) -> str:
     return dt.date(d.year + y, mo + 1, day).isoformat()
 
 
-# A closer reading of which office inside an agency would take what: DOE, FERC and Interior first
-# (deep.json), then every other agency the text names to lead or support (deep-*.json).
-OFFICE_SOURCES = ROOT / "data/office_sources.json"
-DEEP_FILES = ("deep.json", "deep-regulators.json", "deep-coordinators.json", "deep-shared.json")
 
 
 def load(path: Path):
@@ -107,44 +101,13 @@ def merge() -> int:
         sections += load(p)["sections"]
     sections.sort(key=lambda s: int(s["section"]))
     registry = load(REGISTRY)["agencies"]
-    top = lambda a: registry.get(a, {}).get("parent", a)
-    deep_all: dict = {}
-    for name in DEEP_FILES:
-        path = RESEARCH / name
-        if not path.exists():
-            continue
-        deep = load(path)
-        covered = set(deep.get("agencies", {}))
-        deep_all.update(deep.get("agencies", {}))
-        # The closer reading replaces the first pass's office calls for the agencies it covers (and their bureaus).
-        overrides = deep.get("action_offices", {})
-        for s in sections:
-            for a in s["actions"]:
-                if a["id"] in overrides:
-                    keep = [o for o in a.get("offices", []) if top(o["agency"]) not in covered]
-                    a["offices"] = keep + [o for o in overrides[a["id"]] if top(o["agency"]) in covered]
-    # Only offices an official page or statute names (data/office_sources.json) reach the site; a name that
-    # could not be confirmed is dropped, and one printed under a fuller name takes that name.
-    srcs = load(OFFICE_SOURCES)["offices"] if OFFICE_SOURCES.exists() else {}
-    def keep(o: dict) -> dict | None:
-        s_ = srcs.get(o["office"])
-        if not s_ or not s_.get("verified"):
-            return None
-        return dict(o, office=s_.get("official_name") or o["office"])
     for s in sections:
         for a in s["actions"]:
-            offs = [k for k in (keep(o) for o in a.get("offices", [])) if k]
-            if offs:
-                a["offices"] = offs
-            else:
-                a.pop("offices", None)
-    for d in deep_all.values():
-        d["offices"] = [k for k in (keep(o) for o in d.get("offices", [])) if k]
+            a.pop("offices", None)
     doc = {
         "_about": __doc__.split("\n\n", 2)[2].split("\n\nResearch input")[0].replace("\n", " "),
         "text": "Senate-passed text of H.R. 2347 (SA 6883 as adopted November 18, 2026)",
         "sections": sections,
-        "deep": deep_all,
     }
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     n = sum(len(s["actions"]) for s in sections)
@@ -163,16 +126,13 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
     doc.pop("_about", None)
     sub_path = ROOT / "data/bill/substitute_sections.json"
     clean_heads = {x["number"]: x["heading"] for x in load(sub_path)["sections"]} if sub_path.exists() else {}
-    office_srcs = load(OFFICE_SOURCES)["offices"] if OFFICE_SOURCES.exists() else {}
-    official = {v.get("official_name") or k for k, v in office_srcs.items() if v.get("verified") and v.get("url") and v.get("quote")}
-    office_ok = lambda name: name in official
     seen_ids: set[str] = set()
     seen_secs: set[str] = set()
     index: dict[str, dict[str, list[str]]] = {}
 
     def add(agency: str, role: str, action: str) -> None:
         for key in {agency, registry.get(agency, {}).get("parent", agency)}:
-            index.setdefault(key, {"lead": [], "support": [], "equity": [], "office": []})
+            index.setdefault(key, {"lead": [], "support": [], "equity": []})
             if action not in index[key][role]:
                 index[key][role].append(action)
 
@@ -235,25 +195,6 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
                     errors.append(f"{where}: equity {ag} has no reason")
                 else:
                     add(ag, "equity", a["id"])
-            for x in a.get("offices", []):
-                ag = x.get("agency")
-                if not office_ok(x.get("office")):
-                    errors.append(f"{where}: office {x.get('office')!r} has no verified source in data/office_sources.json")
-                if ag not in registry:
-                    errors.append(f"{where}: unknown agency {ag!r} in offices")
-                elif not (x.get("office") and x.get("why")):
-                    errors.append(f"{where}: an office call names the office and says why")
-                else:
-                    add(ag, "office", a["id"])
-    for ag, d in doc.get("deep", {}).items():
-        if ag not in registry or registry[ag].get("parent"):
-            errors.append(f"agencies deep: {ag} is not a department or agency in the registry")
-        for o in d.get("offices", []):
-            if not office_ok(o.get("office")):
-                errors.append(f"agencies deep {ag}: office {o.get('office')!r} has no verified source in data/office_sources.json")
-            for aid in o.get("actions", []):
-                if aid not in seen_ids:
-                    errors.append(f"agencies deep {ag} {o.get('office')}: action {aid} does not exist")
     track = load(IMPLEMENTATION) if IMPLEMENTATION.exists() else {"enacted": None, "status": {}}
     track.pop("_about", None)
     if track.get("enacted") and not (track["enacted"].get("date") and track["enacted"].get("source", {}).get("url")):
