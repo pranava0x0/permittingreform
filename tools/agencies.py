@@ -30,8 +30,9 @@ RESEARCH = ROOT / "data/research/agencies-2026-12-01"
 SECTIONS = ROOT / "data/bill/substitute_sections.json"
 KINDS = ("rule", "report", "decision", "program", "funding", "deadline", "consultation", "study", "data", "staffing", "other")
 ROLES = ("consulted", "concurs", "coordinates", "jointly", "receives", "provides", "reviews", "other")
-# The three agencies with a closer reading of which office would take what.
-DEEP = ("doe", "ferc", "doi")
+# A closer reading of which office inside an agency would take what: DOE, FERC and Interior first
+# (deep.json), then every other agency the text names to lead or support (deep-*.json).
+DEEP_FILES = ("deep.json", "deep-regulators.json", "deep-coordinators.json")
 
 
 def load(path: Path):
@@ -54,22 +55,28 @@ def merge() -> int:
     for p in parts:
         sections += load(p)["sections"]
     sections.sort(key=lambda s: int(s["section"]))
-    deep_path = RESEARCH / "deep.json"
-    deep = load(deep_path) if deep_path.exists() else {}
-    # The closer reading replaces the first pass's office calls for DOE, FERC and Interior (and its bureaus).
     registry = load(REGISTRY)["agencies"]
     top = lambda a: registry.get(a, {}).get("parent", a)
-    overrides = deep.get("action_offices", {})
-    for s in sections:
-        for a in s["actions"]:
-            if a["id"] in overrides:
-                keep = [o for o in a.get("offices", []) if top(o["agency"]) not in DEEP]
-                a["offices"] = keep + overrides[a["id"]]
+    deep_all: dict = {}
+    for name in DEEP_FILES:
+        path = RESEARCH / name
+        if not path.exists():
+            continue
+        deep = load(path)
+        covered = set(deep.get("agencies", {}))
+        deep_all.update(deep.get("agencies", {}))
+        # The closer reading replaces the first pass's office calls for the agencies it covers (and their bureaus).
+        overrides = deep.get("action_offices", {})
+        for s in sections:
+            for a in s["actions"]:
+                if a["id"] in overrides:
+                    keep = [o for o in a.get("offices", []) if top(o["agency"]) not in covered]
+                    a["offices"] = keep + [o for o in overrides[a["id"]] if top(o["agency"]) in covered]
     doc = {
         "_about": __doc__.split("\n\n", 2)[2].split("\n\nResearch input")[0].replace("\n", " "),
         "text": "Senate-passed text of H.R. 2347 (SA 6883 as adopted November 18, 2026)",
         "sections": sections,
-        "deep": deep.get("agencies", {}),
+        "deep": deep_all,
     }
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     n = sum(len(s["actions"]) for s in sections)
@@ -162,8 +169,8 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
                 else:
                     add(ag, "office", a["id"])
     for ag, d in doc.get("deep", {}).items():
-        if ag not in DEEP:
-            errors.append(f"agencies deep: {ag} is not one of {DEEP}")
+        if ag not in registry or registry[ag].get("parent"):
+            errors.append(f"agencies deep: {ag} is not a department or agency in the registry")
         for o in d.get("offices", []):
             for aid in o.get("actions", []):
                 if aid not in seen_ids:
