@@ -1698,7 +1698,7 @@
       el("span", { class: "event-title" }, "What senators said about vote " + rc.number),
       el("span", { class: "pos-tally" }, CAST.map((c) => [c[1].toLowerCase(), rc.said.filter((st) => st.vote === c[0]).length]).filter((x) => x[1]).map((x) => x[1] + " voted " + x[0]).join(", ")));
     return openRow("pos-house", "said-" + rc.number, head,
-      el("ul", { class: "house-list" }, rc.said.map((st) => el("li", { class: "voice" },
+      el("ul", { class: "house-list" }, rc.said.slice().sort((a, b) => CAST.findIndex((c) => c[0] === a.vote) - CAST.findIndex((c) => c[0] === b.vote)).map((st) => el("li", { class: "voice" },
         el("p", { class: "voice-who" }, el("strong", null, st.name), " (" + st.party + "-" + st.state + ") · voted " + (CAST.filter((c) => c[0] === st.vote)[0] || ["", st.vote])[1].toLowerCase() + " · " + shortDate(st.date) + " · ",
           st.basis === "reported" ? "as reported by " + st.speaker + ", " : null, ext(st.url, st.outlet)),
         el("blockquote", { class: "voice-quote" }, st.quote)))));
@@ -1865,16 +1865,8 @@
     const rolls = (v.house_roll_calls || []).slice().reverse();
     if (!rolls.length) return null;
     const pass = rolls.filter((rc) => rc.measure === "H.R. 2347")[0] || rolls[0];
-    const majority = (code) => {
-      const p = pass.parties.filter((x) => x[0] === code)[0];
-      return p ? (p[1] >= p[2] ? "Yea" : "Nay") : null;
-    };
-    const crossed = Object.keys(PARTY).filter((c) => c !== "I").map((c) => {
-      const usual = majority(c);
-      const list = pass.members.filter((m) => m[2] === c && usual && (m[4] === "Yea" || m[4] === "Nay") && m[4] !== usual);
-      return list.length ? rollGroup(pass, h, "roll" + pass.number + "-cross-" + c, PARTY[c] + " who voted " + list[0][4].toLowerCase(), list) : null;
-    });
-    const byCast = HCAST.map((c) => rollGroup(pass, h, "roll" + pass.number + "-" + c[0].toLowerCase().replace(" ", "-"), "Voted " + c[1].toLowerCase(), pass.members.filter((m) => m[4] === c[0])));
+    /* Yes votes first, then no, then the rest; every member is treated the same whatever their party. */
+    const byCast = HCAST.map((c) => rollGroup(pass, h, "roll" + pass.number + "-" + c[0].toLowerCase().replace(" ", "-"), c[0] === "Not Voting" ? "Did not vote" : "Voted " + c[1].toLowerCase(), pass.members.filter((m) => m[4] === c[0])));
     const rules = rolls.filter((rc) => rc !== pass).reverse();
     const others = rules.length ? openRow("pos-house pos-hvote", "hvote-rule", el("span", { class: "event-head" },
         el("span", { class: "event-date" }, datedShort(rules[0].date)), " ",
@@ -1894,7 +1886,7 @@
       el("p", { class: "facts", role: "status" }, datedShort(pass.date) + " · " + pass.official_question + ": " + pass.result.toLowerCase() + ", " + pass.yeas + " to " + pass.nays + ", " + pass.not_voting + " not voting · ", ext(pass.url, "Roll call " + pass.number)),
       el("div", { class: "house-roll-tally" }, partyTable(pass, HCAST)),
       el("p", { class: "facts" }, "Members' words come from their statements after the vote, else before it. Nothing is filled in from party."),
-      el("div", { class: "pos-list" }, crossed, byCast, others));
+      el("div", { class: "pos-list" }, byCast, others));
   }
 
   /* The Votes page: what House members say about the vote ahead, then every Senate roll call on the bill, newest
