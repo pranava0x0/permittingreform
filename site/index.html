@@ -55,8 +55,8 @@ document.documentElement.setAttribute("data-theme",t)})();
   <script>
   /* The section menu is drawn before first paint, so the page does not jump when app.js starts.
      app.js reads PR_GROUPS (the one list of grouped pages) and PR_V (bundle versions, stamped by tools/build.py). */
-  window.PR_GROUPS={bill:[["bill","Sections"],["amendments","Amendments"],["votes","Votes"],["compare","Compare bills"]],issues:[["datacenters","Data centers"],["speed","Delays"],["communities","Communities"],["positions","Debate"],["people","People"]]};
-  window.PR_V={"bill":"4ffa9e66","news":"efc7b668","takes":"0edb13d9","amend":"01edd0a7","agencies":"344f2f10"};
+  window.PR_GROUPS={bill:[["bill","Sections"],["amendments","Amendments"],["votes","Votes"],["compare","Compare bills"]],implementation:[["implementation","By section"],["deadlines","Deadlines"],["agencies","By agency"]],issues:[["datacenters","Data centers"],["speed","Delays"],["communities","Communities"],["positions","Debate"],["people","People"]]};
+  window.PR_V={"bill":"4ffa9e66","news":"efc7b668","takes":"0edb13d9","amend":"01edd0a7","agencies":"b3df3b6c"};
   (function(){var r=location.hash.replace(/^#\/?/,"").split("/")[0],n=document.getElementById("section-nav"),g=null,k;
   if(r==="issues")r="datacenters";
   if(r&&r!=="overview")document.documentElement.classList.add("deep");
@@ -142,6 +142,6 @@ document.documentElement.setAttribute("data-theme",t)})();
 </footer>
 <script src="data/core.js?v=b1913bb8"></script>
 <script src="search.js?v=a7216de8"></script>
-<script src="app.js?v=79a3883f"></script>
+<script src="app.js?v=35615779"></script>
 </body>
 </html>

@@ -425,7 +425,7 @@
     return el("p", { class: "sec-owner" }, el("strong", null, names ? "Named to act: " : "Names no agency to act"),
       names ? names.join(", ") : null,
       full && o.support.length ? [" · In support: ", o.support.join(", ")] : null,
-      full ? [" · ", el("a", { href: "#/implementation" }, o.actions + " " + (o.actions === 1 ? "action" : "actions") + " in Implementation")] : null);
+      full ? [" · ", el("a", { href: "#/implementation/" + n }, o.actions + " " + (o.actions === 1 ? "action" : "actions") + " in Implementation")] : null);
   }
 
   function structureGroups(list) {
@@ -2116,37 +2116,66 @@
     return (x.lead || []).map((p) => A.registry[p.agency].short).filter((v, i, a) => a.indexOf(v) === i).join(", ");
   }
 
-  function trackerBlock(A) {
+  /* Deadlines counted from enactment (or a set date, all more than a year out), in four bands. */
+  function renderDeadlines(A) {
     const acts = [];
-    A.sections.forEach((s) => s.actions.forEach((x) => { if (x.tracked) acts.push([s, x]); }));
-    const days = (x) => x.clock && x.clock.type === "enactment" ? x.clock.n * ({ day: 1, month: 30.4, year: 365 })[x.clock.unit] : null;
-    const bands = [
-      ["t-90", "Within 90 days", ([, x]) => days(x) !== null && days(x) <= 90],
-      ["t-365", "Within a year", ([, x]) => days(x) > 90 && days(x) <= 366],
-      ["t-later", "After a year", ([, x]) => days(x) > 366],
-      ["t-after", "After an earlier step", ([, x]) => x.clock && x.clock.type === "after_event"],
-      ["t-date", "By a set date", ([, x]) => x.clock && x.clock.type === "date"],
-      ["t-sunset", "Ends on a set date", ([, x]) => x.clock && x.clock.type === "sunset"],
-      ["t-cycle", "Recurring", ([, x]) => x.clock && x.clock.type === "recurring"],
-      ["t-event", "Each time it applies", ([, x]) => x.clock && x.clock.type === "review"],
-      ["t-none", "No deadline", ([, x]) => !x.clock]];
+    A.sections.forEach((sec) => sec.actions.forEach((x) => { if (x.clock && (x.clock.type === "enactment" || x.clock.type === "date")) acts.push([sec, x]); }));
+    const days = (x) => x.clock.type === "enactment" ? x.clock.n * ({ day: 1, month: 30.4, year: 365 })[x.clock.unit] : 9999;
+    const bands = [["d-90", "Within 90 days", 0, 90], ["d-180", "Within 180 days", 91, 183], ["d-365", "Within 1 year", 184, 366], ["d-later", "More than 1 year", 367, 1e9]];
     const enacted = A.implementation.enacted;
-    const counts = {};
-    acts.forEach(([, x]) => { const k = statusOf(A, x).text; counts[k] = (counts[k] || 0) + 1; });
-    return el("section", { class: "block", "aria-labelledby": "h-ag-track" },
-      el("h2", { id: "h-ag-track" }, "Tracker"),
-      el("p", { class: "facts", role: "status" }, acts.length + " duties. " +
-        (enacted ? "Clocks started " + S.formatDate(enacted.date) + "." : "Clocks start when the President signs.")),
-      el("div", { class: "pos-list" }, bands.map(([id, title, test]) => {
-        const list = acts.filter(test).sort((a, b) => (days(a[1]) || 0) - (days(b[1]) || 0));
+    return [
+      el("div", { class: "lede" }, el("h1", null, "Deadlines"),
+        el("p", null, acts.length + " duties with a deadline. " + (enacted ? "Clocks started " + S.formatDate(enacted.date) + "." : "Clocks start when the President signs."))),
+      el("div", { class: "pos-list" }, bands.map(([id, title, lo, hi]) => {
+        const list = acts.filter(([, x]) => days(x) >= lo && days(x) <= hi).sort((a, b) => days(a[1]) - days(b[1]));
         if (!list.length) return null;
         return openRow("pos-house", id, el("span", { class: "event-head" },
           el("span", { class: "pos-count" }, String(list.length)), " ", el("span", { class: "event-title" }, title)),
-          el("ul", { class: "house-list" }, list.map(([s, x]) => el("li", { class: "voice" },
-            el("p", { class: "voice-who" }, el("a", { href: "#/amendments/sec/" + s.section }, "Sec. " + s.section), " · " + (lead(A, x) || "No agency named")),
+          el("ul", { class: "house-list" }, list.map(([sec, x]) => el("li", { class: "voice" },
+            el("p", { class: "voice-who" }, el("a", { href: "#/implementation/" + sec.section }, "Sec. " + sec.section), " · " + (lead(A, x) || "No agency named")),
             el("p", null, x.action),
             statusLine(A, x)))));
-      })));
+      }))];
+  }
+
+  /* "TITLE I NATIONAL ENVIRONMENTAL POLICY ACT OF 1969" -> "Title I: National Environmental Policy Act of 1969". */
+  function titleCase(t) {
+    const m = /^(TITLE [IVXLC]+)\s+(.*)$/.exec(t || "");
+    if (!m) return t;
+    const small = ["of", "and", "or", "the", "for", "to", "in", "on", "a", "an"];
+    const words = m[2].toLowerCase().split(" ").map((w, i) => (i && small.indexOf(w) >= 0) ? w : w.charAt(0).toUpperCase() + w.slice(1));
+    return "Title " + m[1].slice(6) + ": " + words.join(" ");
+  }
+
+  /* Every section with its actions: who the text names, the clock, and the likely office. The default view. */
+  function renderBySection(A, openN) {
+    const reg = A.registry;
+    const n = A.sections.reduce((t, sec) => t + sec.actions.length, 0);
+    const titles = [];
+    A.sections.forEach((sec) => { if (sec.actions.length) { const t = titles.find((g) => g.title === sec.title); if (t) t.secs.push(sec); else titles.push({ title: sec.title, secs: [sec] }); } });
+    const names = (list) => list.map((p) => reg[p.agency].short).filter((v, i, a) => a.indexOf(v) === i).join(", ");
+    const row = (sec) => {
+      const leads = [];
+      sec.actions.forEach((x) => (x.lead || []).forEach((p) => { const k = reg[p.agency].short; if (leads.indexOf(k) < 0) leads.push(k); }));
+      const r = openRow("pos-house", "imp-" + sec.section, el("span", { class: "event-head" },
+        el("span", { class: "pos-count" }, String(sec.actions.length)), " ",
+        el("span", { class: "event-title" }, "Sec. " + sec.section + ". " + sec.heading),
+        el("span", { class: "pos-tally" }, leads.join(", "))),
+        el("ul", { class: "house-list" }, sec.actions.map((x) => el("li", { class: "voice", "data-action": x.id },
+          el("p", null, x.action),
+          el("p", { class: "facts" }, (x.lead || []).length ? "Lead: " + names(x.lead) : "No agency named",
+            (x.support || []).length ? " · Support: " + names(x.support) : null,
+            (x.equities || []).length ? " · Stake: " + names(x.equities) : null),
+          x.clock ? statusLine(A, x) : null,
+          (x.offices || []).length ? el("p", { class: "facts ag-office" }, "Likely office: " + x.offices.map((o) => o.office).filter((v, i, a) => a.indexOf(v) === i).join("; ")) : null))));
+      if (openN === sec.section) { r.classList.add("open"); r.querySelector(".event-toggle").setAttribute("aria-expanded", "true"); }
+      return r;
+    };
+    return [
+      el("div", { class: "lede" }, el("h1", null, "Implementation"),
+        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),
+        el("p", { class: "facts" }, AG_NOTE)),
+      titles.map((g) => el("section", { class: "block" }, el("h2", null, titleCase(g.title)), el("div", { class: "pos-list" }, g.secs.map(row))))];
   }
 
   function agencyOrder(A) {
@@ -2161,22 +2190,19 @@
     const n = A.sections.reduce((t, s) => t + s.actions.length, 0);
     const shared = A.index.all_agencies;
     return [
-      el("div", { class: "lede" }, el("h1", null, "Implementation"),
+      el("div", { class: "lede" }, el("h1", null, "By agency"),
         el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),
         el("p", { class: "facts" }, AG_NOTE)),
-      trackerBlock(A),
       el("section", { class: "block", "aria-labelledby": "h-ag-list" },
-        el("h2", { id: "h-ag-list" }, "By agency"),
-        null,
         el("div", { class: "table-wrap" }, el("table", { class: "tally agency-table" },
           el("thead", null, el("tr", null, el("th", { scope: "col" }, "Agency"), el("th", { scope: "col", class: "n" }, "Leads"),
             el("th", { scope: "col", class: "n" }, "Supports"), el("th", { scope: "col", class: "n" }, "Has a stake"))),
           el("tbody", null, order.map((k) => el("tr", null,
-            el("th", { scope: "row" }, el("a", { href: "#/implementation/" + k }, reg[k].name), null),
+            el("th", { scope: "row" }, el("a", { href: "#/agencies/" + k }, reg[k].name), null),
             el("td", { class: "n" }, String(A.index[k].lead.length)),
             el("td", { class: "n" }, String(A.index[k].support.length)),
             el("td", { class: "n" }, String(A.index[k].equity.length)))))))),
-      shared ? el("p", { class: "facts" }, el("a", { href: "#/implementation/all_agencies" }, shared.lead.length + " more actions"), " fall to every agency, or to whichever agency leads a review.") : null];
+      shared ? el("p", { class: "facts" }, el("a", { href: "#/agencies/all_agencies" }, shared.lead.length + " more actions"), " fall to every agency, or to whichever agency leads a review.") : null];
   }
 
   /* One action on an agency's page: section, kind, deadline, the words that name this agency, others named, the office call. */
@@ -2222,7 +2248,7 @@
     return [
       el("div", { class: "lede" }, el("h1", null, reg[ag].name),
         el("p", null, "Leads " + ix.lead.length + " · named in support of " + ix.support.length + " · a stake in " + ix.equity.length + ", in this site's reading"),
-        el("p", { class: "facts" }, el("a", { href: "#/implementation" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
+        el("p", { class: "facts" }, el("a", { href: "#/agencies" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
           " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"))),
       d ? el("section", { class: "block", "aria-labelledby": "h-ag-deep" },
         el("h2", { id: "h-ag-deep" }, "Inside " + reg[ag].short + ": who would take what"),
@@ -2586,7 +2612,7 @@
 
   /* ---------- router ---------- */
 
-  const TITLES = { overview: "Overview", issues: "Key issues", bill: "BAAJA", compare: "Compare", amendments: "Amendments", communities: "Communities", datacenters: "Data centers", speed: "Research on project delays", timeline: "Timeline", positions: "Positions", votes: "Votes", agencies: "Implementation", implementation: "Implementation", people: "People", media: "Coverage", method: "Method" };
+  const TITLES = { overview: "Overview", issues: "Key issues", bill: "BAAJA", compare: "Compare", amendments: "Amendments", communities: "Communities", datacenters: "Data centers", speed: "Research on project delays", timeline: "Timeline", positions: "Positions", votes: "Votes", agencies: "Agencies", implementation: "Implementation", deadlines: "Deadlines", people: "People", media: "Coverage", method: "Method" };
   // Page URLs stay independent of the navigation groups. Keep sibling links in
   // the DOM while switching pages so keyboard focus survives content updates.
   // Defined in index.html, which draws the menu before first paint.
@@ -2639,14 +2665,18 @@
         .catch((err) => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) fill(view, failure(err, "The amendments")); });
       return;
     }
-    if (tab === "agencies") { location.replace("#/implementation" + (parts[1] ? "/" + parts[1] : "")); return; }
-    if (tab === "implementation" && !window.PR_AGENCIES) {
+    const impl = tab === "implementation" || tab === "deadlines" || tab === "agencies";
+    // An agency page used to live at #/implementation/<agency>; section numbers are digits.
+    if (tab === "implementation" && parts[1] && !/^\d+$/.test(parts[1])) { location.replace("#/agencies/" + parts[1]); return; }
+    if (impl && !window.PR_AGENCIES) {
       fill(view, loading("Loading"));
       ensureAgencies().then(() => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) route(); })
         .catch((err) => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) fill(view, failure(err, "The agencies")); });
       return;
     }
-    if (tab === "implementation") nodes = renderAgencies(parts[1]);
+    if (tab === "implementation") nodes = renderBySection(window.PR_AGENCIES, parts[1]);
+    else if (tab === "deadlines") nodes = renderDeadlines(window.PR_AGENCIES);
+    else if (tab === "agencies") nodes = renderAgencies(parts[1]);
     else if (tab === "amendments") { nodes = parts[1] === "sec" ? renderAmendSection(parts[2]) : renderAmendments(); keepScroll = parts[1] === "reactions"; }
     else if (tab === "bill" && parts[1] === "sec") { nodes = renderSection(parts[2], parts[3], parts[4]); keepScroll = Boolean(parts[3]); }
     else if (tab === "bill" && parts[1] === "search") nodes = renderSearch(parts.slice(2).join("/"));
@@ -2677,6 +2707,7 @@
     else nodes = renderOverview();
     fill(view, nodes);
     view.className = "view view-" + tab;
+    if (tab === "implementation" && parts[1]) { const t = view.querySelector("#imp-" + parts[1]); if (t) t.scrollIntoView(); }
     pruneMore(view);
     if (tab === "bill" && parts[1] === "sec") jumpRow(view.querySelector(".sec-links") || view.querySelector(".sec-meta"));
     else if (tab === "positions") jumpRow(view.querySelector(".lede"), [
