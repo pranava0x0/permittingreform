@@ -314,7 +314,7 @@
       el("p", { class: "subtitle" }, m.short_title),
       el("p", { class: "summary" }, o.summary.text),
       el("p", { class: "facts" }, "Introduced " + S.formatDate(m.released).replace(/, \d{4}$/, "") + " by Sens. " + m.sponsors.map((x) => x.replace(/ \(.*$/, "").split(" ").pop()).join(", ").replace(/, ([^,]*)$/, " and $1") +
-        (ix ? ". Latest text: " + S.formatDate(ix.date).replace(/, \d{4}$/, "") + " substitute. " : ". "), ext(o.summary.source.url, o.summary.source.label)),
+        ". " + (o.stage ? o.stage.text + " " : ix ? "Latest text: " + S.formatDate(ix.date).replace(/, \d{4}$/, "") + " substitute. " : ""), ext(o.summary.source.url, o.summary.source.label)),
 
       // A scheduled date in the past says so, rather than reading as upcoming.
       nextStep());
@@ -325,12 +325,14 @@
       ix ? card("#/amendments", "What changed on " + S.formatDate(ix.date).replace(/, \d{4}$/, ""), ix.counts.edited + " sections edited, " + ix.counts["new"] + " added") : null,
       pos ? card("#/positions", "Positions on the bill", pos.supports + " support · " + pos.opposes + " oppose") : null,
       ix ? card("#/amendments/reactions", "Reactions to the substitute", ix.reactions.supports + " support · " + ix.reactions.opposes + " oppose") : null,
+      D.recent.implementation ? card("#/implementation", "Implementation", D.recent.implementation.actions + " agency actions · " + D.recent.implementation.tracked + " duties tracked") : null,
       card("#/compare", "Compare with other bills", "Current law, SPEED Act, 2024 Senate bill"),
       (D.recent.house_votes || []).length ? card("#/votes", "House passage", D.recent.house_votes.map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays + ", with each member's vote").join(" · "))
         : rh && rh.tally.length ? card("#/votes", "House vote: what members say", rh.tally.map((t) => t[1] + " " + t[0].toLowerCase()).join(" · ")) : null,
       rv.length ? card("#/votes/senate", "Senate votes", rv.slice().reverse().map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · ")) : null,
       re && re.count ? card("#/positions/estimates", "Published estimates", re.count + " figures from " + re.publishers + " publishers") : null);
     const about = el("p", { class: "note overview-note" }, "Not yet law. Bill pages show the " + S.formatDate(m.released) + " text: " + num(m.pages) + " pages, " + m.sections + " sections. ",
+      ix ? ["The text both chambers passed is on the ", el("a", { href: "#/amendments" }, "Amendments"), " pages. "] : null,
       pdfLink(1, "Bill PDF", "plain"), " · ", ext(o.summary.source.url, "Senate EPW release"), " · ",
       el("a", { href: "#/method" }, D.checks.inference && (D.checks.inference.stale || D.checks.inference.flagged || D.checks.inference.unchecked) ? "Review incomplete" : "Review status"));
 
@@ -1679,10 +1681,6 @@
       el("p", null, rc.yeas + " yea, " + rc.nays + " nay, " + rc.not_voting + " not voting. Needed: " + rc.required_text + ". ",
         ext(rc.url, "Senate roll call " + rc.number)),
       el("p", { class: "facts" }, "The Senate's wording: " + rc.official_question + ". Result: " + rc.result + "."),
-      el("div", { class: "table-wrap" }, el("table", { class: "tally vote-party" },
-        el("thead", null, el("tr", null, el("th", { scope: "col" }, "Party"), CAST.map((c) => el("th", { scope: "col", class: "n" }, c[1])))),
-        el("tbody", null, rc.parties.map((p) => el("tr", null, el("th", { scope: "row" }, PARTY[p[0]]),
-          [1, 2, 3].map((i) => el("td", { class: "n" }, String(p[i])))))))),
       CAST.map((c) => {
         const names = rc.members.filter((m) => m[3] === c[0]);
         return names.length ? el("div", { class: "vote-names" }, el("h4", null, c[1] + " (" + names.length + ")"),
@@ -1763,10 +1761,7 @@
     const says = {};
     h.says.forEach((s) => { says[s[0]] = s[1]; });
     const used = h.summary.filter((g) => g[3]);
-    const parties = Object.keys(PARTY).filter((c) => h.seats[c]);
     const said = h.voting - h.silent;
-    const partyN = (n, c) => n + " " + (n === 1 ? PARTY[c].replace(/s$/, "") : PARTY[c]);
-    const splitOf = (list) => parties.filter((c) => list.some((m) => m.party === c)).map((c) => partyN(list.filter((m) => m.party === c).length, c)).join(", ");
     /* Four groups. Support and Oppose each hold a stated vote and plain speech for or against; every row keeps its exact answer as a tag. */
     const rows = used.map((g) => {
       const list = h.members.filter((m) => g[5].indexOf(m.says) >= 0);
@@ -1774,7 +1769,7 @@
       const head = el("span", { class: "event-head" },
         el("span", { class: "pos-count" }, String(list.length)), " ",
         el("span", { class: "event-title" }, g[2]),
-        el("span", { class: "pos-tally" }, splitOf(list) + (stated ? " · " + stated : "")));
+        el("span", { class: "pos-tally" }, stated));
       return openRow("pos-house", "house-" + g[0], head, el("ul", { class: "house-list" }, list.map((m) => houseMember(m, says))));
     });
     const silentList = h.silent_members || [];
@@ -1782,7 +1777,7 @@
     const silent = silentList.length ? openRow("pos-house", "house-silent", el("span", { class: "event-head" },
       el("span", { class: "pos-count" }, String(silentList.length)), " ",
       el("span", { class: "event-title" }, "Nothing on record"),
-      el("span", { class: "pos-tally" }, parties.map((c) => [silentList.filter((m) => m[1] === c).length, c]).filter((x) => x[0]).map((x) => partyN(x[0], x[1])).join(", "))),
+      el("span", { class: "pos-tally" }, "Members with no statement this page holds")),
       el("ul", { class: "plain-list silent-list" }, states.map((st) => el("li", null, el("strong", null, st + ": "),
         silentList.filter((m) => m[2] === st).map((m) => m[0] + " (" + m[1] + (m[3] === "AL" ? "" : "-" + m[3]) + ")").join(", "))))) : null;
     const r = h.rules;
@@ -1840,23 +1835,19 @@
     const held = new Set((h.after_vote || []).filter((a) => a.roll === rc.number).map((a) => a.id).concat(h.members.map((m) => m.id)));
     const said = list.filter((m) => held.has(m[0]));
     const rest = list.filter((m) => !held.has(m[0]));
-    const parties = Object.keys(PARTY).filter((c) => list.some((m) => m[2] === c));
     const head = el("span", { class: "event-head" },
       el("span", { class: "pos-count" }, String(list.length)), " ",
       el("span", { class: "event-title" }, title),
-      el("span", { class: "pos-tally" }, parties.map((c) => list.filter((m) => m[2] === c).length + " " + c).join(", ") + " · " + said.length + " with a statement here"));
+      el("span", { class: "pos-tally" }, said.length + " with a statement here"));
     return openRow("pos-house", id, head, [
       said.length ? el("ul", { class: "house-list" }, said.map((m) => rollVoice(m, rc, h))) : null,
       rest.length ? el("div", { class: "vote-names" }, el("h4", null, said.length ? "No statement held here (" + rest.length + ")" : "Members"),
         el("p", null, rest.map((m) => m[1] + " (" + hseat(m) + ")").join(", "))) : null]);
   }
 
+  /* The tally by vote cast. The bill is not treated as a party matter, so no split by party is drawn. */
   function partyTable(rc, cast) {
-    const cols = cast.filter((c, i) => rc.parties.some((p) => p[i + 1]));
-    return el("div", { class: "table-wrap" }, el("table", { class: "tally vote-party" },
-      el("thead", null, el("tr", null, el("th", { scope: "col" }, "Party"), cols.map((c) => el("th", { scope: "col", class: "n" }, c[1])))),
-      el("tbody", null, rc.parties.map((p) => el("tr", null, el("th", { scope: "row" }, PARTY[p[0]]),
-        cols.map((c) => el("td", { class: "n" }, String(p[cast.indexOf(c) + 1]))))))));
+    return el("p", { class: "facts" }, cast.map((c) => [c[1], rc.members.filter((m) => m[4] === c[0]).length]).filter((x) => x[1]).map((x) => x[1] + " " + x[0].toLowerCase()).join(" · "));
   }
 
   /* The passage vote in full: the party split, members who voted against most of their party, then everyone by
