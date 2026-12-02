@@ -283,7 +283,8 @@
   function nextStep() {
     const l = D.overview.latest;
     const n = D.overview.next;
-    const upcoming = n && (n.date || n.until) >= localToday() ? n : null;
+    /* A step with no day set (the President's action) stays until a newer milestone retires it in the build. */
+    const upcoming = n && (!(n.date || n.until) || (n.date || n.until) >= localToday()) ? n : null;
     if (!l && !upcoming) return null;
     return el("p", { class: "next-step" },
       l ? [el("strong", null, "Latest, " + S.formatDate(l.date).replace(/, \d{4}$/, "") + ": "),
@@ -314,7 +315,7 @@
       el("p", { class: "subtitle" }, m.short_title),
       el("p", { class: "summary" }, o.summary.text),
       el("p", { class: "facts" }, "Introduced " + S.formatDate(m.released).replace(/, \d{4}$/, "") + " by Sens. " + m.sponsors.map((x) => x.replace(/ \(.*$/, "").split(" ").pop()).join(", ").replace(/, ([^,]*)$/, " and $1") +
-        ". " + (o.stage ? o.stage.text + " " : ix ? "Latest text: " + S.formatDate(ix.date).replace(/, \d{4}$/, "") + " substitute. " : ""), ext(o.summary.source.url, o.summary.source.label)),
+        ". ", ext(o.summary.source.url, o.summary.source.label)),
 
       // A scheduled date in the past says so, rather than reading as upcoming.
       nextStep());
@@ -416,7 +417,16 @@
   /* ---------- bill: index, section, search ---------- */
 
   let billTopic = "all";
-  let billMajor = false;
+  /* Who the passed text names to act in a section: the lead agencies from the Implementation map. */
+  function ownerLine(n, full) {
+    const o = (D.owners || {})[n];
+    if (!o) return null;
+    const names = o.lead.length ? o.lead : null;
+    return el("p", { class: "sec-owner" }, el("strong", null, names ? "Named to act: " : "Names no agency to act"),
+      names ? names.join(", ") : null,
+      full && o.support.length ? [" · In support: ", o.support.join(", ")] : null,
+      full ? [" · ", el("a", { href: "#/implementation" }, o.actions + " " + (o.actions === 1 ? "action" : "actions") + " in Implementation")] : null);
+  }
 
   function structureGroups(list) {
     const groups = [];
@@ -445,28 +455,27 @@
     const counts = {};
     D.sections.forEach((s) => s.topics.forEach((t) => { counts[t] = (counts[t] || 0) + 1; }));
     const topics = Object.keys(D.topics).filter((t) => counts[t]);
-    const majors = D.sections.filter((s) => s.imp === 3).length;
-    const list = D.sections.filter((s) => (billTopic === "all" || s.topics.indexOf(billTopic) >= 0) && (!billMajor || s.imp === 3));
+    const list = D.sections.filter((s) => (billTopic === "all" || s.topics.indexOf(billTopic) >= 0) );
 
     const filters = el("div", { class: "filters", role: "group", "aria-label": "Topic" },
       chip("All", billTopic === "all", () => { billTopic = "all"; route(); }, D.sections.length),
       topics.map((t) => chip(D.topics[t], billTopic === t, () => { billTopic = t; route(); }, counts[t])),
-      el("span", { class: "filter-gap" }),
-      chip("Major provisions", billMajor, () => { billMajor = !billMajor; route(); }, majors));
+      null);
 
-    const fold = PHONE.matches && billTopic === "all" && !billMajor;
+    const fold = PHONE.matches && billTopic === "all";
     const body = list.length ? structureGroups(list).map((g) => el(fold ? "details" : "section", { class: "index-group" },
       fold ? el("summary", null, el("h2", null, groupLabel(g), el("span", { class: "chip-count" }, g.sections.length))) : el("h2", null, groupLabel(g)),
-      el("ul", { class: "index" }, g.sections.map((s) => el("li", { class: s.imp === 3 ? "major" : null },
+      el("ul", { class: "index" }, g.sections.map((s) => el("li", null,
         el("a", { href: secHref(s.n), class: "index-head" },
           el("span", { class: "index-num" }, s.n),
           el("span", { class: "index-title" }, s.h)),
         el("span", { class: "index-pages" }, S.formatPages(s.p1, s.p2)),
         el("p", { class: "index-sum" }, firstSentence(s.plain)),
-        el("p", { class: "index-tags" }, s.imp === 3 ? el("span", { class: "tag-major" }, "Major") : null, topicTags(s.topics)))))))
+        ownerLine(s.n),
+        el("p", { class: "index-tags" }, topicTags(s.topics)))))))
       : el("p", { class: "empty" }, "No sections match.");
 
-    const active = billTopic !== "all" || billMajor;
+    const active = billTopic !== "all";
     const filterBox = el("details", { class: "filter-wrap", open: true },
       el("summary", null, "Topics"), filters);
     return [el("div", { class: "lede" }, el("h1", null, "BAAJA sections"), searchBox("")), filterBox, body];
@@ -595,8 +604,8 @@
       el("p", { class: "sec-meta" },
         el("span", null, place.join(", ")), "·",
         pdfLink(s.p1, S.formatPages(s.p1, s.p2)), "·", el("span", null, num(s.words) + " words"),
-        s.imp === 3 ? ["·", el("span", { class: "tag-major" }, "Major")] : null,
         topicTags(s.topics)),
+      ownerLine(s.n, true),
       compareLinks(s.n),
       amendNote(s.n),
       el("section", { class: "sec-part machine", "aria-labelledby": "h-sum" },
@@ -2507,7 +2516,7 @@
     const pp = D.passed && D.passed.pages[id];
     if (!r) return [el("div", { class: "notice" }, el("p", null, "The November 7 substitute does not change section " + id + "."),
       el("p", null, byNum[id] ? [secLink(id), " · "] : null, pp ? [el("a", { href: D.passed.pdf + "#page=" + pp[0], target: "_blank", rel: "noopener" }, "Passed text " + S.formatPages(pp[0], pp[1])), " · "] : null,
-        el("a", { href: "#/amendments" }, "All amendments"))), passedBlock(id)];
+        el("a", { href: "#/amendments" }, "All amendments"))), ownerLine(id, true), passedBlock(id)];
     const at = changed.indexOf(r);
     const prev = changed[at - 1];
     const next = changed[at + 1];
@@ -2542,6 +2551,7 @@
         el("section", { class: "sec-part machine", "aria-labelledby": "h-am-what" },
           el("h2", { id: "h-am-what" }, r.status === "new" ? "What it does" : "What changed", el("span", { class: "credit-inline" }, "AI-written")),
           el("ul", { class: "points" }, r.points.map((p) => el("li", null, p.t, " ", amCite(A, p.side, p.c))))),
+        ownerLine(r.id, true),
         passedBlock(r.id),
         r.sponsor_summary ? el("section", { class: "sec-part", "aria-labelledby": "h-am-spon" },
           el("h2", { id: "h-am-spon" }, "Sponsors' description"),

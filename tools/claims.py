@@ -126,12 +126,21 @@ def diff_rows() -> dict[str, dict]:
     return out
 
 
+def passed_changed() -> set[str]:
+    """Sections where the text that passed differs from the November 7 substitute (data/bill/passed_changes.json)."""
+    path = DATA / "bill/passed_changes.json"
+    return {c["section"] for c in json.loads(path.read_text(encoding="utf-8"))["changes"]} if path.exists() else set()
+
+
 def section_href(n: str, rows: dict[str, dict]) -> str:
     """Where the site shows section n of the passed text: the changes page when the
     substitute changed it, the bill page (same text) when it did not."""
     r = rows.get(n)
     if r and r["status"] != "unchanged":
         return "#/amendments/sec/" + r["id"]
+    # A section the substitute left alone but the passed text changed (2241) has its notice on the changes page.
+    if n in passed_changed():
+        return "#/amendments/sec/" + n
     old = (r or {}).get("old") or {}
     return "#/bill/sec/" + (old.get("n") or n)
 
