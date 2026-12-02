@@ -827,3 +827,22 @@ ins { background: var(--ins-bg); color: var(--ins-text); text-decoration: underl
 .ag-done { border-style: double; }
 .sec-owner { font-size: var(--fs-small); margin: 4px 0 0; color: var(--text); }
 .sec-owner strong { font-weight: 700; }
+/* Implementation table: sortable headers, filters above. */
+.imp-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; margin: 0 0 8px; font-size: var(--fs-small); }
+.imp-filter { display: flex; flex-direction: column; gap: 2px; font-weight: 700; }
+.imp-filter select, .imp-filter input { font: inherit; font-weight: 400; min-height: 44px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); color: var(--text); }
+.imp-controls > a { min-height: 44px; display: inline-flex; align-items: center; }
+.imp-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.imp-table th, .imp-table td { overflow-wrap: anywhere; text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--border); }
+.imp-table thead th { position: sticky; top: 0; background: var(--bg); }
+.imp-table th button.sort { font: inherit; font-weight: 700; background: none; border: 0; padding: 0; color: var(--text); cursor: pointer; min-height: 32px; }
+.imp-table th[aria-sort="ascending"] button.sort::after { content: " \2191"; }
+.imp-table th[aria-sort="descending"] button.sort::after { content: " \2193"; }
+.imp-table td:nth-child(2) { min-width: 18em; }
+.imp-table .imp-sec { white-space: nowrap; }
+.imp-table .imp-due { min-width: 7em; }
+@media (max-width: 639px) {
+  .imp-table th:nth-child(4), .imp-table td:nth-child(4), .imp-table th:nth-child(6), .imp-table td:nth-child(6) { display: none; }
+  .imp-table td:nth-child(2) { min-width: 9em; }
+  .imp-table .imp-due { min-width: 5em; }
+}

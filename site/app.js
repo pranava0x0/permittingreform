@@ -2113,65 +2113,97 @@
     return (x.lead || []).map((p) => A.registry[p.agency].short).filter((v, i, a) => a.indexOf(v) === i).join(", ");
   }
 
-  /* Deadlines counted from enactment (or a set date, all more than a year out), in four bands. */
-  function renderDeadlines(A) {
-    const acts = [];
-    A.sections.forEach((sec) => sec.actions.forEach((x) => { if (x.clock && (x.clock.type === "enactment" || x.clock.type === "date")) acts.push([sec, x]); }));
-    const days = (x) => x.clock.type === "enactment" ? x.clock.n * ({ day: 1, month: 30.4, year: 365 })[x.clock.unit] : 9999;
-    const bands = [["d-90", "Within 90 days", 0, 90], ["d-180", "Within 180 days", 91, 183], ["d-365", "Within 1 year", 184, 366], ["d-later", "More than 1 year", 367, 1e9]];
+  /* Implementation as one table: a row per provision, sortable by column and filtered by agency, deadline and
+     text. "By section" shows every provision in bill order; "Deadlines" starts filtered to provisions with a
+     deadline, sorted by when they come due. */
+  const impState = { agency: "all", band: "all", q: "", sort: "sec", dir: 1 };
+  const BANDS = [["all", "Any deadline"], ["90", "Within 90 days"], ["180", "Within 180 days"], ["365", "Within 1 year"], ["more", "More than 1 year"], ["has", "Has a deadline"], ["none", "No deadline"]];
+  function dueDays(x) {
+    const c = x.clock;
+    if (!c) return null;
+    if (c.type === "enactment") return Math.round(c.n * ({ day: 1, month: 30.4, year: 365 })[c.unit]);
+    if (c.type === "date") return 9000;
+    return null;
+  }
+  function inBand(x, band) {
+    const d = dueDays(x);
+    if (band === "all") return true;
+    if (band === "none") return d === null;
+    if (d === null) return false;
+    return band === "has" || (band === "90" && d <= 90) || (band === "180" && d > 90 && d <= 183) || (band === "365" && d > 183 && d <= 366) || (band === "more" && d > 366);
+  }
+  function shortClock(x) {
+    const c = x.clock;
+    if (!c) return "";
+    if (c.type === "enactment") return c.n + " " + UNIT[c.unit][c.n === 1 ? 0 : 1] + (x.due ? " (" + S.formatDate(x.due) + ")" : "");
+    if (c.type === "date") return "By " + S.formatDate(c.date);
+    return x.deadline || "";
+  }
+
+  function renderImplTable(A, preset) {
+    const reg = A.registry;
+    const top = (k) => reg[k].parent || k;
+    const short = (k) => k === "all_agencies" ? "Every agency" : reg[top(k)].short;
+    const uniq = (xs) => xs.filter((v, i, a) => a.indexOf(v) === i);
+    if (preset && impState.preset !== preset) {
+      impState.preset = preset;
+      impState.agency = "all";
+      if (!impState.fromLink) impState.q = "";
+      if (preset === "deadlines") { impState.band = "has"; impState.sort = "due"; impState.dir = 1; }
+      else { impState.band = "all"; impState.sort = "sec"; impState.dir = 1; }
+    }
+    const rows = [];
+    A.sections.forEach((sec) => sec.actions.forEach((x) => rows.push({
+      sec: sec.section, heading: sec.heading, x: x,
+      lead: uniq((x.lead || []).map((p) => short(p.agency))),
+      other: uniq((x.support || []).filter((p) => reg[p.agency].kind !== "other").map((p) => short(p.agency))),
+      office: uniq((x.offices || []).map((o) => o.office)),
+      due: dueDays(x),
+      text: (sec.section + " " + sec.heading + " " + x.action + " " + (x.offices || []).map((o) => o.office).join(" ")).toLowerCase()})));
+    const agencies = uniq(rows.flatMap((r) => r.lead.concat(r.other))).sort((a, b) => a.localeCompare(b));
+    const cols = [["sec", "Sec."], ["action", "Provision"], ["lead", "Lead"], ["other", "Also named"], ["due", "Deadline"], ["office", "Likely office"]];
+    const key = { sec: (r) => +r.sec + r.x.id.split("-")[1] / 1000, action: (r) => r.x.action, lead: (r) => r.lead.join(", ") || "~",
+      other: (r) => r.other.join(", ") || "~", due: (r) => r.due === null ? 1e9 : r.due, office: (r) => r.office.join("; ") || "~" };
+    const body = el("tbody");
+    const count = el("p", { class: "facts", role: "status" });
+    const draw = () => {
+      const q = impState.q.trim().toLowerCase();
+      const list = rows.filter((r) => (impState.agency === "all" || r.lead.indexOf(impState.agency) >= 0 || r.other.indexOf(impState.agency) >= 0)
+        && inBand(r.x, impState.band) && (!q || r.text.indexOf(q) >= 0));
+      const k = key[impState.sort];
+      list.sort((a, b) => { const va = k(a), vb = k(b); return (va < vb ? -1 : va > vb ? 1 : 0) * impState.dir || key.sec(a) - key.sec(b); });
+      fill(count, list.length + " of " + rows.length + " provisions");
+      fill(body, list.map((r) => el("tr", { "data-action": r.x.id, id: "imp-row-" + r.x.id },
+        el("td", { class: "imp-sec" }, el("a", { href: "#/amendments/sec/" + r.sec, title: r.heading }, r.sec)),
+        el("td", null, r.x.action),
+        el("td", null, r.lead.join(", ")),
+        el("td", null, r.other.join(", ")),
+        el("td", { class: "imp-due" }, shortClock(r.x)),
+        el("td", null, r.office.join("; ")))));
+      head.querySelectorAll("th button").forEach((b) => {
+        const on = b.dataset.col === impState.sort;
+        b.parentNode.setAttribute("aria-sort", on ? (impState.dir > 0 ? "ascending" : "descending") : "none");
+      });
+    };
+    const head = el("thead", null, el("tr", null, cols.map(([c, label]) => el("th", { scope: "col", "aria-sort": "none" },
+      el("button", { type: "button", class: "sort", "data-col": c, onclick: () => {
+        if (impState.sort === c) impState.dir = -impState.dir; else { impState.sort = c; impState.dir = 1; }
+        draw();
+      } }, label)))));
+    const select = (label, value, opts, on) => el("label", { class: "imp-filter" }, label + " ",
+      el("select", { onchange: (ev) => { on(ev.target.value); draw(); } }, opts.map(([v, t]) => el("option", { value: v, selected: v === value ? "selected" : null }, t))));
+    const controls = el("div", { class: "imp-controls" },
+      select("Agency", impState.agency, [["all", "All agencies"]].concat(agencies.map((a) => [a, a])), (v) => { impState.agency = v; }),
+      select("Deadline", impState.band, BANDS, (v) => { impState.band = v; }),
+      el("label", { class: "imp-filter" }, "Search ", el("input", { type: "search", value: impState.q, placeholder: "Section, words, office", oninput: (ev) => { impState.q = ev.target.value; draw(); } })),
+      el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"));
+    const table = el("div", { class: "table-wrap imp-wrap" }, el("table", { class: "imp-table" }, head, body));
+    draw();
     const enacted = A.implementation.enacted;
     return [
-      el("div", { class: "lede" }, el("h1", null, "Deadlines"),
-        el("p", null, acts.length + " duties with a deadline. " + (enacted ? "Clocks started " + S.formatDate(enacted.date) + "." : "Clocks start when the President signs."))),
-      el("div", { class: "pos-list" }, bands.map(([id, title, lo, hi]) => {
-        const list = acts.filter(([, x]) => days(x) >= lo && days(x) <= hi).sort((a, b) => days(a[1]) - days(b[1]));
-        if (!list.length) return null;
-        return openRow("pos-house", id, el("span", { class: "event-head" },
-          el("span", { class: "pos-count" }, String(list.length)), " ", el("span", { class: "event-title" }, title)),
-          el("ul", { class: "house-list" }, list.map(([sec, x]) => el("li", { class: "voice" },
-            el("p", { class: "voice-who" }, el("a", { href: "#/implementation/" + sec.section }, "Sec. " + sec.section), " · " + (lead(A, x) || "No agency named")),
-            el("p", null, x.action),
-            statusLine(A, x)))));
-      }))];
-  }
-
-  /* "TITLE I NATIONAL ENVIRONMENTAL POLICY ACT OF 1969" -> "Title I: National Environmental Policy Act of 1969". */
-  function titleCase(t) {
-    const m = /^(TITLE [IVXLC]+)\s+(.*)$/.exec(t || "");
-    if (!m) return t;
-    const small = ["of", "and", "or", "the", "for", "to", "in", "on", "a", "an"];
-    const words = m[2].toLowerCase().split(" ").map((w, i) => (i && small.indexOf(w) >= 0) ? w : w.charAt(0).toUpperCase() + w.slice(1));
-    return "Title " + m[1].slice(6) + ": " + words.join(" ");
-  }
-
-  /* Every section with its actions: who the text names, the clock, and the likely office. The default view. */
-  function renderBySection(A, openN) {
-    const reg = A.registry;
-    const n = A.sections.reduce((t, sec) => t + sec.actions.length, 0);
-    const titles = [];
-    A.sections.forEach((sec) => { if (sec.actions.length) { const t = titles.find((g) => g.title === sec.title); if (t) t.secs.push(sec); else titles.push({ title: sec.title, secs: [sec] }); } });
-    const names = (list) => list.map((p) => reg[p.agency].short).filter((v, i, a) => a.indexOf(v) === i).join(", ");
-    const row = (sec) => {
-      const leads = [];
-      sec.actions.forEach((x) => (x.lead || []).forEach((p) => { const k = reg[p.agency].short; if (leads.indexOf(k) < 0) leads.push(k); }));
-      const r = openRow("pos-house", "imp-" + sec.section, el("span", { class: "event-head" },
-        el("span", { class: "pos-count" }, String(sec.actions.length)), " ",
-        el("span", { class: "event-title" }, "Sec. " + sec.section + ". " + sec.heading),
-        el("span", { class: "pos-tally" }, leads.join(", "))),
-        el("ul", { class: "house-list" }, sec.actions.map((x) => el("li", { class: "voice", "data-action": x.id },
-          el("p", null, x.action),
-          el("p", { class: "facts" }, (x.lead || []).length ? "Lead: " + names(x.lead) : "No agency named",
-            (x.support || []).length ? " · Support: " + names(x.support) : null,
-            (x.equities || []).length ? " · Stake: " + names(x.equities) : null),
-          x.clock ? statusLine(A, x) : null,
-          (x.offices || []).length ? el("p", { class: "facts ag-office" }, "Likely office: " + x.offices.map((o) => o.office).filter((v, i, a) => a.indexOf(v) === i).join("; ")) : null))));
-      if (openN === sec.section) { r.classList.add("open"); r.querySelector(".event-toggle").setAttribute("aria-expanded", "true"); }
-      return r;
-    };
-    return [
-      el("div", { class: "lede" }, el("h1", null, "Implementation"),
-        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),),
-      titles.map((g) => el("section", { class: "block" }, el("h2", null, titleCase(g.title)), el("div", { class: "pos-list" }, g.secs.map(row))))];
+      el("div", { class: "lede" }, el("h1", null, preset === "deadlines" ? "Deadlines" : "Implementation"),
+        el("p", null, preset === "deadlines" ? (enacted ? "Clocks started " + S.formatDate(enacted.date) + "." : "Clocks start when the President signs.") : "Every provision that gives a federal agency something to do.")),
+      el("section", { class: "block" }, controls, count, table)];
   }
 
   function agencyOrder(A) {
@@ -2668,8 +2700,8 @@
         .catch((err) => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) fill(view, failure(err, "The agencies")); });
       return;
     }
-    if (tab === "implementation") nodes = renderBySection(window.PR_AGENCIES, parts[1]);
-    else if (tab === "deadlines") nodes = renderDeadlines(window.PR_AGENCIES);
+    if (tab === "implementation") { if (parts[1]) { impState.q = parts[1]; impState.preset = null; impState.fromLink = true; } else if (impState.fromLink) { impState.q = ""; impState.fromLink = false; } nodes = renderImplTable(window.PR_AGENCIES, "sections"); }
+    else if (tab === "deadlines") nodes = renderImplTable(window.PR_AGENCIES, "deadlines");
     else if (tab === "agencies") nodes = renderAgencies(parts[1]);
     else if (tab === "amendments") { nodes = parts[1] === "sec" ? renderAmendSection(parts[2]) : renderAmendments(); keepScroll = parts[1] === "reactions"; }
     else if (tab === "bill" && parts[1] === "sec") { nodes = renderSection(parts[2], parts[3], parts[4]); keepScroll = Boolean(parts[3]); }
@@ -2701,7 +2733,6 @@
     else nodes = renderOverview();
     fill(view, nodes);
     view.className = "view view-" + tab;
-    if (tab === "implementation" && parts[1]) { const t = view.querySelector("#imp-" + parts[1]); if (t) t.scrollIntoView(); }
     pruneMore(view);
     if (tab === "bill" && parts[1] === "sec") jumpRow(view.querySelector(".sec-links") || view.querySelector(".sec-meta"));
     else if (tab === "positions") jumpRow(view.querySelector(".lede"), [
