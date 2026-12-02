@@ -414,7 +414,7 @@ def votes_markdown(core: dict) -> list[str]:
         said = [after[(rc["number"], m[0])] for m in rc["members"] if (rc["number"], m[0]) in after]
         if said:
             out += ["", "What members said after the vote:", "",
-                    *(f"- {a['name']} ({a['party']}-{a['state']}), voted {a['vote'].lower()}, {a['date']}: \"{a['quote']}\" Source: [{a['outlet']}]({a['url']})" for a in said)]
+                    *(f"- {a['name']} ({a['party']}-{a['state']}), voted {a['vote'].lower()}, {a['date']}" + (f", as reported by {a['speaker']}" if a["basis"] == "reported" else "") + f": \"{a['quote']}\" Source: [{a['outlet']}]({a['url']})" for a in said)]
     out += ["", "## Senate votes", "", v["note"], ""]
     for rc in v["roll_calls"]:
         out += [f"### Vote {rc['number']}, {rc['date']}: {rc['question']}", "",
@@ -426,7 +426,7 @@ def votes_markdown(core: dict) -> list[str]:
             out.append(f"- {cast} ({len(names)}): " + ", ".join(names))
         if rc.get("said"):
             out += ["", "What senators said about this vote:", "",
-                    *(f"- {st['name']} ({st['party']}-{st['state']}), voted {st['vote'].lower()}, {st['date']}: \"{st['quote']}\" Source: [{st['outlet']}]({st['url']})" for st in rc["said"])]
+                    *(f"- {st['name']} ({st['party']}-{st['state']}), voted {st['vote'].lower()}, {st['date']}" + (f", as reported by {st['speaker']}" if st["basis"] == "reported" else "") + f": \"{st['quote']}\" Source: [{st['outlet']}]({st['url']})" for st in rc["said"])]
         out.append("")
     return out
 
@@ -1435,7 +1435,7 @@ def clock_text(x: dict) -> str:
         return f"by {c['date']}"
     if c["type"] == "sunset":
         return f"authority runs through {c['date']}"
-    return {"recurring": "recurring: ", "after_event": "counted from an earlier step: "}.get(c["type"], "per review: ") + x["deadline"]
+    return {"recurring": "recurring: ", "after_event": "counted from an earlier step: "}.get(c["type"], "each time: ") + x["deadline"]
 
 
 def action_status(a: dict, x: dict) -> str:
@@ -1596,7 +1596,7 @@ def reader_html(core: dict, page: str) -> str:
             said = [after[(rc["number"], m[0])] for m in rc["members"] if (rc["number"], m[0]) in after]
             if said:
                 out.append('<h3>What members said after the vote</h3><ul>' + ''.join(
-                    f'<li>{esc(a["name"])} ({esc(a["party"])}-{esc(a["state"])}), voted {esc(a["vote"].lower())}, {esc(a["date"])}: “{esc(a["quote"])}” ' + link(a["url"], a["outlet"]) + '</li>' for a in said) + '</ul>')
+                    f'<li>{esc(a["name"])} ({esc(a["party"])}-{esc(a["state"])}), voted {esc(a["vote"].lower())}, {esc(a["date"])}' + (f', as reported by {esc(a["speaker"])}' if a["basis"] == "reported" else '') + f': “{esc(a["quote"])}” ' + link(a["url"], a["outlet"]) + '</li>' for a in said) + '</ul>')
             out.append('</section>')
         out.append(f'<section id="house"><h2>House: what members said before the vote</h2><p>{esc(h["note"])}</p>'
                    f'<p>{h["voting"] - h["silent"]} of {h["voting"]} voting members have a statement on record here, as of {esc(h["as_of"])}. '
@@ -1628,7 +1628,7 @@ def reader_html(core: dict, page: str) -> str:
                 out.append(f'<p><strong>{cast} ({len(names)}):</strong> ' + esc(', '.join(names)) + '</p>')
             if rc.get("said"):
                 out.append('<h4>What senators said about this vote</h4><ul>' + ''.join(
-                    f'<li>{esc(st["name"])} ({esc(st["party"])}-{esc(st["state"])}), voted {esc(st["vote"].lower())}, {esc(st["date"])}: “{esc(st["quote"])}” ' + link(st["url"], st["outlet"]) + '</li>' for st in rc["said"]) + '</ul>')
+                    f'<li>{esc(st["name"])} ({esc(st["party"])}-{esc(st["state"])}), voted {esc(st["vote"].lower())}, {esc(st["date"])}' + (f', as reported by {esc(st["speaker"])}' if st["basis"] == "reported" else '') + f': “{esc(st["quote"])}” ' + link(st["url"], st["outlet"]) + '</li>' for st in rc["said"]) + '</ul>')
             out.append('</section>')
     else:
         items = core["media" if page == "coverage" else "timeline"]

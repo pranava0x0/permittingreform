@@ -2105,7 +2105,7 @@
     if (c.type === "recurring") return "Recurring: " + x.deadline;
     if (c.type === "after_event") return "Counted from an earlier step: " + x.deadline;
     if (c.type === "sunset") return "Authority runs through " + S.formatDate(c.date);
-    return "Runs per review: " + x.deadline;
+    return "Each time: " + x.deadline;
   }
   function statusOf(A, x) {
     const st = A.implementation.status[x.id];
@@ -2136,7 +2136,8 @@
       ["t-date", "Due on a set date", ([, x]) => x.clock && x.clock.type === "date"],
       ["t-sunset", "Authority with an end date", ([, x]) => x.clock && x.clock.type === "sunset"],
       ["t-cycle", "Recurring", ([, x]) => x.clock && x.clock.type === "recurring"],
-      ["t-none", "No deadline in the text", ([, x]) => !x.clock || x.clock.type === "review"]];
+      ["t-event", "Due each time an event occurs (a filing, an opinion, a directive)", ([, x]) => x.clock && x.clock.type === "review"],
+      ["t-none", "No deadline in the text", ([, x]) => !x.clock]];
     const enacted = A.implementation.enacted;
     const counts = {};
     acts.forEach(([, x]) => { const k = statusOf(A, x).text; counts[k] = (counts[k] || 0) + 1; });

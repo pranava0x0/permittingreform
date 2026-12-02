@@ -125,6 +125,18 @@ class AgencyMap(unittest.TestCase):
 
 
 
+class Exports(unittest.TestCase):
+    def test_reported_rows_keep_their_attribution(self):
+        # Codex, PR #38: an outlet's sentence must not read as the member's own words in the static exports.
+        house = json.loads((ROOT / "data/house.json").read_text(encoding="utf-8"))
+        full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
+        page = (ROOT / "site/votes.html").read_text(encoding="utf-8")
+        for a in house["after_vote"]:
+            if a["basis"] == "reported":
+                self.assertIn(f"as reported by {a['speaker']}", full)
+                self.assertIn("as reported by", page)
+
+
 class Tracker(unittest.TestCase):
     def test_clock_reads_each_kind_of_deadline(self):
         self.assertEqual(agencies.clock("not later than 180 days after the date of enactment of this Act"), {"type": "enactment", "n": 180, "unit": "day"})
