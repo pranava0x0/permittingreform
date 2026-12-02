@@ -504,7 +504,7 @@ def agencies_markdown(core: dict) -> list[str]:
         out += [f"### {reg[ag]['name']}", "", f"Leads {len(ix['lead'])}; supports {len(ix['support'])}; stake in {len(ix['equity'])}.", ""]
         d = a.get("deep", {}).get(ag)
         if d:
-            out += [d.get("overview", ""), "", *(f"- {o['office']}: {o['what']}" for o in d.get("offices", [])), ""]
+            out += ["Offices:", "", *(f"- {o['office']}: {o['what']}" for o in d.get("offices", [])), ""]
         for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Has a stake"), ("office", "Office only")):
             if ix[role]:
                 out += [f"{label}:", "", *(f"- Sec. {acts[i][0]['section']} ({i}): {acts[i][1]['action']}" + agency_detail_html(acts[i][1], ag, role, reg, lambda t: t) for i in ix[role]), ""]
@@ -1632,7 +1632,7 @@ def reader_html(core: dict, page: str) -> str:
                        f'stake in {len(ix["equity"])}</p>')
             d = a.get("deep", {}).get(ag)
             if d:
-                out.append(f'<p>{esc(d.get("overview", ""))}</p><ul>' + ''.join(f'<li><strong>{esc(o["office"])}</strong>: {esc(o["what"])}</li>' for o in d.get("offices", [])) + '</ul>')
+                out.append('<h3>Offices</h3><ul>' + ''.join(f'<li><strong>{esc(o["office"])}</strong>: {esc(o["what"])}</li>' for o in d.get("offices", [])) + '</ul>')
             for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Has a stake"), ("office", "Office only")):
                 if ix[role]:
                     out.append(f'<h3>{label} ({len(ix[role])})</h3><ul>' + ''.join(
