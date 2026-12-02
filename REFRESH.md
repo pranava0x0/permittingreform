@@ -72,6 +72,10 @@ After editing any of that prose, run `python3 tools/infer_check.py`, fix or rewo
 5. Outside tallies go under `counts`, with their method quoted; their numbers are not added to ours.
 6. `python3 tools/build.py && make quotes`. The quote gate reads every row's sentence against its page.
 
+## The text that passed
+
+The official text is the Government Publishing Office print `BILLS-119hr2347eas` (Engrossed Amendment Senate, November 19), saved as `site/passed.pdf` and parsed with `python3 tools/parse_bill.py --version passed` into `data/bill/passed_sections.json`. Claims, the Implementation map and section checks read this file. It differs from the November 7 substitute in seven places (Sec. 2241 rewritten as a FERC pay plan; six wording changes); `python3 tools/diff_passed.py` prints the differences and `data/bill/passed_changes.json` records each with a note and a span from each text. When the enrolled print (`BILLS-119hr2347enr`) is posted, parse it the same way and diff it against this one.
+
 ## House roll calls and the Agencies map
 
 - A House roll call on the bill: `python3 tools/house_roll_call.py <n>` saves the Clerk's XML under `data/votes/house/`; add the record to `house_roll_calls` in `data/votes.json` (members as `[bioguide, name, party, state, vote]`) and a timeline event citing `https://clerk.house.gov/Votes/<year><n>`. What members say about their own vote goes in `data/house.json` `after_vote` with the roll number and the vote the Clerk records; the build fails on a mismatch.
@@ -185,3 +189,4 @@ See [docs/data-sources.md](docs/data-sources.md) for sources that refuse scripts
 - 2026-12-02. A worktree's `data/cache/pages` can be weeks older than main's: four quotes that main verified on Dec 1 failed here against Nov 9 copies. Delete the cache entry (`webfetch._cache.path_for(url)`) and its `fetch_status.json` row, then rerun, before reading a miss as a changed page.
 - 2026-12-02. `refresh_status.py` read the first `yea-total` in the House XML, which is the first party's subtotal; it reads `totals-by-vote` now. The Clerk's `MemberData.xml` lagged a seat change by weeks (Hern still listed for OK-1 while roll 332 lists Tedford), so House roll calls key members by Bioguide id and take the roll call's name when the list lacks one.
 - 2026-12-02. Agency-extraction agents given a fixed id list, a verbatim-span rule and a self-check with Python returned 353 actions with zero span errors. Their office calls went stale on reorganizations (DOE's Grid Deployment Office was folded into the Office of Electricity in November 2025); a second pass that may look up current org charts caught them.
+- 2026-12-02. The text both chambers passed was not the November 7 substitute the site had treated as the passed text: the engrossed print rewrites Sec. 2241 and changes wording in six sections. Always parse the official print (congress.gov text versions, or `api.congress.gov/v3/bill/119/hr/2347/text`) after a passage vote, and diff it against what the site holds, before calling any text "the passed text".

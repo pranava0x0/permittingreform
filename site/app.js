@@ -2314,6 +2314,7 @@
         el("p", { class: "facts" }, S.formatDate(sub.date) + " · " + num(A.old.pages) + " → " + num(A.new.pages) + " pages · " +
           c.edited + " sections edited, " + c["new"] + " new, " + c.dropped + " dropped, " + c.moved + " renumbered, " + c.unchanged + " unchanged · ",
           sub.links.map((l, i) => [i ? " · " : null, ext(l.url, l.label)]))),
+      passedBlock(),
       el("section", { class: "block", "aria-labelledby": "h-am-key" },
         el("h2", { id: "h-am-key" }, "Key changes", el("span", { class: "credit-inline" }, "AI-written")),
         el("ul", { class: "am-keys" }, A.highlights.map((h) => el("li", null,
@@ -2476,11 +2477,37 @@
   function stepDock(...rows) {
     return el("nav", { class: "step-dock", "aria-label": "Step through the page" }, rows);
   }
+  /* The text both chambers passed differs from the November 7 substitute in a few places. Each change is
+     quoted from both prints; the passed print is the official one. */
+  function passedChange(P, c) {
+    return el("li", null, el("a", { href: "#/amendments/sec/" + c.section }, "Sec. " + c.section), ": " + c.note + " ",
+      c.page ? el("a", { href: P.pdf + "#page=" + c.page, target: "_blank", rel: "noopener" }, "Passed text p. " + c.page) : null);
+  }
+  function passedBlock(id) {
+    const P = D.passed;
+    if (!P) return null;
+    const list = P.changes.filter((c) => !id || c.section === id);
+    if (id && !list.length) return null;
+    if (id) return el("section", { class: "block", "aria-labelledby": "h-am-passed" + id },
+      el("h2", { id: "h-am-passed" + id }, "Changed before passage"),
+      el("ul", { class: "plain-list" }, list.map((c) => passedChange(P, c))));
+    /* One folded row on the index, so the November 7 key changes stay on the first screen. */
+    return el("div", { class: "pos-list am-passed" }, openRow("pos-house", "am-passed", el("span", { class: "event-head" },
+        el("span", { class: "pos-count" }, String(P.changes.length)), " ",
+        el("span", { class: "event-title" }, "Changes in the text that passed"),
+        el("span", { class: "pos-tally" }, "Where the official print differs from the November 7 substitute")), [
+      el("p", { class: "facts" }, "The Senate passed, and the House agreed to, this text. Official print: ", ext(P.source.url, P.source.label), "."),
+      el("ul", { class: "plain-list" }, list.map((c) => passedChange(P, c)))]));
+  }
+
   function renderAmendSection(id) {
     const A = window.PR_AMEND;
     const changed = A.rows.filter((r) => r.status !== "unchanged");
     const r = changed.find((x) => x.id === id);
-    if (!r) return [el("div", { class: "notice" }, el("p", null, "The substitute does not change section " + id + "."), el("p", null, byNum[id] ? [secLink(id), " · "] : null, el("a", { href: "#/amendments" }, "All amendments")))];
+    const pp = D.passed && D.passed.pages[id];
+    if (!r) return [el("div", { class: "notice" }, el("p", null, "The November 7 substitute does not change section " + id + "."),
+      el("p", null, byNum[id] ? [secLink(id), " · "] : null, pp ? [el("a", { href: D.passed.pdf + "#page=" + pp[0], target: "_blank", rel: "noopener" }, "Passed text " + S.formatPages(pp[0], pp[1])), " · "] : null,
+        el("a", { href: "#/amendments" }, "All amendments"))), passedBlock(id)];
     const at = changed.indexOf(r);
     const prev = changed[at - 1];
     const next = changed[at + 1];
@@ -2502,6 +2529,7 @@
         el("p", { class: "sec-meta" }, amTag(r.kind === "technical" && r.status === "edited" ? "technical" : r.status),
           o ? el("a", { href: D.meta.pdf + "#page=" + o.p1, target: "_blank", rel: "noopener" }, "Sept. 30 " + S.formatPages(o.p1, o.p2)) : null,
           n ? el("a", { href: A["new"].pdf + "#page=" + n.p1, target: "_blank", rel: "noopener" }, "Nov. 7 " + S.formatPages(n.p1, n.p2)) : null,
+          D.passed && D.passed.pages[r.id] ? el("a", { href: D.passed.pdf + "#page=" + D.passed.pages[r.id][0], target: "_blank", rel: "noopener" }, "Passed " + S.formatPages(D.passed.pages[r.id][0], D.passed.pages[r.id][1])) : null,
           o ? el("a", { href: secHref(o.n) }, "September version") : null),
         o ? compareLinks(o.n) : null,
         origin ? el("section", { class: "sec-part", "aria-labelledby": "h-am-origin" },
@@ -2514,6 +2542,7 @@
         el("section", { class: "sec-part machine", "aria-labelledby": "h-am-what" },
           el("h2", { id: "h-am-what" }, r.status === "new" ? "What it does" : "What changed", el("span", { class: "credit-inline" }, "AI-written")),
           el("ul", { class: "points" }, r.points.map((p) => el("li", null, p.t, " ", amCite(A, p.side, p.c))))),
+        passedBlock(r.id),
         r.sponsor_summary ? el("section", { class: "sec-part", "aria-labelledby": "h-am-spon" },
           el("h2", { id: "h-am-spon" }, "Sponsors' description"),
           el("ul", { class: "plain-list" }, r.sponsor_summary.map((b) => el("li", null, b))),

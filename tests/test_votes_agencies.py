@@ -144,6 +144,20 @@ class Exports(unittest.TestCase):
                 self.assertIn("as reported by", page)
 
 
+class PassedText(unittest.TestCase):
+    def test_every_difference_from_the_substitute_has_a_note(self):
+        # The text both chambers passed differs from the November 7 substitute; each section that differs
+        # (beyond dash spacing) must have a written change, or the site would describe a text that did not pass.
+        import diff_passed
+        noted = {c["section"] for c in json.loads((ROOT / "data/bill/passed_changes.json").read_text(encoding="utf-8"))["changes"]}
+        self.assertEqual({c["section"] for c in diff_passed.changes()} - noted, set())
+
+    def test_claims_and_agencies_read_the_passed_print(self):
+        import claims
+        self.assertEqual(claims.PASSED.name, "passed_sections.json")
+        self.assertEqual(agencies.SECTIONS.name, "passed_sections.json")
+
+
 class Tracker(unittest.TestCase):
     def test_clock_reads_each_kind_of_deadline(self):
         self.assertEqual(agencies.clock("not later than 180 days after the date of enactment of this Act"), {"type": "enactment", "n": 180, "unit": "day"})

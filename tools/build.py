@@ -200,6 +200,39 @@ HOUSE_CAST = ("Yea", "Nay", "Present", "Not Voting")
 HOUSE_AFTER_KINDS = ("release", "x_post", "floor", "interview", "letter")
 
 
+def load_passed(errors: list[str]) -> dict | None:
+    """The text both chambers passed (the GPO print, site/passed.pdf) and its wording changes from the
+    November 7 substitute. Each change quotes both texts; each quote must sit once in its section."""
+    path = DATA / "bill/passed_changes.json"
+    secs_path = DATA / "bill/passed_sections.json"
+    if not path.exists() or not secs_path.exists():
+        return None
+    doc = load(path)
+    doc.pop("_about", None)
+    passed = load(secs_path)
+    pdf = SITE / "passed.pdf"
+    import hashlib as _h
+    if not pdf.exists() or _h.sha256(pdf.read_bytes()).hexdigest() != passed["meta"]["pdf_sha256"]:
+        errors.append("passed: site/passed.pdf differs from the parsed text; run tools/parse_bill.py --version passed")
+    new_by = {x["number"]: x for x in passed["sections"]}
+    old_by = {x["number"]: x for x in load(DATA / "bill/substitute_sections.json")["sections"]}
+    for c in doc["changes"]:
+        where = f"passed change {c.get('section')}"
+        for key, by in (("old", old_by), ("new", new_by)):
+            sec = by.get(c.get("section"))
+            n = agencymap.occurrences(sec["lines"], c.get(key, "")) if sec else 0
+            if n != 1:
+                errors.append(f"{where}: the {key} span is in the section {n} times, not once")
+        if not str(c.get("note", "")).strip():
+            errors.append(f"{where}: missing note")
+        loc = billtext.locate(new_by[c["section"]]["lines"], c["new"]) if c.get("section") in new_by else None
+        if loc:
+            c["page"] = loc.get("p1") or loc.get("page")
+    doc["pdf"] = "passed.pdf"
+    doc["pages"] = {x["number"]: [x["page_start"], x["page_end"]] for x in passed["sections"]}
+    return doc
+
+
 def load_house_votes(doc: dict, house: dict, errors: list[str], roster: dict | None = None) -> None:
     """House roll calls on the bill, each member keyed by Bioguide id. Every field copied from the
     Clerk's XML must equal the committed file under data/votes/house/. A member's full name and
@@ -706,7 +739,7 @@ def build() -> tuple[dict, dict, list[str]]:
                 check_refs(f"compare bills {r['id']}", cell.get("sections", []))
     # House bills BAAJA takes in whole or in part (tools/included_bills.py): BPC Action's list, with the share
     # of each bill's 8-word phrases found word for word in the passed text.
-    passed_nums = {x["number"] for x in load(DATA / "bill/substitute_sections.json")["sections"]}
+    passed_nums = {x["number"] for x in load(DATA / "bill/passed_sections.json")["sections"]}
     inc_path = DATA / "included_bills.json"
     if inc_path.exists():
         inc = load(inc_path)
@@ -1024,6 +1057,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "checks": checks,
         "amend": amendments.build(errors),
         "agencies": agencymap.build(errors),
+        "passed": load_passed(errors),
     }
     return core, paras, errors
 
@@ -1120,7 +1154,7 @@ def llms_txt(core: dict) -> str:
         f"- [Bill paragraph JSON]({m['site_url']}data/bill.json): section number to [printed page, line, indent level, text] arrays.",
         f"- [Timeline, people and media JSON]({m['site_url']}data/news.json): dated events, positions and coverage, each with its sources; `votes` holds each Senate roll call with every senator's vote, `house` holds what House members have said about their vote, each with a quoted sentence, and `estimates` holds published figures on what the bill would do, each with its scenario and source sentence.",
         "- Sections discussed: a commentary or report in `media` may carry `secs`, the sections of the Senate-passed text it discusses: number `n`, heading `h`, the site route `href`, and `q`, the item's own words about that section, checked against its page.",
-        "- Claims to check: a coverage item in `media` may carry `claims`, each a claim quoted from the item with `review` passages of the Senate-passed text (H.R. 2347 as amended by SA 6883) a reader would compare it with: section, subsection label, verbatim text and page-and-line cite in substitute.pdf. They point at the text; they are not findings about whether the claim holds.",
+        "- Claims to check: a coverage item in `media` may carry `claims`, each a claim quoted from the item with `review` passages of the Senate-passed text (H.R. 2347 as amended by SA 6883) a reader would compare it with: section, subsection label, verbatim text and page-and-line cite in passed.pdf, the Government Publishing Office print of the text both chambers passed (BILLS-119hr2347eas). They point at the text; they are not findings about whether the claim holds.",
         f"- [Outside readings JSON]({m['site_url']}data/takes.json): what named industry groups, advocates, lawyers and analysts say sections would do, each with its verbatim quote, source link and the bill passage it concerns.",
         "- Fetch sections/{number}.md for one section. Each file includes its summary with a page-and-line cite after every sentence, cited key points, quotes, outside readings of what the section would do (quoted from their sources), comparison notes and full statutory text.",
         "- Browser search: #/bill/search/{URL-encoded query}; section: #/bill/sec/{number}; passage: #/bill/sec/{number}/{page}-{line}; cited range: #/bill/sec/{number}/{page}-{line}-{page}-{line}. Fragment routes require JavaScript; use the Markdown or JSON endpoints for HTTP retrieval.",
@@ -1335,6 +1369,11 @@ def llms_full(core: dict, paras: dict) -> str:
     out += house_markdown(core)
     out += votes_markdown(core)
     out += agencies_markdown(core)
+    p = core.get("passed")
+    if p:
+        out += ["", "## Changes in the text that passed", "",
+                f"The Senate passed, and the House agreed to, a text that differs from the November 7 substitute in {len(p['changes'])} places. Official print: [{p['source']['label']}]({p['source']['url']})", "",
+                *(f"- Sec. {c['section']} (passed text p. {c.get('page', '?')}): {c['note']} November 7: \"{c['old']}\" Passed: \"{c['new']}\"" for c in p["changes"])]
     out += estimates_markdown(core)
     out += ["", "## Added and dropped provisions", "", "```json", json.dumps({k: core["compare"][k] for k in ("added", "dropped")}, ensure_ascii=False), "```", ""]
     for label, rows in (("Timeline", core["timeline"]), ("People", core["people"]), ("Media", core["media"])):

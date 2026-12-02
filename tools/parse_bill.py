@@ -42,6 +42,20 @@ VERSIONS = {
             ],
         },
     },
+    "passed": {
+        "raw": ROOT / "data/bill/passed_raw.txt",
+        "pdf": ROOT / "site/passed.pdf",
+        "out": ROOT / "data/bill/passed_sections.json",
+        "header": r"^†?\s*HR 2347 EAS\s*$",
+        "meta": {
+            "short_title": "Bipartisan American Affordability and Jobs Act of 2026",
+            "draft_id": "BILLS-119hr2347eas",
+            "released": "2026-11-19",
+            "kind": "Senate amendment to H.R. 2347, as engrossed November 19, 2026; the House agreed to it December 1",
+            "source_pdf": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347eas/pdf/BILLS-119hr2347eas.pdf",
+            "mirror_pdfs": ["https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347eas.pdf"],
+        },
+    },
     "substitute": {
         "raw": ROOT / "data/bill/substitute_raw.txt",
         "pdf": ROOT / "site/substitute.pdf",
@@ -314,6 +328,11 @@ def main(argv: list[str] | None = None) -> int:
                 chunk = chunk[:t]
                 break
         chunk = [r for r in chunk if r[2]]
+        # An engrossed print ends with the clerk's attestation and the back cover; neither is bill text.
+        for t, r in enumerate(chunk):
+            if r[2].strip() == "Attest:":
+                chunk = chunk[:t]
+                break
         sec = by_num[n]
         sec["page_start"] = body[head_idx][0]
         sec["line_start"] = body[head_idx][1]

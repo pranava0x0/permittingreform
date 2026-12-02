@@ -24,9 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CLAIMS = DATA / "claims.json"
 REFS = DATA / "section_refs.json"
-PASSED = DATA / "bill/substitute_sections.json"
+PASSED = DATA / "bill/passed_sections.json"
 DIFF = DATA / "bill/substitute_diff.json"
-SUB_PDF = "substitute.pdf"  # the passed text's print (tools/amendments.py SUB_PDF)
+SUB_PDF = "passed.pdf"  # the official print of the passed text (BILLS-119hr2347eas)
 
 STOP = set("""a an the of and or to in on for by with as at from that this these those it its is are was were be been being
 will would shall may can could should not no than then so such any all each every into under over about after before
