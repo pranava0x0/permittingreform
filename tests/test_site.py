@@ -157,7 +157,7 @@ class Page(unittest.TestCase):
             self.assertNotRegex(m["title"].lower(), r"\b(cut|cuts|lower|higher|saving|savings|reduc\w*|increas\w*|gain\w*|loss\w*|faster|slower|benefit\w*|harm\w*)\b", m)
 
     def test_the_overview_cards_link_to_routes_the_router_lands_on(self):
-        self.assertIn('card("#/votes", "House vote: what members say"', JS)
+        self.assertIn('card("#/votes", "House passage"', JS)
         self.assertIn('card("#/votes/senate", "Senate votes"', JS)
         self.assertIn('else if (tab === "votes") { nodes = renderVotes(); keepScroll = parts[1] === "senate"; }', JS)
         self.assertIn('tab === "votes" && parts[1] === "senate" && location.hash !== lastPath', JS)

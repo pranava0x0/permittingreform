@@ -95,6 +95,7 @@ def browser_core(core: dict) -> dict:
         "positions": positions_summary(core),
         "votes": [{k: rc[k] for k in ("number", "date", "question", "yeas", "nays", "not_voting")} for rc in core["votes"]["roll_calls"]],
         "house": {"tally": [[g[1], g[3]] for g in core["house"]["summary"] if g[3]], "voting": core["house"]["voting"]},
+        "house_votes": [{k: rc[k] for k in ("number", "date", "question", "yeas", "nays", "not_voting")} for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"],
         "estimates": {"count": len(core["estimates"]["estimates"]), "publishers": len({e["publisher"] for e in core["estimates"]["estimates"]})},
     }
     return out
@@ -164,6 +165,20 @@ def load_votes(people: list[dict], errors: list[str], doc: dict | None = None) -
         ids = [m[4] for m in rc["members"] if len(m) > 4]
         if len(ids) != len(set(ids)):
             errors.append(f"{where}: one tracked senator is linked to two names in the roll call")
+        # What senators said about this vote (their reason or view), each checked against the vote they cast.
+        cast_by = {(fold(m[0]), m[2]): m[3] for m in rc["members"]}
+        for st in rc.get("said", []):
+            w = f"{where} said {st.get('name')}"
+            for key in ("name", "state", "vote", "basis", "kind", "date", "quote", "url", "outlet"):
+                if not str(st.get(key, "")).strip():
+                    errors.append(f"{w}: missing {key}")
+            got = cast_by.get((fold(st.get("name", "")), st.get("state")))
+            if got is None:
+                errors.append(f"{w}: not in this roll call")
+            elif got != st.get("vote"):
+                errors.append(f"{w}: says {st.get('vote')!r}; the roll call shows {got!r}")
+            if st.get("basis") == "reported" and not st.get("speaker"):
+                errors.append(f"{w}: a reported row names the outlet as speaker")
         if rc["required"] not in VOTE_REQUIRED:
             errors.append(f"{where}: unknown threshold {rc['required']!r}")
         rc["required_text"] = VOTE_REQUIRED.get(rc["required"], rc["required"])
@@ -409,6 +424,9 @@ def votes_markdown(core: dict) -> list[str]:
         for cast in VOTE_CAST:
             names = [f"{m[0]} ({m[1]}-{m[2]})" for m in rc["members"] if m[3] == cast]
             out.append(f"- {cast} ({len(names)}): " + ", ".join(names))
+        if rc.get("said"):
+            out += ["", "What senators said about this vote:", "",
+                    *(f"- {st['name']} ({st['party']}-{st['state']}), voted {st['vote'].lower()}, {st['date']}: \"{st['quote']}\" Source: [{st['outlet']}]({st['url']})" for st in rc["said"])]
         out.append("")
     return out
 
@@ -420,7 +438,7 @@ def agencies_markdown(core: dict) -> list[str]:
         return []
     reg = a["registry"]
     acts = {x["id"]: (sec, x) for sec in a["sections"] for x in sec["actions"]}
-    out = ["", "## Agencies: what the passed text asks of them", "", AGENCIES_NOTE, ""]
+    out = ["", "## Implementation: what the passed text asks of each agency", "", AGENCIES_NOTE, ""]
     for ag in agency_order(a):
         ix = a["index"][ag]
         out += [f"### {reg[ag]['name']}", "", f"Leads {len(ix['lead'])}; named in support of {len(ix['support'])}; a stake in {len(ix['equity'])} (this site's reading).", ""]
@@ -1122,9 +1140,9 @@ def llms_txt(core: dict) -> str:
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             *([f"- [House passage]({m['site_url']}votes.html#hvote-{rc['number']}): {rc['date']}, {rc['yeas']} to {rc['nays']} (roll call {rc['number']}); every member's vote, with members' own words where held."
                for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
-            *([f"- [Agencies table as CSV]({m['site_url']}data/agencies.csv): one row per action, agency and role, with the text's words, the reason for each stake and the likely office."]
+            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv): one row per action, agency and role, with the text's words, the reason for each stake and the likely office."]
               if core.get("agencies") else []),
-            *([f"- [Agencies]({m['site_url']}agencies.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support (each with the text's words), and this site's reading of which agencies have a stake and which office would likely take point."]
+            *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support (each with the text's words), and this site's reading of which agencies have a stake and which office would likely take point."]
               if core.get("agencies") else []),
             f"- [Senate votes]({m['site_url']}votes.html): " + "; ".join(f"{rc['date']}, {rc['question'][0].lower() + rc['question'][1:]}, {rc['yeas']} to {rc['nays']}" for rc in core["votes"]["roll_calls"]) + ". Every senator's vote is listed.",
             f"- [Published estimates]({m['site_url']}issues.html#estimates): {len(core['estimates']['estimates'])} figures from {len({e['publisher'] for e in core['estimates']['estimates']})} publishers on " + ", ".join(x["title"].lower() if x["id"] != "lng" else x["title"] for x in core["estimates"]["metrics"]) + ", each with its scenario, the provisions it covers and the sentence it was copied from.",
@@ -1330,7 +1348,7 @@ READER_PAGES = {
     "comparisons": ("Data center and digital permitting bills compared", "Compare BAAJA with data center siting and disclosure proposals, current E-NEPA law and the House and Senate ePermit bills."),
     "issues": ("Key issues in permitting reform", "What S. 5653 would change, the bill sections behind each provision, and how supporters and critics read them."),
     "votes": ("Votes on the permitting bill", "How every House member voted on final passage of H.R. 2347, with each member's own words where the tracker holds them, and every Senate roll call on the bill with how each senator voted."),
-    "agencies": ("Agencies and what the bill asks of them", "Each action the Senate-passed text gives a federal agency, the agency it names to lead, the agencies it names in support, which others have a stake, and which office would likely take point."),
+    "implementation": ("Implementing the permitting bill", "Each action the Senate-passed text gives a federal agency, the agency it names to lead, the agencies it names in support, which others have a stake, and which office would likely take point."),
     "timeline": ("Permitting reform timeline", "Dated legislative, legal and agency events, with source records for each event."),
     "coverage": ("Permitting reform news and coverage", "Reporting, analysis and statements about the permitting bill, with publication dates and links to the originals."),
 }
@@ -1362,7 +1380,7 @@ AGENCIES_NOTE = ("Who the Senate-passed text puts to work. \"Named to lead\" and
 
 
 AGENCY_CSV_FIELDS = ("section", "section_heading", "action_id", "action", "kind", "deadline", "role", "agency_id", "agency",
-                     "department", "support_role", "words_in_text", "stake_reason", "likely_office", "office_reason", "basis")
+                     "department", "support_role", "words_in_text", "stake_reason", "likely_office", "office_reason", "basis", "clock", "due", "status")
 
 
 def agencies_csv(a: dict) -> str:
@@ -1378,7 +1396,8 @@ def agencies_csv(a: dict) -> str:
     for sec in a["sections"]:
         for x in sec["actions"]:
             base = {"section": sec["section"], "section_heading": sec["heading"], "action_id": x["id"], "action": x["action"],
-                    "kind": x["kind"], "deadline": x.get("deadline", "")}
+                    "kind": x["kind"], "deadline": x.get("deadline", ""), "clock": clock_text(x), "due": x.get("due", ""),
+                    "status": action_status(a, x) if x.get("tracked") else "standing rule"}
             offices = x.get("offices", [])
             def office_for(k):
                 fam = [o for o in offices if o["agency"] == k or reg.get(o["agency"], {}).get("parent") == k
@@ -1394,6 +1413,29 @@ def agencies_csv(a: dict) -> str:
                 w.writerow({**base, "role": "stake", "agency_id": e["agency"], "agency": reg[e["agency"]]["name"], "department": dept(e["agency"]),
                             "stake_reason": e["why"], "basis": "this site's reading"})
     return buf.getvalue()
+
+
+def clock_text(x: dict) -> str:
+    """When an action is due, in words: counted from enactment, a set date, a cycle, or per review."""
+    c = x.get("clock")
+    if not c:
+        return "no deadline in the text"
+    if c["type"] == "enactment":
+        return f"{c['n']} {c['unit']}{'' if c['n'] == 1 else 's'} after enactment"
+    if c["type"] == "date":
+        return f"by {c['date']}"
+    return ("recurring: " if c["type"] == "recurring" else "per review: ") + x["deadline"]
+
+
+def action_status(a: dict, x: dict) -> str:
+    """Where a tracked action stands: a sourced status, else awaiting enactment, not started or overdue."""
+    st = a["implementation"]["status"].get(x["id"])
+    if st:
+        return {"done": "done", "in_progress": "in progress"}[st["status"]]
+    if not a["implementation"].get("enacted"):
+        return "awaiting enactment"
+    due = x.get("due") or (x["clock"]["date"] if x.get("clock", {}).get("type") == "date" else None)
+    return "overdue" if due and due < BUILD_DAY else "not started"
 
 
 def agency_order(a: dict) -> list[str]:
@@ -1429,7 +1471,7 @@ def reader_html(core: dict, page: str) -> str:
     title, description = READER_PAGES[page]
     route = {"coverage": "media", "comparisons": "compare"}.get(page, page)
     nav = [link("index.html", "Overview"), link("reading.html", "Bill")]
-    nav.extend(link(key + ".html", name) for key, name in (("issues", "Key issues"), ("agencies", "Agencies"), ("timeline", "Timeline"), ("coverage", "Coverage")))
+    nav.extend(link(key + ".html", name) for key, name in (("issues", "Key issues"), ("implementation", "Implementation"), ("timeline", "Timeline"), ("coverage", "Coverage")))
     out = [static_head(core, page, title, description),
            '<body><main><nav aria-label="Tracker pages">' + ' · '.join(nav) + '</nav>',
            f'<h1>{esc(title)}</h1><p>{esc(description)}</p>',
@@ -1500,11 +1542,14 @@ def reader_html(core: dict, page: str) -> str:
                 method = (' · ' + link(row["method_url"], "Method")) if row.get("method_url") else ''
                 out.append(f'<p id="est-{esc(row["id"])}"><strong>{esc(publisher_label(core, row["publisher"]))}</strong>, {esc(row["date"])}: {esc(row["text"])} '
                            f'Measured against: {esc(row["scenario"])} Covers: {esc(row["covers"])} “{esc(row["quote"])}” ' + link(row["url"], "Source") + method + '</p>')
-    elif page == "agencies":
+    elif page == "implementation":
         a = core["agencies"]
         reg = a["registry"]
         acts = {x["id"]: (sec, x) for sec in a["sections"] for x in sec["actions"]}
-        out.append(f'<p>{esc(AGENCIES_NOTE)} ' + link("data/agencies.csv", "Download every row as a spreadsheet (CSV)") + '</p>')
+        out.append(f'<p>{esc(AGENCIES_NOTE)} ' + link("data/implementation.csv", "Download every row as a spreadsheet (CSV)") + '</p>')
+        tracked = [(sec, x) for sec in a["sections"] for x in sec["actions"] if x.get("tracked")]
+        out.append(f'<section id="tracker"><h2>Tracker</h2><p>{len(tracked)} one-time duties. ' + (f'Signed {esc(a["implementation"]["enacted"]["date"])}.' if a["implementation"].get("enacted") else "The President has not signed the bill, so no clock has started.") + '</p><ul>'
+                   + ''.join(f'<li>Sec. {esc(sec["section"])}: {esc(x["action"])} ({esc(clock_text(x))}; {esc(action_status(a, x))})</li>' for sec, x in tracked) + '</ul></section>')
         for ag in agency_order(a):
             ix = a["index"][ag]
             out.append(f'<section id="agency-{esc(ag)}"><h2>{esc(reg[ag]["name"])}</h2><p>Leads {len(ix["lead"])} · named in support of {len(ix["support"])} · '
@@ -1570,6 +1615,9 @@ def reader_html(core: dict, page: str) -> str:
             for cast in VOTE_CAST:
                 names = [f'{m[0]} ({m[1]}-{m[2]})' for m in rc["members"] if m[3] == cast]
                 out.append(f'<p><strong>{cast} ({len(names)}):</strong> ' + esc(', '.join(names)) + '</p>')
+            if rc.get("said"):
+                out.append('<h4>What senators said about this vote</h4><ul>' + ''.join(
+                    f'<li>{esc(st["name"])} ({esc(st["party"])}-{esc(st["state"])}), voted {esc(st["vote"].lower())}, {esc(st["date"])}: “{esc(st["quote"])}” ' + link(st["url"], st["outlet"]) + '</li>' for st in rc["said"]) + '</ul>')
             out.append('</section>')
     else:
         items = core["media" if page == "coverage" else "timeline"]
@@ -1724,7 +1772,7 @@ def main() -> int:
     (SITE / "data/news.js").write_text(dump_js("PR_NEWS", browser_news(core)), encoding="utf-8")
     (SITE / "data/amend.js").write_text(dump_js("PR_AMEND", core["amend"]), encoding="utf-8")
     (SITE / "data/agencies.js").write_text(dump_js("PR_AGENCIES", core["agencies"]), encoding="utf-8")
-    (SITE / "data/agencies.csv").write_text(agencies_csv(core["agencies"]), encoding="utf-8")
+    (SITE / "data/implementation.csv").write_text(agencies_csv(core["agencies"]), encoding="utf-8")
     (SITE / "amendments.html").write_text(amendments_html(core), encoding="utf-8")
     (SITE / "llms.txt").write_text(llms_txt(core), encoding="utf-8")
     (SITE / "llms-full.txt").write_text(llms_full(core, paras), encoding="utf-8")

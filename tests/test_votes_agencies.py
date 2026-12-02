@@ -1,5 +1,6 @@
 """House roll calls checked against the Clerk's XML, statements after a vote, and the agency map's spans."""
 import copy
+import unittest.mock
 import json
 import sys
 import unittest
@@ -100,12 +101,12 @@ class AgencyMap(unittest.TestCase):
         ids = {a["id"] for s in doc["sections"] for a in s["actions"]}
         full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
         self.assertEqual(sorted(i for i in ids if f"({i})" not in full), [])
-        self.assertIn('id="agency-all_agencies"', (ROOT / "site/agencies.html").read_text(encoding="utf-8"))
+        self.assertIn('id="agency-all_agencies"', (ROOT / "site/implementation.html").read_text(encoding="utf-8"))
 
     def test_csv_has_every_action_and_every_named_role(self):
         import csv
         doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
-        rows = list(csv.DictReader((ROOT / "site/data/agencies.csv").open(encoding="utf-8")))
+        rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
         self.assertEqual({r["action_id"] for r in rows}, {a["id"] for s in doc["sections"] for a in s["actions"]})
         named = sum(len(a.get("lead", [])) + len(a.get("support", [])) for s in doc["sections"] for a in s["actions"])
         self.assertEqual(sum(1 for r in rows if r["role"] in ("lead", "support")), named)
@@ -114,6 +115,39 @@ class AgencyMap(unittest.TestCase):
         errors = []
         agencies.build(errors)
         self.assertEqual(errors, [])
+
+
+
+
+class Tracker(unittest.TestCase):
+    def test_clock_reads_each_kind_of_deadline(self):
+        self.assertEqual(agencies.clock("not later than 180 days after the date of enactment of this Act"), {"type": "enactment", "n": 180, "unit": "day"})
+        self.assertEqual(agencies.clock("Not later than 1 year after the date of the enactment of this Act"), {"type": "enactment", "n": 1, "unit": "year"})
+        self.assertEqual(agencies.clock("not later than December 1, 2028"), {"type": "date", "date": "2028-12-01"})
+        self.assertEqual(agencies.clock("not later than April 15 of each year"), {"type": "recurring"})
+        self.assertEqual(agencies.clock("not later than 60 days after the date on which the project sponsor submits the application"), {"type": "review"})
+        self.assertIsNone(agencies.clock(None))
+
+    def test_due_dates_count_from_enactment(self):
+        self.assertEqual(agencies.due_date("2026-12-15", {"n": 180, "unit": "day"}), "2027-06-13")
+        self.assertEqual(agencies.due_date("2027-01-31", {"n": 1, "unit": "month"}), "2027-02-28")
+        self.assertEqual(agencies.due_date("2026-12-15", {"n": 2, "unit": "year"}), "2028-12-15")
+
+    def test_status_needs_a_source_and_a_real_action(self):
+        errors = []
+        doc = {"sections": [{"section": "9001", "actions": [AgencyMap.action(AgencyMap)]}]}
+        with unittest.mock.patch.object(agencies, "load", side_effect=lambda p: {"enacted": None, "status": {"9001-1": {"status": "done", "date": "2027-01-01", "quote": "x"}, "9001-9": {"status": "maybe"}}} if p == agencies.IMPLEMENTATION else json.loads(Path(p).read_text())):
+            agencies.build(errors, doc=doc, registry=AgencyMap.REG, passed={"9001": AgencyMap.SEC})
+        self.assertTrue(any("9001-1: a status needs a source" in e for e in errors), errors)
+        self.assertTrue(any("9001-9: no such action" in e for e in errors), errors)
+
+    def test_committed_build_marks_tracked_actions(self):
+        errors = []
+        doc = agencies.build(errors)
+        acts = [a for s in doc["sections"] for a in s["actions"]]
+        self.assertEqual(errors, [])
+        self.assertTrue(all(a["tracked"] for a in acts if a.get("clock", {}).get("type") == "enactment"))
+        self.assertGreater(sum(a["tracked"] for a in acts), 100)
 
 
 if __name__ == "__main__":

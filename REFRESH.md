@@ -75,7 +75,8 @@ After editing any of that prose, run `python3 tools/infer_check.py`, fix or rewo
 ## House roll calls and the Agencies map
 
 - A House roll call on the bill: `python3 tools/house_roll_call.py <n>` saves the Clerk's XML under `data/votes/house/`; add the record to `house_roll_calls` in `data/votes.json` (members as `[bioguide, name, party, state, vote]`) and a timeline event citing `https://clerk.house.gov/Votes/<year><n>`. What members say about their own vote goes in `data/house.json` `after_vote` with the roll number and the vote the Clerk records; the build fails on a mismatch.
-- The Agencies map is `data/agencies.json`, written by `python3 tools/agencies.py merge` from `data/research/agencies-2026-12-01/part-*.json` and `deep.json`. Edit the parts, never the merged file. Every lead and support span must sit once in its section of the passed text; `python3 tools/agencies.py check` runs the build's checks alone.
+- Implementation tracking: when the President signs, set `enacted` in `data/implementation.json` (date and a source: the White House or congress.gov actions page); every clock counted from enactment gets a due date on the next build. When an agency moves on an action (a proposed rule, a report, a program notice), add `status[<action id>]` with `in_progress` or `done`, the date, the source and the sentence it rests on. With no entry an action reads awaiting enactment, then not started, then overdue past its due date.
+- The Implementation map is `data/agencies.json`, written by `python3 tools/agencies.py merge` from `data/research/agencies-2026-12-01/part-*.json` and `deep.json`. Edit the parts, never the merged file. Every lead and support span must sit once in its section of the passed text; `python3 tools/agencies.py check` runs the build's checks alone.
 
 ## Gates
 

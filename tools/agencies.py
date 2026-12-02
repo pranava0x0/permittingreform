@@ -30,6 +30,45 @@ RESEARCH = ROOT / "data/research/agencies-2026-12-01"
 SECTIONS = ROOT / "data/bill/substitute_sections.json"
 KINDS = ("rule", "report", "decision", "program", "funding", "deadline", "consultation", "study", "data", "staffing", "other")
 ROLES = ("consulted", "concurs", "coordinates", "jointly", "receives", "provides", "reviews", "other")
+IMPLEMENTATION = ROOT / "data/implementation.json"
+STATUSES = ("in_progress", "done")
+# One-time duties the tracker follows: an agency issues, builds, funds, studies or reports something once
+# (or on a schedule). The rest are standing rules that apply in each review or permit.
+TRACKED_KINDS = ("rule", "report", "program", "funding", "study", "data", "staffing")
+WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+
+
+def clock(deadline: str | None) -> dict | None:
+    """What a deadline counts from. enactment: {n, unit}; date: a calendar date; recurring: a yearly or periodic
+    duty; review: a clock that starts with each review, permit or filing, so it has no single due date."""
+    if not deadline:
+        return None
+    m = re.search(r"(\d+|one|two|three|four|five|six)\s+(day|month|year)s?\s+after (?:the|that) date of (?:the )?enactment", deadline, re.I)
+    if m:
+        n = int(m[1]) if m[1].isdigit() else WORDS[m[1].lower()]
+        return {"type": "enactment", "n": n, "unit": m[2].lower()}
+    m = re.search(r"(" + "|".join(MONTHS) + r") (\d{1,2}), (\d{4})", deadline)
+    if m:
+        return {"type": "date", "date": f"{m[3]}-{MONTHS.index(m[1]) + 1:02d}-{int(m[2]):02d}"}
+    if re.search(r"each year|annually|every \d+ years|once every|of each year|biennial", deadline, re.I):
+        return {"type": "recurring"}
+    return {"type": "review"}
+
+
+def due_date(enacted: str, c: dict) -> str:
+    """The day a clock counted from enactment runs out."""
+    import datetime as dt
+    d = dt.date.fromisoformat(enacted)
+    if c["unit"] == "day":
+        return (d + dt.timedelta(days=c["n"])).isoformat()
+    months = c["n"] * (12 if c["unit"] == "year" else 1)
+    y, mo = divmod(d.month - 1 + months, 12)
+    import calendar
+    day = min(d.day, calendar.monthrange(d.year + y, mo + 1)[1])
+    return dt.date(d.year + y, mo + 1, day).isoformat()
+
+
 # A closer reading of which office inside an agency would take what: DOE, FERC and Interior first
 # (deep.json), then every other agency the text names to lead or support (deep-*.json).
 DEEP_FILES = ("deep.json", "deep-regulators.json", "deep-coordinators.json", "deep-shared.json")
@@ -175,6 +214,30 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
             for aid in o.get("actions", []):
                 if aid not in seen_ids:
                     errors.append(f"agencies deep {ag} {o.get('office')}: action {aid} does not exist")
+    track = load(IMPLEMENTATION) if IMPLEMENTATION.exists() else {"enacted": None, "status": {}}
+    track.pop("_about", None)
+    if track.get("enacted") and not (track["enacted"].get("date") and track["enacted"].get("source", {}).get("url")):
+        errors.append("implementation: enacted needs a date and a source")
+    for aid, st in track.get("status", {}).items():
+        where = f"implementation {aid}"
+        if aid not in seen_ids:
+            errors.append(f"{where}: no such action")
+        if st.get("status") not in STATUSES:
+            errors.append(f"{where}: status is one of {STATUSES}")
+        for key in ("date", "quote"):
+            if not st.get(key):
+                errors.append(f"{where}: missing {key}")
+        if not st.get("source", {}).get("url"):
+            errors.append(f"{where}: a status needs a source")
+    for s in doc["sections"]:
+        for a in s["actions"]:
+            c = clock(a.get("deadline"))
+            if c:
+                a["clock"] = c
+            a["tracked"] = a["kind"] in TRACKED_KINDS or bool(c and c["type"] in ("enactment", "date", "recurring"))
+            if c and c["type"] == "enactment" and track.get("enacted"):
+                a["due"] = due_date(track["enacted"]["date"], c)
+    doc["implementation"] = track
     doc["index"] = {k: v for k, v in sorted(index.items())}
     doc["registry"] = registry
     return doc
