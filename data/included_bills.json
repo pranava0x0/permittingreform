@@ -1,0 +1,526 @@
+{
+ "_about": "Bills BAAJA takes in whole or in part (BPC Action's list, descriptions and statuses), with the share of each bill's 8-word phrases found word for word in the Senate-passed text. Written by tools/included_bills.py.",
+ "source": {
+  "label": "BPC Action, House Bills in BAAJA (November 23, 2026)",
+  "url": "https://bpcaction.org/resource/house-bills-in-baaja/"
+ },
+ "phrase_words": 8,
+ "floor": 0.02,
+ "bills": [
+  {
+   "bill": "H.R. 1687",
+   "name": "CLEAN Act",
+   "group": "incorporated",
+   "what": "Requires more frequent geothermal lease sales and replacement sales.",
+   "provision": "Geothermal",
+   "status": "Passed House by voice vote, June 2, 2026",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1687eh/html/BILLS-119hr1687eh.htm",
+   "phrases": 563,
+   "share": 0.538,
+   "sections": [
+    {
+     "n": "2223",
+     "h": "Geothermal leasing reform",
+     "share": 0.538
+    },
+    {
+     "n": "2213",
+     "h": "Accelerating renewable energy permitting",
+     "share": 0.067
+    },
+    {
+     "n": "2301",
+     "h": "Historic preservation",
+     "share": 0.039
+    },
+    {
+     "n": "2226",
+     "h": "Effect of pending civil actions on processing applications relating to geothermal leasing",
+     "share": 0.028
+    },
+    {
+     "n": "2229",
+     "h": "NEPA review",
+     "share": 0.028
+    },
+    {
+     "n": "2201",
+     "h": "Accelerating claims",
+     "share": 0.027
+    },
+    {
+     "n": "2221",
+     "h": "Geothermal observation test projects",
+     "share": 0.027
+    },
+    {
+     "n": "1106",
+     "h": "Timely and unified Federal reviews",
+     "share": 0.021
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 5549",
+   "name": "Efficient Nuclear Licensing Hearings Act",
+   "group": "incorporated",
+   "what": "Streamlines Nuclear Regulatory Commission hearings on construction applications for nuclear facilities.",
+   "provision": "Section 1501",
+   "status": "Passed House by voice vote, November 11, 2026",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5549eh/html/BILLS-119hr5549eh.htm",
+   "phrases": 526,
+   "share": 0.549,
+   "sections": [
+    {
+     "n": "1501",
+     "h": "Updating Hearing Procedures",
+     "share": 0.548
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 5587",
+   "name": "HEATS Act",
+   "group": "incorporated",
+   "what": "Waives the federal drilling permit requirement for certain geothermal activities and exempts certain activities from the National Environmental Policy Act (NEPA).",
+   "provision": "Geothermal",
+   "status": "Passed House 231-186, April 23, 2026",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5587eh/html/BILLS-119hr5587eh.htm",
+   "phrases": 531,
+   "share": 0.375,
+   "sections": [
+    {
+     "n": "2225",
+     "h": "No Federal permit required for geothermal activities on certain land",
+     "share": 0.311
+    },
+    {
+     "n": "2211",
+     "h": "Permitting compliance on non-Federal land",
+     "share": 0.117
+    },
+    {
+     "n": "2221",
+     "h": "Geothermal observation test projects",
+     "share": 0.036
+    },
+    {
+     "n": "2215",
+     "h": "Hardrock mining mill sites",
+     "share": 0.028
+    },
+    {
+     "n": "1110",
+     "h": "Judicial review",
+     "share": 0.021
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 5631",
+   "name": "Geothermal Energy Advancement Act (package)",
+   "group": "incorporated",
+   "what": "Includes six House-led bipartisan geothermal bills.",
+   "provision": "Sections 2221 – 2229",
+   "status": "Passed House by voice vote, June 2, 2026",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5631eh/html/BILLS-119hr5631eh.htm",
+   "phrases": 2257,
+   "share": 0.435,
+   "sections": [
+    {
+     "n": "2224",
+     "h": "Geothermal Ombudsman and Permitting Task Force",
+     "share": 0.132
+    },
+    {
+     "n": "2227",
+     "h": "Cost recovery from geothermal leasing, permitting, and inspections",
+     "share": 0.109
+    },
+    {
+     "n": "2228",
+     "h": "Publication of Gold Book for geothermal operations on Federal land",
+     "share": 0.088
+    },
+    {
+     "n": "2226",
+     "h": "Effect of pending civil actions on processing applications relating to geothermal leasing",
+     "share": 0.059
+    },
+    {
+     "n": "2222",
+     "h": "Geothermal royalties",
+     "share": 0.045
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 9084",
+   "name": "Department of Energy Nuclear Transparency Act",
+   "group": "incorporated",
+   "what": "Increases transparency around the Department of Energy’s authorizations of certain nuclear facilities.",
+   "provision": "Section 2261",
+   "status": "Passed House by voice vote, November 11, 2026",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9084eh/html/BILLS-119hr9084eh.htm",
+   "phrases": 480,
+   "share": 0.806,
+   "sections": [
+    {
+     "n": "2261",
+     "h": "Public announcement requirements for Department of Energy actions relating to certain nuclear facilities",
+     "share": 0.785
+    },
+    {
+     "n": "2231",
+     "h": "Identifying and removing market barriers to hydropower",
+     "share": 0.025
+    },
+    {
+     "n": "1602",
+     "h": "Brownfields revitalization",
+     "share": 0.023
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 9614",
+   "name": "NRC Staff Pay Alignment Act",
+   "group": "incorporated",
+   "what": "Gives the Nuclear Regulatory Commission chairman authority to raise pay for certain senior career employees.",
+   "provision": "Section 1504",
+   "status": "Passed House by voice vote, November 9, 2026",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9614eh/html/BILLS-119hr9614eh.htm",
+   "phrases": 501,
+   "share": 0.808,
+   "sections": [
+    {
+     "n": "1504",
+     "h": "Compensation authority for career appointees",
+     "share": 0.808
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 1366",
+   "name": "Mining Regulatory Clarity Act",
+   "group": "overlapping",
+   "what": "Allows multiple hardrock mining mill sites and establishes an Abandoned Hardrock Mine Fund.",
+   "provision": "Section 2215",
+   "status": "Passed House 219-198, December 18, 2025",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1366eh/html/BILLS-119hr1366eh.htm",
+   "phrases": 1175,
+   "share": 0.862,
+   "sections": [
+    {
+     "n": "2215",
+     "h": "Hardrock mining mill sites",
+     "share": 0.862
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 1676",
+   "name": "Make SWAPs Efficient Act",
+   "group": "overlapping",
+   "what": "Requires the Interior Department to approve state wildlife action plans within a set period.",
+   "provision": "Section 1309",
+   "status": "Passed House 400-0, December 9, 2025",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1676eh/html/BILLS-119hr1676eh.htm",
+   "phrases": 396,
+   "share": 0.508,
+   "sections": [
+    {
+     "n": "1309",
+     "h": "State wildlife action plans",
+     "share": 0.503
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 3898",
+   "name": "PERMIT Act",
+   "group": "overlapping",
+   "what": "Makes Clean Water Act reforms, including to the definition of waters of the United States.",
+   "provision": "Clean Water Act title",
+   "status": "Passed House 221-205, December 11, 2025",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3898eh/html/BILLS-119hr3898eh.htm",
+   "phrases": 7708,
+   "share": 0.105,
+   "sections": [
+    {
+     "n": "1205",
+     "h": "Judicial review timeline clarity",
+     "share": 0.041
+    },
+    {
+     "n": "1204",
+     "h": "Permits for dredged or fill material",
+     "share": 0.029
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 4503",
+   "name": "ePermit Act",
+   "group": "overlapping",
+   "what": "Modernizes environmental reviews and authorizations through interactive, digital, and cloud-based platforms.",
+   "provision": "Section 1121",
+   "status": "Passed House by voice vote, December 9, 2025",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr4503eh/html/BILLS-119hr4503eh.htm",
+   "phrases": 2877,
+   "share": 0.369,
+   "sections": [
+    {
+     "n": "1121",
+     "h": "Council on Environmental Quality",
+     "share": 0.348
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 4776",
+   "name": "SPEED Act",
+   "group": "overlapping",
+   "what": "Amends the National Environmental Policy Act to add clarity and speed up environmental reviews.",
+   "provision": "NEPA",
+   "status": "Passed House 221-196, December 18, 2025",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr4776eh/html/BILLS-119hr4776eh.htm",
+   "phrases": 4114,
+   "share": 0.125,
+   "sections": [
+    {
+     "n": "1106",
+     "h": "Timely and unified Federal reviews",
+     "share": 0.037
+    },
+    {
+     "n": "1110",
+     "h": "Judicial review",
+     "share": 0.028
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 5600",
+   "name": "SPEED and Reliability Act of 2025",
+   "group": "overlapping",
+   "what": "Amends the Federal Power Act to streamline the siting of certain transmission facilities in the national interest.",
+   "provision": "Section 2101",
+   "status": "Bipartisan introduction in the House, September 2025",
+   "version": "Introduced in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5600ih/html/BILLS-119hr5600ih.htm",
+   "phrases": 1880,
+   "share": 0.706,
+   "sections": [
+    {
+     "n": "2101",
+     "h": "Transmission permitting",
+     "share": 0.616
+    },
+    {
+     "n": "2103",
+     "h": "Transmission planning",
+     "share": 0.164
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 6633",
+   "name": "High-Capacity Grid Act",
+   "group": "overlapping",
+   "what": "Sets a best-available transmission conductor standard for certain transmission projects and presumes cost recovery for those conductors.",
+   "provision": "Section 2109",
+   "status": "Passed House by voice vote, September 15, 2026",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6633eh/html/BILLS-119hr6633eh.htm",
+   "phrases": 615,
+   "share": 0.115,
+   "sections": [
+    {
+     "n": "2109",
+     "h": "Grid-enhancing advanced transmission technologies",
+     "share": 0.109
+    },
+    {
+     "n": "2104",
+     "h": "Improvements relating to local transmission planning and development",
+     "share": 0.024
+    },
+    {
+     "n": "2103",
+     "h": "Transmission planning",
+     "share": 0.023
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 7329",
+   "name": "FREEDOM Act",
+   "group": "overlapping",
+   "what": "Streamlines federal leasing and permitting for certain energy and mineral projects and limits federal actions halting fully permitted projects.",
+   "provision": "Permitting certainty",
+   "status": "Referred to committees February 3, 2026",
+   "version": "Introduced in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7329ih/html/BILLS-119hr7329ih.htm",
+   "phrases": 11036,
+   "share": 0.074,
+   "sections": [
+    {
+     "n": "2211",
+     "h": "Permitting compliance on non-Federal land",
+     "share": 0.03
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 8308",
+   "name": "CERTAIN Act",
+   "group": "overlapping",
+   "what": "Sets requirements for terminating federal authorizations, coordinating reviews, and judicial review of authorization decisions.",
+   "provision": "Permitting certainty",
+   "status": "Referred to committees April 15, 2026",
+   "version": "Introduced in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8308ih/html/BILLS-119hr8308ih.htm",
+   "phrases": 5881,
+   "share": 0.031,
+   "sections": []
+  },
+  {
+   "bill": "H.R. 8739",
+   "name": "Brownfields Revitalization for a Better Tomorrow Act",
+   "group": "overlapping",
+   "what": "Updates the Environmental Protection Agency’s brownfields revitalization grants, including grant amounts and eligible recipients.",
+   "provision": "Section 1602",
+   "status": "Approved by the Energy and Commerce Environment Subcommittee by voice vote, May 14, 2026",
+   "version": "Introduced in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8739ih/html/BILLS-119hr8739ih.htm",
+   "phrases": 1943,
+   "share": 0.617,
+   "sections": [
+    {
+     "n": "1602",
+     "h": "Brownfields revitalization",
+     "share": 0.612
+    }
+   ]
+  },
+  {
+   "bill": "H.R. 9340",
+   "name": "Ratepayer Protection Act",
+   "group": "overlapping",
+   "what": "Sets a federal standard requiring large-load customers to cover the full incremental costs of grid upgrades that serve them.",
+   "provision": "Section 2107",
+   "status": "Passed House 417-3, September 16, 2026",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9340eh/html/BILLS-119hr9340eh.htm",
+   "phrases": 707,
+   "share": 0.035,
+   "sections": []
+  },
+  {
+   "bill": "H.R. 9612",
+   "name": "American Enrichment Deployment Act",
+   "group": "overlapping",
+   "what": "Updates Nuclear Regulatory Commission licensing procedures for uranium enrichment facilities.",
+   "provision": "Section 1502",
+   "status": "Passed House 394-3, November 9, 2026",
+   "version": "Engrossed in the House",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9612eh/html/BILLS-119hr9612eh.htm",
+   "phrases": 376,
+   "share": 0.566,
+   "sections": [
+    {
+     "n": "1502",
+     "h": "Licensing of uranium enrichment facilities",
+     "share": 0.566
+    },
+    {
+     "n": "2103",
+     "h": "Transmission planning",
+     "share": 0.035
+    },
+    {
+     "n": "2213",
+     "h": "Accelerating renewable energy permitting",
+     "share": 0.035
+    },
+    {
+     "n": "2214",
+     "h": "Electric grid projects",
+     "share": 0.035
+    },
+    {
+     "n": "1106",
+     "h": "Timely and unified Federal reviews",
+     "share": 0.032
+    },
+    {
+     "n": "2234",
+     "h": "Micro hydrokinetic energy projects",
+     "share": 0.032
+    },
+    {
+     "n": "1402",
+     "h": "Ensuring fairness for specific types of covered projects",
+     "share": 0.027
+    },
+    {
+     "n": "1503",
+     "h": "Applicability of deadlines to certain nuclear facilities",
+     "share": 0.027
+    },
+    {
+     "n": "1103",
+     "h": "Implementing procedures",
+     "share": 0.024
+    },
+    {
+     "n": "1602",
+     "h": "Brownfields revitalization",
+     "share": 0.024
+    },
+    {
+     "n": "1303",
+     "h": "Projects in the operational right-of-way",
+     "share": 0.021
+    },
+    {
+     "n": "2102",
+     "h": "Reconductoring and other activities in existing rights-of-way",
+     "share": 0.021
+    },
+    {
+     "n": "2212",
+     "h": "Modification of Tribal leases and rights-of-way across Indian land",
+     "share": 0.021
+    },
+    {
+     "n": "2221",
+     "h": "Geothermal observation test projects",
+     "share": 0.021
+    },
+    {
+     "n": "2223",
+     "h": "Geothermal leasing reform",
+     "share": 0.021
+    },
+    {
+     "n": "2301",
+     "h": "Historic preservation",
+     "share": 0.021
+    }
+   ]
+  }
+ ]
+}

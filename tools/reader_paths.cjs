@@ -56,9 +56,10 @@ const PATHS = [
   ['amend-reactions', [{ href: '#/amendments/reactions' }, fold('Oppose\\d+')], '.am-stance[open] .am-reaction'],
   ['bill-positions', [{ href: '#/positions' }], '.pos-letter'],
   // Votes and estimates: one tap from the Overview card to the section, one more to open a row.
-  // The House count comes first on the Votes page while the House vote is the one ahead; the Senate roll calls follow it.
-  ['house-vote', [{ href: '#/votes' }], '.house-tally'],
-  ['house-member-words', [{ href: '#/votes' }, row('#house-oppose')], '#house-oppose .voice-quote'],
+  // The House passage vote comes first on the Votes page (2026-12-01): its party split answers "how did the House
+  // vote", and members who crossed their party carry their own words; the pre-vote statements and Senate follow.
+  ['house-vote', [{ href: '#/votes' }], '.house-roll-tally'],
+  ['house-member-words', [{ href: '#/votes' }, row('#roll332-cross-D')], '#roll332-cross-D .voice-quote'],
   ['senate-votes', [{ href: '#/votes/senate' }], '.pos-vote'],
   ['how-each-senator-voted', [{ href: '#/votes/senate' }, row('.pos-vote')], '.pos-vote.open .vote-names'],
   ['stated-vs-vote', [{ href: '#/votes/senate' }, row('#votes-stated')], '#votes-stated .vote-stated'],

@@ -1,0 +1,2237 @@
+{
+ "part": "B",
+ "sections": [
+  {
+   "section": "1201",
+   "heading": "Water quality criteria",
+   "actions": [
+    {
+     "id": "1201-1",
+     "action": "Develop any Clean Water Act water quality criterion through a rulemaking under section 553 of title 5.",
+     "kind": "rule",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Administrator shall carry out a rulemaking under section 553 of title 5, United States Code",
+       "via": "Section 304(a) of the Federal Water Pollution Control Act (33 U.S.C. 1314(a))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "usace",
+       "why": "Corps section 404 and section 10 reviews apply state water quality standards that rest on EPA's published criteria."
+      },
+      {
+       "agency": "states",
+       "why": "States adopt water quality standards from EPA's section 304(a) criteria and certify under section 401 against them."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Water (Office of Science and Technology)",
+       "why": "It writes and publishes the section 304(a) recommended criteria today."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1202",
+   "heading": "Clean Water Act permitting and State certification",
+   "actions": [
+    {
+     "id": "1202-1",
+     "action": "Treat water quality requirements as satisfied once a State or Tribe grants or waives section 401 certification, subject to any conditions it attached.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "or if a certifying authority waives the certification requirement for a certification application, the agency with jurisdiction over the Federal license or permit",
+       "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "FERC cannot issue a hydropower license or gas pipeline certificate until section 401 is granted or waived."
+      },
+      {
+       "agency": "usace",
+       "why": "Corps section 404 permits and section 10 permits wait on section 401 certification."
+      },
+      {
+       "agency": "blm",
+       "why": "Rights-of-way for projects that discharge to waters follow the same certification step."
+      }
+     ]
+    },
+    {
+     "id": "1202-2",
+     "action": "Act as the certifying authority where no State or interstate agency can certify, under the new limits on denials, conditions, completeness and timing.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "if no State or interstate agency has the authority to provide the certification described in subsection (a), the Administrator",
+       "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "other",
+       "span": "the State or interstate agency to which the certification application was submitted"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "usace",
+       "why": "Corps permits on Tribal or other lands without a State certifier would depend on EPA's certification."
+      },
+      {
+       "agency": "tribes",
+       "why": "Tribes treated as States under 40 CFR 131.8 hold the same certifying role and the same new limits."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Water (Office of Wetlands, Oceans, and Watersheds)",
+       "why": "It runs EPA's section 401 program and guidance."
+      }
+     ]
+    },
+    {
+     "id": "1202-3",
+     "action": "Set a reasonable period of up to 1 year, for each certification or by category, within which the certifying authority must take final action.",
+     "kind": "decision",
+     "deadline": "not to exceed 1 year from the date of receipt of the certification application",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "a licensing or permitting agency shall, categorically or on a case-by-case basis for each certification application, establish a reasonable period of time (not to exceed 1 year",
+       "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "consulted",
+       "span": "in consultation with each certifying authority"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "FERC sets section 401 review periods in hydropower and gas pipeline proceedings today."
+      },
+      {
+       "agency": "usace",
+       "why": "The Corps sets section 401 review periods on nationwide and individual 404 permits today."
+      },
+      {
+       "agency": "epa",
+       "why": "EPA's section 401 rules currently frame how long a certifying authority has to act."
+      },
+      {
+       "agency": "nrc",
+       "why": "Reactor construction permits and combined licenses need a section 401 certification, so NRC would set the reasonable period as a licensing agency."
+      }
+     ]
+    },
+    {
+     "id": "1202-4",
+     "action": "For interstate transmission lines and natural gas pipelines, set a reasonable period of up to 9 months for the certifying authority's final action.",
+     "kind": "decision",
+     "deadline": "not to exceed 9 months from the date of receipt of the certification application",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "a licensing or permitting agency shall, categorically or on a case-by-case basis for each certification application, establish a reasonable period of time (not to exceed 9 months",
+       "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "FERC certificates interstate gas pipelines under the Natural Gas Act and would apply the shorter period."
+      },
+      {
+       "agency": "usace",
+       "why": "Corps 404 permits for line and pipeline crossings carry the shorter period."
+      }
+     ]
+    },
+    {
+     "id": "1202-5",
+     "action": "Suspend a Federal license or permit, after a public hearing, when the certifying authority notifies the agency that operation will violate water quality limits.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal agency may, after public hearing, suspend the Federal license or permit",
+       "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "FERC would hold the hearing for hydropower licenses and gas certificates it has issued."
+      },
+      {
+       "agency": "usace",
+       "why": "The Corps would hold the hearing for 404 permits it has issued."
+      }
+     ]
+    },
+    {
+     "id": "1202-6",
+     "action": "Impose the effluent limits and monitoring requirements in a linear-infrastructure certification as conditions on the Federal license or permit.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "shall be imposed by the licensing or permitting agency as a condition on any Federal license or permit subject to the provisions of this section",
+       "via": "Section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "Pipeline certificate conditions and transmission authorizations would carry these limits."
+      },
+      {
+       "agency": "usace",
+       "why": "404 permits for pipeline and line crossings would carry these limits."
+      },
+      {
+       "agency": "epa",
+       "why": "EPA's national and state NPDES programs set the discharge limits the certification must reference."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1203",
+   "heading": "Permit term for NPDES permits",
+   "actions": [
+    {
+     "id": "1203-1",
+     "action": "Allow NPDES discharge permits to run for up to 10 years instead of 5.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "Section 402(b)(1)(B) of the Federal Water Pollution Control Act (33 U.S.C. 1342(b)(1)(B)) is amended by striking “five years” and inserting “10 years”",
+       "via": "Section 402(b)(1)(B) of the Federal Water Pollution Control Act"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "Authorized States write most NPDES permits and would have to meet the 10-year ceiling in their programs."
+      },
+      {
+       "agency": "usace",
+       "why": "Section 404 permits are separate, but dredge and fill projects with discharges often pair with an NPDES permit."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Water (Office of Wastewater Management)",
+       "why": "It runs the NPDES permit program and approves State programs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1204",
+   "heading": "Permits for dredged or fill material",
+   "actions": [
+    {
+     "id": "1204-1",
+     "action": "Use the section 404(c) veto only between a complete permit application and permit issuance.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "The Administrator may act pursuant to paragraph (1) only during the period that",
+       "via": "Section 404(c) of the Federal Water Pollution Control Act (33 U.S.C. 1344(c))"
+      }
+     ],
+     "support": [
+      {
+       "agency": "usace",
+       "role": "other",
+       "span": "ends on the date on which the Secretary issues the permit"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "State 404 programs and applicants lose the post-permit uncertainty a later veto created."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Water (Office of Wetlands, Oceans, and Watersheds)",
+       "why": "It runs section 404(c) reviews and vetoes."
+      }
+     ]
+    },
+    {
+     "id": "1204-2",
+     "action": "Issue general permits for up to 10 years instead of 5.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "usace",
+       "span": "by striking “five years” and inserting “10 years”",
+       "via": "Section 404(e) of the Federal Water Pollution Control Act (33 U.S.C. 1344(e))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "epa",
+       "why": "EPA has a review and veto role on general permits under section 404."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "usace",
+       "office": "Regulatory Program, Directorate of Civil Works",
+       "why": "It writes and reissues the nationwide permits."
+      }
+     ]
+    },
+    {
+     "id": "1204-3",
+     "action": "Modify a general permit during its term or at renewal.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "usace",
+       "span": "The Secretary may modify a general permit pursuant to subparagraph (A) during the term of the general permit or during the renewal of the general permit.",
+       "via": "Section 404(e) of the Federal Water Pollution Control Act (33 U.S.C. 1344(e))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "epa",
+       "why": "EPA comments on general permit changes under section 404."
+      }
+     ]
+    },
+    {
+     "id": "1204-4",
+     "action": "In deciding the environmental effects of a general permit, weigh only effects on water quality requirements, and count any discharge into under 2 acres as a minimal effect.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "usace",
+       "span": "shall consider only the effects on compliance with water quality requirements (as defined in section 401(h)) of any discharge of dredged or fill material resulting from the activity",
+       "via": "Section 404(e) of the Federal Water Pollution Control Act (33 U.S.C. 1344(e))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "Endangered species and habitat effects drop out of the general-permit finding."
+      },
+      {
+       "agency": "nmfs",
+       "why": "Essential fish habitat and listed marine species effects drop out of the general-permit finding."
+      },
+      {
+       "agency": "epa",
+       "why": "EPA's section 404(b)(1) guidelines look at more than water quality compliance."
+      }
+     ]
+    },
+    {
+     "id": "1204-5",
+     "action": "Keep nationwide permits 12, 14, 27, 43, 57 and 58 in place for activities that fill under 2 acres per single and complete project.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "usace",
+       "span": "the Secretary shall maintain general permits on a nationwide basis for activities described in subparagraph (B)",
+       "via": "as those nationwide permits are described in and reissued pursuant to the final rule of the Corps of Engineers"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "epa",
+       "why": "Nationwide permit conditions interact with EPA's 404 guidelines."
+      },
+      {
+       "agency": "dot",
+       "why": "Permit 14 covers road crossings and linear transportation projects."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "usace",
+       "office": "Regulatory Program, Directorate of Civil Works",
+       "why": "It issues and reissues the nationwide permits."
+      }
+     ]
+    },
+    {
+     "id": "1204-6",
+     "action": "When reissuing a nationwide permit, skip ESA consultation and National Historic Preservation Act consultation and prepare a programmatic environmental assessment, if the reissued permit keeps its preconstruction requirements.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "usace",
+       "span": "in determining whether to reissue a general permit issued on a nationwide basis under this subsection",
+       "via": "Section 404(e) of the Federal Water Pollution Control Act (33 U.S.C. 1344(e))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "It would no longer be consulted on nationwide permit reissuance."
+      },
+      {
+       "agency": "nmfs",
+       "why": "It would no longer be consulted on nationwide permit reissuance."
+      },
+      {
+       "agency": "achp",
+       "why": "It would no longer be consulted on nationwide permit reissuance under the historic preservation act."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1205",
+   "heading": "Judicial review timeline clarity",
+   "actions": [
+    {
+     "id": "1205-1",
+     "action": "After a court remand, act on a section 404 permit or State program approval within the schedule the court sets, which may not run past 180 days.",
+     "kind": "decision",
+     "deadline": "may not exceed 180 days from the date on which the court remands the matter",
+     "lead": [
+      {
+       "agency": "usace",
+       "span": "for the Administrator, the Secretary, or the State, as applicable, to take such actions as the court may order",
+       "via": "Section 404 of the Federal Water Pollution Control Act (33 U.S.C. 1344) is amended"
+      },
+      {
+       "agency": "epa",
+       "span": "for the Administrator, the Secretary, or the State, as applicable, to take such actions as the court may order",
+       "via": "Section 404 of the Federal Water Pollution Control Act (33 U.S.C. 1344) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "It defends the permit and State-approval decisions and would handle the remand schedule."
+      },
+      {
+       "agency": "states",
+       "why": "State-run 404 programs are on the same 150-day filing clock and remand schedule."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1301",
+   "heading": "Definitions",
+   "actions": [],
+   "none": "It defines best scientific and commercial data available and fixes a territory name; it directs no agency to do anything new."
+  },
+  {
+   "section": "1302",
+   "heading": "Timeline for Section 7 consultations",
+   "actions": [
+    {
+     "id": "1302-1",
+     "action": "Finish consultation within 60 days instead of 90, extendable by agreement to 100 days instead of 150.",
+     "kind": "deadline",
+     "lead": [
+      {
+       "agency": "fws",
+       "span": "by striking “90-day” and inserting “60-day”",
+       "via": "Section 7(b)(1) of the Endangered Species Act of 1973 (16 U.S.C. 1536(b)(1))"
+      },
+      {
+       "agency": "nmfs",
+       "span": "by striking “90-day” and inserting “60-day”",
+       "via": "Section 7(b)(1) of the Endangered Species Act of 1973 (16 U.S.C. 1536(b)(1))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "usace",
+       "why": "The Corps is the action agency on many 404 permits that need a biological opinion."
+      },
+      {
+       "agency": "blm",
+       "why": "BLM requests consultation on rights-of-way and leases."
+      },
+      {
+       "agency": "ferc",
+       "why": "FERC requests consultation on pipelines and hydropower licenses."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "fws",
+       "office": "Ecological Services program",
+       "why": "It handles most section 7 consultations on land and freshwater species."
+      },
+      {
+       "agency": "nmfs",
+       "office": "Office of Protected Resources",
+       "why": "It leads section 7 consultations on marine and anadromous species."
+      }
+     ]
+    },
+    {
+     "id": "1302-2",
+     "action": "Give a permit or license applicant a written statement, or get its consent, when a consultation is set to run past 145 days; if neither happens, the applicant can seek court relief.",
+     "kind": "decision",
+     "deadline": "extends beyond 145 days",
+     "lead": [
+      {
+       "agency": "fws",
+       "span": "the Secretary and the Federal agency have not provided a written statement to, or obtained consent from, a permit or license applicant",
+       "via": "Section 7(b)(1) of the Endangered Species Act of 1973 (16 U.S.C. 1536(b)(1))"
+      },
+      {
+       "agency": "nmfs",
+       "span": "the Secretary and the Federal agency have not provided a written statement to, or obtained consent from, a permit or license applicant",
+       "via": "Section 7(b)(1) of the Endangered Species Act of 1973 (16 U.S.C. 1536(b)(1))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "It would defend suits for relief under section 706(1) of the Administrative Procedure Act."
+      }
+     ]
+    },
+    {
+     "id": "1302-3",
+     "action": "Complete the consultation by the date the NEPA environmental document is done, unless the Secretary approves an extension for extraordinary circumstances.",
+     "kind": "deadline",
+     "lead": [
+      {
+       "agency": "fws",
+       "span": "the consultation process under subsection (a)(2) shall be completed by not later than the date on which the applicable environmental document",
+       "via": "Section 7(b)(1) of the Endangered Species Act of 1973 (16 U.S.C. 1536(b)(1))"
+      },
+      {
+       "agency": "nmfs",
+       "span": "the consultation process under subsection (a)(2) shall be completed by not later than the date on which the applicable environmental document",
+       "via": "Section 7(b)(1) of the Endangered Species Act of 1973 (16 U.S.C. 1536(b)(1))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "It oversees the NEPA document timelines the consultation is now tied to."
+      },
+      {
+       "agency": "usace",
+       "why": "The Corps prepares many of the environmental documents the consultation must match."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1303",
+   "heading": "Projects in the operational right-of-way",
+   "actions": [
+    {
+     "id": "1303-1",
+     "action": "Exempt projects in the operational right-of-way that are categorically excluded under MAP-21 section 1316 from ESA consultation duties in section 7(a)(2), (3) and (4).",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "fws",
+       "span": "shall be exempt from paragraphs (2), (3), and (4) of subsection (a)",
+       "via": "Section 7 of the Endangered Species Act of 1973 (16 U.S.C. 1536) is amended by adding at the end the following"
+      },
+      {
+       "agency": "nmfs",
+       "span": "shall be exempt from paragraphs (2), (3), and (4) of subsection (a)",
+       "via": "Section 7 of the Endangered Species Act of 1973 (16 U.S.C. 1536) is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "dot",
+       "why": "FHWA and the FTA apply the MAP-21 section 1316 categorical exclusion to work in existing right-of-way."
+      },
+      {
+       "agency": "states",
+       "why": "State transportation departments carry out most of these projects."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1304",
+   "heading": "State assumption of consultation responsibilities",
+   "actions": [
+    {
+     "id": "1304-1",
+     "action": "Issue a proposed rule for a program under which States can assume ESA section 7 consultation, with a comment period of at least 60 days.",
+     "kind": "rule",
+     "deadline": "Not later than 270 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall issue a proposed rule to establish a program that would comply with the requirements of this section",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "consulted",
+       "span": "during which the Secretary shall solicit comment from States on the proposed rule"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "nmfs",
+       "why": "It keeps consultation on marine and anadromous species, which the program does not cover."
+      },
+      {
+       "agency": "usace",
+       "why": "The Corps is a frequent action agency and would be consulting with State agencies in assuming States."
+      },
+      {
+       "agency": "blm",
+       "why": "BLM would see State agencies in place of FWS on land-use and right-of-way consultations."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Ecological Services program)",
+       "why": "It runs section 7 consultation for terrestrial and freshwater species and would likely run the assumption program."
+      }
+     ]
+    },
+    {
+     "id": "1304-2",
+     "action": "Run a program under which the Secretary can assign ESA section 7 consultation duties to States for projects within one State.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall carry out a program under which the Secretary may assign the consultation responsibilities",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "nmfs",
+       "why": "Its section 7 jurisdiction over marine species stays outside the program."
+      },
+      {
+       "agency": "states",
+       "why": "State wildlife agencies would take on consultation staff and resources."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Ecological Services program)",
+       "why": "It runs section 7 consultation for terrestrial and freshwater species and would likely run the assumption program."
+      }
+     ]
+    },
+    {
+     "id": "1304-3",
+     "action": "Enter a written agreement, which can be a memorandum of understanding, with each State that assumes consultation duties.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary may assign, and the State may assume, the consultation responsibilities of the Secretary within the boundary of the State",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "jointly",
+       "span": "with the written agreement of the Secretary and a State, which may be in the form of a memorandum of understanding"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "It would defend the Federal side of suits over assumed consultations."
+      }
+     ]
+    },
+    {
+     "id": "1304-4",
+     "action": "Set application requirements for States, including proof of money, staff and legal resources, a waiver of sovereign immunity and public comment.",
+     "kind": "rule",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall establish requirements relating to applications submitted by States under subparagraph (A)",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "provides",
+       "span": "A State seeking to participate in the program shall submit to the Secretary an application"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Ecological Services program)",
+       "why": "It runs section 7 consultation for terrestrial and freshwater species and would likely run the assumption program."
+      }
+     ]
+    },
+    {
+     "id": "1304-5",
+     "action": "Decide on each State application within 180 days; missing the date counts as a failure to act under NEPA section 107(g)(3).",
+     "kind": "decision",
+     "deadline": "within 180 days after the date on which the Secretary receives that application",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "If the Secretary fails to make a determination with respect to any application submitted under paragraph (2)(A) within 180 days after the date on which the Secretary receives that application",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "It oversees the NEPA section 107(g) failure-to-act framework the date is tied to."
+      }
+     ]
+    },
+    {
+     "id": "1304-6",
+     "action": "Approve a State's application if it shows legal, financial and personnel capability, and if denied, tell the State why in writing and give technical help on request.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall approve the application of a State submitted under paragraph (2)(A) if",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      },
+      {
+       "agency": "doi",
+       "span": "the Secretary shall— “(I) respond to the State, in writing, identifying the reasons for the denial",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Ecological Services program)",
+       "why": "It runs section 7 consultation for terrestrial and freshwater species and would likely run the assumption program."
+      }
+     ]
+    },
+    {
+     "id": "1304-7",
+     "action": "Sign each written agreement personally, with a term of no more than 10 years, and publish it in the Federal Register.",
+     "kind": "decision",
+     "deadline": "not later than 15 days after execution",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall not delegate the responsibilities of the Secretary with respect to entering into a written agreement with a State",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "Governors or State agency heads sign the other side and consent to Federal court jurisdiction."
+      }
+     ]
+    },
+    {
+     "id": "1304-8",
+     "action": "Meet each participating State within 180 days of its agreement to review implementation and plan the first audit.",
+     "kind": "decision",
+     "deadline": "not later than 180 days after the date of execution of the agreement",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "not later than 180 days after the date of execution of the agreement, meet with the State to review implementation of the agreement",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Ecological Services program)",
+       "why": "It runs section 7 consultation for terrestrial and freshwater species and would likely run the assumption program."
+      }
+     ]
+    },
+    {
+     "id": "1304-9",
+     "action": "Audit each participating State every year for its first 4 years, with each audit done within 180 days including public comment.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "conduct annual audits during each of the first 4 years of State participation",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      },
+      {
+       "agency": "fws",
+       "span": "qualified staff of regional and headquarters offices of the United States Fish and Wildlife Service"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "provides",
+       "span": "staff of the applicable State agency"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Ecological Services program)",
+       "why": "It runs section 7 consultation for terrestrial and freshwater species and would likely run the assumption program."
+      }
+     ]
+    },
+    {
+     "id": "1304-10",
+     "action": "Respond to public comments on each audit within 60 days after the comment period ends.",
+     "kind": "decision",
+     "deadline": "Not later than 60 days after the date on which the period for public comment ends",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall respond to public comments received under subparagraph (A)",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ]
+    },
+    {
+     "id": "1304-11",
+     "action": "After a State's fourth year, monitor its compliance and its funding, and require annual audits again if there is reasonable cause to doubt compliance.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall monitor compliance by the State with the written agreement",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Ecological Services program)",
+       "why": "It runs section 7 consultation for terrestrial and freshwater species and would likely run the assumption program."
+      }
+     ]
+    },
+    {
+     "id": "1304-12",
+     "action": "Send Congress an annual report listing active and pending agreements, denied applications with reasons, and audit results.",
+     "kind": "report",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall submit to the Committee on Environment and Public Works of the Senate and the Committee on Natural Resources of the House of Representatives an annual report",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "the Committee on Environment and Public Works of the Senate and the Committee on Natural Resources of the House of Representatives"
+      }
+     ]
+    },
+    {
+     "id": "1304-13",
+     "action": "Terminate a State's participation if it is not adequately carrying out its duties and does not fix them after notice and a corrective period of at least 120 days.",
+     "kind": "decision",
+     "deadline": "not less than 120 days",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall terminate the participation of a State in the program if",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "other",
+       "span": "on request of the Governor of the State, a detailed description of each responsibility in need of corrective action"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "It would defend the termination decision in court."
+      }
+     ]
+    },
+    {
+     "id": "1304-14",
+     "action": "Have the Fish and Wildlife Service Director run outreach and education for States, and provide training and peer-exchange for States building capacity.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall require the Director of the United States Fish and Wildlife Service",
+       "via": "The term ‘Secretary’ means the Secretary of the Interior"
+      },
+      {
+       "agency": "fws",
+       "span": "The Director, in cooperation with relevant State officials, shall provide education, training, peer-exchange, and other initiatives as appropriate",
+       "via": "the Director of the United States Fish and Wildlife Service (referred to in this subsection as the ‘Director’)"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "other",
+       "span": "in cooperation with relevant State officials"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1305",
+   "heading": "Judicial review",
+   "actions": [
+    {
+     "id": "1305-1",
+     "action": "Publish each ESA section 7(b) biological opinion in a single place on the lead agency's primary website, with prominent links and the first publication date, which starts the 150-day clock for suits in the D.C. Circuit.",
+     "kind": "data",
+     "deadline": "not later than 150 days after the date on which the opinion is made public",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the opinion is published in a single location on the primary website of the applicable Federal agency"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "It issues most biological opinions and would time its postings to the new filing clock."
+      },
+      {
+       "agency": "nmfs",
+       "why": "It issues biological opinions on marine and anadromous species and would post them the same way."
+      },
+      {
+       "agency": "doj",
+       "why": "It defends opinions in the D.C. Circuit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1306",
+   "heading": "Listing determinations",
+   "actions": [
+    {
+     "id": "1306-1",
+     "action": "Accept and integrate State-collected data in listing and delisting decisions, if it meets the definition of best scientific and commercial data available.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "fws",
+       "span": "the Secretary shall accept and integrate State-collected data",
+       "via": "Section 4 of the Endangered Species Act of 1973 (16 U.S.C. 1533) is amended"
+      },
+      {
+       "agency": "nmfs",
+       "span": "the Secretary shall accept and integrate State-collected data",
+       "via": "Section 4 of the Endangered Species Act of 1973 (16 U.S.C. 1533) is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "provides",
+       "span": "State-collected data meets the definition of"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "fws",
+       "office": "Ecological Services program",
+       "why": "It makes listing and delisting determinations for terrestrial and freshwater species."
+      },
+      {
+       "agency": "nmfs",
+       "office": "Office of Protected Resources",
+       "why": "It makes listing determinations for marine species."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1307",
+   "heading": "Authorization of appropriations",
+   "actions": [
+    {
+     "id": "1307-1",
+     "action": "Authorize $150 million a year for fiscal years 2027 through 2031 for section 7 consultation and to support State participation in the section 7A program.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "fws",
+       "span": "to carry out section 7 of the Endangered Species Act of 1973 (16 U.S.C. 1536)"
+      },
+      {
+       "agency": "nmfs",
+       "span": "to carry out section 7 of the Endangered Species Act of 1973 (16 U.S.C. 1536)"
+      },
+      {
+       "agency": "doi",
+       "span": "to support State participation in the program under section 7A of that Act"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "omb",
+       "why": "It decides how much of the authorization reaches the President's budget request."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1308",
+   "heading": "National Fish and Wildlife Foundation Coastal State Fund",
+   "actions": [
+    {
+     "id": "1308-1",
+     "action": "Set up a Coastal State Fund that awards grants to coastal States for nature-based infrastructure, habitat restoration and protection, and related capacity building.",
+     "kind": "program",
+     "deadline": "Not later than 1 year after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "nfwf",
+       "span": "the Foundation shall establish and carry out a program, to be known as the “National Fish and Wildlife Foundation Coastal State Fund”",
+       "via": "The term “Foundation” means the National Fish and Wildlife Foundation"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "noaa",
+       "why": "It runs coastal resilience grant programs that overlap with the Fund's purposes."
+      },
+      {
+       "agency": "doi",
+       "why": "The Fish and Wildlife Service funds coastal habitat restoration and works with the Foundation on existing grant programs."
+      },
+      {
+       "agency": "states",
+       "why": "Coastal States receive the grants and run the programs."
+      }
+     ]
+    },
+    {
+     "id": "1308-2",
+     "action": "Divide each year's money 70 percent equally among coastal States, 15 percent by tidal shoreline length and 15 percent by coastal county population density, with no State over 5 percent.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "nfwf",
+       "span": "such amounts shall be allocated to grants for coastal States under the program in accordance with the following"
+      }
+     ],
+     "support": [
+      {
+       "agency": "noaa",
+       "role": "provides",
+       "span": "based on the most recently available data from or accepted by the Office of Coast Survey of the National Oceanic and Atmospheric Administration"
+      },
+      {
+       "agency": "doc",
+       "role": "provides",
+       "span": "based on the most recent data available from the Bureau of the Census"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "noaa",
+       "office": "Office of Coast Survey",
+       "why": "The text names it as the source of tidal shoreline data."
+      }
+     ]
+    },
+    {
+     "id": "1308-3",
+     "action": "Authorize $50 million a year for fiscal years 2028 through 2032 for the Fund.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "nfwf",
+       "span": "There is authorized to be appropriated to the Foundation to carry out the program $50,000,000 for each of fiscal years 2028 through 2032"
+      }
+     ]
+    },
+    {
+     "id": "1308-4",
+     "action": "Send appropriated Fund money to the Foundation within 60 days.",
+     "kind": "funding",
+     "deadline": "not later than 60 days after the date on which the appropriation is made",
+     "lead": [
+      {
+       "agency": "treasury",
+       "span": "be distributed by the Secretary of the Treasury to the Foundation not later than 60 days after the date on which the appropriation is made"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "treasury",
+       "office": "Bureau of the Fiscal Service",
+       "why": "It makes Treasury disbursements."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1309",
+   "heading": "State wildlife action plans",
+   "actions": [
+    {
+     "id": "1309-1",
+     "action": "When a State submits its wildlife action plan, conditionally authorize its program and set aside the State's Pittman-Robertson amounts.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "Upon submission of a comprehensive plan by a State under paragraph (1), the Secretary shall",
+       "via": "Section 4(e)(3) of the Pittman-Robertson Wildlife Restoration Act (16 U.S.C. 669c(e)(3))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Wildlife and Sport Fish Restoration Program)",
+       "why": "It reviews State wildlife action plans and apportions Pittman-Robertson money today."
+      }
+     ]
+    },
+    {
+     "id": "1309-2",
+     "action": "With the States, build a review process so each State's plan gets final approval within 180 days of submission.",
+     "kind": "program",
+     "deadline": "not later than 180 days after the date on which a State submits such a comprehensive plan",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary, in consultation with the States, shall develop a process to ensure sufficient and timely review of comprehensive plans",
+       "via": "Section 4(e)(3) of the Pittman-Robertson Wildlife Restoration Act (16 U.S.C. 669c(e)(3))"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "consulted",
+       "span": "The Secretary, in consultation with the States, shall develop a process"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Wildlife and Sport Fish Restoration Program)",
+       "why": "It reviews State wildlife action plans and apportions Pittman-Robertson money today."
+      }
+     ]
+    },
+    {
+     "id": "1309-3",
+     "action": "If a plan is not approved in time, report to the House Natural Resources and Senate Environment and Public Works committees on its status and why it is not approved.",
+     "kind": "report",
+     "deadline": "Not later than June 1 of the year immediately following the year in which a State submits a comprehensive plan under paragraph (1)",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall submit to the Chair and Ranking Member of the Committee on Natural Resources of the House of Representatives and the Committee on Environment and Public Works of the Senate a report",
+       "via": "Section 4(e)(3) of the Pittman-Robertson Wildlife Restoration Act (16 U.S.C. 669c(e)(3))"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "the Chair and Ranking Member of the Committee on Natural Resources of the House of Representatives"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "U.S. Fish and Wildlife Service (Wildlife and Sport Fish Restoration Program)",
+       "why": "It reviews State wildlife action plans and apportions Pittman-Robertson money today."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1401",
+   "heading": "Maintaining Federal authorizations or permits for projects with non-Federal sponsors",
+   "actions": [
+    {
+     "id": "1401-1",
+     "action": "Take no new action to revoke, suspend, vacate, reopen or materially change a Federal authorization or permit for a covered project, or to interfere with its normal operation, unless a listed exception applies.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doi",
+       "why": "BOEM and BLM authorizations for offshore wind and onshore energy projects are among the permits it would freeze."
+      },
+      {
+       "agency": "usace",
+       "why": "Section 404 and section 10 permits are covered authorizations."
+      },
+      {
+       "agency": "ferc",
+       "why": "Certificates and licenses it has issued become harder to reopen."
+      },
+      {
+       "agency": "doj",
+       "why": "It defends agency actions and would carry the burden of proof the section sets."
+      },
+      {
+       "agency": "epa",
+       "why": "EPA's NPDES and Class VI permits for completed projects are covered authorizations whose reopening would need a listed exception."
+      },
+      {
+       "agency": "nmfs",
+       "why": "Reinitiating consultation on a completed project would reopen a biological opinion, a covered authorization."
+      }
+     ]
+    },
+    {
+     "id": "1401-2",
+     "action": "Keep any permitted exception action narrow in scope, duration and degree when it responds to new information about urgent harm.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the action shall be narrowly tailored in scope, duration, and degree only so much as is necessary"
+      }
+     ]
+    },
+    {
+     "id": "1401-3",
+     "action": "Before taking an exception action, give the permit holder written notice with a detailed explanation, the statutory authority and the evidence.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the Federal department or agency shall notify the holder of the Federal authorization or permit for a covered project or action, in writing"
+      }
+     ]
+    },
+    {
+     "id": "1401-4",
+     "action": "In court review of an agency action, carry the burden of proving that an exception applies, and submit classified material under seal or in camera.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the head of the Federal department or agency shall submit that portion of the information to the applicable court under seal or in camera"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "It would run the litigation and the classified-information filings."
+      }
+     ]
+    },
+    {
+     "id": "1401-5",
+     "action": "Pay court-awarded relief, including delay costs and up to 50 percent of development costs for bad-faith interference, from the Judgment Fund without waiting for appropriations.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "treasury",
+       "span": "shall be paid from the fund described in section 1304 of title 31, United States Code"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "It manages the cases whose awards the Judgment Fund pays."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "treasury",
+       "office": "Bureau of the Fiscal Service",
+       "why": "It pays Judgment Fund awards."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1402",
+   "heading": "Fair and efficient decisionmaking for energy projects",
+   "actions": [
+    {
+     "id": "1402-1",
+     "action": "When an applicant makes a prima facie case of disparate treatment, give the applicant and the court raw statistical data for the current year and the prior 10 on approvals, denials and applications pending more than 60 days past deadline for that type of project.",
+     "kind": "data",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the Federal Government shall have the burden to provide to the applicant and the court raw statistical data"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doi",
+       "why": "BLM, BOEM and FWS keep the application and decision records for energy projects on Federal land and waters."
+      },
+      {
+       "agency": "ferc",
+       "why": "It keeps pipeline, hydropower and LNG permit records."
+      },
+      {
+       "agency": "nrc",
+       "why": "It keeps nuclear licensing records."
+      },
+      {
+       "agency": "doj",
+       "why": "It would assemble and defend the data in litigation."
+      },
+      {
+       "agency": "fpisc",
+       "why": "The Permitting Dashboard holds years of covered-project schedules a court could ask for."
+      },
+      {
+       "agency": "epa",
+       "why": "Geologic carbon storage is a listed project type, and EPA issues the Class VI permits whose records the data duty reaches."
+      },
+      {
+       "agency": "nmfs",
+       "why": "Biological opinions and incidental take statements are listed authorizations whose records the data duty reaches."
+      }
+     ]
+    },
+    {
+     "id": "1402-2",
+     "action": "Pay court-awarded damages of 50 to 100 percent of expected project cost, plus fees and delay costs, from the Judgment Fund without waiting for appropriations.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "treasury",
+       "span": "shall be paid from the fund described in section 1304 of title 31, United States Code"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "It manages the cases whose awards the Judgment Fund pays."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "treasury",
+       "office": "Bureau of the Fiscal Service",
+       "why": "It pays Judgment Fund awards."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1403",
+   "heading": "Avoiding unreasonable delays in permitting",
+   "actions": [
+    {
+     "id": "1403-1",
+     "action": "Decide every covered application for a permit that needs no EIS or EA within 1 year of the latest application.",
+     "kind": "deadline",
+     "deadline": "not later than 1 year after the date on which the latest of the covered applications was submitted",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "all Federal agencies shall render decisions on all applicable covered applications not later than 1 year after the date on which the latest of the covered applications was submitted"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "usace",
+       "why": "Many nationwide and verification decisions fall in the covered group."
+      },
+      {
+       "agency": "blm",
+       "why": "Rights-of-way and many leases that need no EIS or EA fall in the covered group."
+      },
+      {
+       "agency": "ferc",
+       "why": "Certain authorizations and amendments need no environmental document and would face the clock."
+      },
+      {
+       "agency": "epa",
+       "why": "Most EPA permits (EPA-issued NPDES and PSD permits, Class VI injection wells) are exempt from NEPA by statute, so they would fall under the 1-year clock."
+      },
+      {
+       "agency": "nrc",
+       "why": "Section 1503 takes NRC's reactor, fuel facility and waste licenses out of this deadline."
+      }
+     ]
+    },
+    {
+     "id": "1403-2",
+     "action": "If a deadline is missed, show by clear and convincing evidence that a listed cause such as a disaster, emergency, fraud, withheld information or a lapse in appropriations of more than 14 days produced the delay.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the Federal department or agency proves by clear and convincing evidence that the failure was caused by"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "It would carry the evidentiary showing in court."
+      }
+     ]
+    },
+    {
+     "id": "1403-3",
+     "action": "After a court order, decide the covered application within 60 days.",
+     "kind": "deadline",
+     "deadline": "not later than 60 days after the date on which the order is issued",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "shall issue an order requiring a decision on the covered application not later than 60 days after the date on which the order is issued"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "It would handle the order and any request to extend."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1501",
+   "heading": "Updating Hearing Procedures",
+   "actions": [
+    {
+     "id": "1501-1",
+     "action": "Issue construction permits, operating licenses, combined licenses and their amendments without a hearing when no one requests one, after 30 days notice in the Federal Register.",
+     "kind": "decision",
+     "deadline": "thirty days notice and publication once in the Federal Register",
+     "lead": [
+      {
+       "agency": "nrc",
+       "span": "The Commission may, in the absence of a request for a hearing by any person whose interest may be affected, issue a construction permit",
+       "via": "Section 189 a. of the Atomic Energy Act of 1954 (42 U.S.C. 2239(a))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "nrc",
+       "office": "Office of Nuclear Reactor Regulation",
+       "why": "It reviews reactor construction permit, operating license and combined license applications and amendments."
+      }
+     ]
+    },
+    {
+     "id": "1501-2",
+     "action": "Use informal adjudicatory procedures for any hearing it holds on these licensing actions.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "nrc",
+       "span": "The Commission shall use informal adjudicatory procedures for any hearing held by the Commission pursuant to this subparagraph",
+       "via": "Section 189 a. of the Atomic Energy Act of 1954 (42 U.S.C. 2239(a))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "nrc",
+       "office": "Atomic Safety and Licensing Board Panel",
+       "why": "It conducts licensing hearings today."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1502",
+   "heading": "Licensing of uranium enrichment facilities",
+   "actions": [
+    {
+     "id": "1502-1",
+     "action": "Allow construction of a uranium enrichment facility before its license is issued, on the same terms as other fuel cycle facilities, while keeping the power to deny the license.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "nrc",
+       "span": "Construction of a uranium enrichment facility prior to the issuance of a license under sections 53 and 63 for that facility shall be permitted under the same terms and conditions applicable to other fuel cycle facilities",
+       "via": "the Nuclear Regulatory Commission (referred to in this section as the “Commission”)"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doe",
+       "why": "DOE's enrichment programs and the HALEU supply chain depend on commercial enrichment facilities getting built."
+      },
+      {
+       "agency": "epa",
+       "why": "Pre-license construction on a site can touch Clean Water Act and Clean Air Act permits it issues or reviews."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "nrc",
+       "office": "Office of Nuclear Material Safety and Safeguards",
+       "why": "It licenses fuel cycle and enrichment facilities."
+      }
+     ]
+    },
+    {
+     "id": "1502-2",
+     "action": "Require each enrichment license applicant to certify that it will notify the Governor, local governments and certain Tribes in writing at least 15 days before starting construction.",
+     "kind": "decision",
+     "deadline": "not fewer than 15 days before commencing construction of the uranium enrichment facility",
+     "lead": [
+      {
+       "agency": "nrc",
+       "span": "the Nuclear Regulatory Commission (referred to in this section as the “Commission”) shall require that an applicant submit a certification",
+       "via": "the Nuclear Regulatory Commission (referred to in this section as the “Commission”)"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "receives",
+       "span": "the Governor of the State in which the uranium enrichment facility is to be located"
+      },
+      {
+       "agency": "tribes",
+       "role": "receives",
+       "span": "the governing body of each Indian Tribe with an offsite response organization"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "nrc",
+       "office": "Office of Nuclear Material Safety and Safeguards",
+       "why": "It licenses fuel cycle and enrichment facilities."
+      }
+     ]
+    },
+    {
+     "id": "1502-3",
+     "action": "Issue or revise regulations to carry out the section within 180 days.",
+     "kind": "rule",
+     "deadline": "Not later than 180 days after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "nrc",
+       "span": "the Commission shall issue or revise regulations to carry out this section",
+       "via": "the Nuclear Regulatory Commission (referred to in this section as the “Commission”)"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "nrc",
+       "office": "Office of Nuclear Material Safety and Safeguards",
+       "why": "It owns the 10 CFR Part 70 rules that cover enrichment facilities."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1503",
+   "heading": "Applicability of deadlines to certain nuclear facilities",
+   "actions": [
+    {
+     "id": "1503-1",
+     "action": "Exclude licenses for reactors, uranium and fuel facilities and waste sites from the NEPA 107(g) deadlines and the new 1-year permit deadline.",
+     "kind": "deadline",
+     "lead": [
+      {
+       "agency": "nrc",
+       "span": "the covered deadlines shall not apply with respect to certifications, permits, approvals, licenses, license amendments",
+       "via": "Section 102 of the Nuclear Energy Innovation and Modernization Act (42 U.S.C. 2215) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doe",
+       "why": "DOE authorizations of its own nuclear facilities are outside the NRC list in the text and would still carry the deadlines."
+      },
+      {
+       "agency": "ceq",
+       "why": "It oversees the NEPA section 107(g) deadlines this carve-out sits against."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "nrc",
+       "office": "Office of Nuclear Reactor Regulation",
+       "why": "It manages licensing schedules for reactor applications."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1504",
+   "heading": "Compensation authority for career appointees",
+   "actions": [
+    {
+     "id": "1504-1",
+     "action": "Set career Senior Executive Service appointees' pay up to 110 percent of the Commission's SES maximum, including appointees already serving.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "nrc",
+       "span": "the Chairman may fix the compensation of a career appointee at an annual rate of basic pay",
+       "via": "Section 161B of the Atomic Energy Act of 1954 (42 U.S.C. 2201b) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "opm",
+       "why": "It sets SES pay rules and certifies performance appraisal systems that the section says must stay unaffected."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "nrc",
+       "office": "Office of the Chief Human Capital Officer",
+       "why": "It runs NRC pay and executive personnel actions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1601",
+   "heading": "Wildfire emissions prevention",
+   "actions": [
+    {
+     "id": "1601-1",
+     "action": "Publish proposed revisions to the exceptional events rule that cut States' burden, clarify that prescribed fires qualify, and set the procedure for reviewing State petitions.",
+     "kind": "rule",
+     "deadline": "Not later than 270 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Administrator, after consultation with Federal land managers, State air pollution control agencies, State foresters, State fish and wildlife agencies, and Indian tribes, shall publish in the Federal Register any necessary revisions to existing regulations",
+       "via": "Section 319(b) of the Clean Air Act (42 U.S.C. 7619(b))"
+      }
+     ],
+     "support": [
+      {
+       "agency": "usfs",
+       "role": "consulted",
+       "span": "after consultation with Federal land managers"
+      },
+      {
+       "agency": "doi",
+       "role": "consulted",
+       "span": "after consultation with Federal land managers"
+      },
+      {
+       "agency": "states",
+       "role": "consulted",
+       "span": "State foresters, State fish and wildlife agencies, and Indian tribes"
+      },
+      {
+       "agency": "tribes",
+       "role": "consulted",
+       "span": "State foresters, State fish and wildlife agencies, and Indian tribes"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Air and Radiation (Office of Air Quality Planning and Standards)",
+       "why": "It writes the exceptional events rule and reviews State demonstrations today."
+      },
+      {
+       "agency": "doi",
+       "office": "U.S. Wildland Fire Service",
+       "why": "Interior moved prescribed fire work for BLM, NPS, FWS and BIA into this service in January 2026, so it would likely run the burns this exception covers."
+      }
+     ]
+    },
+    {
+     "id": "1601-2",
+     "action": "Finalize the exceptional events revisions within 180 days after publishing the proposal, after offering oral presentations.",
+     "kind": "rule",
+     "deadline": "Not later than 180 days after the date on which the Administrator publishes proposed revisions",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Administrator shall finalize those revisions to govern air quality monitoring data influenced by exceptional events",
+       "via": "Section 319(b) of the Clean Air Act (42 U.S.C. 7619(b))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Air and Radiation (Office of Air Quality Planning and Standards)",
+       "why": "It writes the exceptional events rule and reviews State demonstrations today."
+      }
+     ]
+    },
+    {
+     "id": "1601-3",
+     "action": "Approve or disapprove a State's exceptional event petition within 1 year; if EPA does not act, the petition is deemed approved unless EPA later finds it is not an exceptional event.",
+     "kind": "decision",
+     "deadline": "by the date that is 1 year after the date on which the petition is submitted",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "a State petition described in clause (iv) be approved, disapproved, or approved-in-part and disapproved-in-part by the Administrator by the date that is 1 year after the date on which the petition is submitted",
+       "via": "Section 319(b) of the Clean Air Act (42 U.S.C. 7619(b))"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "other",
+       "span": "if the Administrator does not act on a State petition described in clause (iv) by that date, the State petition be deemed approved"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "usfs",
+       "why": "Its prescribed fire program would depend on States' petitions and EPA's approval to avoid air quality penalties."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Air and Radiation (Office of Air Quality Planning and Standards)",
+       "why": "It writes the exceptional events rule and reviews State demonstrations today."
+      }
+     ]
+    },
+    {
+     "id": "1601-4",
+     "action": "Leave data influenced by an exceptional event out of area designations, reclassifications, attainment determinations and other compliance determinations.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the designation, redesignation, classification, or reclassification of an area, the determination of attainment of a national ambient air quality standard, or other determinations by the Administrator for determining compliance with this Act",
+       "via": "Section 319(b) of the Clean Air Act (42 U.S.C. 7619(b))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "State implementation plans and nonattainment status turn on whether event data counts."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Air and Radiation (Office of Air Quality Planning and Standards)",
+       "why": "It writes the exceptional events rule and reviews State demonstrations today."
+      }
+     ]
+    },
+    {
+     "id": "1601-5",
+     "action": "At the request of multiple State, local or Tribal agencies, analyze or collaborate to lead regional, national or international exceptional event demonstrations.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Administrator shall conduct analyses or otherwise collaborate with such agencies or authorities to lead the development of regional, national, or international exceptional event demonstrations",
+       "via": "Section 319(b) of the Clean Air Act (42 U.S.C. 7619(b))"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "other",
+       "span": "At the request of multiple State or local government agencies or Tribal authorities"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Air and Radiation (Office of Air Quality Planning and Standards)",
+       "why": "It writes the exceptional events rule and reviews State demonstrations today."
+      }
+     ]
+    },
+    {
+     "id": "1601-6",
+     "action": "Make competitive grants to States, Tribes and other eligible entities to assess and reduce wildfire smoke in community buildings, including schools, with a Federal share of up to 90 percent and no more than 25 percent of a year's funds to one State.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Administrator of the Environmental Protection Agency (referred to in this subsection as the “Administrator”) may make competitive grants under section 103(b)(3) of the Clean Air Act"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "usfs",
+       "why": "It manages wildfire response and smoke programs that run alongside these grants."
+      },
+      {
+       "agency": "states",
+       "why": "States and Tribes are the main eligible recipients."
+      },
+      {
+       "agency": "tribes",
+       "why": "Federally recognized Tribes are named eligible recipients."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Air and Radiation (Office of Air Quality Planning and Standards)",
+       "why": "It runs the air grants under section 103(b)(3) and the wildfire smoke programs."
+      }
+     ]
+    },
+    {
+     "id": "1601-7",
+     "action": "Waive the cost share for a smoke grant when the facility is in an economically distressed community.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "The Administrator may waive the cost-share requirement under subparagraph (A)"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Air and Radiation (Office of Air Quality Planning and Standards)",
+       "why": "It writes the exceptional events rule and reviews State demonstrations today."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "1602",
+   "heading": "Brownfields revitalization",
+   "actions": [
+    {
+     "id": "1602-1",
+     "action": "Fund brownfield cleanup grants of up to $1,000,000 for each site to be remediated.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "$1,000,000 for each site to be remediated",
+       "via": "Section 104(k)(3)(A)(ii) of the Comprehensive Environmental Response, Compensation, and Liability Act of 1980 (42 U.S.C. 9604(k)(3)(A)(ii))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-2",
+     "action": "Fund multipurpose brownfield grants of up to $2,000,000.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "by striking “$1,000,000” and inserting “$2,000,000”",
+       "via": "Section 104(k)(4)(B)(i) of the Comprehensive Environmental Response, Compensation, and Liability Act of 1980 (42 U.S.C. 9604(k)(4)(B)(i))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-3",
+     "action": "Cap site assessment grants at $500,000 for any individual brownfield site and allow up to 10 percent of a cleanup or assessment grant to go to demolition if approved.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "up to 10 percent of the amounts made available under the grant or loan for demolition activities",
+       "via": "Section 104(k)(5) of the Comprehensive Environmental Response, Compensation, and Liability Act of 1980 (42 U.S.C. 9604(k)(5))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-4",
+     "action": "Rank grant applications on the extent they would reuse a former military installation or support activities described in FAST Act section 41001(6)(A).",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "The extent to which a grant would facilitate the redevelopment and reuse of a brownfield site located in whole or in part on a former military installation",
+       "via": "Section 104(k)(6)(C) of the Comprehensive Environmental Response, Compensation, and Liability Act of 1980 (42 U.S.C. 9604(k)(6)(C))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "dod",
+       "why": "Former military installations are the sites in question and DoD runs base realignment and cleanup transfers."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-5",
+     "action": "Give one noncompetitive grant in each of fiscal years 2028 and 2029 to an experienced entity to provide technical assistance to 5 applicants from small communities.",
+     "kind": "funding",
+     "deadline": "each of fiscal years 2028 and 2029",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "shall provide, on a noncompetitive basis, 1 grant to a covered entity in each of fiscal years 2028 and 2029",
+       "via": "Section 104(k)(7) of the Comprehensive Environmental Response, Compensation, and Liability Act of 1980 (42 U.S.C. 9604(k)(7))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-6",
+     "action": "Waive the matching share for grants to small communities and disadvantaged areas.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "in which case the Administrator shall waive the matching share requirement under this clause",
+       "via": "Section 104(k)(10)(B)(iii) of the Comprehensive Environmental Response, Compensation, and Liability Act of 1980 (42 U.S.C. 9604(k)(10)(B)(iii))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-7",
+     "action": "Review or audit the Administrator's use of brownfield funds, grants and loans, and State and Tribal grants, within 2 years and every 2 years after.",
+     "kind": "report",
+     "deadline": "Not later than 2 years after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026, and every 2 years thereafter",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Inspector General of the Environmental Protection Agency shall conduct reviews or audits of the use of",
+       "via": "Section 104(k)(8) of the Comprehensive Environmental Response, Compensation, and Liability Act of 1980 (42 U.S.C. 9604(k)(8))"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Inspector General",
+       "why": "The text assigns the audits to the Inspector General."
+      }
+     ]
+    },
+    {
+     "id": "1602-8",
+     "action": "Authorize $200 million a year for fiscal years 2027 through 2031 for brownfield grants, with 0.5 percent set aside for oversight.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "There is authorized to be appropriated to carry out this subsection $200,000,000 for each of fiscal years 2027 through 2031",
+       "via": "Section 104(k) of the Comprehensive Environmental Response, Compensation, and Liability Act of 1980 (42 U.S.C. 9604(k)) is amended by striking paragraph (13)"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "omb",
+       "why": "It decides how much of the authorization reaches the President's budget request."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-9",
+     "action": "Authorize State and Tribal brownfield response program funding of $60 million in fiscal year 2027, rising to $80 million in fiscal year 2031.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "(A) $60,000,000 for fiscal year 2027; “(B) $65,000,000 for fiscal year 2028",
+       "via": "Section 128(a) of the Comprehensive Environmental Response, Compensation, and Liability Act of 1980 (42 U.S.C. 9628(a)) is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "other",
+       "span": "Each State or Indian tribe receiving a grant under this subsection shall maintain, update not less than annually, and make available to the public"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "tribes",
+       "why": "Tribal response programs receive the grants and must keep the public inventory."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-10",
+     "action": "Report on the status of revolving loan funds capitalized with brownfield cleanup grants during fiscal years 2015 through 2025.",
+     "kind": "report",
+     "deadline": "Not later than September 30, 2028",
+     "lead": [
+      {
+       "agency": "gao",
+       "span": "the Comptroller General of the United States shall submit to Congress a report containing a review of revolving loan funds"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "submit to Congress a report containing a review of revolving loan funds"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "epa",
+       "why": "It administers the cleanup grants that capitalized the funds being reviewed."
+      }
+     ]
+    },
+    {
+     "id": "1602-11",
+     "action": "Report to Congress on the technical assistance grant, the applicants chosen and how their later applications went.",
+     "kind": "report",
+     "deadline": "Not later than September 30, 2030",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Administrator shall submit to Congress a report on",
+       "via": "The term “Administrator” means the Administrator of the Environmental Protection Agency"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "the Administrator shall submit to Congress a report on"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-12",
+     "action": "Send an updated report on the technical assistance grant.",
+     "kind": "report",
+     "deadline": "Not later than September 30, 2032",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Administrator shall submit to Congress an update to the report submitted under subparagraph (A)",
+       "via": "The term “Administrator” means the Administrator of the Environmental Protection Agency"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "the Administrator shall submit to Congress an update to the report"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-13",
+     "action": "Report on whether a brownfield loan program would be feasible and useful, with recommended law changes if it would, after consulting other agencies, entities, owners and developers.",
+     "kind": "report",
+     "deadline": "Not later than 2 years after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Administrator shall submit to the Committee on Energy and Commerce of the House of Representatives and the Committee on Environment and Public Works of the Senate a report containing",
+       "via": "The term “Administrator” means the Administrator of the Environmental Protection Agency"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "the Committee on Energy and Commerce of the House of Representatives and the Committee on Environment and Public Works of the Senate"
+      },
+      {
+       "agency": "all_agencies",
+       "role": "consulted",
+       "span": "the Administrator shall consult with other Federal agencies"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "omb",
+       "why": "A federal loan program's cost would be scored under the Federal Credit Reform Act, with OMB setting the subsidy rules."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    },
+    {
+     "id": "1602-14",
+     "action": "Study the process for deleting or partly deleting sites from the National Priorities List and the barriers to it.",
+     "kind": "study",
+     "lead": [
+      {
+       "agency": "gao",
+       "span": "The Comptroller General of the United States shall conduct a study with respect to the process for the deletion or partial deletion of sites from the National Priorities List"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "epa",
+       "why": "It keeps the National Priorities List and decides on deletions."
+      },
+      {
+       "agency": "states",
+       "why": "State agencies coordinate with EPA on deletions."
+      }
+     ]
+    },
+    {
+     "id": "1602-15",
+     "action": "Write guidance to help Federal agencies issue authorizations and run environmental reviews faster for projects on brownfield sites, and update it periodically.",
+     "kind": "program",
+     "deadline": "Not later than 1 year after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "epa",
+       "span": "the Administrator shall develop guidance to assist Federal agencies in more efficiently issuing Federal authorizations",
+       "via": "The term “Administrator” means the Administrator of the Environmental Protection Agency"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "It sets Government-wide NEPA practice the guidance must fit."
+      },
+      {
+       "agency": "usace",
+       "why": "Its section 404 permits and reviews for brownfield projects are covered."
+      },
+      {
+       "agency": "doe",
+       "why": "Brownfield sites are targets for energy and data center siting."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "epa",
+       "office": "Office of Land and Emergency Management (Office of Brownfields and Land Revitalization)",
+       "why": "It runs the brownfields grant program and assessments today."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

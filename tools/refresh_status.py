@@ -37,7 +37,10 @@ BILL_TITLES = re.compile(r"2347|PERMITTING|AFFORDABILITY AND JOBS|SURVIVOR JUSTI
 SENATE_XML = "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_{n:05d}.xml"
 HOUSE_XML = "https://clerk.house.gov/evs/2026/roll{n:03d}.xml"
 CREC_MODS = "https://www.govinfo.gov/metadata/pkg/CREC-{d}/mods.xml"
-HOUSE_FLOOR = "https://docs.house.gov/floor/Default.aspx?date={d}"
+# The week's XML, not Default.aspx?date=: that page ignores the date and serves the current
+# legislative week (on 2026-11-28 it showed Nov. 16 for both weeks, so the Nov. 30 listing of
+# H.R. 2347 under "pursuant to a rule" went unseen).
+HOUSE_FLOOR = "https://docs.house.gov/floor/Download.aspx?file=/billsthisweek/{d}/{d}.xml"
 DAILYPRESS = "https://www.dailypress.senate.gov/?nc={t}"
 
 
@@ -100,11 +103,13 @@ def house(after: int, errors: list[str]) -> list[dict]:
             continue
         misses = 0
         legis = tag(xml, "legis-num")
+        totals = xml[xml.find("<totals-by-vote>"):] if "<totals-by-vote>" in xml else ""
         q = tag(xml, "vote-question")
         desc = tag(xml, "vote-desc")
         out.append({"number": n, "date": tag(xml, "action-date"), "legis": legis, "question": q, "desc": desc,
                     "result": tag(xml, "vote-result"),
-                    "count": f'{tag(xml, "yea-total")}-{tag(xml, "nay-total")}',
+                    # The first yea-total in the file is the first party's; the chamber's total sits under totals-by-vote.
+                    "count": f'{tag(totals, "yea-total")}-{tag(totals, "nay-total")}',
                     "bill": bool(re.search(r"H R 2347", legis) or BILL.search(desc)), "url": HOUSE_XML.format(n=n)})
         n += 1
     return out
@@ -129,18 +134,31 @@ def record(since: dt.date, today: dt.date, errors: list[str]) -> list[dict]:
 
 
 def house_floor(today: dt.date, errors: list[str]) -> list[dict]:
+    """Each H.R. 2347 item on this week's and next week's House schedule, with its category
+    ("under suspension of the rules" or "pursuant to a rule"). A week not posted yet is the
+    site's 200 "File Not Found" page, which is no listing and not an error."""
     out = []
     monday = today - dt.timedelta(days=today.weekday())
     for wk in (monday, monday + dt.timedelta(days=7)):
         url = HOUSE_FLOOR.format(d=wk.strftime("%Y%m%d"))
         status, page = fetch(url)
-        if status != 200:
-            errors.append(f"House floor {wk}: HTTP {status}")
+        if status == 200 and "<floorschedule" not in page and "File Not Found" in page:
+            out.append({"week_of": wk.isoformat(), "url": url, "posted": False, "mentions": []})
             continue
-        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
-        hits = sorted({text[max(0, m.start() - 160): m.end() + 200].strip() for m in re.finditer(r"H\.R\. 2347", text)})
-        out.append({"week_of": wk.isoformat(), "url": url, "mentions": hits,
-                    "suspension": "Suspension" in text, "rule": bool(re.search(r"pursuant to a rule|Rule", text))})
+        week = re.search(r'<floorschedule[^>]*\bweek-date="([\d-]+)"', page)
+        if status != 200 or not week:
+            errors.append(f"House floor {wk}: HTTP {status}, no floor schedule XML")
+            continue
+        if week.group(1) != wk.isoformat():
+            errors.append(f"House floor {wk}: the XML is for the week of {week.group(1)}")
+            continue
+        hits = []
+        for cat in re.finditer(r'<category type="([^"]*)"[^>]*>(.*?)</category>', page, re.S):
+            for item in re.finditer(r"<floor-item\b([^>]*)>(.*?)</floor-item>", cat.group(2), re.S):
+                legis = tag(item.group(2), "legis-num")
+                if re.search(r"H\.\s?R\.\s?2347\b", legis) and not re.search(r'remove-date="[^"]+"', item.group(1)):
+                    hits.append(f"{cat.group(1)}: {legis}, {tag(item.group(2), 'floor-text')}")
+        out.append({"week_of": wk.isoformat(), "url": url, "posted": True, "mentions": hits})
     return out
 
 
@@ -192,7 +210,7 @@ def main() -> int:
         for g in rep["record"]:
             print(f"  Record {g['date']} {g['granule']}: {g['title']}")
         for w in rep["house_floor"]:
-            print(f"  House floor week of {w['week_of']}: {len(w['mentions'])} mention(s) of H.R. 2347 {w['url']}")
+            print(f"  House floor week of {w['week_of']}: " + (f"{len(w['mentions'])} item(s) on H.R. 2347" if w["posted"] else "not posted yet") + f" {w['url']}")
             for m in w["mentions"]:
                 print(f"    ... {m}")
         sf = rep["senate_floor"]

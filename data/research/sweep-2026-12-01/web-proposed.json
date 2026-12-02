@@ -1,0 +1,811 @@
+{
+ "items": [
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "CNBC",
+   "author": "Garrett Downs",
+   "title": "House passes BAAJA permitting bill sought by energy, tech sectors",
+   "url": "https://www.cnbc.com/2026/12/01/baaja-permitting-bill-house-vote-trump.html",
+   "summary": "CNBC reports the House passed BAAJA 249-176, sending it to Trump, with Democrats split over curbs on environmental review and the National Historic Preservation Act.",
+   "stance": "reporting",
+   "quote": {
+    "text": "It would significantly change existing environmental law, imposing statutory deadlines for reviews and making it harder for entities to sue to block a project.",
+    "speaker": "CNBC"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "It would significantly change existing environmental law, imposing statutory deadlines for reviews and making it harder for entities to sue to block a project.",
+     "speaker": "CNBC",
+     "about": "NEPA deadlines and lawsuits",
+     "sections_hint": [
+      "1106",
+      "1110"
+     ]
+    },
+    {
+     "text": "It also includes a provision to force data centers to pay for their associated energy costs.",
+     "speaker": "CNBC",
+     "about": "data center cost payment",
+     "sections_hint": [
+      "2117"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "NPR",
+   "author": "Rachel Treisman",
+   "title": "House sends sweeping permitting bill that's split environmentalists to Trump's desk",
+   "url": "https://www.npr.org/2026/12/01/nx-s1-6060144/house-permitting-reform-bill-baaja",
+   "summary": "NPR reports the House passed BAAJA 249 to 176 and sent it to Trump, with supporters citing the grid and lower costs and critics citing weakened environmental, tribal and historic preservation protections.",
+   "stance": "reporting",
+   "quote": {
+    "text": "\"That's about a quarter of the bill,\" said Christy Goldfuss, executive director at the nonprofit Natural Resources Defense Council. \"The rest of the bill rewrites bedrock environmental laws that have been in place for more than 55 years.\"",
+    "speaker": "Christy Goldfuss, NRDC"
+   },
+   "topics": [
+    "congress",
+    "nepa",
+    "transmission",
+    "tribal",
+    "historic-preservation",
+    "data-centers"
+   ],
+   "sector": "media",
+   "route": "direct"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "KUER",
+   "title": "House sends sweeping permitting bill to Trump’s desk. Here’s how Utah lawmakers voted",
+   "url": "https://www.kuer.org/politics-government/2026-12-01/house-passes-bajaa-bipartisan-american-affordability-jobs-act",
+   "summary": "KUER reports the House passed BAAJA 249-176 and sums up how Mountain West members voted, quoting Reps. Grijalva, Pettersen and Hageman from the floor debate.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The bill, Pettersen said, \"guts foundational environmental protections and gives 'forever' permits without any accountability for harmful projects that could jeopardize our health and it greenlights Trump's agenda for oil and gas production and data centers on public lands.\"",
+    "speaker": "Rep. Brittany Pettersen"
+   },
+   "topics": [
+    "congress",
+    "tribal",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "org_statement",
+   "outlet": "NRDC",
+   "author": "Manish Bapna",
+   "title": "House Passes the Bipartisan American Affordability and Jobs Act of 2026",
+   "summary": "NRDC president Manish Bapna says the bill pairs strong transmission provisions with the largest rollback of environmental and public health protections in 60 years.",
+   "stance": "opposes",
+   "quote": {
+    "text": "Supporters of this legislation are asking Americans to accept a false choice: a modern electric grid in exchange for the largest rollback of environmental and public health protections in 60 years.",
+    "speaker": "Manish Bapna, NRDC"
+   },
+   "topics": [
+    "congress",
+    "nepa",
+    "transmission",
+    "tribal",
+    "clean-water-act"
+   ],
+   "sector": "environmental_group",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "We support the strong and necessary transmission provisions in the bill.",
+     "speaker": "Manish Bapna, NRDC",
+     "about": "transmission provisions",
+     "sections_hint": [
+      "2101"
+     ]
+    }
+   ],
+   "url": "https://www.nrdc.org/press-releases/house-passes-bipartisan-american-affordability-and-jobs-act-2026"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "org_statement",
+   "outlet": "Environmental Defense Fund",
+   "title": "Statement on U.S. House passage of permitting reform legislation",
+   "summary": "EDF says the bill would help build power lines and grid upgrades but that the improvements it asked for on public health, clean-energy shielding and community voice were not made.",
+   "stance": "mixed",
+   "quote": {
+    "text": "The Bipartisan American Affordability and Jobs Act would help build the power lines and grid upgrades needed to bring cleaner, cheaper energy to more people.",
+    "speaker": "Environmental Defense Fund"
+   },
+   "topics": [
+    "congress",
+    "transmission",
+    "permit-certainty"
+   ],
+   "sector": "environmental_group",
+   "route": "direct",
+   "url": "https://www.edf.org/media/statement-us-house-passage-permitting-reform-legislation"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "org_statement",
+   "outlet": "League of Conservation Voters",
+   "author": "Pete Maysmith",
+   "title": "LCV Statement on House Passage of BAAJA",
+   "summary": "LCV president Pete Maysmith says the bill helps remove barriers to transmission and clean energy but creates substantial risks to air, water, lands, wildlife and Tribes.",
+   "stance": "mixed",
+   "quote": {
+    "text": "While BAAJA includes some essential new policies that would help remove barriers to building transmission and deploying affordable, clean energy, this complex legislation also creates substantial risks to air, water, lands, wildlife, frontline communities, and Tribes.",
+    "speaker": "Pete Maysmith, LCV"
+   },
+   "topics": [
+    "congress",
+    "transmission",
+    "tribal",
+    "wind-solar"
+   ],
+   "sector": "environmental_group",
+   "route": "direct",
+   "url": "https://www.lcv.org/media-center/lcv-statement-on-house-passage-of-baaja/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "org_statement",
+   "outlet": "U.S. Chamber of Commerce",
+   "author": "Suzanne P. Clark",
+   "title": "U.S. Chamber Lauds House Passage of Historic Permitting Reform",
+   "summary": "Chamber president Suzanne Clark applauds Congress for passing the bill and says faster approvals will mean lower costs, more jobs and better infrastructure.",
+   "stance": "supports",
+   "quote": {
+    "text": "We can now focus on delivering projects that will turn faster approvals into lower costs, more jobs, and better infrastructure for the American people.",
+    "speaker": "Suzanne P. Clark, U.S. Chamber of Commerce"
+   },
+   "topics": [
+    "congress",
+    "permit-certainty"
+   ],
+   "sector": "trade_association",
+   "route": "direct",
+   "url": "https://www.uschamber.com/energy/u-s-chamber-lauds-house-passage-of-historic-permitting-reform"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "org_statement",
+   "outlet": "Western Energy Alliance",
+   "author": "Melissa Simpson",
+   "title": "House Passes Landmark Permitting Reform, Clearing Bill for Trump’s Signature",
+   "summary": "Western Energy Alliance president Melissa Simpson says the bill gives certainty to energy projects and curbs permitting delays.",
+   "stance": "supports",
+   "quote": {
+    "text": "The bill will provide greater certainty for projects that produce energy, strengthen our infrastructure, and support American jobs, while maintaining environmental protections.",
+    "speaker": "Melissa Simpson, Western Energy Alliance"
+   },
+   "topics": [
+    "congress",
+    "fossil",
+    "permit-certainty"
+   ],
+   "sector": "trade_association",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The bipartisan legislation will modernize environmental reviews, limit unnecessary litigation, and provide greater certainty for energy and infrastructure projects.",
+     "speaker": "Western Energy Alliance",
+     "about": "reviews, litigation, certainty",
+     "sections_hint": [
+      "1110"
+     ]
+    }
+   ],
+   "url": "https://www.westernenergyalliance.org/2026/12/01/house-passes-landmark-permitting-reform-clearing-bill-for-trumps-signature/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "gov_press_release",
+   "outlet": "Speaker of the House Mike Johnson",
+   "author": "Meredith Turton",
+   "title": "House Passes Historic Permitting Reform Legislation",
+   "summary": "Speaker Johnson says the bill sets firm deadlines for federal reviews, curbs court challenges and keeps permits from being canceled for political reasons.",
+   "stance": "supports",
+   "quote": {
+    "text": "This legislation sets firm deadlines for federal reviews, stops activists from weaponizing the courts to kill projects, and ensures permits can’t be canceled for political reasons.",
+    "speaker": "Speaker Mike Johnson"
+   },
+   "topics": [
+    "congress",
+    "nepa",
+    "courts",
+    "permit-certainty"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "This legislation sets firm deadlines for federal reviews, stops activists from weaponizing the courts to kill projects, and ensures permits can’t be canceled for political reasons.",
+     "speaker": "Speaker Mike Johnson",
+     "about": "review deadlines, courts, permit certainty",
+     "sections_hint": [
+      "1106",
+      "1110",
+      "1401"
+     ]
+    }
+   ],
+   "url": "https://www.speaker.gov/2026/12/01/house-passes-historic-permitting-reform-legislation/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "gov_press_release",
+   "outlet": "Rep. Brett Guthrie (Energy and Commerce Committee)",
+   "author": "Brett Guthrie",
+   "title": "House Passes Permitting Reforms to Lower Costs and Unleash American Energy",
+   "summary": "Energy and Commerce Chairman Guthrie calls the bill an imperfect bipartisan compromise with commonsense reforms on pipelines, red tape and litigation.",
+   "stance": "supports",
+   "quote": {
+    "text": "While not perfect, this bill does reflect a bipartisan compromise and includes commonsense reforms to build out our pipeline networks, address burdensome red tape, and limit the frivolous litigation that raises costs and delays construction of the energy infrastructure we need,",
+    "speaker": "Chairman Brett Guthrie"
+   },
+   "topics": [
+    "congress",
+    "fossil",
+    "courts"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "url": "https://guthrie.house.gov/news/documentsingle.aspx?DocumentID=391246"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "gov_press_release",
+   "outlet": "Rep. Jared Huffman (Natural Resources Committee Democrats)",
+   "author": "Jared Huffman",
+   "title": "Ranking Member Huffman Statement on House Passage of BAAJA",
+   "summary": "Natural Resources ranking member Huffman calls the bill a lame-duck rollback of environmental protections that weakens tribal consultation and legal tools to challenge projects.",
+   "stance": "opposes",
+   "quote": {
+    "text": "Tribes will have less say when a project threatens sacred sites, and communities will have fewer ways to protect their drinking water, their clean air, and the fish and wildlife their livelihoods depend on.",
+    "speaker": "Ranking Member Jared Huffman"
+   },
+   "topics": [
+    "congress",
+    "tribal",
+    "historic-preservation",
+    "clean-water-act",
+    "courts"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "Tribes will have less say when a project threatens sacred sites, and communities will have fewer ways to protect their drinking water, their clean air, and the fish and wildlife their livelihoods depend on.",
+     "speaker": "Rep. Jared Huffman",
+     "about": "tribal say, water, wildlife",
+     "sections_hint": [
+      "2301",
+      "1201",
+      "1301"
+     ]
+    }
+   ],
+   "url": "https://huffman.house.gov/media-center/press-releases/ranking-member-huffman-statement-on-house-passage-of-baaja"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "gov_press_release",
+   "outlet": "Rep. Hakeem Jeffries",
+   "title": "HOUSE DEMOCRATIC LEADERSHIP STATEMENT ON THE BIPARTISAN AMERICAN AFFORDABILITY AND JOBS ACT",
+   "summary": "Jeffries, Clark and Aguilar say the bill guts NEPA, undermines tribal sovereignty and eliminates judicial review, and that House Democratic leaders will vote no.",
+   "stance": "opposes",
+   "quote": {
+    "text": "Unfortunately, the Bipartisan American Affordability and Jobs Act guts the National Environmental Policy Act, undermines tribal sovereignty, eliminates judicial review and fails to guarantee in law that the Trump Administration will follow through on projects that increase low-carbon energy capacity.",
+    "speaker": "House Democratic leadership (Jeffries, Clark, Aguilar)"
+   },
+   "topics": [
+    "congress",
+    "nepa",
+    "tribal",
+    "courts"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "the Bipartisan American Affordability and Jobs Act guts the National Environmental Policy Act, undermines tribal sovereignty, eliminates judicial review and fails to guarantee in law that the Trump Administration will follow through on projects that increase low-carbon energy capacity",
+     "speaker": "House Democratic leadership",
+     "about": "NEPA, tribes, judicial review",
+     "sections_hint": [
+      "1110",
+      "2301"
+     ]
+    }
+   ],
+   "url": "https://jeffries.house.gov/2026/12/01/house-democratic-leadership-statement-on-the-bipartisan-american-affordability-and-jobs-act/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "gov_press_release",
+   "outlet": "Democrats, Energy and Commerce Committee",
+   "author": "Frank Pallone Jr.",
+   "title": "Pallone Floor Remarks on BAAJA",
+   "summary": "Energy and Commerce ranking member Pallone says he opposes the bill because project certainty provisions hamstring EPA protections, even though it contains transmission provisions he has long backed.",
+   "stance": "opposes",
+   "quote": {
+    "text": "The bill’s so-called “project certainty” provisions would hamstring implementation and enforcement of the Environmental Protection Agency’s (EPA) public health protections – exposing Americans to toxic air, water, and chemical pollution with no recourse.",
+    "speaker": "Ranking Member Frank Pallone"
+   },
+   "topics": [
+    "congress",
+    "permit-certainty",
+    "transmission",
+    "tribal"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The bill’s so-called “project certainty” provisions would hamstring implementation and enforcement of the Environmental Protection Agency’s (EPA) public health protections – exposing Americans to toxic air, water, and chemical pollution with no recourse.",
+     "speaker": "Rep. Frank Pallone",
+     "about": "project certainty and EPA",
+     "sections_hint": [
+      "1401"
+     ]
+    }
+   ],
+   "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-floor-remarks-baaja"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Heatmap News",
+   "title": "The Big Bipartisan Permitting Reform Bill Is Headed to Trump’s Desk",
+   "summary": "Heatmap reports the House passed BAAJA 249 to 176 with 46 Democrats in favor, and that clean energy and fossil fuel trade groups both called it a win while most environmental groups denounced it.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The bill would help speed up permitting for all kinds of energy projects, and both clean energy and fossil fuel trade groups celebrated the vote as a win for their industries.",
+    "speaker": "Heatmap News"
+   },
+   "topics": [
+    "congress",
+    "transmission",
+    "fossil",
+    "wind-solar"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "url": "https://heatmap.news/politics/baaja-passes-house"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Canary Media",
+   "title": "Major energy permitting reform bill clears Congress",
+   "summary": "Canary Media reports BAAJA cleared the House 249-176 and says it would speed transmission and clean energy but also fossil-fuel plants and pipelines, splitting the climate community.",
+   "stance": "reporting",
+   "quote": {
+    "text": "These policy changes would almost certainly accelerate the growth of clean energy — mainly by making it easier to build new power lines — but they would also be a tailwind for the construction of fossil-fuel power plants and pipelines.",
+    "speaker": "Canary Media"
+   },
+   "topics": [
+    "congress",
+    "transmission",
+    "wind-solar",
+    "fossil"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The legislation, often referred to as BAAJA, would enact sweeping changes to several bedrock environmental laws and create new policies meant to speed up the construction of major infrastructure projects.",
+     "speaker": "Canary Media",
+     "about": "changes to environmental laws",
+     "sections_hint": [
+      "1101"
+     ]
+    }
+   ],
+   "url": "https://www.canarymedia.com/articles/policy-regulation/major-energy-permitting-reform-bill-clears-congress"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Latitude Media",
+   "author": "Rebecca Egan McCarthy",
+   "title": "House passes BAAJA permitting bill",
+   "summary": "Latitude Media reports the House passed BAAJA 249-176, notes a White House statement taking credit for it, and cites a Rhodium estimate of $50 to $78 a year in ratepayer savings by 2040.",
+   "stance": "reporting",
+   "quote": {
+    "text": "BAAJA represents a monumental change to the permitting process for transmission lines, pipelines, and generators, which proponents say will accelerate badly needed grid modernization.",
+    "speaker": "Latitude Media"
+   },
+   "topics": [
+    "congress",
+    "transmission",
+    "white-house",
+    "data-centers"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "url": "https://www.latitudemedia.com/news/house-passes-baaja-permitting-bill/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "The Verge",
+   "author": "Justine Calma",
+   "title": "Congress passed a giant infrastructure bill",
+   "summary": "The Verge reports the House cleared BAAJA and that it is designed to fast-track power projects including data centers by weakening environmental review rules.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The Bipartisan American Affordability and Jobs Act (BAAJA) is designed to fast-track power projects — including those for energy-hungry AI data centers — and curb rising utility bills, but does so by weakening decades-old environmental review rules.",
+    "speaker": "The Verge"
+   },
+   "topics": [
+    "congress",
+    "data-centers",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "url": "https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "gov_press_release",
+   "outlet": "The White House",
+   "title": "President Trump’s Historic Permitting Reform Legislation Will Lower Costs, Unleash American Energy, and Get America Building Again",
+   "summary": "The White House fact sheet backs BAAJA, saying it sets strict timelines for environmental reviews, curbs litigation delays and makes data center developers pay for their own generation and transmission.",
+   "stance": "supports",
+   "quote": {
+    "text": "BAAJA also establishes strict timelines for environmental reviews, curbs years-long litigation delays and prevents bad-faith lawsuits from blocking critical projects.",
+    "speaker": "The White House"
+   },
+   "topics": [
+    "white-house",
+    "nepa",
+    "courts",
+    "data-centers"
+   ],
+   "sector": "white_house",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "BAAJA also establishes strict timelines for environmental reviews, curbs years-long litigation delays and prevents bad-faith lawsuits from blocking critical projects.",
+     "speaker": "The White House",
+     "about": "review timelines and litigation",
+     "sections_hint": [
+      "1106",
+      "1110"
+     ]
+    },
+    {
+     "text": "This generational opportunity codifies President Trump’s Ratepayer Protection Pledge into law, ensuring data center developers pay for the electricity generation and transmission needed to power their facilities instead of passing those costs on to American families.",
+     "speaker": "The White House",
+     "about": "data centers pay for power",
+     "sections_hint": [
+      "2117",
+      "2107"
+     ]
+    }
+   ],
+   "url": "https://www.whitehouse.gov/releases/2026/12/president-trumps-historic-permitting-reform-legislation-will-lower-costs-unleash-american-energy-and-get-america-building-again/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "The Intercept",
+   "author": "Jessica Washington",
+   "title": "The House Passed BAAJA. Progressives Warn It Will Get Harder to Stop ICE Detention Centers.",
+   "summary": "The Intercept reports the House passed BAAJA 249-176 and that progressives, including Rep. Delia Ramirez, warn its NEPA changes weaken efforts to stall immigration detention centers.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The bill “threatens our community’s ability to disrupt DHS’s warehouse and detention for-profit scheme,” said Rep. Delia Ramirez, D-Ill., at a press conference ahead of the a procedural vote on Tuesday.",
+    "speaker": "Rep. Delia Ramirez, as quoted by The Intercept"
+   },
+   "topics": [
+    "congress",
+    "nepa",
+    "courts"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "url": "https://theintercept.com/2026/12/01/baaja-house-vote-ice-detention-centers/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Mother Jones",
+   "author": "Rachel Santarsiero",
+   "title": "Congress passes massive and controversial energy permitting bill",
+   "summary": "Mother Jones reports the House sent BAAJA to Trump and quotes NRDC's Manish Bapna that it will not age well, alongside supporters who call it a bipartisan breakthrough.",
+   "stance": "reporting",
+   "quote": {
+    "text": "“BAAJA will not age well over the next two years,” Manish Bapna, president and CEO of the Natural Resources Defense Council, said in a statement.",
+    "speaker": "Manish Bapna, NRDC, as quoted by Mother Jones"
+   },
+   "topics": [
+    "congress",
+    "nepa",
+    "tribal",
+    "wind-solar"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "url": "https://www.motherjones.com/environment/2026/12/house-baaja-energy-clean-power-permit-reform-nepa-controversy/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Washington Examiner",
+   "author": "Callie Patteson",
+   "title": "The 46 House Democrats who joined Republicans to pass permitting reform",
+   "summary": "The Washington Examiner lists the 46 House Democrats who voted for BAAJA and says it alters NEPA, the Clean Water Act, the Endangered Species Act and the National Historic Preservation Act.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Forty-six Democrats in the House voted to pass the bipartisan permitting reform bill meant to make it easier to build renewable energy projects, pipelines, power lines, data centers, and much more.",
+    "speaker": "Washington Examiner"
+   },
+   "topics": [
+    "congress",
+    "nepa",
+    "clean-water-act",
+    "esa",
+    "historic-preservation"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "Once signed, the bill will overhaul the federal permitting process by altering bedrock environmental laws, including the National Environmental Policy Act, the Clean Water Act, the Endangered Species Act, and the National Historic Preservation Act.",
+     "speaker": "Washington Examiner",
+     "about": "laws the bill alters",
+     "sections_hint": [
+      "1101",
+      "1201",
+      "1301",
+      "2301"
+     ]
+    }
+   ],
+   "url": "https://www.washingtonexaminer.com/policy/energy-and-environment/4819419/46-democrats-joined-republicans-pass-permitting-reform-in-the-house/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "org_statement",
+   "outlet": "Advanced Energy United",
+   "author": "Heather O’Neill",
+   "title": "Advanced Energy United Celebrates Congressional Passage of BAAJA",
+   "summary": "Advanced Energy United president Heather O’Neill calls passage a breakthrough that will let solar, wind, storage and transmission be deployed faster and more affordably.",
+   "stance": "supports",
+   "quote": {
+    "text": "This is a breakthrough moment and the start of a new chapter for our industry’s ability to deliver more low-cost, reliable, clean energy to all.",
+    "speaker": "Heather O’Neill, Advanced Energy United"
+   },
+   "topics": [
+    "congress",
+    "wind-solar",
+    "transmission"
+   ],
+   "sector": "trade_association",
+   "route": "direct",
+   "url": "https://advancedenergyunited.org/press-releases/advanced-energy-united-celebrates-congressional-passage-of-baaja/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "org_statement",
+   "outlet": "Independent Petroleum Association of America",
+   "title": "IPAA Applauds Congressional Passage of Historic Permitting Reform Legislation",
+   "summary": "IPAA says the bill gives independent oil and gas producers more transparency, predictability and efficiency in federal permitting.",
+   "stance": "supports",
+   "quote": {
+    "text": "For America’s independent producers of oil and natural gas, the legislation provides long-sought reforms that will bring greater transparency, predictability, and efficiency to the federal permitting process.",
+    "speaker": "Independent Petroleum Association of America"
+   },
+   "topics": [
+    "congress",
+    "fossil",
+    "nepa"
+   ],
+   "sector": "trade_association",
+   "route": "direct",
+   "url": "https://www.ipaa.org/ipaa-applauds-congressional-passage-of-historic-permitting-reform-legislation/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "org_statement",
+   "outlet": "Niskanen Center",
+   "title": "Niskanen Center applauds Congress on passage of the Bipartisan American Affordability and Jobs Act",
+   "summary": "Niskanen Center applauds passage and says the bill updates how utilities build the grid and modernizes procedures that slow private projects and government work.",
+   "stance": "supports",
+   "quote": {
+    "text": "The legislation, which builds on years of policy debate in Congress and more than a dozen bipartisan bills, updates regulations to allow utilities to build a grid that keeps power reliable and affordable, makes it easier to build the homes and transportation infrastructure communities and families need, and modernizes the procedures that slow both private projects and the government’s own work.",
+    "speaker": "Niskanen Center"
+   },
+   "topics": [
+    "congress",
+    "transmission"
+   ],
+   "sector": "think_tank",
+   "route": "direct",
+   "url": "https://www.niskanencenter.org/niskanen-center-applauds-congress-on-passage-of-the-bipartisan-american-affordability-and-jobs-act/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Deseret News",
+   "author": "Cami Mondeaux",
+   "title": "House approves sweeping permitting reform package, sends bipartisan bill to Trump’s desk",
+   "summary": "Deseret News reports the House passed BAAJA 249-176 and that Utah Gov. Spencer Cox praised Sen. Mike Lee and Congress for passing it.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The House passed a major permitting reform bill on Tuesday, tying a bow on one of the heftiest bipartisan projects of this Congress — sending the bill to President Donald Trump’s desk for his approval before the end of the year when the congressional term expires.",
+    "speaker": "Deseret News"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "url": "https://www.deseret.com/politics/2026/12/01/house-passes-major-permitting-reform-bill/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Outdoor Life",
+   "author": "Natalie Krebs",
+   "title": "Congress Passes BAAJA, the Massive Permitting Bill That Will Fast-Track Development on Public Lands",
+   "summary": "Outdoor Life reports the House passed BAAJA 249 to 176, with conservation groups saying it will erode bedrock conservation laws and proponents saying it cuts red tape on public-land energy projects.",
+   "stance": "reporting",
+   "quote": {
+    "text": "BAAJA, the biggest public-land permitting reform in recent history, now heads to President Trump’s desk.",
+    "speaker": "Outdoor Life"
+   },
+   "topics": [
+    "congress",
+    "nepa",
+    "fossil"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "url": "https://www.outdoorlife.com/conservation/house-passes-baaja-permitting-reform/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Bloomberg",
+   "author": "Ari Natter",
+   "title": "House Passes Landmark Permitting Bill, Sending It to Trump",
+   "summary": "Bloomberg reports the House voted 249-176 to pass the bill, which makes it easier to build power lines, pipelines and data centers, and that Trump supports it.",
+   "stance": "reporting",
+   "quote": {
+    "text": "House lawmakers voted 249-176 in favor of the bill that will make it easier to build power lines, pipelines and other infrastructure needed to modernize grids, erect data centers and revitalize clean energy development.",
+    "speaker": "Bloomberg"
+   },
+   "topics": [
+    "congress",
+    "transmission",
+    "data-centers",
+    "fossil"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-01/house-passes-landmark-permitting-overhaul-sending-bill-to-trump"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Gizmodo",
+   "author": "Mike Pearl",
+   "title": "House Passes Permitting Reform Bill Thanks to 46 Democrat Defectors",
+   "summary": "Gizmodo reports the House passed BAAJA 249 to 176 with 46 Democrats in favor and says the bill narrows NEPA and the National Historic Preservation Act while pushing long-distance transmission.",
+   "stance": "reporting",
+   "quote": {
+    "text": "What the bill does is essentially rewrite federal permitting law to be more permissive, narrowing major environmental laws like the Environmental Policy Act and National Historic Preservation Act.",
+    "speaker": "Gizmodo"
+   },
+   "topics": [
+    "congress",
+    "nepa",
+    "historic-preservation",
+    "transmission",
+    "data-centers"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The bill is also meant to force data centers to pay more for their grid power.",
+     "speaker": "Gizmodo",
+     "about": "data centers pay for power",
+     "sections_hint": [
+      "2117"
+     ]
+    }
+   ],
+   "url": "https://gizmodo.com/house-passes-permitting-reform-bill-thanks-to-46-democrat-defectors-2000847781"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "news",
+   "outlet": "Montana Free Press",
+   "author": "Ellis Juhlin, Nick Mott",
+   "title": "The U.S. House passed BAAJA. Now what?",
+   "summary": "Montana Free Press reports the House passed BAAJA 249-176 and says Reps. Zinke and Downing voted in support, which conflicts with the Clerk's roll call 332 recording Zinke as Nay.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The vote, 249-176, saw 11 Republicans break with party leadership to vote against it.",
+    "speaker": "Montana Free Press"
+   },
+   "topics": [
+    "congress",
+    "tribal"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "url": "https://montanafreepress.org/2026/12/01/montana-federal-permitting-reform-bill-passes/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "gov_press_release",
+   "outlet": "The White House",
+   "title": "“Most Significant Bipartisan Victory in Decades”: Congress Sends Landmark Permitting Reform to President Trump’s Desk",
+   "summary": "The White House compiles Trump's congratulations and statements from Miller, Wright, Burgum, senators and House members on passage, saying the bill ends gridlock and frivolous lawsuits and makes data centers pay their own way.",
+   "stance": "supports",
+   "quote": {
+    "text": "The legislation ends the years of gridlock, never-ending reviews, and frivolous lawsuits that trapped critical projects and drove up costs.",
+    "speaker": "The White House"
+   },
+   "topics": [
+    "white-house",
+    "courts",
+    "data-centers",
+    "congress"
+   ],
+   "sector": "white_house",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The legislation ends the years of gridlock, never-ending reviews, and frivolous lawsuits that trapped critical projects and drove up costs.",
+     "speaker": "The White House",
+     "about": "reviews and lawsuits",
+     "sections_hint": [
+      "1106",
+      "1110"
+     ]
+    }
+   ],
+   "url": "https://www.whitehouse.gov/releases/2026/12/most-significant-bipartisan-victory-in-decades-congress-sends-landmark-permitting-reform-to-president-trumps-desk/"
+  }
+ ],
+ "not_found": [
+  {
+   "what": "Reuters, NYT, WSJ, Politico, Washington Post, AP, The Hill and CBS explainer coverage",
+   "why": "Reuters, NYT, Politico returned bot walls; The Hill blocked the reader proxy; WSJ/WaPo/AP not fetched; CBS House-passage story was used instead"
+  },
+  {
+   "what": "Statement of Administration Policy on the Senate amendment to H.R. 2347",
+   "why": "Only the SAP on S. 5653 (dated 2026-11-09, outside the window) was found; the White House instead posted two Dec 1 releases (both included)"
+  },
+  {
+   "what": "Law-firm client alerts on House passage",
+   "why": "One extended search and a general search surfaced none dated Dec 1"
+  },
+  {
+   "what": "Statements from Westerman, Graves, Larsen release on passage from committee sites other than those included",
+   "why": "Westerman's statement appears only inside the White House compilation; Graves had none on transportation.house.gov"
+  },
+  {
+   "what": "The Guardian Dec 1 pieces and Forbes",
+   "why": "Guardian reader text had hidden characters that break verbatim checking; Forbes behind captcha"
+  }
+ ]
+}

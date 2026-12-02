@@ -326,7 +326,8 @@
       pos ? card("#/positions", "Positions on the bill", pos.supports + " support · " + pos.opposes + " oppose") : null,
       ix ? card("#/amendments/reactions", "Reactions to the substitute", ix.reactions.supports + " support · " + ix.reactions.opposes + " oppose") : null,
       card("#/compare", "Compare with other bills", "Current law, SPEED Act, 2024 Senate bill"),
-      rh && rh.tally.length ? card("#/votes", "House vote: what members say", rh.tally.map((t) => t[1] + " " + t[0].toLowerCase()).join(" · ")) : null,
+      (D.recent.house_votes || []).length ? card("#/votes", "House passage", D.recent.house_votes.map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays + ", with each member's vote").join(" · "))
+        : rh && rh.tally.length ? card("#/votes", "House vote: what members say", rh.tally.map((t) => t[1] + " " + t[0].toLowerCase()).join(" · ")) : null,
       rv.length ? card("#/votes/senate", "Senate votes", rv.slice().reverse().map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · ")) : null,
       re && re.count ? card("#/positions/estimates", "Published estimates", re.count + " figures from " + re.publishers + " publishers") : null);
     const about = el("p", { class: "note overview-note" }, "Not yet law. Bill pages show the " + S.formatDate(m.released) + " text: " + num(m.pages) + " pages, " + m.sections + " sections. ",
@@ -831,7 +832,31 @@
       tables, bills && (billsOnly || !groupId) ? renderBills(bills) : null,
       selection ? focusedComparison(selection) : (!groupId || billsOnly) ? el("section", {class:"block"}, el("h2", null, "Related bill comparisons"),
         el("ul", {class:"plain-list"}, focused.filter(g => !billsOnly || g.id.startsWith("data-center-")).map(g =>
-          el("li", null, el("a", {href:"#/compare/" + g.id}, g.label), ": " + g.question)))) : null, groupId ? null : lists];
+          el("li", null, el("a", {href:"#/compare/" + g.id}, g.label), ": " + g.question)))) : null,
+      !groupId && c.included ? renderIncluded(c.included) : null, groupId ? null : lists];
+  }
+
+  /* House bills BAAJA takes in, from BPC Action's list, with how much of each bill's text the passed text carries
+     word for word. The share measures carried-over text, not whether the provisions do the same thing. */
+  function renderIncluded(inc) {
+    const GROUP = { incorporated: "Incorporated", overlapping: "Overlapping" };
+    const pct = (x) => Math.round(x * 100) + "%";
+    return el("section", { class: "block", "aria-labelledby": "h-included" },
+      el("h2", { id: "h-included" }, "House bills the passed text takes in"),
+      el("div", { class: "pos-list" }, openRow("pos-house", "included-bills", el("span", { class: "event-head" },
+        el("span", { class: "pos-count" }, String(inc.bills.length)), " ",
+        el("span", { class: "event-title" }, "House bills on BPC Action's list"),
+        el("span", { class: "pos-tally" }, inc.bills.filter((b) => b.group === "incorporated").length + " incorporated, " + inc.bills.filter((b) => b.group === "overlapping").length + " overlapping")), [
+      el("p", { class: "facts" }, "The list, each bill's description and its House status come from ", ext(inc.source.url, inc.source.label),
+        ". The share is this site's count: how many of the bill's " + inc.phrase_words + "-word phrases appear word for word in the Senate-passed text, overall and by section (sections under " + pct(inc.floor) + " are left out). It measures carried-over text, not whether the provisions have the same effect."),
+      el("div", { class: "table-wrap" }, el("table", { class: "tally included-bills" },
+        el("thead", null, el("tr", null, el("th", { scope: "col" }, "Bill"), el("th", { scope: "col" }, "BPC Action's list"),
+          el("th", { scope: "col", class: "n" }, "Text carried"), el("th", { scope: "col" }, "Where in BAAJA"))),
+        el("tbody", null, inc.bills.map((b) => el("tr", null,
+          el("th", { scope: "row" }, ext(b.url, b.bill), " " + b.name, el("p", { class: "facts" }, b.what + " " + b.status + ". Text compared: " + b.version + ".")),
+          el("td", null, GROUP[b.group] || b.group),
+          el("td", { class: "n" }, pct(b.share)),
+          el("td", null, b.sections.slice(0, 3).map((x, i) => [i ? ", " : null, el("a", { href: "#/amendments/sec/" + x.n }, "Sec. " + x.n), " (" + pct(x.share) + ")"])))))))])));
   }
 
   /* Long lists open brief: two lines of summary, the rest behind More. */
@@ -1665,6 +1690,20 @@
       })]);
   }
 
+  /* What senators said about one roll call, in its own row so the vote's name lists stay one tap away. */
+  function saidRow(rc) {
+    if (!(rc.said || []).length) return null;
+    const head = el("span", { class: "event-head" },
+      el("span", { class: "pos-count" }, String(rc.said.length)), " ",
+      el("span", { class: "event-title" }, "What senators said about vote " + rc.number),
+      el("span", { class: "pos-tally" }, CAST.map((c) => [c[1].toLowerCase(), rc.said.filter((st) => st.vote === c[0]).length]).filter((x) => x[1]).map((x) => x[1] + " voted " + x[0]).join(", ")));
+    return openRow("pos-house", "said-" + rc.number, head,
+      el("ul", { class: "house-list" }, rc.said.map((st) => el("li", { class: "voice" },
+        el("p", { class: "voice-who" }, el("strong", null, st.name), " (" + st.party + "-" + st.state + ") · voted " + (CAST.filter((c) => c[0] === st.vote)[0] || ["", st.vote])[1].toLowerCase() + " · " + shortDate(st.date) + " · ",
+          st.basis === "reported" ? "as reported by " + st.speaker + ", " : null, ext(st.url, st.outlet)),
+        el("blockquote", { class: "voice-quote" }, st.quote)))));
+  }
+
   /* Senators the People page holds a stated position for, beside how each voted. A stated position and a
      procedural vote are separate facts, so they sit in separate columns and nothing is inferred from either. */
   function statedRow(v) {
@@ -1678,7 +1717,7 @@
     const held = v.roll_calls[0].members.filter((m) => m[4] && people[m[4]]);
     if (!held.length) return null;
     const head = el("span", { class: "event-head" },
-      el("span", { class: "event-title" }, "Senators with a stated position"),
+      el("span", { class: "event-title" }, "Senators with a stated position, and what they said"),
       el("span", { class: "pos-tally" }, held.length + " senators, with each one's vote on " + plural(v.roll_calls.length, "question", "questions")));
     return openRow("pos-stated", "votes-stated", head, [
       el("p", { class: "facts" }, "Stated positions are the ones on the ", el("a", { href: "#/people" }, "People"), " page. Some were stated before the " +
@@ -1689,7 +1728,13 @@
         el("tbody", null, held.map((m) => el("tr", null,
           el("th", { scope: "row" }, people[m[4]].name + " (" + m[1] + "-" + m[2] + ")"),
           el("td", null, STANCE[people[m[4]].stance] || "No position stated"),
-          cast.map((by) => el("td", null, (CAST.filter((c) => c[0] === by[m[0] + "|" + m[2]])[0] || ["", "No record"])[1])))))))]);
+          cast.map((by) => el("td", null, (CAST.filter((c) => c[0] === by[m[0] + "|" + m[2]])[0] || ["", "No record"])[1]))))))),
+      el("ul", { class: "house-list" }, held.filter((m) => people[m[4]].quote).map((m) => {
+        const p = people[m[4]];
+        return el("li", { class: "voice" },
+          el("p", { class: "voice-who" }, el("strong", null, p.name), " (" + m[1] + "-" + m[2] + ") · " + (STANCE[p.stance] || "").toLowerCase() + (p.quote.date ? " · " + shortDate(p.quote.date) : "") + " · ", ext(p.quote.source_url, "Source")),
+          el("blockquote", { class: "voice-quote" }, p.quote.text));
+      }))]);
   }
 
   /* ---------- House: what members have said about the vote ---------- */
@@ -1754,7 +1799,8 @@
       el("span", { class: "event-title" }, "Caucuses and groups on the House vote"),
       el("span", { class: "pos-tally" }, h.summary.map((s) => [s[1], h.groups.filter((g) => s[5].indexOf(g.says) >= 0).length]).filter((x) => x[1]).map((x) => x[1] + " " + x[0].toLowerCase()).join(", "))),
       el("ul", { class: "house-list" }, h.groups.map((g) => houseGroup(g, says)))) : null;
-    const counts = (h.counts || []).length ? openRow("pos-house", "house-counts", el("span", { class: "event-head" },
+    /* Outside whip counts answered "how will the House vote"; once the roll call exists they are history, kept in llms-full.txt. */
+    const counts = (h.counts || []).length && !((D.votes || {}).house_roll_calls || []).length ? openRow("pos-house", "house-counts", el("span", { class: "event-head" },
       el("span", { class: "pos-count" }, String(h.counts.length)), " ",
       el("span", { class: "event-title" }, "Counts published elsewhere"),
       el("span", { class: "pos-tally" }, "Who runs each one and what it counts")), [
@@ -1764,19 +1810,91 @@
         el("p", null, c.text),
         el("blockquote", { class: "voice-quote" }, c.quote))))]) : null;
     return el("section", { class: "block", "aria-labelledby": "h-house" },
-      el("h2", { id: "h-house" }, "House: what members have said"),
-      el("p", { class: "facts", role: "status" }, said + " of " + h.voting + " voting members have a statement on record; " + h.vote_stated + " say how they will vote · as of " + S.formatDate(h.as_of)),
-      el("p", { class: "facts" }, h.note),
-      used.length ? el("div", { class: "table-wrap" }, el("table", { class: "tally house-tally" },
-        el("thead", null, el("tr", null, el("th", { scope: "col" }, "What they say"),
-          parties.map((c) => el("th", { scope: "col", class: "n" }, el("abbr", { title: PARTY[c] }, c))), el("th", { scope: "col", class: "n" }, "All"))),
-        el("tbody", null,
-          used.map((g) => el("tr", null, el("th", { scope: "row" }, g[1]),
-            parties.map((c) => el("td", { class: "n" }, String(g[4][c] || 0))), el("td", { class: "n" }, String(g[3])))),
-          el("tr", null, el("th", { scope: "row" }, "Nothing on record"),
-            parties.map((c) => el("td", { class: "n" }, String(h.seats[c] - h.members.filter((m) => m.party === c).length))),
-            el("td", { class: "n" }, String(h.silent)))))) : null,
+      el("h2", { id: "h-house" }, "House: what members said before the vote"),
+      el("p", { class: "facts", role: "status" }, said + " of " + h.voting + " voting members had a statement on record; " + h.vote_stated + " said how they would vote. " + h.note),
       el("div", { class: "pos-list" }, rows, silent, rules, groups, counts));
+  }
+
+  /* ---------- House roll calls: who voted how, and what each said ---------- */
+
+  const HCAST = [["Yea", "Yea"], ["Nay", "Nay"], ["Present", "Present"], ["Not Voting", "Not voting"]];
+  const hseat = (m) => m[2] + "-" + m[3] + (m[5] && m[5] !== "AL" ? "-" + m[5] : "");
+
+  /* What one member said: after the vote when the page holds that, else before it. Nothing is inferred from party. */
+  function rollVoice(m, rc, h) {
+    const after = (h.after_vote || []).filter((a) => a.roll === rc.number && a.id === m[0])[0];
+    const before = h.members.filter((x) => x.id === m[0])[0];
+    const s = after || before;
+    const says = {};
+    h.says.forEach((x) => { says[x[0]] = x[1]; });
+    return el("li", { class: "voice", id: "roll" + rc.number + "-" + m[0] },
+      el("p", { class: "voice-who" }, el("strong", null, m[1]), " (" + hseat(m) + ") · voted " + (HCAST.filter((c) => c[0] === m[4])[0] || ["", m[4]])[1].toLowerCase() + " · ",
+        after ? "after the vote, " + shortDate(after.date) + " · " : "before the vote" + (says[before.says] ? " (" + says[before.says].toLowerCase() + ")" : "") + ", " + shortDate(before.date) + " · ",
+        s.basis === "reported" ? "as reported by " + s.speaker + ", " : s.basis === "signed" ? "with other members, " : null, ext(s.url, s.outlet)),
+      el("blockquote", { class: "voice-quote" }, s.quote));
+  }
+
+  /* One group of members: those with a statement first, quoted, then the rest by name. */
+  function rollGroup(rc, h, id, title, list) {
+    if (!list.length) return null;
+    const held = new Set((h.after_vote || []).filter((a) => a.roll === rc.number).map((a) => a.id).concat(h.members.map((m) => m.id)));
+    const said = list.filter((m) => held.has(m[0]));
+    const rest = list.filter((m) => !held.has(m[0]));
+    const parties = Object.keys(PARTY).filter((c) => list.some((m) => m[2] === c));
+    const head = el("span", { class: "event-head" },
+      el("span", { class: "pos-count" }, String(list.length)), " ",
+      el("span", { class: "event-title" }, title),
+      el("span", { class: "pos-tally" }, parties.map((c) => list.filter((m) => m[2] === c).length + " " + c).join(", ") + " · " + said.length + " with a statement here"));
+    return openRow("pos-house", id, head, [
+      said.length ? el("ul", { class: "house-list" }, said.map((m) => rollVoice(m, rc, h))) : null,
+      rest.length ? el("div", { class: "vote-names" }, el("h4", null, said.length ? "No statement held here (" + rest.length + ")" : "Members"),
+        el("p", null, rest.map((m) => m[1] + " (" + hseat(m) + ")").join(", "))) : null]);
+  }
+
+  function partyTable(rc, cast) {
+    const cols = cast.filter((c, i) => rc.parties.some((p) => p[i + 1]));
+    return el("div", { class: "table-wrap" }, el("table", { class: "tally vote-party" },
+      el("thead", null, el("tr", null, el("th", { scope: "col" }, "Party"), cols.map((c) => el("th", { scope: "col", class: "n" }, c[1])))),
+      el("tbody", null, rc.parties.map((p) => el("tr", null, el("th", { scope: "row" }, PARTY[p[0]]),
+        cols.map((c) => el("td", { class: "n" }, String(p[cast.indexOf(c) + 1]))))))));
+  }
+
+  /* The passage vote in full: the party split, members who voted against most of their party, then everyone by
+     vote cast. A procedural vote (the rule) shows its split and names only. */
+  function houseRollBlock(v, h) {
+    const rolls = (v.house_roll_calls || []).slice().reverse();
+    if (!rolls.length) return null;
+    const pass = rolls.filter((rc) => rc.measure === "H.R. 2347")[0] || rolls[0];
+    const majority = (code) => {
+      const p = pass.parties.filter((x) => x[0] === code)[0];
+      return p ? (p[1] >= p[2] ? "Yea" : "Nay") : null;
+    };
+    const crossed = Object.keys(PARTY).filter((c) => c !== "I").map((c) => {
+      const usual = majority(c);
+      const list = pass.members.filter((m) => m[2] === c && usual && (m[4] === "Yea" || m[4] === "Nay") && m[4] !== usual);
+      return list.length ? rollGroup(pass, h, "roll" + pass.number + "-cross-" + c, PARTY[c] + " who voted " + list[0][4].toLowerCase(), list) : null;
+    });
+    const byCast = HCAST.map((c) => rollGroup(pass, h, "roll" + pass.number + "-" + c[0].toLowerCase().replace(" ", "-"), "Voted " + c[1].toLowerCase(), pass.members.filter((m) => m[4] === c[0])));
+    const rules = rolls.filter((rc) => rc !== pass).reverse();
+    const others = rules.length ? openRow("pos-house pos-hvote", "hvote-rule", el("span", { class: "event-head" },
+        el("span", { class: "event-date" }, datedShort(rules[0].date)), " ",
+        el("span", { class: "pos-count" }, rules.map((rc) => rc.yeas + " to " + rc.nays).join(", ")), " ",
+        el("span", { class: "event-title" }, "The rule for the vote (" + rules[0].measure + ")")),
+      rules.map((rc) => el("div", { id: "hvote-" + rc.number },
+        el("h4", null, rc.question),
+        el("p", null, rc.yeas + " yea, " + rc.nays + " nay, " + rc.not_voting + " not voting. The Clerk's wording: " + rc.official_question + ". ", ext(rc.url, "Roll call " + rc.number)),
+        partyTable(rc, HCAST),
+        HCAST.map((c) => {
+          const names = rc.members.filter((m) => m[4] === c[0]);
+          return names.length ? el("div", { class: "vote-names" }, el("h4", null, c[1] + " (" + names.length + ")"),
+            el("p", null, names.map((m) => m[1] + " (" + hseat(m) + ")").join(", "))) : null;
+        })))) : null;
+    return el("section", { class: "block", "aria-labelledby": "h-house-roll" },
+      el("h2", { id: "h-house-roll" }, "House passage"),
+      el("p", { class: "facts", role: "status" }, datedShort(pass.date) + " · " + pass.official_question + ": " + pass.result.toLowerCase() + ", " + pass.yeas + " to " + pass.nays + ", " + pass.not_voting + " not voting · ", ext(pass.url, "Roll call " + pass.number)),
+      el("div", { class: "house-roll-tally" }, partyTable(pass, HCAST)),
+      el("p", { class: "facts" }, "Members' words come from their statements after the vote, else before it. Nothing is filled in from party."),
+      el("div", { class: "pos-list" }, crossed, byCast, others));
   }
 
   /* The Votes page: what House members say about the vote ahead, then every Senate roll call on the bill, newest
@@ -1786,12 +1904,12 @@
     const v = D.votes;
     const h = D.house;
     const lede = el("div", { class: "lede" }, el("h1", null, "Votes"), nextStep());
-    return [lede, h && h.members.length ? houseBlock(h) : null,
+    return [lede, v && h ? houseRollBlock(v, h) : null, h && h.members.length ? houseBlock(h) : null,
       v && v.roll_calls.length ? el("section", { class: "block", "aria-labelledby": "h-votes" },
         el("h2", { id: "h-votes" }, "Senate roll calls"),
         el("p", { class: "facts", role: "status" }, plural(v.roll_calls.length, "roll call", "roll calls") + " on H.R. 2347 · as of " + S.formatDate(v.as_of)),
         v.note ? el("p", { class: "facts" }, v.note) : null,
-        el("div", { class: "pos-list" }, v.roll_calls.slice().reverse().map(voteRow), statedRow(v))) : null];
+        el("div", { class: "pos-list" }, v.roll_calls.slice().reverse().map(voteRow), v.roll_calls.slice().reverse().map(saidRow), statedRow(v))) : null];
   }
 
   const PUB_STANCE = { supports: "Supports the bill", opposes: "Opposes the bill", mixed: "Mixed on the bill" };
@@ -1953,6 +2071,188 @@
         h.scrollIntoView({ block: "start" });
         h.focus({ preventScroll: true });
       } }, h.firstChild.textContent)), extra || null));
+  }
+
+  /* ---------- agencies: what the passed text asks of each one ---------- */
+
+  let agenciesPromise = null;
+  function ensureAgencies() {
+    if (window.PR_AGENCIES) return Promise.resolve(window.PR_AGENCIES);
+    if (!agenciesPromise) {
+      agenciesPromise = new Promise((resolve, reject) => {
+        const tag = document.createElement("script");
+        tag.src = "data/agencies.js?v=" + window.PR_V.agencies;
+        tag.onload = () => (window.PR_AGENCIES ? resolve(window.PR_AGENCIES) : reject(new Error("agencies did not load")));
+        tag.onerror = () => { agenciesPromise = null; reject(new Error("agencies could not be fetched")); };
+        document.head.appendChild(tag);
+      });
+    }
+    return agenciesPromise;
+  }
+
+  const AG_KIND = { rule: "Rule", report: "Report", decision: "Decision", program: "Program", funding: "Funding", deadline: "Deadline", consultation: "Consultation", study: "Study", data: "Data", staffing: "Staffing", other: "Other" };
+  const AG_ROLE = { consulted: "consulted", concurs: "concurs", coordinates: "coordinates", jointly: "acts jointly", receives: "receives it", provides: "provides input", reviews: "reviews", other: "named" };
+  const AG_NOTE = "\"Named to lead\" and \"named in support\" come from the Senate-passed text, each with the words that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's own reading; the text names neither.";
+
+  /* ---------- implementation tracker ---------- */
+
+  const UNIT = { day: ["day", "days"], month: ["month", "months"], year: ["year", "years"] };
+  function clockText(x) {
+    const c = x.clock;
+    if (!c) return "No deadline in the text";
+    if (c.type === "enactment") return c.n + " " + UNIT[c.unit][c.n === 1 ? 0 : 1] + " after enactment" + (x.due ? " (" + S.formatDate(x.due) + ")" : "");
+    if (c.type === "date") return "By " + S.formatDate(c.date);
+    if (c.type === "recurring") return "Recurring: " + x.deadline;
+    if (c.type === "after_event") return "Counted from an earlier step: " + x.deadline;
+    if (c.type === "sunset") return "Authority runs through " + S.formatDate(c.date);
+    return "Each time: " + x.deadline;
+  }
+  function statusOf(A, x) {
+    const st = A.implementation.status[x.id];
+    if (st) return { key: st.status, text: st.status === "done" ? "Done" : "In progress", st: st };
+    if (!A.implementation.enacted) return { key: "waiting", text: "Awaiting enactment" };
+    const today = new Date().toISOString().slice(0, 10);
+    const due = x.due || (x.clock && x.clock.type === "date" ? x.clock.date : null);
+    return due && due < today ? { key: "overdue", text: "Overdue" } : { key: "not_started", text: "Not started" };
+  }
+  function statusLine(A, x) {
+    const s = statusOf(A, x);
+    return el("p", { class: "facts ag-status" }, el("span", { class: "am-tag ag-" + s.key }, s.text), " · " + clockText(x),
+      s.st ? [" · " + S.formatDate(s.st.date) + ": “" + s.st.quote + "” ", ext(s.st.source.url, s.st.source.label || "Source")] : null);
+  }
+  function lead(A, x) {
+    return (x.lead || []).map((p) => A.registry[p.agency].short).filter((v, i, a) => a.indexOf(v) === i).join(", ");
+  }
+
+  function trackerBlock(A) {
+    const acts = [];
+    A.sections.forEach((s) => s.actions.forEach((x) => { if (x.tracked) acts.push([s, x]); }));
+    const days = (x) => x.clock && x.clock.type === "enactment" ? x.clock.n * ({ day: 1, month: 30.4, year: 365 })[x.clock.unit] : null;
+    const bands = [
+      ["t-90", "Due within 90 days of enactment", ([, x]) => days(x) !== null && days(x) <= 90],
+      ["t-365", "Due within a year of enactment", ([, x]) => days(x) > 90 && days(x) <= 366],
+      ["t-later", "Due more than a year after enactment", ([, x]) => days(x) > 366],
+      ["t-after", "Due after an earlier step (a proposed rule, for one)", ([, x]) => x.clock && x.clock.type === "after_event"],
+      ["t-date", "Due on a set date", ([, x]) => x.clock && x.clock.type === "date"],
+      ["t-sunset", "Authority with an end date", ([, x]) => x.clock && x.clock.type === "sunset"],
+      ["t-cycle", "Recurring", ([, x]) => x.clock && x.clock.type === "recurring"],
+      ["t-event", "Due each time an event occurs (a filing, an opinion, a directive)", ([, x]) => x.clock && x.clock.type === "review"],
+      ["t-none", "No deadline in the text", ([, x]) => !x.clock]];
+    const enacted = A.implementation.enacted;
+    const counts = {};
+    acts.forEach(([, x]) => { const k = statusOf(A, x).text; counts[k] = (counts[k] || 0) + 1; });
+    return el("section", { class: "block", "aria-labelledby": "h-ag-track" },
+      el("h2", { id: "h-ag-track" }, "Tracker"),
+      el("p", { class: "facts", role: "status" }, acts.length + " one-time duties: rules, reports, programs and studies. " +
+        Object.keys(counts).map((k) => counts[k] + " " + k.toLowerCase()).join(", ") + ". " +
+        (enacted ? "Signed " + S.formatDate(enacted.date) + "; clocks run from that day." : "The President has not signed the bill, so no clock has started.")),
+      el("div", { class: "pos-list" }, bands.map(([id, title, test]) => {
+        const list = acts.filter(test).sort((a, b) => (days(a[1]) || 0) - (days(b[1]) || 0));
+        if (!list.length) return null;
+        return openRow("pos-house", id, el("span", { class: "event-head" },
+          el("span", { class: "pos-count" }, String(list.length)), " ", el("span", { class: "event-title" }, title)),
+          el("ul", { class: "house-list" }, list.map(([s, x]) => el("li", { class: "voice" },
+            el("p", { class: "voice-who" }, el("a", { href: "#/amendments/sec/" + s.section }, "Sec. " + s.section), " · " + (lead(A, x) || "No agency named")),
+            el("p", null, x.action),
+            statusLine(A, x)))));
+      })));
+  }
+
+  function agencyOrder(A) {
+    const reg = A.registry;
+    return Object.keys(A.index).filter((k) => !reg[k].parent && reg[k].kind !== "other")
+      .sort((a, b) => (A.index[b].lead.length - A.index[a].lead.length) || (A.index[b].support.length - A.index[a].support.length) || (A.index[b].equity.length - A.index[a].equity.length) || a.localeCompare(b));
+  }
+
+  function agencyIndex(A) {
+    const reg = A.registry;
+    const order = agencyOrder(A);
+    const n = A.sections.reduce((t, s) => t + s.actions.length, 0);
+    const shared = A.index.all_agencies;
+    return [
+      el("div", { class: "lede" }, el("h1", null, "Implementation"),
+        el("p", null, "What the bill asks of each federal agency once it is law, and where each duty stands: " + n + " actions in " + A.sections.filter((s) => s.actions.length).length + " sections."),
+        el("p", { class: "facts" }, AG_NOTE),
+        el("p", null, el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "Download the full table (CSV)"), ": one row per action, agency and role, with the text's words, stakes and likely offices.")),
+      trackerBlock(A),
+      el("section", { class: "block", "aria-labelledby": "h-ag-list" },
+        el("h2", { id: "h-ag-list" }, "By agency"),
+        el("p", { class: "facts" }, "Bureaus count toward their department.",
+          order.some((k) => A.deep[k]) ? [" Agencies marked “closer reading” also show which office inside would likely take each action."] : null),
+        el("div", { class: "table-wrap" }, el("table", { class: "tally agency-table" },
+          el("thead", null, el("tr", null, el("th", { scope: "col" }, "Agency"), el("th", { scope: "col", class: "n" }, "Leads"),
+            el("th", { scope: "col", class: "n" }, "Supports"), el("th", { scope: "col", class: "n" }, "Has a stake"))),
+          el("tbody", null, order.map((k) => el("tr", null,
+            el("th", { scope: "row" }, el("a", { href: "#/implementation/" + k }, reg[k].name), A.deep[k] ? el("span", { class: "facts" }, " · closer reading") : null),
+            el("td", { class: "n" }, String(A.index[k].lead.length)),
+            el("td", { class: "n" }, String(A.index[k].support.length)),
+            el("td", { class: "n" }, String(A.index[k].equity.length)))))))),
+      shared ? el("p", { class: "facts" }, el("a", { href: "#/implementation/all_agencies" }, shared.lead.length + " more actions"), " fall to every agency, or to whichever agency leads a review.") : null];
+  }
+
+  /* One action on an agency's page: section, kind, deadline, the words that name this agency, others named, the office call. */
+  function agencyAction(A, sec, x, ag, role) {
+    const reg = A.registry;
+    const fam = (k) => k === ag || reg[k].parent === ag;
+    const mine = role === "equity" ? (x.equities || []).filter((e) => fam(e.agency)) : (x[role] || []).filter((p) => fam(p.agency));
+    const others = (x.lead || []).concat(x.support || []).filter((p) => !fam(p.agency));
+    const offices = (x.offices || []).filter((o) => fam(o.agency));
+    const bureau = mine.map((p) => p.agency).filter((k) => k !== ag);
+    return el("li", { class: "voice ag-action", id: "ag-" + role + "-" + x.id, "data-action": x.id },
+      el("p", { class: "voice-who" }, el("a", { href: "#/amendments/sec/" + sec.section }, "Sec. " + sec.section), " · " + (AG_KIND[x.kind] || x.kind),
+        bureau.length ? " · " + [...new Set(bureau)].map((k) => reg[k].short).join(", ") : null,
+        role === "support" ? " · " + [...new Set(mine.map((p) => AG_ROLE[p.role] || p.role))].join(", ") : null),
+      el("p", null, x.action),
+      role === "equity" ? mine.map((e) => el("p", { class: "facts" }, "Why it has a stake, in this site's reading: " + e.why))
+        : role === "office" ? null : mine.map((p) => el("blockquote", { class: "voice-quote" }, p.span)),
+      x.tracked ? statusLine(A, x) : x.deadline ? el("p", { class: "facts" }, "Deadline: “" + x.deadline + "”") : null,
+      others.length ? el("p", { class: "facts" }, "Also named: " + others.map((p) => reg[p.agency].short + (!p.role ? " (leads)" : p.role === "other" ? "" : " (" + (AG_ROLE[p.role] || p.role) + ")")).join(", ")) : null,
+      offices.map((o) => el("p", { class: "facts ag-office" }, "Would likely take point, in this site's reading: ", el("strong", null, o.office), ". " + o.why)));
+  }
+
+  function agencyPage(A, ag) {
+    const reg = A.registry;
+    const ix = A.index[ag];
+    if (!ix) return [el("div", { class: "lede" }, el("h1", null, "Implementation"), el("p", null, "No agency with that name. "), el("a", { href: "#/implementation" }, "All of implementation"))];
+    const acts = {};
+    A.sections.forEach((s) => s.actions.forEach((x) => { acts[x.id] = [s, x]; }));
+    const d = A.deep[ag];
+    const kids = Object.keys(reg).filter((k) => reg[k].parent === ag && A.index[k]);
+    /* An action can reach this agency only through an office call (an office named as likely to act, with no
+       lead, support or stake listed); it gets its own group so every office call has a row to land on. */
+    const listed = new Set(ix.lead.concat(ix.support, ix.equity));
+    const lists = { lead: ix.lead, support: ix.support, equity: ix.equity, office: ix.office.filter((id) => !listed.has(id)) };
+    const group = (role, title, open) => {
+      if (!lists[role].length) return null;
+      const row = openRow("pos-house", "ag-" + ag + "-" + role, el("span", { class: "event-head" },
+        el("span", { class: "pos-count" }, String(lists[role].length)), " ", el("span", { class: "event-title" }, title)),
+        el("ul", { class: "house-list" }, lists[role].map((id) => agencyAction(A, acts[id][0], acts[id][1], ag, role))));
+      if (open) { row.classList.add("open"); row.querySelector(".event-toggle").setAttribute("aria-expanded", "true"); }
+      return row;
+    };
+    return [
+      el("div", { class: "lede" }, el("h1", null, reg[ag].name),
+        el("p", null, "Leads " + ix.lead.length + " · named in support of " + ix.support.length + " · a stake in " + ix.equity.length + ", in this site's reading"),
+        el("p", { class: "facts" }, el("a", { href: "#/implementation" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
+          " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "Download the table (CSV)"))),
+      d ? el("section", { class: "block", "aria-labelledby": "h-ag-deep" },
+        el("h2", { id: "h-ag-deep" }, "Inside " + reg[ag].short + ": who would take what"),
+        el("p", { class: "facts" }, "This site's reading of which office would likely take point on each action, from what each office does today. The bill names none of them."),
+        d.overview ? el("p", null, d.overview) : null,
+        el("ul", { class: "house-list" }, (d.offices || []).map((o) => el("li", { class: "voice" },
+          el("p", { class: "voice-who" }, el("strong", null, o.office), o.actions && o.actions.length ? " · " + plural(o.actions.length, "action", "actions") : null),
+          el("p", null, o.what),
+          o.actions && o.actions.length ? el("p", { class: "facts" }, o.actions.map((id, i) => [i ? ", " : null, el("a", { href: "#ag-" + id, onclick: (ev) => { ev.preventDefault(); const t = view.querySelector('[data-action="' + id + '"]'); if (t) { const r = t.closest(".pos-row"); if (r && !r.classList.contains("open")) r.querySelector(".event-toggle").click(); t.scrollIntoView(); } } }, "Sec. " + id.split("-")[0] + " (" + id + ")")])) : null))),
+        (d.gaps || []).length ? el("p", { class: "facts" }, "Hard to place: " + d.gaps.join(" ")) : null) : null,
+      el("section", { class: "block", "aria-labelledby": "h-ag-acts" },
+        el("h2", { id: "h-ag-acts" }, "Actions"),
+        el("p", { class: "facts" }, AG_NOTE),
+        el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Not named, with a stake"), group("office", "Only an office call (this site's reading)")))];
+  }
+
+  function renderAgencies(ag) {
+    const A = window.PR_AGENCIES;
+    return ag ? agencyPage(A, ag) : agencyIndex(A);
   }
 
   /* ---------- amendments ---------- */
@@ -2268,7 +2568,7 @@
 
   /* ---------- router ---------- */
 
-  const TITLES = { overview: "Overview", issues: "Key issues", bill: "BAAJA", compare: "Compare", amendments: "Amendments", communities: "Communities", datacenters: "Data centers", speed: "Research on project delays", timeline: "Timeline", positions: "Positions", votes: "Votes", people: "People", media: "Coverage", method: "Method" };
+  const TITLES = { overview: "Overview", issues: "Key issues", bill: "BAAJA", compare: "Compare", amendments: "Amendments", communities: "Communities", datacenters: "Data centers", speed: "Research on project delays", timeline: "Timeline", positions: "Positions", votes: "Votes", agencies: "Implementation", implementation: "Implementation", people: "People", media: "Coverage", method: "Method" };
   // Page URLs stay independent of the navigation groups. Keep sibling links in
   // the DOM while switching pages so keyboard focus survives content updates.
   // Defined in index.html, which draws the menu before first paint.
@@ -2321,7 +2621,15 @@
         .catch((err) => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) fill(view, failure(err, "The amendments")); });
       return;
     }
-    if (tab === "amendments") { nodes = parts[1] === "sec" ? renderAmendSection(parts[2]) : renderAmendments(); keepScroll = parts[1] === "reactions"; }
+    if (tab === "agencies") { location.replace("#/implementation" + (parts[1] ? "/" + parts[1] : "")); return; }
+    if (tab === "implementation" && !window.PR_AGENCIES) {
+      fill(view, loading("Loading"));
+      ensureAgencies().then(() => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) route(); })
+        .catch((err) => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) fill(view, failure(err, "The agencies")); });
+      return;
+    }
+    if (tab === "implementation") nodes = renderAgencies(parts[1]);
+    else if (tab === "amendments") { nodes = parts[1] === "sec" ? renderAmendSection(parts[2]) : renderAmendments(); keepScroll = parts[1] === "reactions"; }
     else if (tab === "bill" && parts[1] === "sec") { nodes = renderSection(parts[2], parts[3], parts[4]); keepScroll = Boolean(parts[3]); }
     else if (tab === "bill" && parts[1] === "search") nodes = renderSearch(parts.slice(2).join("/"));
     else if (tab === "bill") nodes = renderBillIndex();

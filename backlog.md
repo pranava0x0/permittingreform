@@ -2,6 +2,7 @@
 
 | Priority | Idea |
 |---|---|
+| high | House amendments to the Senate amendment: the Rules Committee page (`rules.house.gov/bill/119/hr-2347`) listed 8 submitted on 2026-11-29 (Roy; Williams of Georgia; Huffman, Pallone and Larsen (2); Randall; Leger Fernández, Huffman and Larsen; Davids (2)), each with a PDF. Once the Nov 30 rule is reported, record which ones the rule makes in order, in `data/amendments.json` beside the Senate amendments. |
 | medium | Disputed readings for lawsuit limits (section 1110 remand without vacatur) and transmission backstop siting, in the `data/positions.json` disputes shape. Tribal consultation shipped 2026-10-20; permit certainty and data center costs 2026-10-26. The certainty question on unlawful permits has no supporting reading yet. |
 | high | Re-run the parser and re-read changed sections when the manager's amendment is posted (see REFRESH.md). |
 | high | Enable GitHub Pages by running the `pages` workflow, then submit the sitemap. |

@@ -1,0 +1,2969 @@
+{
+ "part": "D",
+ "sections": [
+  {
+   "section": "2201",
+   "heading": "Accelerating claims",
+   "actions": [
+    {
+     "id": "2201-1",
+     "action": "Make public each final agency action granting or denying a project authorization within 3 days of taking it, which starts a 150-day window for lawsuits.",
+     "kind": "other",
+     "deadline": "not later than 3 days after that final agency action is taken",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "a final agency action granting or denying an authorization shall be made public not later than 3 days after that final agency action is taken"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "DOJ defends these agency decisions in court and would work inside the new 150-day filing window."
+      }
+     ]
+    },
+    {
+     "id": "2201-2",
+     "action": "Act on a remanded authorization decision on the schedule the court sets, which may not exceed 180 days unless a longer period is needed to comply with law.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "The head of the Federal agency to which a court remands a final Federal agency action under paragraph (1) shall take such actions as may be necessary to provide for the expeditious disposition of the action on remand"
+      }
+     ],
+     "support": [
+      {
+       "agency": "courts",
+       "role": "other",
+       "span": "the court shall set a reasonable schedule and deadline for the agency to act on remand"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "DOJ litigates the remand and negotiates the schedule with the court."
+      }
+     ]
+    },
+    {
+     "id": "2201-3",
+     "action": "Notify the project sponsor within 30 days of being served with a petition or complaint challenging an authorization.",
+     "kind": "other",
+     "deadline": "Not later than 30 days after the date on which an agency is served a copy of a petition for review or a complaint in a civil action described in subsection (b)",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the head of the agency shall notify the project sponsor of the filing of the petition or complaint"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "DOJ is usually the party served when a suit names a Federal agency."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2211",
+   "heading": "Permitting compliance on non-Federal land",
+   "actions": [
+    {
+     "id": "2211-1",
+     "action": "Stop requiring a Federal permit to drill for oil and gas wells on non-Federal land inside a spacing unit where the Federal Government owns under 50 percent of the minerals, or where the wellbore enters or crosses the Federal mineral estate.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior shall not require a permit to drill for an oil and gas lease under the Mineral Leasing Act"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "State oil and gas agencies would remain the only drilling permit issuer on these wells."
+      },
+      {
+       "agency": "bia",
+       "why": "Indian reservation and trust lands stay outside the exemption, so BIA-supervised wells still need the Federal permit."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM approves applications for permit to drill on Federal leases today, so it would likely administer the exemption and the State-permit notices."
+      }
+     ]
+    },
+    {
+     "id": "2211-2",
+     "action": "Stop requiring bonds to protect non-Federal land, entry without landowner consent, mitigation, and approval of surface reclamation for Federal oil and gas leases on these non-Federal tracts.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "nothing in this Act authorizes the Secretary of the Interior"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "State rules on bonding and surface reclamation would be the only ones that apply to these wells."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM sets and holds the bonds and reclamation approvals under the Mineral Leasing Act and would likely rewrite its handling of these tracts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2212",
+   "heading": "Modification of Tribal leases and rights-of-way across Indian land",
+   "actions": [
+    {
+     "id": "2212-1",
+     "action": "Approve or disapprove each Tribal right-of-way regulation within 180 days of submission, notify the Tribe, and explain any disapproval in writing; the deadline may be extended after consulting the Tribe.",
+     "kind": "decision",
+     "deadline": "Not later than 180 days after the date on which the Indian tribe submits a Tribal regulation to the Secretary of the Interior under paragraph (1)(A)",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior shall— “(i) review the Tribal regulation; “(ii) approve or disapprove the Tribal regulation; and “(iii) notify the Indian tribe"
+      }
+     ],
+     "support": [
+      {
+       "agency": "tribes",
+       "role": "other",
+       "span": "may, after consultation with the Indian tribe that submitted a Tribal regulation"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "ESA section 7 consultation would no longer attach to the approval decision."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Indian Affairs, Office of Trust Services (Division of Real Estate Services)",
+       "why": "BIA handles right-of-way grants and Tribal land leasing under 25 CFR 169 and would likely review the Tribal regulations."
+      }
+     ]
+    },
+    {
+     "id": "2212-2",
+     "action": "Approve a Tribal right-of-way regulation that is consistent with the Secretary's right-of-way rules and sets up an environmental review with public comment and responses; the approval is not subject to NEPA, section 306108 or the Endangered Species Act.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "Secretary of the Interior shall approve a Tribal regulation submitted under paragraph (1)(A), if the Tribal regulation"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "achp",
+       "why": "Section 306108 consultation, which ACHP advises on, would not apply to the approval."
+      },
+      {
+       "agency": "ceq",
+       "why": "NEPA review of the approval decision would drop out of CEQ's scope."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Indian Affairs, Office of Trust Services (Division of Real Estate Services)",
+       "why": "It reviews Tribal land and right-of-way regulations now and would likely apply the consistency test."
+      }
+     ]
+    },
+    {
+     "id": "2212-3",
+     "action": "Review petitions from interested parties, after Tribal remedies are exhausted, on whether a Tribe complied with its approved regulation, and take action to remedy a violation, including rescinding approval and taking back right-of-way approvals.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior determines that a Tribal regulation was violated after conducting a review under paragraph (1), the Secretary of the Interior may take any action"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Indian Affairs, Office of Trust Services (Division of Real Estate Services)",
+       "why": "It would likely run compliance reviews, as it does for other trust land transactions."
+      }
+     ]
+    },
+    {
+     "id": "2212-4",
+     "action": "Before using any remedy for a violation, give the applicable Tribe and the interested party written documentation and notice, a formal hearing, and a reasonable opportunity to cure.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior determines that a Tribal regulation was violated after conducting a review under paragraph (1), the Secretary of the Interior shall— “(A) provide written documentation"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Indian Affairs, Office of Trust Services (Division of Real Estate Services)",
+       "why": "It would likely issue the notices; the formal hearing would likely go to the Department's Office of Hearings and Appeals."
+      }
+     ]
+    },
+    {
+     "id": "2212-5",
+     "action": "On reasonable notice from a Tribe, and at the Secretary's discretion, enforce or cancel a right-of-way the Tribe granted, using the Secretary's right-of-way procedures.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior may, on reasonable notice from the applicable Indian tribe and at the discretion of the Secretary of the Interior, enforce the provisions of, or cancel, any right-of-way granted by the Indian tribe"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Indian Affairs, Office of Trust Services (Division of Real Estate Services)",
+       "why": "It enforces and cancels trust land rights-of-way today."
+      }
+     ]
+    },
+    {
+     "id": "2212-6",
+     "action": "Receive a copy of each Tribal right-of-way and, where payments go directly to the Tribe, decide whether the payment documentation is enough for the Secretary to meet the Federal trust responsibility.",
+     "kind": "data",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "documentation of payments that are sufficient, as determined by the Secretary of the Interior, as to enable the Secretary of the Interior to discharge the trust responsibility"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Indian Affairs, Office of Trust Services (Division of Real Estate Services)",
+       "why": "It keeps title and right-of-way records for trust land and would likely hold the copies."
+      }
+     ]
+    },
+    {
+     "id": "2212-7",
+     "action": "Approve long-term leases of trust or restricted land for any federally recognized Tribe under the Long-Term Leasing Act, with the lease term limits in subsection (h)(1) struck.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "AUTHORIZED PURPOSES; TERM; APPROVAL BY SECRETARY.—Any",
+       "via": "is amended by inserting “of the Interior” after “Secretary” each place it appears"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "bia",
+       "office": "Bureau of Indian Affairs, Division of Real Estate Services",
+       "why": "It processes and approves surface leases of Indian trust land under 25 CFR part 162 today."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2213",
+   "heading": "Accelerating renewable energy permitting",
+   "actions": [
+    {
+     "id": "2213-1",
+     "action": "Tell a right-of-way applicant within 30 days whether the application for an eligible renewable or storage project is complete, and list any missing information.",
+     "kind": "decision",
+     "deadline": "Not later than 30 days after the date on which the Secretary of the Interior or the Secretary of Agriculture, as applicable, receives an application",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior or the Secretary of Agriculture, as applicable, receives an application for a right-of-way under section 501"
+      },
+      {
+       "agency": "usda",
+       "span": "the Secretary of the Interior or the Secretary of Agriculture, as applicable, receives an application for a right-of-way under section 501"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fpisc",
+       "why": "The Permitting Council tracks schedules for covered projects and may rely on these completeness dates."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM processes FLPMA title V right-of-way applications and would likely send the notices."
+      },
+      {
+       "agency": "usda",
+       "office": "Forest Service, Lands and Realty Management",
+       "why": "The Forest Service processes right-of-way applications across National Forest System land."
+      }
+     ]
+    },
+    {
+     "id": "2213-2",
+     "action": "Issue a notice of intent to prepare an environmental impact statement within 90 days after finding a right-of-way application complete.",
+     "kind": "decision",
+     "deadline": "not later than 90 days after the date on which the applicable Secretary determines that an application is complete under subparagraph (A)",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior or the Secretary of Agriculture, as applicable, shall issue a notice of intent"
+      },
+      {
+       "agency": "usda",
+       "span": "the Secretary of the Interior or the Secretary of Agriculture, as applicable, shall issue a notice of intent"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "epa",
+       "why": "EPA publishes the weekly notice of availability for each environmental impact statement and reviews draft statements."
+      },
+      {
+       "agency": "ceq",
+       "why": "NEPA section 107(c) and each agency's procedures govern the notice of intent; CEQ's stake is the Tracker entry it must post 14 days after the notice."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM state and field offices write the environmental impact statements for right-of-way applications."
+      },
+      {
+       "agency": "usda",
+       "office": "Forest Service, Lands and Realty Management",
+       "why": "Forest supervisors issue the notices for National Forest System land."
+      }
+     ]
+    },
+    {
+     "id": "2213-3",
+     "action": "Issue a cost recovery agreement within 30 days after a complete right-of-way application, where one is required.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior or the Secretary of Agriculture, as applicable, shall, if a cost recovery agreement is required"
+      },
+      {
+       "agency": "usda",
+       "span": "the Secretary of the Interior or the Secretary of Agriculture, as applicable, shall, if a cost recovery agreement is required"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM writes cost recovery agreements under 43 CFR 2804.14."
+      },
+      {
+       "agency": "usda",
+       "office": "Forest Service, Lands and Realty Management",
+       "why": "It writes the equivalent agreements under 36 CFR 251.58."
+      }
+     ]
+    },
+    {
+     "id": "2213-4",
+     "action": "Within 30 days after a complete right-of-way application, grant or deny it if NEPA and other review is finished, or defer and give the applicant the steps to take and the agency's own list of actions with dates.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior or the Secretary of Agriculture, as applicable, shall— (i) grant or deny the application"
+      },
+      {
+       "agency": "usda",
+       "span": "the Secretary of the Interior or the Secretary of Agriculture, as applicable, shall— (i) grant or deny the application"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "ESA consultation on the site often decides whether the 30-day grant is possible."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM state directors and field managers sign right-of-way grants."
+      },
+      {
+       "agency": "usda",
+       "office": "Forest Service, Lands and Realty Management",
+       "why": "Forest supervisors sign the equivalent authorizations."
+      }
+     ]
+    },
+    {
+     "id": "2213-5",
+     "action": "Develop or adopt one or more NEPA categorical exclusions, with extraordinary-circumstance exceptions, for low-disturbance renewable energy activities such as small surface disturbances, rooftop and small solar, meteorological towers and geotechnical studies.",
+     "kind": "rule",
+     "deadline": "Not later than 180 days after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior and the Secretary of Agriculture shall each develop or adopt 1 or more categorical exclusions"
+      },
+      {
+       "agency": "usda",
+       "span": "the Secretary of the Interior and the Secretary of Agriculture shall each develop or adopt 1 or more categorical exclusions"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "CEQ reviews agency NEPA procedures and categorical exclusions."
+      },
+      {
+       "agency": "doe",
+       "why": "The activity list borrows DOE's own categorical exclusion definition at 10 CFR 1021.410(g)(1)."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Office of Environmental Policy and Compliance",
+       "why": "It coordinates Department-wide NEPA procedures and would likely draft the exclusions; BLM would apply them."
+      },
+      {
+       "agency": "usda",
+       "office": "Forest Service, Ecosystem Management Coordination",
+       "why": "It owns the Forest Service's NEPA procedures and categorical exclusions."
+      }
+     ]
+    },
+    {
+     "id": "2213-6",
+     "action": "Promulgate renewable energy project review standards for the regional renewable energy coordination offices to adopt.",
+     "kind": "rule",
+     "deadline": "Not later than 2 years after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
+     "lead": [
+      {
+       "agency": "blm",
+       "span": "the National Renewable Energy Coordination Office of the Bureau of Land Management shall promulgate renewable energy project review standards"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "Standardized reviews would set the terms of ESA consultations on solar and wind sites."
+      },
+      {
+       "agency": "usfs",
+       "why": "The standards govern BLM offices, but projects on adjoining National Forest land would see different procedures."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "blm",
+       "office": "National Renewable Energy Coordination Office",
+       "why": "The text names this office as the one that promulgates the standards."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2214",
+   "heading": "Electric grid projects",
+   "actions": [
+    {
+     "id": "2214-1",
+     "action": "Develop or adopt NEPA categorical exclusions, with extraordinary-circumstance exceptions, for transmission or distribution lines in an approved corridor, for repair, upgrade, reconductoring and grid-enhancing work on existing lines and substations in existing rights-of-way, and for battery storage on disturbed land.",
+     "kind": "rule",
+     "deadline": "Not later than 180 days after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior and the Secretary of Agriculture shall each develop or adopt 1 or more categorical exclusions"
+      },
+      {
+       "agency": "usda",
+       "span": "the Secretary of the Interior and the Secretary of Agriculture shall each develop or adopt 1 or more categorical exclusions"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "CEQ reviews agency NEPA procedures and categorical exclusions."
+      },
+      {
+       "agency": "doe",
+       "why": "DOE co-designated the section 368 energy corridors named in the text and funds reconductoring and storage."
+      },
+      {
+       "agency": "fws",
+       "why": "Line work inside existing corridors still touches listed species and migratory bird habitat."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Office of Environmental Policy and Compliance",
+       "why": "It coordinates Department-wide NEPA procedures and would likely draft the exclusions; BLM would apply them."
+      },
+      {
+       "agency": "usda",
+       "office": "Forest Service, Ecosystem Management Coordination",
+       "why": "It owns the Forest Service's NEPA procedures and categorical exclusions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2215",
+   "heading": "Hardrock mining mill sites",
+   "actions": [
+    {
+     "id": "2215-1",
+     "action": "Collect a $400 per-site annual claim maintenance fee, due on or before September 1, from holders of the new additional mill sites, to the extent appropriations Acts provide.",
+     "kind": "funding",
+     "deadline": "on or before September 1 of each year",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "shall pay to the Secretary of the Interior, on or before September 1 of each year, to the extent provided in advance in appropriations Acts, a claim maintenance fee of $400 per site"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM collects mining claim maintenance fees today."
+      }
+     ]
+    },
+    {
+     "id": "2215-2",
+     "action": "Make hardrock minerals leasable on acquired lands under the Mineral Leasing Act for Acquired Lands, by adding them to the list of deposits subject to lease.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "Section 3 of the Mineral Leasing Act for Acquired Lands (30 U.S.C. 352) is amended",
+       "via": "Section 2 of the Mineral Leasing Act for Acquired Lands (30 U.S.C. 351) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "usda",
+       "why": "Acquired lands include National Forest land, where the Forest Service must consent to leasing."
+      },
+      {
+       "agency": "usfs",
+       "why": "Forest Service supervisors would handle lease applications and surface use on acquired National Forest tracts."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM leases minerals on acquired lands today and would likely open a hardrock leasing program."
+      }
+     ]
+    },
+    {
+     "id": "2215-3",
+     "action": "Deposit the mill site fees, and receipts from hardrock leases on acquired lands, into the new Abandoned Hardrock Mine Fund.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "Any amounts collected by the Secretary of the Interior pursuant to the claim maintenance fee under section 10101(a)(1)"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "treasury",
+       "why": "Treasury holds the new Fund and the revenue that would otherwise go to the general fund."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Office of Natural Resources Revenue",
+       "why": "It accounts for and distributes Interior mineral receipts."
+      }
+     ]
+    },
+    {
+     "id": "2215-4",
+     "action": "Spend from the Abandoned Hardrock Mine Fund without further appropriation, only to carry out section 40704 of the Infrastructure Investment and Jobs Act, with up to 5 percent for administration.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary of the Interior may make expenditures from amounts available in the Fund, without further appropriations or fiscal year limitation"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "epa",
+       "why": "EPA's Superfund program also cleans up abandoned hardrock mine sites."
+      },
+      {
+       "agency": "states",
+       "why": "States and Tribes receive the abandoned mine land allocations under section 40704(e)(1)."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Office of Surface Mining Reclamation and Enforcement",
+       "why": "It runs the Abandoned Mine Land program that section 40704 funds."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2221",
+   "heading": "Geothermal observation test projects",
+   "actions": [
+    {
+     "id": "2221-1",
+     "action": "Develop a NEPA categorical exclusion for geothermal observation test projects (test, monitoring or calibration wells with under 10 acres of disturbance and no permanent roads), and apply the extraordinary-circumstance list in 43 CFR 46.215.",
+     "kind": "rule",
+     "deadline": "Not later than 1 year after the date of enactment of this section",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary concerned shall develop a categorical exclusion for geothermal observation test projects",
+       "via": "the Secretary, with respect to public lands"
+      },
+      {
+       "agency": "usda",
+       "span": "the Secretary concerned shall develop a categorical exclusion for geothermal observation test projects",
+       "via": "the Secretary of Agriculture, with respect to National Forest System land"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "CEQ reviews agency NEPA procedures and categorical exclusions."
+      },
+      {
+       "agency": "fws",
+       "why": "Test wells on leased land would still need ESA review where listed species are present."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM administers geothermal leases on public lands and would likely draft and apply the exclusion."
+      },
+      {
+       "agency": "usda",
+       "office": "Forest Service, Minerals and Geology Management",
+       "why": "It administers geothermal leasing consent on National Forest System land."
+      }
+     ]
+    },
+    {
+     "id": "2221-2",
+     "action": "Decide whether to grant an extension of the 1-year limit for a geothermal observation test project when the operator asks within 60 days after first exploration drilling.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary concerned grants an extension under subclause (I), if requested",
+       "via": "the Secretary, with respect to public lands"
+      },
+      {
+       "agency": "usda",
+       "span": "the Secretary concerned grants an extension under subclause (I), if requested",
+       "via": "the Secretary of Agriculture, with respect to National Forest System land"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM field offices manage the leases these tests sit on."
+      },
+      {
+       "agency": "usda",
+       "office": "Forest Service, Minerals and Geology Management",
+       "why": "It would handle requests on National Forest System land."
+      }
+     ]
+    },
+    {
+     "id": "2221-3",
+     "action": "Treat casual-use geothermal activities as not a major Federal action under NEPA, and receive a notice of intent from the operator before the activity starts.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "shall provide to the Secretary a notice of intent to carry out those activities",
+       "via": "the Secretary, with respect to public lands"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM receives notices of intent for casual use on public lands today."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2222",
+   "heading": "Geothermal royalties",
+   "actions": [
+    {
+     "id": "2222-1",
+     "action": "Apply the statutory geothermal royalty rates for 10 years from each geothermal electric generating facility's in-service date, instead of the first 10 years of a lease's production; a plant that shares turbines with an existing facility is not a new facility.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "Section 5(a)(1) of the Geothermal Steam Act of 1970 (30 U.S.C. 1004(a)(1)) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "States receive a share of Federal geothermal royalties and would see the rate schedule change."
+      },
+      {
+       "agency": "treasury",
+       "why": "Federal geothermal royalties flow to Treasury and the rate change shifts when they step up."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Office of Natural Resources Revenue",
+       "why": "It collects and accounts for Federal geothermal royalties."
+      },
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "It writes the lease terms that carry the royalty rates."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2223",
+   "heading": "Geothermal leasing reform",
+   "actions": [
+    {
+     "id": "2223-1",
+     "action": "Hold geothermal lease sales every year instead of every 2 years, and hold a replacement sale the same year if a sale is cancelled or delayed.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall conduct a replacement sale during the same year",
+       "via": "Section 4(b) of the Geothermal Steam Act of 1970 (30 U.S.C. 1003(b)) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "Parcel nominations for annual sales feed ESA and habitat screening each year."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM holds geothermal lease sales through its state offices."
+      }
+     ]
+    },
+    {
+     "id": "2223-2",
+     "action": "Tell a geothermal drilling permit applicant within 30 days whether the application is complete, and list any missing information.",
+     "kind": "decision",
+     "deadline": "Not later than 30 days after the date on which the Secretary receives an application for any geothermal drilling permit",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall— “(A) provide written notice to the applicant that the application is complete",
+       "via": "Section 4(b) of the Geothermal Steam Act of 1970 (30 U.S.C. 1003(b)) is amended"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM field offices process geothermal drilling permit applications."
+      }
+     ]
+    },
+    {
+     "id": "2223-3",
+     "action": "Within 30 days of the completeness notice, issue the geothermal drilling permit if NEPA and other review is done, or defer and give the applicant the steps to take and the agency's own list of actions with dates no later than NEPA's section 107(g) limits.",
+     "kind": "decision",
+     "deadline": "Not later than 30 days after the Secretary has provided written notice to an applicant for a geothermal drilling permit that the application for such permit is complete pursuant to paragraph (1)(A)",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall— “(i) issue the permit, if the requirements under the National Environmental Policy Act",
+       "via": "Section 4(b) of the Geothermal Steam Act of 1970 (30 U.S.C. 1003(b)) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "epa",
+       "why": "EPA regulates geothermal injection wells under the Underground Injection Control program, which runs alongside the drilling permit."
+      },
+      {
+       "agency": "fws",
+       "why": "ESA consultation decides whether the permit can issue inside 30 days."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM field offices issue geothermal drilling permits."
+      }
+     ]
+    },
+    {
+     "id": "2223-4",
+     "action": "Decide a deferred geothermal drilling permit within 10 days after the applicant takes the listed steps and the agency completes its listed actions.",
+     "kind": "decision",
+     "deadline": "not later than 10 days after",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall issue a decision on the permit not later than 10 days after",
+       "via": "Section 4(b) of the Geothermal Steam Act of 1970 (30 U.S.C. 1003(b)) is amended"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM field offices issue geothermal drilling permits."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2224",
+   "heading": "Geothermal Ombudsman and Permitting Task Force",
+   "actions": [
+    {
+     "id": "2224-1",
+     "action": "Appoint a Geothermal Ombudsman from within the Bureau of Land Management within 60 days of enactment.",
+     "kind": "staffing",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior shall appoint from within the Bureau an individual to serve as Geothermal Ombudsman",
+       "via": "means the Bureau of Land Management"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management, Office of the Director",
+       "why": "The Ombudsman reports into the Director's office and works with the National Renewable Energy Coordination Office, which the text names."
+      }
+     ],
+     "support": [
+      {
+       "agency": "blm",
+       "role": "provides",
+       "span": "the Secretary of the Interior shall appoint from within the Bureau an individual to serve as Geothermal"
+      }
+     ]
+    },
+    {
+     "id": "2224-2",
+     "action": "Establish a Geothermal Permitting Task Force within the Bureau of Land Management within 60 days of enactment, headed by the Ombudsman.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior shall establish within the Bureau a task force, to be known as the “Geothermal Permitting Task Force”",
+       "via": "means the Bureau of Land Management"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management, National Renewable Energy Coordination Office",
+       "why": "The text ties the Ombudsman to this office's Division Chief, so it would likely host the Task Force."
+      }
+     ],
+     "support": [
+      {
+       "agency": "blm",
+       "role": "other",
+       "span": "the Secretary of the Interior shall establish within the Bureau a task force"
+      }
+     ]
+    },
+    {
+     "id": "2224-3",
+     "action": "Act as liaison among BLM field, district and State offices, the Renewable Energy Coordination Office and the Director; resolve disputes with applicants; monitor permit timelines; develop best practices; and coordinate with the Permitting Council.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "blm",
+       "span": "The Geothermal Ombudsman shall— (A) act as a liaison between",
+       "via": "shall appoint from within the Bureau an individual to serve as Geothermal Ombudsman"
+      }
+     ],
+     "support": [
+      {
+       "agency": "fpisc",
+       "role": "coordinates",
+       "span": "coordinate with the Federal Permitting Improvement Steering Council"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "ESA consultation is one of the interagency steps the Ombudsman would monitor."
+      },
+      {
+       "agency": "usfs",
+       "why": "Geothermal projects crossing National Forest land need Forest Service consent and consultation the Ombudsman cannot direct."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "blm",
+       "office": "Geothermal Ombudsman",
+       "why": "The text creates this position to carry out these duties."
+      }
+     ]
+    },
+    {
+     "id": "2224-4",
+     "action": "Coordinate with any Interior bureau to detail staff with relevant expertise to BLM offices handling geothermal authorizations.",
+     "kind": "staffing",
+     "lead": [
+      {
+       "agency": "blm",
+       "span": "Geothermal Ombudsman, acting as head of the Task Force, may coordinate with any bureau or office of the Department of the Interior to assign personnel",
+       "via": "shall appoint from within the Bureau an individual to serve as Geothermal Ombudsman"
+      }
+     ],
+     "support": [
+      {
+       "agency": "doi",
+       "role": "coordinates",
+       "span": "may coordinate with any bureau or office of the Department of the Interior"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "opm",
+       "why": "OPM's rules govern details and retention pay for Federal employees."
+      }
+     ]
+    },
+    {
+     "id": "2224-5",
+     "action": "Pay retention allowances of up to 25 percent of basic pay to assigned employees, subject to appropriations.",
+     "kind": "staffing",
+     "lead": [
+      {
+       "agency": "blm",
+       "span": "the Geothermal Ombudsman may pay a retention allowance to an employee assigned",
+       "via": "shall appoint from within the Bureau an individual to serve as Geothermal Ombudsman"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "opm",
+       "why": "OPM sets the Government-wide retention allowance rules the Ombudsman's payments would follow."
+      }
+     ]
+    },
+    {
+     "id": "2224-6",
+     "action": "Submit an annual report to the Senate and House committees on the Task Force's activities and how well geothermal authorization processing worked.",
+     "kind": "report",
+     "lead": [
+      {
+       "agency": "blm",
+       "span": "The Geothermal Ombudsman shall submit to the Committee on Energy and Natural Resources of the Senate and the Committee on Natural Resources of the House of Representatives an annual report",
+       "via": "shall appoint from within the Bureau an individual to serve as Geothermal Ombudsman"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "the Committee on Energy and Natural Resources of the Senate and the Committee on Natural Resources of the House of Representatives"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2225",
+   "heading": "No Federal permit required for geothermal activities on certain land",
+   "actions": [
+    {
+     "id": "2225-1",
+     "action": "Stop requiring a Federal drilling permit for geothermal exploration and production on non-Federal surface where the United States holds under 50 percent of the subsurface resource, or the wellbore enters or crosses the Federal mineral estate; Indian land stays covered.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall not require an operator to obtain a Federal drilling permit for geothermal exploration and production activities conducted on a non-Federal surface estate",
+       "via": "The Geothermal Steam Act of 1970 (30 U.S.C. 1001 et seq.) (as amended by section 2221) is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "State drilling permit systems would be the only permit on these wells."
+      },
+      {
+       "agency": "bia",
+       "why": "Reservation and trust land is carved out, so BIA-supervised geothermal wells keep the Federal permit."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM issues geothermal drilling permits and would receive the State-permit notices."
+      }
+     ]
+    },
+    {
+     "id": "2225-2",
+     "action": "Conduct onsite reviews and inspections of production on these wells to check measurement, reporting and royalty payment.",
+     "kind": "other",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary may conduct onsite reviews and inspections to ensure proper accountability",
+       "via": "The Geothermal Steam Act of 1970 (30 U.S.C. 1001 et seq.) (as amended by section 2221) is amended by adding at the end the following"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM inspects geothermal operations today."
+      },
+      {
+       "agency": "doi",
+       "office": "Office of Natural Resources Revenue",
+       "why": "It audits Federal royalty reporting."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2226",
+   "heading": "Effect of pending civil actions on processing applications relating to geothermal leasing",
+   "actions": [
+    {
+     "id": "2226-1",
+     "action": "Approve and issue, or deny, each geothermal lease-related application within 60 days after completing the required Federal reviews, even when a civil action is pending, unless a court has vacated the lease or authorization or granted an injunction.",
+     "kind": "decision",
+     "deadline": "not later than 60 days after completing all requirements under applicable Federal laws (including regulations)",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall, unless a Federal court vacates or provides injunctive relief for the applicable geothermal lease",
+       "via": "Section 4 of the Geothermal Steam Act of 1970 (30 U.S.C. 1003) (as amended by section 2223(b)) is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "courts",
+       "role": "other",
+       "span": "unless a Federal court vacates or provides injunctive relief"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "DOJ defends the lease decisions that are being challenged while the agency keeps processing."
+      },
+      {
+       "agency": "fws",
+       "why": "ESA consultation is a listed prerequisite and often a litigation issue."
+      },
+      {
+       "agency": "achp",
+       "why": "Section 106 historic preservation review is a listed prerequisite."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM field offices process the drilling permits, sundry notices, notices to proceed and rights-of-way named in the text."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2227",
+   "heading": "Cost recovery from geothermal leasing, permitting, and inspections",
+   "actions": [
+    {
+     "id": "2227-1",
+     "action": "Through September 30, 2033, require geothermal lease applicants and holders to reimburse the United States for reasonable costs of processing applications and inspecting and monitoring wells and facilities, considering cost-share agreements and reducing the amount for hardship or to promote geothermal use.",
+     "kind": "funding",
+     "deadline": "During the period beginning on the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026 and ending on September 30, 2033",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary may require an applicant for, or holder of, a geothermal lease to reimburse the United States for all reasonable administrative and other costs",
+       "via": "credited to the currently applicable appropriation, account, or fund of the Department of the Interior as discretionary offsetting collections"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "omb",
+       "why": "Offsetting collections that are only available when appropriated are scored and apportioned through OMB."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM would collect the reimbursements and the text names its geothermal program."
+      }
+     ]
+    },
+    {
+     "id": "2227-2",
+     "action": "Report within 5 years, after consulting the geothermal industry and stakeholders, on how cost recovery affected BLM's geothermal program, with recommendations to reauthorize or update it, and post the report on Interior's website.",
+     "kind": "report",
+     "deadline": "Not later than 5 years after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior, in consultation with representatives of the geothermal industry and other stakeholders, shall submit to the Committee on Energy and Natural Resources of the Senate and the Committee on Natural Resources of the House of Representatives"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "the Committee on Energy and Natural Resources of the Senate and the Committee on Natural Resources of the House of Representatives"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "The report assesses BLM's geothermal program, so BLM would likely draft it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2228",
+   "heading": "Publication of Gold Book for geothermal operations on Federal land",
+   "actions": [
+    {
+     "id": "2228-1",
+     "action": "Identify standard procedures and guidelines for geothermal leasing and permitting that the Bureau of Land Management's Gold Book does not already cover.",
+     "kind": "study",
+     "deadline": "Not later than 1 year after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior, in consultation with other relevant Federal agencies, shall identify standard procedures and guidelines"
+      }
+     ],
+     "support": [
+      {
+       "agency": "all_agencies",
+       "role": "consulted",
+       "span": "in consultation with other relevant Federal agencies"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "The Gold Book is a BLM document, so BLM would likely lead the work."
+      }
+     ]
+    },
+    {
+     "id": "2228-2",
+     "action": "Publish an updated Gold Book covering geothermal leasing and permitting, and rename it as the Secretary sees fit.",
+     "kind": "other",
+     "deadline": "Not later than 270 days after identifying standard procedures and guidelines under subsection (a)",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior shall publish an updated version of the Gold Book"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "The Gold Book is a BLM document used by its field offices."
+      }
+     ]
+    },
+    {
+     "id": "2228-3",
+     "action": "Consult other Federal agencies, BLM field offices, developers and other experts before publishing the updated Gold Book.",
+     "kind": "consultation",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary of the Interior shall consult with"
+      }
+     ],
+     "support": [
+      {
+       "agency": "blm",
+       "role": "consulted",
+       "span": "including field offices of the Bureau of Land Management"
+      }
+     ]
+    },
+    {
+     "id": "2228-4",
+     "action": "Review the Gold Book at least every 5 years and publish an update when needed.",
+     "kind": "other",
+     "deadline": "not less frequently than once every 5 years",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary of the Interior shall— (1) not less frequently than once every 5 years, review the most recent version of the Gold Book"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "The Gold Book is a BLM document."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2229",
+   "heading": "NEPA review",
+   "actions": [
+    {
+     "id": "2229-1",
+     "action": "Treat oil, gas and geothermal exploration and development activities on public and National Forest land under the Mineral Leasing Act and Geothermal Steam Act as not major Federal actions under NEPA where they fall in the listed categories (the list adds geothermal, raises one limit from 5 to 10 and adds a geothermal line of up to 20 miles); drilling permits for those activities carry no NEPA requirements.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "Action by the Secretary of the Interior in managing public land, or the Secretary of Agriculture in managing National Forest System land"
+      },
+      {
+       "agency": "usda",
+       "span": "Action by the Secretary of the Interior in managing public land, or the Secretary of Agriculture in managing National Forest System land"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "These leasing actions would leave NEPA review, which narrows the set of reviews CEQ tracks and reports on."
+      },
+      {
+       "agency": "fws",
+       "why": "Without NEPA review, ESA consultation is the main remaining check on these activities."
+      },
+      {
+       "agency": "epa",
+       "why": "EPA's review of environmental documents would not apply to these activities."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Land Management",
+       "why": "BLM approves the drilling permits and geothermal permits the section names."
+      },
+      {
+       "agency": "usda",
+       "office": "Forest Service, Minerals and Geology Management",
+       "why": "It handles consent and surface use for oil, gas and geothermal on National Forest System land."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2231",
+   "heading": "Identifying and removing market barriers to hydropower",
+   "actions": [
+    {
+     "id": "2231-1",
+     "action": "Report to Congress on market barriers to developing and fairly paying conventional, storage, conduit and emerging hydropower, with recommendations, the mechanisms that would fix them and ownership models that would lower them.",
+     "kind": "report",
+     "deadline": "Not later than 270 days after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "the Commission, in consultation with the Secretary of Energy, shall submit to the Committee on Energy and Natural Resources of the Senate and the Committee on Energy and Commerce of the House of Representatives a report",
+       "via": "the term “Commission” means the Federal Energy Regulatory Commission"
+      }
+     ],
+     "support": [
+      {
+       "agency": "doe",
+       "role": "consulted",
+       "span": "in consultation with the Secretary of Energy"
+      },
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "the Committee on Energy and Natural Resources of the Senate and the Committee on Energy and Commerce of the House of Representatives"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "rtos",
+       "why": "The report reviews the market rules of Transmission Organizations, which are the RTOs and ISOs."
+      },
+      {
+       "agency": "states",
+       "why": "The report covers State laws and policies specific to hydropower."
+      },
+      {
+       "agency": "bor",
+       "why": "Reclamation owns and operates Federal hydropower plants whose compensation the report addresses."
+      },
+      {
+       "agency": "pmas",
+       "why": "Bonneville, Western, Southwestern and Southeastern market the output of federal hydropower plants, whose grid services the report would value."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Policy and Innovation",
+       "why": "It handles FERC's market and policy reports and technical conferences."
+      },
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "It runs hydropower licensing and would supply the licensing barriers."
+      },
+      {
+       "agency": "doe",
+       "office": "Water Power Technologies Office",
+       "why": "It is DOE's hydropower program and would likely be the consulted office."
+      }
+     ]
+    },
+    {
+     "id": "2231-2",
+     "action": "Convene a technical conference and take written comments on a draft of the hydropower market barriers report.",
+     "kind": "consultation",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "the Commission shall solicit public input, including by convening a technical conference",
+       "via": "the term “Commission” means the Federal Energy Regulatory Commission"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Policy and Innovation",
+       "why": "It organizes FERC technical conferences."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2232",
+   "heading": "Certain conditions on issuance of licenses",
+   "actions": [
+    {
+     "id": "2232-1",
+     "action": "Limit license conditions that the Secretary of the department supervising a reservation can require to those reasonably related to the effects of the project, when FERC licenses a project within a reservation.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "Section 4(e) of the Federal Power Act (16 U.S.C. 797(e)) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doi",
+       "why": "Interior bureaus set mandatory conditions for hydropower projects on Interior reservations such as national wildlife refuges and BLM land."
+      },
+      {
+       "agency": "usda",
+       "why": "The Forest Service sets mandatory conditions on projects within National Forests."
+      },
+      {
+       "agency": "dod",
+       "why": "Military reservations can host licensed projects and the Department sets the conditions."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "It issues hydropower licenses and incorporates reservation conditions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2233",
+   "heading": "Hydropower maintenance and temporary adjustments",
+   "actions": [
+    {
+     "id": "2233-1",
+     "action": "Stop requiring approval of alterations that the new rule classes as non-substantial, and of temporary operating variances caused by events beyond the licensee's control, while still requiring prior approval of substantial alterations to project works or operations.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "The Commission shall not require approval of any alteration or addition as determined pursuant to regulations promulgated under section 2233(c)",
+       "via": "the Federal Energy Regulatory Commission shall issue a notice of proposed rulemaking"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "Resource agencies lose a review point for alterations that no longer need a license amendment."
+      },
+      {
+       "agency": "nmfs",
+       "why": "Fish passage and flow changes could be made without NMFS input if classed as non-substantial."
+      },
+      {
+       "agency": "states",
+       "why": "State water quality certifications and flow conditions are tied to license amendments."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "Its Division of Hydropower Administration and Compliance handles post-licensing amendments."
+      }
+     ]
+    },
+    {
+     "id": "2233-2",
+     "action": "Stop requiring approval or a license amendment for routine maintenance, repair or replacement of project works.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "The Commission shall not require approval or an amendment to a project license for any routine maintenance, repair, or replacement",
+       "via": "the Federal Energy Regulatory Commission shall issue a notice of proposed rulemaking"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "Its Division of Hydropower Administration and Compliance handles post-licensing amendments."
+      }
+     ]
+    },
+    {
+     "id": "2233-3",
+     "action": "Issue a notice of proposed rulemaking on how to tell a substantial alteration, a non-substantial alteration and routine maintenance apart, building on the November 2025 Notice of Inquiry in Docket RM26-3-000.",
+     "kind": "rule",
+     "deadline": "Not later than 90 days after the date of enactment of this Act",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "the Federal Energy Regulatory Commission shall issue a notice of proposed rulemaking proposing a process or considerations"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "Resource agencies commented in the underlying inquiry on how alterations affect fish and wildlife conditions."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "It ran the Notice of Inquiry on post-licensing activities and would likely draft the proposal."
+      }
+     ]
+    },
+    {
+     "id": "2233-4",
+     "action": "Promulgate a final rule setting standards for the three categories of change and a formal process for deciding whether a proposed alteration is substantial and needs FERC approval.",
+     "kind": "rule",
+     "deadline": "Not later than 180 days after the date of the issuance of the notice of proposed rulemaking under paragraph (1)",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "the Federal Energy Regulatory Commission shall promulgate a final rule establishing"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "nmfs",
+       "why": "Alterations to fishways and flows that NMFS prescribes would be classified under the rule."
+      },
+      {
+       "agency": "usace",
+       "why": "Many FERC-licensed projects sit at Corps dams, where alterations need Corps approval under section 408, so the rule's classification bears on Corps reviews."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "Its Division of Dam Safety and Inspections would weigh in on the safety carve-outs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2234",
+   "heading": "Micro hydrokinetic energy projects",
+   "actions": [
+    {
+     "id": "2234-1",
+     "action": "Issue licenses of 10 to 20 years for micro hydrokinetic projects of up to 5 megawatts that do not impound water.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "The Commission may issue a license in accordance with this section for a term of not less than 10, and not more than 20, years",
+       "via": "Part I of the Federal Power Act (16 U.S.C. 792 et seq.) is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "boem",
+       "why": "Wave and tidal projects on the outer Continental Shelf also fall under BOEM's offshore renewable energy leasing."
+      },
+      {
+       "agency": "usace",
+       "why": "Projects in navigable waters need Corps permits."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "It licenses hydropower, including pilot and small projects."
+      }
+     ]
+    },
+    {
+     "id": "2234-2",
+     "action": "Take final action on a micro hydrokinetic license application within 1 year after it is filed.",
+     "kind": "decision",
+     "deadline": "not later than 1 year after the date on which the application is filed",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "The Commission shall take final action on an application for a license under this section not later than 1 year after the date on which the application is filed",
+       "via": "Part I of the Federal Power Act (16 U.S.C. 792 et seq.) is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "fws",
+       "why": "ESA consultation has to fit inside the 1-year clock."
+      },
+      {
+       "agency": "nmfs",
+       "why": "Fish and tidal habitat consultation has to fit inside the 1-year clock."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "It runs hydropower licensing schedules."
+      }
+     ]
+    },
+    {
+     "id": "2234-3",
+     "action": "Where reasonably practicable, set a joint schedule with each conditioning or permitting agency for the decisions and authorizations a micro hydrokinetic project needs, within the 1-year deadline.",
+     "kind": "consultation",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "the Commission and any applicable conditioning or permitting agencies shall establish",
+       "via": "Part I of the Federal Power Act (16 U.S.C. 792 et seq.) is amended by adding at the end the following"
+      }
+     ],
+     "support": [
+      {
+       "agency": "all_agencies",
+       "role": "coordinates",
+       "span": "any applicable conditioning or permitting agencies"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "usace",
+       "why": "Corps section 404 and section 10 permits are typical authorizations on the schedule."
+      },
+      {
+       "agency": "fws",
+       "why": "ESA consultation is typically on the schedule."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "It sets licensing process schedules with resource agencies today."
+      }
+     ]
+    },
+    {
+     "id": "2234-4",
+     "action": "Promulgate regulations implementing the micro hydrokinetic licensing section, including NEPA categorical exclusions for low-disturbance activities.",
+     "kind": "rule",
+     "deadline": "Not later than 180 days after the date of enactment of this section",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "the Commission shall promulgate regulations to implement this section",
+       "via": "Part I of the Federal Power Act (16 U.S.C. 792 et seq.) is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "CEQ reviews agency NEPA procedures and categorical exclusions."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Projects",
+       "why": "It already uses categorical exclusions in hydropower licensing."
+      }
+     ]
+    },
+    {
+     "id": "2234-5",
+     "action": "Report to Congress on the environmental, economic, reliability and affordability effects of licensed micro hydrokinetic projects, by the earlier of 5 years after enactment or when the first 50 projects have operated for a year.",
+     "kind": "report",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "The Commission shall submit to Congress a report describing the impacts of the micro hydrokinetic energy projects licensed under this section",
+       "via": "Part I of the Federal Power Act (16 U.S.C. 792 et seq.) is amended by adding at the end the following"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "submit to Congress a report"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of Energy Policy and Innovation",
+       "why": "It writes FERC's policy reports to Congress."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2241",
+   "heading": "Federal Energy Regulatory Commission staffing",
+   "actions": [
+    {
+     "id": "2241-1",
+     "action": "Remove the consultation requirement in section 401(k) of the Department of Energy Organization Act and add economic and legal work to the fields in which FERC may certify qualified staff under section 401(k)(2)(A).",
+     "kind": "staffing",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "Section 401(k) of the Department of Energy Organization Act (42 U.S.C. 7171(k)) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "opm",
+       "why": "OPM sets Government-wide hiring and pay rules that FERC staffing authorities work around."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of the Executive Director",
+       "why": "It runs FERC's human resources and administration."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2242",
+   "heading": "Federal Energy Regulatory Commission personnel safety",
+   "actions": [
+    {
+     "id": "2242-1",
+     "action": "Authorize FERC employees to perform law enforcement duties as needed to protect the Chairman and Commissioners in their official duties.",
+     "kind": "staffing",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "The Federal Energy Regulatory Commission may authorize employees of the Federal Energy Regulatory Commission to perform law enforcement duties"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "DOJ components such as the U.S. Marshals Service and FBI set law enforcement authority and deputation rules."
+      },
+      {
+       "agency": "dhs",
+       "why": "The Federal Protective Service secures Federal buildings, including FERC's headquarters."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of the Executive Director",
+       "why": "It runs FERC's security and administration."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2251",
+   "heading": "Offshore energy",
+   "actions": [
+    {
+     "id": "2251-1",
+     "action": "Grant rights-of-way on the outer Continental Shelf inside National Marine Sanctuary System units for electricity transmission, in consultation with the Secretary of Commerce; the rest of section 8(p) still does not apply inside park, refuge, sanctuary and monument boundaries.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary, in consultation with the Secretary of Commerce under section 304(d) of the National Marine Sanctuaries Act (16 U.S.C. 1434(d)), may grant rights-of-way on the outer Continental Shelf within units of the National Marine Sanctuary System for the transmission of electricity",
+       "via": "Section 8(p) of the Outer Continental Shelf Lands Act (43 U.S.C. 1337(p)) is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "doc",
+       "role": "consulted",
+       "span": "in consultation with the Secretary of Commerce under section 304(d) of the National Marine Sanctuaries Act (16 U.S.C. 1434(d))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "FERC regulates the rates and interconnection of transmission that cables in sanctuaries would serve."
+      },
+      {
+       "agency": "nmfs",
+       "why": "Cable routes in sanctuaries touch protected species and habitat that NMFS consults on."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Ocean Energy Management",
+       "why": "BOEM grants OCS rights-of-way for renewable energy transmission today."
+      },
+      {
+       "agency": "doc",
+       "office": "National Oceanic and Atmospheric Administration, Office of National Marine Sanctuaries",
+       "why": "It administers the sanctuaries and would likely do the consultation."
+      }
+     ]
+    },
+    {
+     "id": "2251-2",
+     "action": "Apply an \"unreasonable interference with other uses\" test in place of \"interference with reasonable uses\" when the Secretary carries out section 8(p) renewable energy authorizations on the outer Continental Shelf.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "by striking “prevention of interference with reasonable uses” and inserting “prevention of unreasonable interference with other uses”",
+       "via": "Section 8(p) of the Outer Continental Shelf Lands Act (43 U.S.C. 1337(p)) is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "noaa",
+       "why": "Fisheries are among the other ocean uses the test weighs."
+      },
+      {
+       "agency": "dod",
+       "why": "Military ranges and testing areas are other ocean uses the test weighs."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Ocean Energy Management",
+       "why": "BOEM applies the section 8(p) safeguards in its leasing and right-of-way decisions."
+      }
+     ]
+    },
+    {
+     "id": "2251-3",
+     "action": "Issue any marine sanctuary permit for electric transmission cables on such a right-of-way for the same term as the right-of-way, notwithstanding the Sanctuaries Act's term limit.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doc",
+       "span": "any permit or authorization granted under that Act that authorizes the installation, operation, or maintenance of electric transmission cables on a right-of-way granted by the Secretary described in paragraph (10)(B) shall be issued for a term equal to the duration of the right-of-way",
+       "via": "in consultation with the Secretary of Commerce under section 304(d) of the National Marine Sanctuaries Act (16 U.S.C. 1434(d))"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "boem",
+       "why": "BOEM sets the right-of-way term that the sanctuary permit term now follows."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doc",
+       "office": "National Oceanic and Atmospheric Administration, Office of National Marine Sanctuaries",
+       "why": "It issues sanctuary permits under section 310 of the Act."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2252",
+   "heading": "Offshore energy transmission",
+   "actions": [
+    {
+     "id": "2252-1",
+     "action": "Identify preferred routes on the outer Continental Shelf for transmission cables and sub-seabed infrastructure between offshore generation facilities and to onshore interconnection points, weighing existing rights-of-way, interconnection points and marine impacts.",
+     "kind": "study",
+     "deadline": "Not later than 2 years after the date of enactment of this Act, the Secretary and the Secretary of Energy",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary and the Secretary of Energy (referred to in this subsection as the “Secretaries”)",
+       "via": "The term “Secretary” means the Secretary of the Interior"
+      },
+      {
+       "agency": "doe",
+       "span": "the Secretary of Energy (referred to in this subsection as the “Secretaries”)"
+      }
+     ],
+     "support": [
+      {
+       "agency": "all_agencies",
+       "role": "coordinates",
+       "span": "in coordination with relevant Federal agencies involved in the permitting of offshore generation facilities and offshore transmission facilities, shall identify preferred routes"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "FERC jurisdiction over transmission interconnection shapes where routes should land onshore."
+      },
+      {
+       "agency": "noaa",
+       "why": "NOAA's fisheries and sanctuary programs weigh in on the marine environment considerations."
+      },
+      {
+       "agency": "dod",
+       "why": "Military ocean ranges and testing areas bear on route placement."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Ocean Energy Management",
+       "why": "BOEM manages offshore renewable energy leasing and rights-of-way."
+      },
+      {
+       "agency": "doe",
+       "office": "Grid Deployment Office",
+       "why": "It runs DOE's transmission siting and planning programs."
+      }
+     ]
+    },
+    {
+     "id": "2252-2",
+     "action": "Review the preferred routes at least every 3 years and identify any additional routes needed.",
+     "kind": "study",
+     "deadline": "Not less frequently than once every 3 years after the initial identification of preferred routes in accordance with subparagraph (A)",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretaries, in coordination with relevant Federal agencies involved in the permitting of offshore generation facilities and offshore transmission facilities, shall— (i) determine whether additional preferred routes are needed",
+       "via": "the Secretary and the Secretary of Energy (referred to in this subsection as the “Secretaries”)"
+      },
+      {
+       "agency": "doe",
+       "span": "the Secretaries, in coordination with relevant Federal agencies involved in the permitting of offshore generation facilities and offshore transmission facilities, shall— (i) determine whether additional preferred routes are needed",
+       "via": "the Secretary and the Secretary of Energy (referred to in this subsection as the “Secretaries”)"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Ocean Energy Management",
+       "why": "BOEM manages offshore renewable energy leasing and rights-of-way."
+      },
+      {
+       "agency": "doe",
+       "office": "Grid Deployment Office",
+       "why": "It runs DOE's transmission siting and planning programs."
+      }
+     ]
+    },
+    {
+     "id": "2252-3",
+     "action": "Act as lead agency for coordinating all Federal authorizations and environmental reviews of an offshore transmission facility.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Department of the Interior shall act as the lead agency for purposes of coordinating all applicable Federal authorizations and related environmental reviews of the facility"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "FERC jurisdiction over interconnection and rates attaches to the same facilities."
+      },
+      {
+       "agency": "usace",
+       "why": "Corps permits for cable landfalls and nearshore work are part of the authorizations."
+      },
+      {
+       "agency": "nmfs",
+       "why": "NMFS consults on cable effects on protected species and fisheries."
+      },
+      {
+       "agency": "epa",
+       "why": "Clean Air Act permits for offshore construction activities sit with EPA."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Ocean Energy Management",
+       "why": "BOEM handles the OCS renewable energy authorizations and environmental review."
+      }
+     ]
+    },
+    {
+     "id": "2252-4",
+     "action": "Issue a final rule under OCSLA section 5 on Federal authorizations for offshore transmission facilities, considering procedures to gather information on rights-of-way, ways to gauge interest in shared or meshed rights-of-way, competitive or noncompetitive issuance, and environmental review for independent and in-corridor projects.",
+     "kind": "rule",
+     "deadline": "Not later than 2 years after the date of enactment of this Act, the Secretary, in coordination with other relevant Federal agencies",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary, in coordination with other relevant Federal agencies, shall issue, pursuant to section 5 of the Outer Continental Shelf Lands Act (43 U.S.C. 1334), a final rule relating to Federal authorizations for offshore transmission facilities",
+       "via": "The term “Secretary” means the Secretary of the Interior"
+      }
+     ],
+     "support": [
+      {
+       "agency": "all_agencies",
+       "role": "coordinates",
+       "span": "in coordination with other relevant Federal agencies"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "The rule's competitive-issuance factors refer to FERC's pro forma Large Generator Interconnection Procedures."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Ocean Energy Management",
+       "why": "BOEM writes and enforces OCS renewable energy rules at 30 CFR part 585."
+      }
+     ]
+    },
+    {
+     "id": "2252-5",
+     "action": "Issue rights-of-way for offshore transmission on a competitive or noncompetitive basis as appropriate, and issue leases and easements competitively.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "may issue a right-of-way on a competitive or noncompetitive basis, as the Secretary determines to be appropriate",
+       "via": "The term “Secretary” means the Secretary of the Interior"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ferc",
+       "why": "Transmission developers with FERC interconnection requests may compete for these rights-of-way."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "Bureau of Ocean Energy Management",
+       "why": "BOEM issues OCS rights-of-way and easements."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2261",
+   "heading": "Public announcement requirements for Department of Energy actions relating to certain nuclear facilities",
+   "actions": [
+    {
+     "id": "2261-1",
+     "action": "Post an announcement within 72 hours after altering a directive or safety standard for covered DOE nuclear facilities, summarizing the change.",
+     "kind": "data",
+     "deadline": "Not later than 72 hours after altering a directive or safety standard relating to covered DOE nuclear facilities",
+     "lead": [
+      {
+       "agency": "doe",
+       "span": "the Secretary of Energy shall post, on a publicly accessible website of the Department of Energy, an announcement regarding such alteration"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doe",
+       "office": "Office of Environment, Health, Safety and Security",
+       "why": "It issues DOE nuclear safety directives and 10 CFR part 830 requirements."
+      }
+     ]
+    },
+    {
+     "id": "2261-2",
+     "action": "Post an announcement within 72 hours after issuing a documented safety analysis or preliminary documented safety analysis for a covered facility, including the analysis with only commercially sensitive, classified or controlled information removed.",
+     "kind": "data",
+     "deadline": "Not later than 72 hours after issuing any preliminary documented safety analysis or documented safety analysis with respect to a covered DOE nuclear facility",
+     "lead": [
+      {
+       "agency": "doe",
+       "span": "the Secretary of Energy shall post, on a publicly accessible website of the Department of Energy, an announcement regarding the issuance of such preliminary documented safety analysis or documented safety analysis"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doe",
+       "office": "Office of Nuclear Energy",
+       "why": "It sponsors the reactors that need safety analyses."
+      },
+      {
+       "agency": "doe",
+       "office": "Office of Environment, Health, Safety and Security",
+       "why": "It oversees DOE nuclear safety analysis requirements."
+      }
+     ]
+    },
+    {
+     "id": "2261-3",
+     "action": "Post an announcement within 72 hours after entering into an agreement to authorize a covered DOE nuclear facility, including its conditions.",
+     "kind": "data",
+     "deadline": "Not later than 72 hours after entering into an agreement to authorize a covered DOE nuclear facility",
+     "lead": [
+      {
+       "agency": "doe",
+       "span": "the Secretary of Energy shall post, on a publicly accessible website of the Department of Energy, an announcement regarding such agreement, including information regarding any conditions applying to such agreement"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "nrc",
+       "why": "NRC licenses non-DOE reactors and would watch DOE's authorization terms."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doe",
+       "office": "Office of Nuclear Energy",
+       "why": "It runs the reactor pilot and authorization work."
+      }
+     ]
+    },
+    {
+     "id": "2261-4",
+     "action": "Report each January 31 on the activities DOE took to authorize covered DOE nuclear facilities during the previous calendar year.",
+     "kind": "report",
+     "deadline": "Not later than January 31 of each year",
+     "lead": [
+      {
+       "agency": "doe",
+       "span": "the Secretary of Energy shall submit to the Committee on Energy and Commerce of the House of Representatives and the Committee on Energy and Natural Resources of the Senate a report"
+      }
+     ],
+     "support": [
+      {
+       "agency": "congress",
+       "role": "receives",
+       "span": "the Committee on Energy and Commerce of the House of Representatives and the Committee on Energy and Natural Resources of the Senate"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doe",
+       "office": "Office of Nuclear Energy",
+       "why": "It would likely assemble the account of authorization activity."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2301",
+   "heading": "Historic preservation",
+   "actions": [
+    {
+     "id": "2301-1",
+     "action": "Evaluate each State historic preservation program at least every 2 years instead of every 4.",
+     "kind": "other",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "Section 302302 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "achp",
+       "why": "ACHP is consulted on State program evaluations under the Act and relies on SHPO performance in Section 106 reviews."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, State, Tribal, Local, Plans and Grants",
+       "why": "It administers the Historic Preservation Fund and evaluates State historic preservation offices today."
+      }
+     ]
+    },
+    {
+     "id": "2301-2",
+     "action": "Treat a State program as inconsistent if its State Historic Preservation Officer does not regularly meet consultation timelines, finish consultation quickly or meet required metrics, and disapprove it within 2 years of a finding.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "If the Secretary disapproves of a State program or a major aspect of a State program under paragraph (1), the Secretary shall require the suspension in whole or in part of",
+       "via": "Section 302302 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "State Historic Preservation Officers would lose contracts, cooperative agreements and Historic Preservation Fund grants on disapproval."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, State, Tribal, Local, Plans and Grants",
+       "why": "It manages the contracts and grants that the suspension would hit."
+      }
+     ]
+    },
+    {
+     "id": "2301-3",
+     "action": "Take over all or part of a State Historic Preservation Officer's functions if the State program is still inconsistent after the 2-year period, until it demonstrates consistency.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall assume all or part of the functions of the State Historic Preservation Officer",
+       "via": "Section 302302 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "states",
+       "why": "The State would lose control of its Section 106 role until it demonstrates consistency."
+      },
+      {
+       "agency": "achp",
+       "why": "ACHP works with SHPOs on every Section 106 case and would deal with the Department instead in the affected State."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, State, Tribal, Local, Plans and Grants",
+       "why": "It would likely staff any assumed State functions."
+      }
+     ]
+    },
+    {
+     "id": "2301-4",
+     "action": "Conduct fiscal audits of State historic preservation programs at least every 4 years, rather than as needed.",
+     "kind": "other",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "by inserting “shall” after “Secretary”",
+       "via": "Section 302302 of title 54, United States Code, is amended"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, State, Tribal, Local, Plans and Grants",
+       "why": "It oversees the grant accountability for State historic preservation offices."
+      }
+     ]
+    },
+    {
+     "id": "2301-5",
+     "action": "Evaluate each approved Tribal historic preservation program at least every 2 years, in consultation with the Advisory Council on Historic Preservation and in cooperation with the Tribal Historic Preservation Officer.",
+     "kind": "other",
+     "deadline": "not less frequently than every 2 years after the date on which a tribal program has been approved",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary, in consultation with the Council under applicable provisions of this division, and in cooperation with the Tribal Historic Preservation Officer, shall evaluate the tribal program",
+       "via": "Chapter 3027 of title 54, United States Code, is amended by adding at the end the following"
+      }
+     ],
+     "support": [
+      {
+       "agency": "achp",
+       "role": "consulted",
+       "span": "in consultation with the Council under applicable provisions of this division"
+      },
+      {
+       "agency": "tribes",
+       "role": "coordinates",
+       "span": "in cooperation with the Tribal Historic Preservation Officer"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "bia",
+       "why": "BIA works with Tribes on trust land programs and is a recipient of the Tribal audits."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, Tribal Historic Preservation Program",
+       "why": "It runs the Tribal Historic Preservation Officer program today."
+      }
+     ]
+    },
+    {
+     "id": "2301-6",
+     "action": "Disapprove a Tribal program if a major aspect is inconsistent, and suspend its contracts and cooperative agreements, treating missed timelines and missed metrics as inconsistency.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall disapprove the tribal program and suspend in whole or in part contracts or cooperative agreements",
+       "via": "Chapter 3027 of title 54, United States Code, is amended by adding at the end the following"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "tribes",
+       "why": "A suspended Tribe loses Historic Preservation Fund funding and its assumed State-level role."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, Tribal Historic Preservation Program",
+       "why": "It manages the Tribal grants and agreements."
+      }
+     ]
+    },
+    {
+     "id": "2301-7",
+     "action": "Before disapproving a Tribal program or suspending its funding, give the Tribe a written determination with reasoning, technical assistance, at least 180 days to submit a corrective action plan, and a reasonable chance to carry it out; suspend funds only if a major aspect is still inconsistent 2 years later.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall— “(A) provide to the Indian tribe and the Tribal Historic Preservation Officer a written determination",
+       "via": "Chapter 3027 of title 54, United States Code, is amended by adding at the end the following"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, Tribal Historic Preservation Program",
+       "why": "It would issue the determinations and run the technical assistance."
+      }
+     ]
+    },
+    {
+     "id": "2301-8",
+     "action": "Set up a process for a Tribe to show its program is back in compliance and get the program, contracts, agreements and grants reinstated.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall establish a process under which an Indian tribe or Tribal Historic Preservation Officer may",
+       "via": "Chapter 3027 of title 54, United States Code, is amended by adding at the end the following"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, Tribal Historic Preservation Program",
+       "why": "It manages the Tribal grants and agreements that would be reinstated."
+      }
+     ]
+    },
+    {
+     "id": "2301-9",
+     "action": "Establish oversight methods to keep Tribal programs consistent and of good quality without undue burden on Tribal Historic Preservation Officers.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary, in consultation with Tribal Historic Preservation Officers, shall establish oversight methods",
+       "via": "Chapter 3027 of title 54, United States Code, is amended by adding at the end the following"
+      }
+     ],
+     "support": [
+      {
+       "agency": "tribes",
+       "role": "consulted",
+       "span": "in consultation with Tribal Historic Preservation Officers"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, Tribal Historic Preservation Program",
+       "why": "It runs Tribal program oversight today."
+      }
+     ]
+    },
+    {
+     "id": "2301-10",
+     "action": "On a Tribe's request, give technical assistance, training and capacity support for the oversight and consistency of its program.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary, in consultation with the applicable Tribal Historic Preservation Officer, shall provide technical assistance, training, and capacity support",
+       "via": "Chapter 3027 of title 54, United States Code, is amended by adding at the end the following"
+      }
+     ],
+     "support": [
+      {
+       "agency": "tribes",
+       "role": "consulted",
+       "span": "in consultation with the applicable Tribal Historic Preservation Officer"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, Tribal Historic Preservation Program",
+       "why": "It already trains and supports Tribal Historic Preservation Officers."
+      }
+     ]
+    },
+    {
+     "id": "2301-11",
+     "action": "Conduct fiscal audits of Tribal programs at least every 4 years and check that they meet accountability standards; an ISDEAA audit counts if sent to the Director, the BIA Director and the Advisory Council.",
+     "kind": "other",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall— “(A) not less frequently than every 4 years, conduct periodic fiscal audits of tribal programs",
+       "via": "Chapter 3027 of title 54, United States Code, is amended by adding at the end the following"
+      }
+     ],
+     "support": [
+      {
+       "agency": "nps",
+       "role": "receives",
+       "span": "audit shall be submitted to each of the Director"
+      },
+      {
+       "agency": "bia",
+       "role": "receives",
+       "span": "the Director of the Bureau of Indian Affairs"
+      },
+      {
+       "agency": "achp",
+       "role": "receives",
+       "span": "the Director of the Bureau of Indian Affairs, and the Council"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, Tribal Historic Preservation Program",
+       "why": "It oversees grant accountability for Tribal programs."
+      }
+     ]
+    },
+    {
+     "id": "2301-12",
+     "action": "Decide within 30 days of a review request whether a proposed project, activity or program is an undertaking under Section 106; if it has no potential to affect any historic property, no further duty applies.",
+     "kind": "decision",
+     "deadline": "Not later than 30 days after the date of receipt of a request for review of a proposed project, activity, or program under this section",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal official shall determine whether the proposed project, activity, or program is an undertaking subject to the requirements of this section",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "achp",
+       "why": "ACHP's rules at 36 CFR part 800 define the review steps this replaces."
+      },
+      {
+       "agency": "ceq",
+       "why": "The Section 106 clock would run beside the NEPA deadlines CEQ tracks."
+      }
+     ]
+    },
+    {
+     "id": "2301-13",
+     "action": "For each undertaking, prepare a report setting the area of potential effects, naming historic properties in it and describing adverse effects.",
+     "kind": "study",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal official shall prepare a report that includes",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "achp",
+       "why": "ACHP currently advises on the area of potential effects and effect findings."
+      }
+     ]
+    },
+    {
+     "id": "2301-14",
+     "action": "Seek, discuss and incorporate information from the State and Tribal Historic Preservation Officers, Tribes, Native Hawaiian organizations, local governments and the applicant, if sent within 30 days of the request.",
+     "kind": "consultation",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal official shall seek, discuss, as appropriate, and incorporate, as applicable, information from each applicable State Historic Preservation Officer",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "provides",
+       "span": "information from each applicable State Historic Preservation Officer"
+      },
+      {
+       "agency": "tribes",
+       "role": "provides",
+       "span": "Tribal Historic Preservation Officer, Indian tribe, or Native Hawaiian organization"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "achp",
+       "why": "ACHP currently receives and reviews consultation records."
+      }
+     ]
+    },
+    {
+     "id": "2301-15",
+     "action": "Within 60 days of finding an undertaking, finish the report and start consultation by sending it to the State and Tribal Historic Preservation Officers, Tribes, Native Hawaiian organizations, local governments and the applicant.",
+     "kind": "consultation",
+     "deadline": "not later than 60 days after the date of the determination under subparagraph (A)",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal official shall complete the report in accordance with subclause (II) and initiate consultation by submitting the report for review",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "achp",
+       "why": "ACHP currently takes part in the consultation the report starts."
+      }
+     ]
+    },
+    {
+     "id": "2301-16",
+     "action": "Within 90 days after the report goes out, decide that no historic properties are present, that adverse effects will not make a property ineligible for the National Register, or that other considerations outweigh historic preservation, or else reach an agreement on avoiding, minimizing or mitigating the effects.",
+     "kind": "decision",
+     "deadline": "Not later than 90 days after the date of submission of a report under paragraph (2)(B)(iii)(I)",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal official, in consultation with the applicable State Historic Preservation Officer and Tribal Historic Preservation Officer, Indian tribe, Native Hawaiian organization, and local government under this division, shall—",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "consulted",
+       "span": "in consultation with the applicable State Historic Preservation Officer and Tribal Historic Preservation Officer"
+      },
+      {
+       "agency": "tribes",
+       "role": "consulted",
+       "span": "Indian tribe, Native Hawaiian organization, and local government under this division"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "achp",
+       "why": "ACHP currently signs or comments on the agreements this step produces."
+      }
+     ]
+    },
+    {
+     "id": "2301-17",
+     "action": "If no agreement is reached after the 90-day and 60-day consultation periods, request formal advisory comments from the Advisory Council on Historic Preservation.",
+     "kind": "consultation",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the head of the Federal agency shall request formal advisory comments from the Council with respect to the applicable undertaking",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "achp",
+       "role": "receives",
+       "span": "request formal advisory comments from the Council with respect to the applicable undertaking"
+      }
+     ]
+    },
+    {
+     "id": "2301-18",
+     "action": "Submit formal advisory comments to the agency head within 45 days of the request.",
+     "kind": "consultation",
+     "deadline": "Not later than 45 days after the date on which the Council receives a request under subclause (I)",
+     "lead": [
+      {
+       "agency": "achp",
+       "span": "the Council shall submit to the head of the Federal agency the formal advisory comments requested",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ]
+    },
+    {
+     "id": "2301-19",
+     "action": "Within 30 days of receiving the Council's comments, make a final determination on the undertaking that shows how the comments were considered; that satisfies the agency's obligations.",
+     "kind": "decision",
+     "deadline": "Not later than 30 days after the date on which the head of the Federal agency receives the formal advisory comments from the Council under subclause (II)",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the head of the Federal agency (or an agency official delegated by the head of the Federal agency) shall make a final determination on the undertaking",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "achp",
+       "role": "other",
+       "span": "formal advisory comments from the Council under subclause (II)"
+      }
+     ]
+    },
+    {
+     "id": "2301-20",
+     "action": "Designate a lead Federal agency when more than one has jurisdiction; the NEPA lead agency is presumed to lead unless the agencies jointly pick another.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the 1 or more applicable Federal agencies shall designate a lead Federal agency to comply with the requirements of this subsection",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "The presumption borrows the NEPA lead agency chosen under section 107(a)(1), including a Chairman's designation."
+      }
+     ]
+    },
+    {
+     "id": "2301-21",
+     "action": "For an undertaking started by the Federal Government, designate the lead Federal agency if the agencies have not done so within 15 days of notice; for an applicant-initiated one, act on the applicant's written request.",
+     "kind": "decision",
+     "deadline": "by the date that is 15 days after the date on which the applicable Federal agencies receive notice of a proposed undertaking",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "the Secretary shall designate a lead Federal agency",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "achp",
+       "why": "ACHP currently helps agencies work out lead agency roles in Section 106 cases."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, State, Tribal, Local, Plans and Grants",
+       "why": "It is the Interior office that deals with Section 106 policy and the National Register."
+      }
+     ]
+    },
+    {
+     "id": "2301-22",
+     "action": "Start Section 106 consultation no later than the start of environmental review when NEPA applies.",
+     "kind": "consultation",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "any consultation with respect to the project, activity, or program required for purposes of this subsection shall initiate not later than the date of initiation of the environmental review",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ]
+    },
+    {
+     "id": "2301-23",
+     "action": "Decide whether to approve an extension of the consultation deadline, which is the date the NEPA document is completed, for extraordinary circumstances beyond the control of the consulting parties.",
+     "kind": "decision",
+     "deadline": "not later than the date on which the applicable environmental document under section 107(g)",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "unless the Secretary approves an extension of the deadline due to extraordinary circumstances",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, State, Tribal, Local, Plans and Grants",
+       "why": "It is the Interior office that deals with Section 106 policy."
+      }
+     ]
+    },
+    {
+     "id": "2301-24",
+     "action": "Require each Senior Executive Service supervisor of staff with a substantive role in a late consultation to spend at least half the workweek fixing the failure.",
+     "kind": "staffing",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "each employee within Senior Executive Service (as defined in section 2101a of title 5) that has supervisory authority over personnel in a relevant Federal agency",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "opm",
+       "why": "OPM sets rules for how Senior Executive Service members' time is assigned."
+      }
+     ]
+    },
+    {
+     "id": "2301-25",
+     "action": "Within 30 days of substantive objections from a consulting party, respond in writing on how the agency considered them; the agency may add a supplemental report.",
+     "kind": "consultation",
+     "deadline": "not later than 30 days after the date of receipt of the objections",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal official— “(I) shall provide a response explaining how the Federal agency has considered the substantive objections in the report",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ]
+    },
+    {
+     "id": "2301-26",
+     "action": "Move to the determination if a State or Tribal Historic Preservation Officer, Tribe, Native Hawaiian organization or local government does not respond within 30 days of a review request, or has no substantive objection within 45 days of the report.",
+     "kind": "decision",
+     "deadline": "within 30 days of receipt of a request for review of any report or finding",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "fails to respond within 30 days of receipt of a request for review of any report or finding by the applicable Federal official, the applicable Federal official shall proceed to the determination under paragraph (3)(A)",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "achp",
+       "why": "ACHP could be asked to consult in place of a silent State or Tribal officer."
+      }
+     ]
+    },
+    {
+     "id": "2301-27",
+     "action": "Enter an agreement with the Advisory Council in place of a State or Tribal Historic Preservation Officer who fails to respond.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal official may enter into the agreement with the Council in lieu of the State Historic Preservation Officer or Tribal Historic Preservation Officer",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "achp",
+       "role": "jointly",
+       "span": "may enter into the agreement with the Council"
+      }
+     ]
+    },
+    {
+     "id": "2301-28",
+     "action": "Notify each State and Tribal Historic Preservation Officer, Tribe, Native Hawaiian organization and local government of the final agency action on a reported undertaking.",
+     "kind": "other",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal official that completed the report and conducted consultation pursuant to that paragraph shall notify",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "states",
+       "role": "receives",
+       "span": "notify, as applicable, each applicable State Historic Preservation Officer"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "doj",
+       "why": "DOJ defends the agency action, and the notice starts a 150-day clock for claims."
+      }
+     ]
+    },
+    {
+     "id": "2301-29",
+     "action": "Use a draft NEPA environmental document in place of the Section 106 report if it has all the required parts and the Council and consulting parties were told.",
+     "kind": "decision",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "the applicable Federal official may use the preparation of a draft environmental document that the Federal agency prepares under that Act to comply with the report required under paragraph (2)(B)",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "achp",
+       "role": "receives",
+       "span": "local government, and the Council of the intent to use the environmental document for that purpose"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "ceq",
+       "why": "Section 106 work would be tied to the NEPA document, which agency procedures and NEPA section 107 now govern."
+      }
+     ]
+    },
+    {
+     "id": "2301-30",
+     "action": "Develop and implement program alternatives, such as programmatic agreements, exempted categories and program comments, for undertakings that normally have no adverse effect, are repetitive, or are routine management activities.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "all_agencies",
+       "span": "The head of any Federal agency shall, in consultation with the Council, develop and implement program alternatives",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "achp",
+       "role": "consulted",
+       "span": "in consultation with the Council, develop and implement program alternatives"
+      }
+     ]
+    },
+    {
+     "id": "2301-31",
+     "action": "Work with Tribal Historic Preservation Officers, tribal leaders and nonprofits to develop standard requirements for Tribal Historic Preservation Officers that reflect traditional knowledge and access to cultural leaders.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall collaborate with Tribal Historic Preservation Officers, tribal leaders, and relevant nonprofit organizations to develop standard requirements",
+       "via": "Section 306108 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "tribes",
+       "role": "coordinates",
+       "span": "collaborate with Tribal Historic Preservation Officers, tribal leaders, and relevant nonprofit organizations"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, Tribal Historic Preservation Program",
+       "why": "It runs the Tribal Historic Preservation Officer program today."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "2302",
+   "heading": "Funding for the Historic Preservation Fund; grants for Tribal Historic Preservation officers; additional funding",
+   "actions": [
+    {
+     "id": "2302-1",
+     "action": "Authorize $200 million a year for fiscal years 2027 through 2036 for deposit in the Historic Preservation Fund.",
+     "kind": "funding",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "Section 303102 of title 54, United States Code, is amended to read as follows"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, State, Tribal, Local, Plans and Grants",
+       "why": "It administers the Historic Preservation Fund."
+      }
+     ]
+    },
+    {
+     "id": "2302-2",
+     "action": "Establish a competitive grant program for Tribal Historic Preservation Officers to build online databases of their assumed-function records and of properties of traditional religious or cultural importance, and authorize $20 million a year for fiscal years 2027 through 2030.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "doi",
+       "span": "The Secretary shall establish a competitive grant program under which the Secretary shall award to Tribal Historic Preservation Officers grants to develop an online database",
+       "via": "Section 302703 of title 54, United States Code, is amended"
+      }
+     ],
+     "support": [
+      {
+       "agency": "tribes",
+       "role": "coordinates",
+       "span": "Tribal Historic Preservation Officers shall coordinate with the heads of Federal agencies and State Historic Preservation Officers"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "bia",
+       "why": "BIA holds trust land records that overlap the databases' property lists."
+      },
+      {
+       "agency": "achp",
+       "why": "ACHP and Federal agencies would use the databases to carry out Section 106 consultation."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "doi",
+       "office": "National Park Service, Tribal Historic Preservation Program",
+       "why": "It runs the Tribal Historic Preservation Officer grants today."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "3001",
+   "heading": "Exclusion from gross income of any damages, other than punitive damages, received on account of sexual acts or sexual contact",
+   "actions": [
+    {
+     "id": "3001-1",
+     "action": "Run a program to raise public awareness of the new income tax exclusion for damages received on account of a sexual act or sexual contact, in consultation with DOJ's Office on Violence Against Women and other agencies.",
+     "kind": "program",
+     "lead": [
+      {
+       "agency": "treasury",
+       "span": "The Secretary of the Treasury (or the Secretary’s delegate), in consultation with the Department of Justice Office on Violence Against Women and other relevant Federal agencies, shall conduct a program to promote public awareness"
+      }
+     ],
+     "support": [
+      {
+       "agency": "doj",
+       "role": "consulted",
+       "span": "in consultation with the Department of Justice Office on Violence Against Women"
+      }
+     ],
+     "equities": [
+      {
+       "agency": "irs",
+       "why": "IRS would write the guidance and forms taxpayers rely on to claim the exclusion."
+      }
+     ],
+     "offices": [
+      {
+       "agency": "treasury",
+       "office": "Internal Revenue Service, Communications and Liaison",
+       "why": "It runs IRS public outreach and would likely carry the awareness program."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
