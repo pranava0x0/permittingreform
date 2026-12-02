@@ -110,6 +110,12 @@ class AgencyMap(unittest.TestCase):
         self.assertEqual({r["action_id"] for r in rows}, {a["id"] for s in doc["sections"] for a in s["actions"]})
         named = sum(len(a.get("lead", [])) + len(a.get("support", [])) for s in doc["sections"] for a in s["actions"])
         self.assertEqual(sum(1 for r in rows if r["role"] in ("lead", "support")), named)
+        # Codex, PR #38: office calls on stake rows, and on agencies with no other row, were dropped.
+        offices = {}
+        for r in rows:
+            offices.setdefault(r["action_id"], set()).update(o for o in r["likely_office"].split("; ") if o)
+        missing = [(a["id"], o["office"]) for s in doc["sections"] for a in s["actions"] for o in a.get("offices", []) if o["office"] not in offices.get(a["id"], set())]
+        self.assertEqual(missing, [])
 
     def test_committed_map_is_clean(self):
         errors = []

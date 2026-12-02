@@ -72,6 +72,11 @@ def collect(core: dict) -> dict[str, list[str]]:
             add(entry["url"], f"compare.{group['id']}.{entry['label']}")
     for item in core["compare"]["dropped"]:
         add(item.get("url"), "compare.dropped")
+    inc = core["compare"].get("included")
+    if inc:
+        add(inc["source"]["url"], "compare.included.source")
+        for b in inc["bills"]:
+            add(b["url"], f"compare.included.{b['bill']}")
     for t in (core.get("takes") or {}).get("takes", []):
         add(t["url"], f"takes.{t['id']}")
     for b in (core.get("speed") or {}).get("blockers", []):
@@ -97,6 +102,11 @@ def collect(core: dict) -> dict[str, list[str]]:
     for r in (core.get("votes") or {}).get("roll_calls", []):
         add(r["url"], f"votes.{r['number']}")
         add(r.get("xml_url"), f"votes.{r['number']}.xml")  # the tally and names are read from this file
+        for st in r.get("said", []):
+            add(st["url"], f"votes.{r['number']}.said")
+    for r in (core.get("votes") or {}).get("house_roll_calls", []):
+        add(r["url"], f"votes.house.{r['number']}")
+        add(r.get("xml_url"), f"votes.house.{r['number']}.xml")
     house = core.get("house") or {}
     add((house.get("rules") or {}).get("url"), "house.rules")
     add((house.get("roster") or {}).get("url"), "house.roster")
@@ -106,6 +116,8 @@ def collect(core: dict) -> dict[str, list[str]]:
         add(g["url"], f"house.group.{g['id']}")
     for c in house.get("counts", []):
         add(c["url"], f"house.count.{c['id']}")
+    for a in house.get("after_vote", []):
+        add(a["url"], f"house.after{a['roll']}.{a['id']}")
     amend = core.get("amend") or {}
     if amend:
         for i, ln in enumerate(amend["substitute"]["links"]):

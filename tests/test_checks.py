@@ -119,6 +119,13 @@ class Links(unittest.TestCase):
         for r in CORE["votes"]["roll_calls"]:
             self.assertIn(r["url"].split("#", 1)[0], found)
             self.assertIn(r["xml_url"], found)
+        # Statements after the House vote and the included-bills texts went unchecked until Codex caught it (PR #38).
+        for r in CORE["votes"].get("house_roll_calls", []):
+            self.assertIn(r["xml_url"], found)
+        for a in CORE["house"].get("after_vote", []):
+            self.assertIn(a["url"].split("#", 1)[0], found)
+        for b in CORE["compare"]["included"]["bills"]:
+            self.assertIn(b["url"].split("#", 1)[0], found)
         for x in CORE["amend"]["reactions"]:
             self.assertIn(x["sources"][0]["url"], found)
         self.assertIn(CORE["meta"]["source_pdf"], found)

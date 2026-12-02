@@ -1409,9 +1409,18 @@ def agencies_csv(a: dict) -> str:
                     w.writerow({**base, "role": role, "agency_id": n["agency"], "agency": reg[n["agency"]]["name"], "department": dept(n["agency"]),
                                 "support_role": n.get("role", ""), "words_in_text": n["span"], "likely_office": off, "office_reason": why,
                                 "basis": "named in the text; office is this site's reading" if off else "named in the text"})
+            rowed = {n["agency"] for key in ("lead", "support") for n in x.get(key, [])}
             for e in x.get("equities", []):
+                off, why = office_for(e["agency"])
+                rowed.add(e["agency"])
                 w.writerow({**base, "role": "stake", "agency_id": e["agency"], "agency": reg[e["agency"]]["name"], "department": dept(e["agency"]),
-                            "stake_reason": e["why"], "basis": "this site's reading"})
+                            "stake_reason": e["why"], "likely_office": off, "office_reason": why, "basis": "this site's reading"})
+            # Every office call appears on some row: one no other row printed gets its own (Codex, PR #38).
+            printed = {name for k in rowed for name in office_for(k)[0].split("; ") if name}
+            for o in offices:
+                if o["office"] not in printed:
+                    w.writerow({**base, "role": "office", "agency_id": o["agency"], "agency": reg[o["agency"]]["name"], "department": dept(o["agency"]),
+                                "likely_office": o["office"], "office_reason": o["why"], "basis": "this site's reading"})
     return buf.getvalue()
 
 
