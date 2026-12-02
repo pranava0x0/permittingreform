@@ -825,3 +825,5 @@ ins { background: var(--ins-bg); color: var(--ins-text); text-decoration: underl
 .ag-status .am-tag { margin-right: 2px; }
 .ag-overdue { border-color: currentColor; border-width: 2px; }
 .ag-done { border-style: double; }
+.sec-owner { font-size: var(--fs-small); margin: 4px 0 0; color: var(--text); }
+.sec-owner strong { font-weight: 700; }

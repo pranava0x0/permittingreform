@@ -46,7 +46,7 @@ SITE_URL = "https://pranava0x0.github.io/permittingreform/"
 REPO_URL = "https://github.com/pranava0x0/permittingreform"
 PDF_NAME = "bill.pdf"
 # The date the datasets were last captured and checked. Bump on a data refresh, not on a rebuild.
-DATA_AS_OF = "2026-12-01"
+DATA_AS_OF = "2026-12-02"
 # The day a build is for. The latest step is the newest timeline milestone on or before that day, and a
 # `next` whose day has passed is left out of every output: core data, llms.txt, llms-full.txt and the
 # no-script pages. A committed build is dated to DATA_AS_OF, so it stays deterministic and ci can prove
@@ -80,12 +80,36 @@ NEWS_KEYS = ("timeline", "people", "media")
 NEWS_EXTRA = ("votes", "house", "estimates")
 
 
+def section_owners(a: dict | None) -> dict:
+    """For each section of the passed text: the agencies it names to lead and in support (by department or
+    agency short name, bureaus folded in), and how many actions the Implementation map holds for it."""
+    if not a:
+        return {}
+    reg = a["registry"]
+    name = lambda k: "Every agency" if k == "all_agencies" else reg[reg[k].get("parent", k)]["short"]
+    out = {}
+    for sec in a["sections"]:
+        lead, support, led = [], [], {}
+        for x in sec["actions"]:
+            for n in x.get("lead", []):
+                led[name(n["agency"])] = led.get(name(n["agency"]), 0) + 1
+                if name(n["agency"]) not in lead:
+                    lead.append(name(n["agency"]))
+            for n in x.get("support", []):
+                if reg[n["agency"]]["kind"] not in ("other",) and name(n["agency"]) not in support:
+                    support.append(name(n["agency"]))
+        lead.sort(key=lambda k: (k == "Every agency", -led[k]))
+        out[sec["section"]] = {"lead": lead, "support": [x for x in support if x not in lead], "actions": len(sec["actions"])}
+    return out
+
+
 def browser_core(core: dict) -> dict:
     """What core.js carries on every page. The outside readings (takes.js) and
     the timeline, people and media (news.js) load on demand; the Overview gets
     its short lists from "recent"."""
     out = {k: v for k, v in core.items() if k not in ("takes", "amend", "agencies") and k not in NEWS_KEYS + NEWS_EXTRA}
     out["amend_index"] = amendments.index(core.get("amend"))
+    out["owners"] = section_owners(core.get("agencies"))
     media = sorted(core["media"], key=lambda it: it["date"], reverse=True)[:6]
     marks = sorted((e for e in core["timeline"] if e.get("milestone")), key=lambda e: e["date"], reverse=True)[:6]
     out["recent"] = {
@@ -198,6 +222,39 @@ def load_votes(people: list[dict], errors: list[str], doc: dict | None = None) -
 HOUSE_CAST = ("Yea", "Nay", "Present", "Not Voting")
 # What a member said after a House roll call about their own vote: their release, post, floor remarks or an interview.
 HOUSE_AFTER_KINDS = ("release", "x_post", "floor", "interview", "letter")
+
+
+def load_passed(errors: list[str]) -> dict | None:
+    """The text both chambers passed (the GPO print, site/passed.pdf) and its wording changes from the
+    November 7 substitute. Each change quotes both texts; each quote must sit once in its section."""
+    path = DATA / "bill/passed_changes.json"
+    secs_path = DATA / "bill/passed_sections.json"
+    if not path.exists() or not secs_path.exists():
+        return None
+    doc = load(path)
+    doc.pop("_about", None)
+    passed = load(secs_path)
+    pdf = SITE / "passed.pdf"
+    import hashlib as _h
+    if not pdf.exists() or _h.sha256(pdf.read_bytes()).hexdigest() != passed["meta"]["pdf_sha256"]:
+        errors.append("passed: site/passed.pdf differs from the parsed text; run tools/parse_bill.py --version passed")
+    new_by = {x["number"]: x for x in passed["sections"]}
+    old_by = {x["number"]: x for x in load(DATA / "bill/substitute_sections.json")["sections"]}
+    for c in doc["changes"]:
+        where = f"passed change {c.get('section')}"
+        for key, by in (("old", old_by), ("new", new_by)):
+            sec = by.get(c.get("section"))
+            n = agencymap.occurrences(sec["lines"], c.get(key, "")) if sec else 0
+            if n != 1:
+                errors.append(f"{where}: the {key} span is in the section {n} times, not once")
+        if not str(c.get("note", "")).strip():
+            errors.append(f"{where}: missing note")
+        loc = billtext.locate(new_by[c["section"]]["lines"], c["new"]) if c.get("section") in new_by else None
+        if loc:
+            c["page"] = loc.get("p1") or loc.get("page")
+    doc["pdf"] = "passed.pdf"
+    doc["pages"] = {x["number"]: [x["page_start"], x["page_end"]] for x in passed["sections"]}
+    return doc
 
 
 def load_house_votes(doc: dict, house: dict, errors: list[str], roster: dict | None = None) -> None:
@@ -706,7 +763,7 @@ def build() -> tuple[dict, dict, list[str]]:
                 check_refs(f"compare bills {r['id']}", cell.get("sections", []))
     # House bills BAAJA takes in whole or in part (tools/included_bills.py): BPC Action's list, with the share
     # of each bill's 8-word phrases found word for word in the passed text.
-    passed_nums = {x["number"] for x in load(DATA / "bill/substitute_sections.json")["sections"]}
+    passed_nums = {x["number"] for x in load(DATA / "bill/passed_sections.json")["sections"]}
     inc_path = DATA / "included_bills.json"
     if inc_path.exists():
         inc = load(inc_path)
@@ -1024,6 +1081,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "checks": checks,
         "amend": amendments.build(errors),
         "agencies": agencymap.build(errors),
+        "passed": load_passed(errors),
     }
     return core, paras, errors
 
@@ -1083,7 +1141,9 @@ def current_overview(overview: dict, timeline: list[dict], day: str, errors: lis
     if step and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", step.get("as_of", "")):
         errors.append("overview next: needs as_of, the day it was written, so a newer milestone retires it")
     if step:
-        passed = (step.get("date") or step.get("until") or "") < day
+        # A step with no day set (the President's action) is retired only by a newer milestone.
+        when = step.get("date") or step.get("until")
+        passed = bool(when) and when < day
         overtaken = latest is not None and step.get("as_of", "") < latest["date"]
         if not (passed or overtaken):
             out["next"] = step
@@ -1120,7 +1180,7 @@ def llms_txt(core: dict) -> str:
         f"- [Bill paragraph JSON]({m['site_url']}data/bill.json): section number to [printed page, line, indent level, text] arrays.",
         f"- [Timeline, people and media JSON]({m['site_url']}data/news.json): dated events, positions and coverage, each with its sources; `votes` holds each Senate roll call with every senator's vote, `house` holds what House members have said about their vote, each with a quoted sentence, and `estimates` holds published figures on what the bill would do, each with its scenario and source sentence.",
         "- Sections discussed: a commentary or report in `media` may carry `secs`, the sections of the Senate-passed text it discusses: number `n`, heading `h`, the site route `href`, and `q`, the item's own words about that section, checked against its page.",
-        "- Claims to check: a coverage item in `media` may carry `claims`, each a claim quoted from the item with `review` passages of the Senate-passed text (H.R. 2347 as amended by SA 6883) a reader would compare it with: section, subsection label, verbatim text and page-and-line cite in substitute.pdf. They point at the text; they are not findings about whether the claim holds.",
+        "- Claims to check: a coverage item in `media` may carry `claims`, each a claim quoted from the item with `review` passages of the Senate-passed text (H.R. 2347 as amended by SA 6883) a reader would compare it with: section, subsection label, verbatim text and page-and-line cite in passed.pdf, the Government Publishing Office print of the text both chambers passed (BILLS-119hr2347eas). They point at the text; they are not findings about whether the claim holds.",
         f"- [Outside readings JSON]({m['site_url']}data/takes.json): what named industry groups, advocates, lawyers and analysts say sections would do, each with its verbatim quote, source link and the bill passage it concerns.",
         "- Fetch sections/{number}.md for one section. Each file includes its summary with a page-and-line cite after every sentence, cited key points, quotes, outside readings of what the section would do (quoted from their sources), comparison notes and full statutory text.",
         "- Browser search: #/bill/search/{URL-encoded query}; section: #/bill/sec/{number}; passage: #/bill/sec/{number}/{page}-{line}; cited range: #/bill/sec/{number}/{page}-{line}-{page}-{line}. Fragment routes require JavaScript; use the Markdown or JSON endpoints for HTTP retrieval.",
@@ -1335,6 +1395,11 @@ def llms_full(core: dict, paras: dict) -> str:
     out += house_markdown(core)
     out += votes_markdown(core)
     out += agencies_markdown(core)
+    p = core.get("passed")
+    if p:
+        out += ["", "## Changes in the text that passed", "",
+                f"The Senate passed, and the House agreed to, a text that differs from the November 7 substitute in {len(p['changes'])} places. Official print: [{p['source']['label']}]({p['source']['url']})", "",
+                *(f"- Sec. {c['section']} (passed text p. {c.get('page', '?')}): {c['note']} November 7: \"{c['old']}\" Passed: \"{c['new']}\"" for c in p["changes"])]
     out += estimates_markdown(core)
     out += ["", "## Added and dropped provisions", "", "```json", json.dumps({k: core["compare"][k] for k in ("added", "dropped")}, ensure_ascii=False), "```", ""]
     for label, rows in (("Timeline", core["timeline"]), ("People", core["people"]), ("Media", core["media"])):
@@ -1490,8 +1555,8 @@ def reader_html(core: dict, page: str) -> str:
 
     title, description = READER_PAGES[page]
     route = {"coverage": "media", "comparisons": "compare"}.get(page, page)
-    nav = [link("index.html", "Overview"), link("reading.html", "Bill")]
-    nav.extend(link(key + ".html", name) for key, name in (("issues", "Key issues"), ("implementation", "Implementation"), ("timeline", "Timeline"), ("coverage", "Coverage")))
+    nav = [link("index.html", "Overview"), link("implementation.html", "Implementation"), link("reading.html", "Bill")]
+    nav.extend(link(key + ".html", name) for key, name in (("issues", "Key issues"), ("timeline", "Timeline"), ("coverage", "Coverage")))
     out = [static_head(core, page, title, description),
            '<body><main><nav aria-label="Tracker pages">' + ' · '.join(nav) + '</nav>',
            f'<h1>{esc(title)}</h1><p>{esc(description)}</p>',
@@ -1687,7 +1752,7 @@ def amendments_html(core: dict) -> str:
         return link(f"{pdf}#page={c[0]}", f"{label} p. {c[0]}, line {c[1]}")
 
     sub = a["substitute"]
-    nav = [link("index.html", "Overview"), link("reading.html", "Bill"), link("issues.html", "Key issues"),
+    nav = [link("index.html", "Overview"), link("implementation.html", "Implementation"), link("reading.html", "Bill"), link("issues.html", "Key issues"),
            link("timeline.html", "Timeline"), link("coverage.html", "Coverage")]
     c = a["counts"]
     out = [static_head(core, "amendments", AMEND_TITLE, AMEND_DESCRIPTION),

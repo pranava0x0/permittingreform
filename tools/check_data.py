@@ -378,6 +378,9 @@ def check(core: dict) -> tuple[list[str], dict]:
         # `next` may carry `until` in place of `date` when only the floor week is known: it hides the line
         # after that day but is never printed, so no page states an action date the sources do not give.
         when = rec.get("date") or (rec.get("until") if key == "next" else None) if rec else None
+        # A `next` with no day set (a step that waits on the President) carries as_of instead; a newer milestone retires it.
+        if key == "next" and rec and not when:
+            when = rec.get("as_of")
         if rec and (not DATE_RE.match(when or "") or not http(rec.get("source", {}).get("url"))):
             errs.append(f"overview {key}: needs a YYYY-MM-DD date (or, for next, until) and a source link")
     if core["overview"].get("latest"):

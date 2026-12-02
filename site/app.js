@@ -283,7 +283,8 @@
   function nextStep() {
     const l = D.overview.latest;
     const n = D.overview.next;
-    const upcoming = n && (n.date || n.until) >= localToday() ? n : null;
+    /* A step with no day set (the President's action) stays until a newer milestone retires it in the build. */
+    const upcoming = n && (!(n.date || n.until) || (n.date || n.until) >= localToday()) ? n : null;
     if (!l && !upcoming) return null;
     return el("p", { class: "next-step" },
       l ? [el("strong", null, "Latest, " + S.formatDate(l.date).replace(/, \d{4}$/, "") + ": "),
@@ -314,7 +315,7 @@
       el("p", { class: "subtitle" }, m.short_title),
       el("p", { class: "summary" }, o.summary.text),
       el("p", { class: "facts" }, "Introduced " + S.formatDate(m.released).replace(/, \d{4}$/, "") + " by Sens. " + m.sponsors.map((x) => x.replace(/ \(.*$/, "").split(" ").pop()).join(", ").replace(/, ([^,]*)$/, " and $1") +
-        ". " + (o.stage ? o.stage.text + " " : ix ? "Latest text: " + S.formatDate(ix.date).replace(/, \d{4}$/, "") + " substitute. " : ""), ext(o.summary.source.url, o.summary.source.label)),
+        ". ", ext(o.summary.source.url, o.summary.source.label)),
 
       // A scheduled date in the past says so, rather than reading as upcoming.
       nextStep());
@@ -416,7 +417,16 @@
   /* ---------- bill: index, section, search ---------- */
 
   let billTopic = "all";
-  let billMajor = false;
+  /* Who the passed text names to act in a section: the lead agencies from the Implementation map. */
+  function ownerLine(n, full) {
+    const o = (D.owners || {})[n];
+    if (!o) return null;
+    const names = o.lead.length ? o.lead : null;
+    return el("p", { class: "sec-owner" }, el("strong", null, names ? "Named to act: " : "Names no agency to act"),
+      names ? names.join(", ") : null,
+      full && o.support.length ? [" · In support: ", o.support.join(", ")] : null,
+      full ? [" · ", el("a", { href: "#/implementation" }, o.actions + " " + (o.actions === 1 ? "action" : "actions") + " in Implementation")] : null);
+  }
 
   function structureGroups(list) {
     const groups = [];
@@ -445,28 +455,27 @@
     const counts = {};
     D.sections.forEach((s) => s.topics.forEach((t) => { counts[t] = (counts[t] || 0) + 1; }));
     const topics = Object.keys(D.topics).filter((t) => counts[t]);
-    const majors = D.sections.filter((s) => s.imp === 3).length;
-    const list = D.sections.filter((s) => (billTopic === "all" || s.topics.indexOf(billTopic) >= 0) && (!billMajor || s.imp === 3));
+    const list = D.sections.filter((s) => (billTopic === "all" || s.topics.indexOf(billTopic) >= 0) );
 
     const filters = el("div", { class: "filters", role: "group", "aria-label": "Topic" },
       chip("All", billTopic === "all", () => { billTopic = "all"; route(); }, D.sections.length),
       topics.map((t) => chip(D.topics[t], billTopic === t, () => { billTopic = t; route(); }, counts[t])),
-      el("span", { class: "filter-gap" }),
-      chip("Major provisions", billMajor, () => { billMajor = !billMajor; route(); }, majors));
+      null);
 
-    const fold = PHONE.matches && billTopic === "all" && !billMajor;
+    const fold = PHONE.matches && billTopic === "all";
     const body = list.length ? structureGroups(list).map((g) => el(fold ? "details" : "section", { class: "index-group" },
       fold ? el("summary", null, el("h2", null, groupLabel(g), el("span", { class: "chip-count" }, g.sections.length))) : el("h2", null, groupLabel(g)),
-      el("ul", { class: "index" }, g.sections.map((s) => el("li", { class: s.imp === 3 ? "major" : null },
+      el("ul", { class: "index" }, g.sections.map((s) => el("li", null,
         el("a", { href: secHref(s.n), class: "index-head" },
           el("span", { class: "index-num" }, s.n),
           el("span", { class: "index-title" }, s.h)),
         el("span", { class: "index-pages" }, S.formatPages(s.p1, s.p2)),
         el("p", { class: "index-sum" }, firstSentence(s.plain)),
-        el("p", { class: "index-tags" }, s.imp === 3 ? el("span", { class: "tag-major" }, "Major") : null, topicTags(s.topics)))))))
+        ownerLine(s.n),
+        el("p", { class: "index-tags" }, topicTags(s.topics)))))))
       : el("p", { class: "empty" }, "No sections match.");
 
-    const active = billTopic !== "all" || billMajor;
+    const active = billTopic !== "all";
     const filterBox = el("details", { class: "filter-wrap", open: true },
       el("summary", null, "Topics"), filters);
     return [el("div", { class: "lede" }, el("h1", null, "BAAJA sections"), searchBox("")), filterBox, body];
@@ -595,8 +604,8 @@
       el("p", { class: "sec-meta" },
         el("span", null, place.join(", ")), "·",
         pdfLink(s.p1, S.formatPages(s.p1, s.p2)), "·", el("span", null, num(s.words) + " words"),
-        s.imp === 3 ? ["·", el("span", { class: "tag-major" }, "Major")] : null,
         topicTags(s.topics)),
+      ownerLine(s.n, true),
       compareLinks(s.n),
       amendNote(s.n),
       el("section", { class: "sec-part machine", "aria-labelledby": "h-sum" },
@@ -2075,14 +2084,14 @@
 
   const AG_KIND = { rule: "Rule", report: "Report", decision: "Decision", program: "Program", funding: "Funding", deadline: "Deadline", consultation: "Consultation", study: "Study", data: "Data", staffing: "Staffing", other: "Other" };
   const AG_ROLE = { consulted: "consulted", concurs: "concurs", coordinates: "coordinates", jointly: "acts jointly", receives: "receives it", provides: "provides input", reviews: "reviews", other: "named" };
-  const AG_NOTE = "\"Named to lead\" and \"named in support\" come from the Senate-passed text, each with the words that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's own reading; the text names neither.";
+  const AG_NOTE = "Stakes and likely offices are this site's reading.";
 
   /* ---------- implementation tracker ---------- */
 
   const UNIT = { day: ["day", "days"], month: ["month", "months"], year: ["year", "years"] };
   function clockText(x) {
     const c = x.clock;
-    if (!c) return "No deadline in the text";
+    if (!c) return "No deadline";
     if (c.type === "enactment") return c.n + " " + UNIT[c.unit][c.n === 1 ? 0 : 1] + " after enactment" + (x.due ? " (" + S.formatDate(x.due) + ")" : "");
     if (c.type === "date") return "By " + S.formatDate(c.date);
     if (c.type === "recurring") return "Recurring: " + x.deadline;
@@ -2112,23 +2121,22 @@
     A.sections.forEach((s) => s.actions.forEach((x) => { if (x.tracked) acts.push([s, x]); }));
     const days = (x) => x.clock && x.clock.type === "enactment" ? x.clock.n * ({ day: 1, month: 30.4, year: 365 })[x.clock.unit] : null;
     const bands = [
-      ["t-90", "Due within 90 days of enactment", ([, x]) => days(x) !== null && days(x) <= 90],
-      ["t-365", "Due within a year of enactment", ([, x]) => days(x) > 90 && days(x) <= 366],
-      ["t-later", "Due more than a year after enactment", ([, x]) => days(x) > 366],
-      ["t-after", "Due after an earlier step (a proposed rule, for one)", ([, x]) => x.clock && x.clock.type === "after_event"],
-      ["t-date", "Due on a set date", ([, x]) => x.clock && x.clock.type === "date"],
-      ["t-sunset", "Authority with an end date", ([, x]) => x.clock && x.clock.type === "sunset"],
+      ["t-90", "Within 90 days", ([, x]) => days(x) !== null && days(x) <= 90],
+      ["t-365", "Within a year", ([, x]) => days(x) > 90 && days(x) <= 366],
+      ["t-later", "After a year", ([, x]) => days(x) > 366],
+      ["t-after", "After an earlier step", ([, x]) => x.clock && x.clock.type === "after_event"],
+      ["t-date", "By a set date", ([, x]) => x.clock && x.clock.type === "date"],
+      ["t-sunset", "Ends on a set date", ([, x]) => x.clock && x.clock.type === "sunset"],
       ["t-cycle", "Recurring", ([, x]) => x.clock && x.clock.type === "recurring"],
-      ["t-event", "Due each time an event occurs (a filing, an opinion, a directive)", ([, x]) => x.clock && x.clock.type === "review"],
-      ["t-none", "No deadline in the text", ([, x]) => !x.clock]];
+      ["t-event", "Each time it applies", ([, x]) => x.clock && x.clock.type === "review"],
+      ["t-none", "No deadline", ([, x]) => !x.clock]];
     const enacted = A.implementation.enacted;
     const counts = {};
     acts.forEach(([, x]) => { const k = statusOf(A, x).text; counts[k] = (counts[k] || 0) + 1; });
     return el("section", { class: "block", "aria-labelledby": "h-ag-track" },
       el("h2", { id: "h-ag-track" }, "Tracker"),
-      el("p", { class: "facts", role: "status" }, acts.length + " one-time duties: rules, reports, programs and studies. " +
-        Object.keys(counts).map((k) => counts[k] + " " + k.toLowerCase()).join(", ") + ". " +
-        (enacted ? "Signed " + S.formatDate(enacted.date) + "; clocks run from that day." : "The President has not signed the bill, so no clock has started.")),
+      el("p", { class: "facts", role: "status" }, acts.length + " duties. " +
+        (enacted ? "Clocks started " + S.formatDate(enacted.date) + "." : "Clocks start when the President signs.")),
       el("div", { class: "pos-list" }, bands.map(([id, title, test]) => {
         const list = acts.filter(test).sort((a, b) => (days(a[1]) || 0) - (days(b[1]) || 0));
         if (!list.length) return null;
@@ -2154,19 +2162,17 @@
     const shared = A.index.all_agencies;
     return [
       el("div", { class: "lede" }, el("h1", null, "Implementation"),
-        el("p", null, "What the bill asks of each federal agency once it is law, and where each duty stands: " + n + " actions in " + A.sections.filter((s) => s.actions.length).length + " sections."),
-        el("p", { class: "facts" }, AG_NOTE),
-        el("p", null, el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "Download the full table (CSV)"), ": one row per action, agency and role, with the text's words, stakes and likely offices.")),
+        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),
+        el("p", { class: "facts" }, AG_NOTE)),
       trackerBlock(A),
       el("section", { class: "block", "aria-labelledby": "h-ag-list" },
         el("h2", { id: "h-ag-list" }, "By agency"),
-        el("p", { class: "facts" }, "Bureaus count toward their department.",
-          order.some((k) => A.deep[k]) ? [" Agencies marked “closer reading” also show which office inside would likely take each action."] : null),
+        null,
         el("div", { class: "table-wrap" }, el("table", { class: "tally agency-table" },
           el("thead", null, el("tr", null, el("th", { scope: "col" }, "Agency"), el("th", { scope: "col", class: "n" }, "Leads"),
             el("th", { scope: "col", class: "n" }, "Supports"), el("th", { scope: "col", class: "n" }, "Has a stake"))),
           el("tbody", null, order.map((k) => el("tr", null,
-            el("th", { scope: "row" }, el("a", { href: "#/implementation/" + k }, reg[k].name), A.deep[k] ? el("span", { class: "facts" }, " · closer reading") : null),
+            el("th", { scope: "row" }, el("a", { href: "#/implementation/" + k }, reg[k].name), null),
             el("td", { class: "n" }, String(A.index[k].lead.length)),
             el("td", { class: "n" }, String(A.index[k].support.length)),
             el("td", { class: "n" }, String(A.index[k].equity.length)))))))),
@@ -2186,11 +2192,11 @@
         bureau.length ? " · " + [...new Set(bureau)].map((k) => reg[k].short).join(", ") : null,
         role === "support" ? " · " + [...new Set(mine.map((p) => AG_ROLE[p.role] || p.role))].join(", ") : null),
       el("p", null, x.action),
-      role === "equity" ? mine.map((e) => el("p", { class: "facts" }, "Why it has a stake, in this site's reading: " + e.why))
+      role === "equity" ? mine.map((e) => el("p", { class: "facts" }, "Stake: " + e.why))
         : role === "office" ? null : mine.map((p) => el("blockquote", { class: "voice-quote" }, p.span)),
       x.tracked ? statusLine(A, x) : x.deadline ? el("p", { class: "facts" }, "Deadline: “" + x.deadline + "”") : null,
       others.length ? el("p", { class: "facts" }, "Also named: " + others.map((p) => reg[p.agency].short + (!p.role ? " (leads)" : p.role === "other" ? "" : " (" + (AG_ROLE[p.role] || p.role) + ")")).join(", ")) : null,
-      offices.map((o) => el("p", { class: "facts ag-office" }, "Would likely take point, in this site's reading: ", el("strong", null, o.office), ". " + o.why)));
+      offices.map((o) => el("p", { class: "facts ag-office" }, "Likely office: ", el("strong", null, o.office), ". " + o.why)));
   }
 
   function agencyPage(A, ag) {
@@ -2217,10 +2223,10 @@
       el("div", { class: "lede" }, el("h1", null, reg[ag].name),
         el("p", null, "Leads " + ix.lead.length + " · named in support of " + ix.support.length + " · a stake in " + ix.equity.length + ", in this site's reading"),
         el("p", { class: "facts" }, el("a", { href: "#/implementation" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
-          " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "Download the table (CSV)"))),
+          " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"))),
       d ? el("section", { class: "block", "aria-labelledby": "h-ag-deep" },
         el("h2", { id: "h-ag-deep" }, "Inside " + reg[ag].short + ": who would take what"),
-        el("p", { class: "facts" }, "This site's reading of which office would likely take point on each action, from what each office does today. The bill names none of them."),
+        el("p", { class: "facts" }, AG_NOTE),
         d.overview ? el("p", null, d.overview) : null,
         el("ul", { class: "house-list" }, (d.offices || []).map((o) => el("li", { class: "voice" },
           el("p", { class: "voice-who" }, el("strong", null, o.office), o.actions && o.actions.length ? " · " + plural(o.actions.length, "action", "actions") : null),
@@ -2229,8 +2235,7 @@
         (d.gaps || []).length ? el("p", { class: "facts" }, "Hard to place: " + d.gaps.join(" ")) : null) : null,
       el("section", { class: "block", "aria-labelledby": "h-ag-acts" },
         el("h2", { id: "h-ag-acts" }, "Actions"),
-        el("p", { class: "facts" }, AG_NOTE),
-        el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Not named, with a stake"), group("office", "Only an office call (this site's reading)")))];
+        el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Has a stake"), group("office", "Office only")))];
   }
 
   function renderAgencies(ag) {
@@ -2314,6 +2319,7 @@
         el("p", { class: "facts" }, S.formatDate(sub.date) + " · " + num(A.old.pages) + " → " + num(A.new.pages) + " pages · " +
           c.edited + " sections edited, " + c["new"] + " new, " + c.dropped + " dropped, " + c.moved + " renumbered, " + c.unchanged + " unchanged · ",
           sub.links.map((l, i) => [i ? " · " : null, ext(l.url, l.label)]))),
+      passedBlock(),
       el("section", { class: "block", "aria-labelledby": "h-am-key" },
         el("h2", { id: "h-am-key" }, "Key changes", el("span", { class: "credit-inline" }, "AI-written")),
         el("ul", { class: "am-keys" }, A.highlights.map((h) => el("li", null,
@@ -2476,11 +2482,37 @@
   function stepDock(...rows) {
     return el("nav", { class: "step-dock", "aria-label": "Step through the page" }, rows);
   }
+  /* The text both chambers passed differs from the November 7 substitute in a few places. Each change is
+     quoted from both prints; the passed print is the official one. */
+  function passedChange(P, c) {
+    return el("li", null, el("a", { href: "#/amendments/sec/" + c.section }, "Sec. " + c.section), ": " + c.note + " ",
+      c.page ? el("a", { href: P.pdf + "#page=" + c.page, target: "_blank", rel: "noopener" }, "Passed text p. " + c.page) : null);
+  }
+  function passedBlock(id) {
+    const P = D.passed;
+    if (!P) return null;
+    const list = P.changes.filter((c) => !id || c.section === id);
+    if (id && !list.length) return null;
+    if (id) return el("section", { class: "block", "aria-labelledby": "h-am-passed" + id },
+      el("h2", { id: "h-am-passed" + id }, "Changed before passage"),
+      el("ul", { class: "plain-list" }, list.map((c) => passedChange(P, c))));
+    /* One folded row on the index, so the November 7 key changes stay on the first screen. */
+    return el("div", { class: "pos-list am-passed" }, openRow("pos-house", "am-passed", el("span", { class: "event-head" },
+        el("span", { class: "pos-count" }, String(P.changes.length)), " ",
+        el("span", { class: "event-title" }, "Changes in the text that passed"),
+        el("span", { class: "pos-tally" }, "Where the official print differs from the November 7 substitute")), [
+      el("p", { class: "facts" }, "The Senate passed, and the House agreed to, this text. Official print: ", ext(P.source.url, P.source.label), "."),
+      el("ul", { class: "plain-list" }, list.map((c) => passedChange(P, c)))]));
+  }
+
   function renderAmendSection(id) {
     const A = window.PR_AMEND;
     const changed = A.rows.filter((r) => r.status !== "unchanged");
     const r = changed.find((x) => x.id === id);
-    if (!r) return [el("div", { class: "notice" }, el("p", null, "The substitute does not change section " + id + "."), el("p", null, byNum[id] ? [secLink(id), " · "] : null, el("a", { href: "#/amendments" }, "All amendments")))];
+    const pp = D.passed && D.passed.pages[id];
+    if (!r) return [el("div", { class: "notice" }, el("p", null, "The November 7 substitute does not change section " + id + "."),
+      el("p", null, byNum[id] ? [secLink(id), " · "] : null, pp ? [el("a", { href: D.passed.pdf + "#page=" + pp[0], target: "_blank", rel: "noopener" }, "Passed text " + S.formatPages(pp[0], pp[1])), " · "] : null,
+        el("a", { href: "#/amendments" }, "All amendments"))), ownerLine(id, true), passedBlock(id)];
     const at = changed.indexOf(r);
     const prev = changed[at - 1];
     const next = changed[at + 1];
@@ -2502,6 +2534,7 @@
         el("p", { class: "sec-meta" }, amTag(r.kind === "technical" && r.status === "edited" ? "technical" : r.status),
           o ? el("a", { href: D.meta.pdf + "#page=" + o.p1, target: "_blank", rel: "noopener" }, "Sept. 30 " + S.formatPages(o.p1, o.p2)) : null,
           n ? el("a", { href: A["new"].pdf + "#page=" + n.p1, target: "_blank", rel: "noopener" }, "Nov. 7 " + S.formatPages(n.p1, n.p2)) : null,
+          D.passed && D.passed.pages[r.id] ? el("a", { href: D.passed.pdf + "#page=" + D.passed.pages[r.id][0], target: "_blank", rel: "noopener" }, "Passed " + S.formatPages(D.passed.pages[r.id][0], D.passed.pages[r.id][1])) : null,
           o ? el("a", { href: secHref(o.n) }, "September version") : null),
         o ? compareLinks(o.n) : null,
         origin ? el("section", { class: "sec-part", "aria-labelledby": "h-am-origin" },
@@ -2514,6 +2547,8 @@
         el("section", { class: "sec-part machine", "aria-labelledby": "h-am-what" },
           el("h2", { id: "h-am-what" }, r.status === "new" ? "What it does" : "What changed", el("span", { class: "credit-inline" }, "AI-written")),
           el("ul", { class: "points" }, r.points.map((p) => el("li", null, p.t, " ", amCite(A, p.side, p.c))))),
+        ownerLine(r.id, true),
+        passedBlock(r.id),
         r.sponsor_summary ? el("section", { class: "sec-part", "aria-labelledby": "h-am-spon" },
           el("h2", { id: "h-am-spon" }, "Sponsors' description"),
           el("ul", { class: "plain-list" }, r.sponsor_summary.map((b) => el("li", null, b))),

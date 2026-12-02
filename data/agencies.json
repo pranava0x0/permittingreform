@@ -10875,25 +10875,27 @@
    "actions": [
     {
      "id": "2241-1",
-     "action": "Remove the consultation requirement in section 401(k) of the Department of Energy Organization Act and add economic and legal work to the fields in which FERC may certify qualified staff under section 401(k)(2)(A).",
+     "action": "Set up a pay plan for FERC employees, outside the usual federal pay and classification rules, within 1 year, based on an annual survey of comparable public and private pay.",
      "kind": "staffing",
+     "deadline": "Not later than 1 year after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
       {
        "agency": "ferc",
-       "span": "Section 401(k) of the Department of Energy Organization Act (42 U.S.C. 7171(k)) is amended"
+       "span": "the Chairman shall develop and implement the initial compensation plan",
+       "via": "the Chairman of the Commission (referred to in this subsection as the ‘Chairman’)"
       }
      ],
      "equities": [
       {
        "agency": "opm",
-       "why": "OPM sets Government-wide hiring and pay rules that FERC staffing authorities work around."
+       "why": "OPM administers the General Schedule and the classification rules this plan would set aside for FERC staff."
       }
      ],
      "offices": [
       {
        "agency": "ferc",
        "office": "Office of the Executive Director",
-       "why": "Its human resources staff use the section 401(k) direct-hire and pay certification authority and would apply it to economic and legal positions."
+       "why": "It runs FERC's human resources and budget, so it would likely run the pay survey and draft the plan."
       },
       {
        "agency": "opm",
@@ -10901,6 +10903,26 @@
        "why": "FERC's direct-hire and pay flexibilities work around its hiring rules."
       }
      ]
+    },
+    {
+     "id": "2241-2",
+     "action": "Review and update the FERC pay plan each year, weighing vacancies, hiring and retention, market pay, internal pay equity and available funds.",
+     "kind": "staffing",
+     "lead": [
+      {
+       "agency": "ferc",
+       "span": "Annually, the Chairman shall review and update, as appropriate, the compensation plan",
+       "via": "the Chairman of the Commission (referred to in this subsection as the ‘Chairman’)"
+      }
+     ],
+     "offices": [
+      {
+       "agency": "ferc",
+       "office": "Office of the Executive Director",
+       "why": "It holds FERC's workforce and budget data the annual review weighs."
+      }
+     ],
+     "deadline": "Annually"
     }
    ]
   },
@@ -10910,7 +10932,7 @@
    "actions": [
     {
      "id": "2242-1",
-     "action": "Authorize FERC employees to perform law enforcement duties as needed to protect the Chairman and Commissioners in their official duties.",
+     "action": "Authorize FERC employees to perform law enforcement duties, and use the powers those duties need, to protect the Chairman and Commissioners in their official duties.",
      "kind": "staffing",
      "lead": [
       {
@@ -12085,7 +12107,7 @@
      "lead": [
       {
        "agency": "all_agencies",
-       "span": "each employee within Senior Executive Service (as defined in section 2101a of title 5) that has supervisory authority over personnel in a relevant Federal agency",
+       "span": "each employee within the Senior Executive Service (as defined in section 2101a of title 5) that has supervisory authority over personnel in a relevant Federal agency",
        "via": "Section 306108 of title 54, United States Code, is amended"
       }
      ],
@@ -12739,7 +12761,8 @@
       "2113-1",
       "2113-2",
       "2241-1",
-      "2242-1"
+      "2242-1",
+      "2241-2"
      ]
     }
    ],

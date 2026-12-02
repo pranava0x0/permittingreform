@@ -152,3 +152,11 @@ Mapped SA 7022's 14 edit instructions to sections of the substitute, with all th
 - Later the same day: the tab became Implementation and tracks 151 one-time duties (clock from enactment, set date or cycle; status with a source); closer readings for 16 more agencies (EPA, Defense and the Army Corps, USDA, Commerce and NOAA, NRC, CEQ, the Permitting Council, ACHP, OMB, GSA, OPM, Treasury, DOJ, DOT, GAO, NFWF) and for duties given to every agency; two actions the first pass missed (2101-9, 2212-7); a CSV of every row (site/data/implementation.csv); the prose lint now reads all agency text. Codex found three issues over two rounds (generator rows the validator rejects, shared duties missing from static exports, office-only rows with no target); all fixed.
 - Not done: no X sweep in the logged-in Chrome tab this run (members' posts came through the article sweep and Bluesky), and 26 of the 66 House crossover and not-voting members have no statement found.
 - Agents: Claude Sonnet 5.5 (Dec 1 coverage and member-statement sweep, 376K tokens; agency extraction in four parts, ~190-235K each; Senate roll call 270 statements), Claude Opus 5.5 (DOE/FERC/Interior closer reading, 245K tokens; two more closer readings, ~220-256K each; main session: merge, code, data, review).
+
+## December 2, 2026: the official passed text
+
+- Pulled the GPO print of the Senate amendment as engrossed November 19 (BILLS-119hr2347eas), the text the House agreed to on December 1, and parsed it (488 pages, 83 sections). It differs from the November 7 substitute in seven places: Sec. 2241 is rewritten as a FERC employee pay plan, and 2101, 2102, 2104, 2107, 2242 and 2301 change wording.
+- Claims, the Implementation map and section checks now read the official print; claim cites link to `passed.pdf`. Two anchors moved: a FAS claim about the old 2241 now points at the pay plan, and one Section 106 span gained "the". The Implementation entries for 2241 and 2242 were rewritten from the passed text.
+- The Amendments page lists the seven changes, and each affected section page shows its change and the passed-text pages.
+- Not done: the Bill pages still read the September 30 text.
+- Agents: none. Claude Opus 5.5 (main session).

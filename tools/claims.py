@@ -24,9 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CLAIMS = DATA / "claims.json"
 REFS = DATA / "section_refs.json"
-PASSED = DATA / "bill/substitute_sections.json"
+PASSED = DATA / "bill/passed_sections.json"
 DIFF = DATA / "bill/substitute_diff.json"
-SUB_PDF = "substitute.pdf"  # the passed text's print (tools/amendments.py SUB_PDF)
+SUB_PDF = "passed.pdf"  # the official print of the passed text (BILLS-119hr2347eas)
 
 STOP = set("""a an the of and or to in on for by with as at from that this these those it its is are was were be been being
 will would shall may can could should not no than then so such any all each every into under over about after before
@@ -126,12 +126,21 @@ def diff_rows() -> dict[str, dict]:
     return out
 
 
+def passed_changed() -> set[str]:
+    """Sections where the text that passed differs from the November 7 substitute (data/bill/passed_changes.json)."""
+    path = DATA / "bill/passed_changes.json"
+    return {c["section"] for c in json.loads(path.read_text(encoding="utf-8"))["changes"]} if path.exists() else set()
+
+
 def section_href(n: str, rows: dict[str, dict]) -> str:
     """Where the site shows section n of the passed text: the changes page when the
     substitute changed it, the bill page (same text) when it did not."""
     r = rows.get(n)
     if r and r["status"] != "unchanged":
         return "#/amendments/sec/" + r["id"]
+    # A section the substitute left alone but the passed text changed (2241) has its notice on the changes page.
+    if n in passed_changed():
+        return "#/amendments/sec/" + n
     old = (r or {}).get("old") or {}
     return "#/bill/sec/" + (old.get("n") or n)
 

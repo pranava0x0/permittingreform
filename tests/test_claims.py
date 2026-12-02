@@ -36,7 +36,7 @@ class Resolve(unittest.TestCase):
         self.assertEqual(len(r["c"]), 4)
         self.assertTrue(r["at"].startswith("("), r["at"])
         self.assertTrue(r["href"].startswith("#/"), r["href"])
-        self.assertTrue(r["pdf"].startswith("substitute.pdf#page="), r["pdf"])
+        self.assertTrue(r["pdf"].startswith("passed.pdf#page="), r["pdf"])
 
     def test_passage_not_in_section_fails(self):
         errors = []
