@@ -103,19 +103,22 @@ class AgencyMap(unittest.TestCase):
         self.assertEqual(sorted(i for i in ids if f"({i})" not in full), [])
         self.assertIn('id="agency-all_agencies"', (ROOT / "site/implementation.html").read_text(encoding="utf-8"))
 
-    def test_csv_has_every_action_and_every_named_role(self):
+    def test_csv_is_one_row_per_provision_with_its_clause_and_agencies(self):
         import csv
         doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
         rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
-        self.assertEqual({r["action_id"] for r in rows}, {a["id"] for s in doc["sections"] for a in s["actions"]})
-        named = sum(len(a.get("lead", [])) + len(a.get("support", [])) for s in doc["sections"] for a in s["actions"])
-        self.assertEqual(sum(1 for r in rows if r["role"] in ("lead", "support")), named)
-        # Codex, PR #38: office calls on stake rows, and on agencies with no other row, were dropped.
-        offices = {}
+        acts = {a["id"]: a for s in doc["sections"] for a in s["actions"]}
+        self.assertEqual([r["provision_id"] for r in rows], list(acts))
+        self.assertNotIn("status", rows[0])
+        self.assertNotIn("basis", rows[0])
         for r in rows:
-            offices.setdefault(r["action_id"], set()).update(o for o in r["likely_office"].split("; ") if o)
-        missing = [(a["id"], o["office"]) for s in doc["sections"] for a in s["actions"] for o in a.get("offices", []) if o["office"] not in offices.get(a["id"], set())]
-        self.assertEqual(missing, [])
+            a = acts[r["provision_id"]]
+            if a.get("lead"):
+                self.assertEqual(r["clause"], a["lead"][0]["span"])
+                self.assertTrue(r["lead_agency"], r["provision_id"])
+                self.assertTrue(r["passed_text_page"], r["provision_id"])
+            for o in a.get("offices", []):
+                self.assertIn(o["office"], r["likely_office"])
 
     def test_static_exports_carry_every_office_call(self):
         # Codex, PR #38: office-only calls (DOE on 1602-4, NOAA Fisheries on 1403-1) were missing from both exports.
