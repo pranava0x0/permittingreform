@@ -168,6 +168,8 @@ def web_quotes(core: dict) -> list[dict]:
         rows.append({"where": f"house.{m['id']}", "text": m["quote"], "speaker": m.get("speaker") or m["name"], "url": m["url"]})
         if m.get("condition"):
             rows.append({"where": f"house.{m['id']}.condition", "text": m["condition"], "speaker": m["name"], "url": m["url"]})
+    for a in house.get("after_vote", []):
+        rows.append({"where": f"house.after{a['roll']}.{a['id']}", "text": a["quote"], "speaker": a.get("speaker") or a["name"], "url": a["url"]})
     for a in (house.get("rules") or {}).get("amendments", []):
         rows.append({"where": f"house.rules.{a['n']}", "text": a["summary"], "speaker": a["sponsors"], "url": house["rules"]["url"]})
     for g in house.get("groups", []):

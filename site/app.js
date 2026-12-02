@@ -842,6 +842,10 @@
     const pct = (x) => Math.round(x * 100) + "%";
     return el("section", { class: "block", "aria-labelledby": "h-included" },
       el("h2", { id: "h-included" }, "House bills the passed text takes in"),
+      el("div", { class: "pos-list" }, openRow("pos-house", "included-bills", el("span", { class: "event-head" },
+        el("span", { class: "pos-count" }, String(inc.bills.length)), " ",
+        el("span", { class: "event-title" }, "House bills on BPC Action's list"),
+        el("span", { class: "pos-tally" }, inc.bills.filter((b) => b.group === "incorporated").length + " incorporated, " + inc.bills.filter((b) => b.group === "overlapping").length + " overlapping")), [
       el("p", { class: "facts" }, "The list, each bill's description and its House status come from ", ext(inc.source.url, inc.source.label),
         ". The share is this site's count: how many of the bill's " + inc.phrase_words + "-word phrases appear word for word in the Senate-passed text, overall and by section (sections under " + pct(inc.floor) + " are left out). It measures carried-over text, not whether the provisions have the same effect."),
       el("div", { class: "table-wrap" }, el("table", { class: "tally included-bills" },
@@ -851,7 +855,7 @@
           el("th", { scope: "row" }, ext(b.url, b.bill), " " + b.name, el("p", { class: "facts" }, b.what + " " + b.status + ". Text compared: " + b.version + ".")),
           el("td", null, GROUP[b.group] || b.group),
           el("td", { class: "n" }, pct(b.share)),
-          el("td", null, b.sections.slice(0, 3).map((x, i) => [i ? ", " : null, el("a", { href: "#/amendments/sec/" + x.n }, "Sec. " + x.n), " (" + pct(x.share) + ")"]))))))));
+          el("td", null, b.sections.slice(0, 3).map((x, i) => [i ? ", " : null, el("a", { href: "#/amendments/sec/" + x.n }, "Sec. " + x.n), " (" + pct(x.share) + ")"])))))))])));
   }
 
   /* Long lists open brief: two lines of summary, the rest behind More. */
@@ -1793,15 +1797,6 @@
       el("h2", { id: "h-house" }, "House: what members said before the vote"),
       el("p", { class: "facts", role: "status" }, said + " of " + h.voting + " voting members have a statement on record; " + h.vote_stated + " say how they will vote · as of " + S.formatDate(h.as_of)),
       el("p", { class: "facts" }, h.note),
-      used.length ? el("div", { class: "table-wrap" }, el("table", { class: "tally house-tally" },
-        el("thead", null, el("tr", null, el("th", { scope: "col" }, "What they say"),
-          parties.map((c) => el("th", { scope: "col", class: "n" }, el("abbr", { title: PARTY[c] }, c))), el("th", { scope: "col", class: "n" }, "All"))),
-        el("tbody", null,
-          used.map((g) => el("tr", null, el("th", { scope: "row" }, g[1]),
-            parties.map((c) => el("td", { class: "n" }, String(g[4][c] || 0))), el("td", { class: "n" }, String(g[3])))),
-          el("tr", null, el("th", { scope: "row" }, "Nothing on record"),
-            parties.map((c) => el("td", { class: "n" }, String(h.seats[c] - h.members.filter((m) => m.party === c).length))),
-            el("td", { class: "n" }, String(h.silent)))))) : null,
       el("div", { class: "pos-list" }, rows, silent, rules, groups, counts));
   }
 
@@ -1870,7 +1865,7 @@
         el("span", { class: "event-date" }, datedShort(rc.date)), " ",
         el("span", { class: "pos-count" }, rc.yeas + " to " + rc.nays), " ",
         el("span", { class: "event-title" }, rc.question));
-      return openRow("pos-vote", "hvote-" + rc.number, head, [
+      return openRow("pos-house pos-hvote", "hvote-" + rc.number, head, [
         el("p", null, rc.yeas + " yea, " + rc.nays + " nay, " + rc.not_voting + " not voting. ", ext(rc.url, "House roll call " + rc.number)),
         el("p", { class: "facts" }, "The Clerk's wording: " + rc.official_question + ". Result: " + rc.result + "."),
         partyTable(rc, HCAST),
@@ -1884,7 +1879,7 @@
       el("h2", { id: "h-house-roll" }, "House passage"),
       el("p", { class: "facts", role: "status" }, datedShort(pass.date) + " · " + pass.yeas + " to " + pass.nays + ", " + pass.not_voting + " not voting · ", ext(pass.url, "House roll call " + pass.number)),
       el("p", null, pass.question + ". The Clerk's wording: " + pass.official_question + ". Result: " + pass.result + "."),
-      partyTable(pass, HCAST),
+      el("div", { class: "house-roll-tally" }, partyTable(pass, HCAST)),
       el("p", { class: "facts" }, "Each member's own words come from a statement after the vote where this page holds one, else from what they said before it (below). A member with neither has no statement here; nothing is filled in from party."),
       el("div", { class: "pos-list" }, crossed, byCast, others));
   }
@@ -2084,7 +2079,7 @@
 
   const AG_KIND = { rule: "Rule", report: "Report", decision: "Decision", program: "Program", funding: "Funding", deadline: "Deadline", consultation: "Consultation", study: "Study", data: "Data", staffing: "Staffing", other: "Other" };
   const AG_ROLE = { consulted: "consulted", concurs: "concurs", coordinates: "coordinates", jointly: "acts jointly", receives: "receives it", provides: "provides input", reviews: "reviews", other: "named" };
-  const AG_NOTE = "\"Named to lead\" and \"named in support\" come from the Senate-passed text, each with the words that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's reading, not the text.";
+  const AG_NOTE = "\"Named to lead\" and \"named in support\" come from the Senate-passed text, each with the words that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's own reading; the text names neither.";
 
   function agencyOrder(A) {
     const reg = A.registry;

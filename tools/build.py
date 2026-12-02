@@ -1356,7 +1356,7 @@ def static_head(core: dict, page: str, title: str, description: str) -> str:
 
 
 AGENCIES_NOTE = ("Who the Senate-passed text puts to work. \"Named to lead\" and \"named in support\" come from the text, each with the words "
-                 "that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's reading, not the text.")
+                 "that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's own reading; the text names neither.")
 
 
 def agency_order(a: dict) -> list[str]:
