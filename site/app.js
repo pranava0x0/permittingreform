@@ -2084,14 +2084,14 @@
 
   const AG_KIND = { rule: "Rule", report: "Report", decision: "Decision", program: "Program", funding: "Funding", deadline: "Deadline", consultation: "Consultation", study: "Study", data: "Data", staffing: "Staffing", other: "Other" };
   const AG_ROLE = { consulted: "consulted", concurs: "concurs", coordinates: "coordinates", jointly: "acts jointly", receives: "receives it", provides: "provides input", reviews: "reviews", other: "named" };
-  const AG_NOTE = "\"Named to lead\" and \"named in support\" come from the Senate-passed text, each with the words that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's own reading; the text names neither.";
+  const AG_NOTE = "Stakes and likely offices are this site's reading.";
 
   /* ---------- implementation tracker ---------- */
 
   const UNIT = { day: ["day", "days"], month: ["month", "months"], year: ["year", "years"] };
   function clockText(x) {
     const c = x.clock;
-    if (!c) return "No deadline in the text";
+    if (!c) return "No deadline";
     if (c.type === "enactment") return c.n + " " + UNIT[c.unit][c.n === 1 ? 0 : 1] + " after enactment" + (x.due ? " (" + S.formatDate(x.due) + ")" : "");
     if (c.type === "date") return "By " + S.formatDate(c.date);
     if (c.type === "recurring") return "Recurring: " + x.deadline;
@@ -2121,23 +2121,22 @@
     A.sections.forEach((s) => s.actions.forEach((x) => { if (x.tracked) acts.push([s, x]); }));
     const days = (x) => x.clock && x.clock.type === "enactment" ? x.clock.n * ({ day: 1, month: 30.4, year: 365 })[x.clock.unit] : null;
     const bands = [
-      ["t-90", "Due within 90 days of enactment", ([, x]) => days(x) !== null && days(x) <= 90],
-      ["t-365", "Due within a year of enactment", ([, x]) => days(x) > 90 && days(x) <= 366],
-      ["t-later", "Due more than a year after enactment", ([, x]) => days(x) > 366],
-      ["t-after", "Due after an earlier step (a proposed rule, for one)", ([, x]) => x.clock && x.clock.type === "after_event"],
-      ["t-date", "Due on a set date", ([, x]) => x.clock && x.clock.type === "date"],
-      ["t-sunset", "Authority with an end date", ([, x]) => x.clock && x.clock.type === "sunset"],
+      ["t-90", "Within 90 days", ([, x]) => days(x) !== null && days(x) <= 90],
+      ["t-365", "Within a year", ([, x]) => days(x) > 90 && days(x) <= 366],
+      ["t-later", "After a year", ([, x]) => days(x) > 366],
+      ["t-after", "After an earlier step", ([, x]) => x.clock && x.clock.type === "after_event"],
+      ["t-date", "By a set date", ([, x]) => x.clock && x.clock.type === "date"],
+      ["t-sunset", "Ends on a set date", ([, x]) => x.clock && x.clock.type === "sunset"],
       ["t-cycle", "Recurring", ([, x]) => x.clock && x.clock.type === "recurring"],
-      ["t-event", "Due each time an event occurs (a filing, an opinion, a directive)", ([, x]) => x.clock && x.clock.type === "review"],
-      ["t-none", "No deadline in the text", ([, x]) => !x.clock]];
+      ["t-event", "Each time it applies", ([, x]) => x.clock && x.clock.type === "review"],
+      ["t-none", "No deadline", ([, x]) => !x.clock]];
     const enacted = A.implementation.enacted;
     const counts = {};
     acts.forEach(([, x]) => { const k = statusOf(A, x).text; counts[k] = (counts[k] || 0) + 1; });
     return el("section", { class: "block", "aria-labelledby": "h-ag-track" },
       el("h2", { id: "h-ag-track" }, "Tracker"),
-      el("p", { class: "facts", role: "status" }, acts.length + " one-time duties: rules, reports, programs and studies. " +
-        Object.keys(counts).map((k) => counts[k] + " " + k.toLowerCase()).join(", ") + ". " +
-        (enacted ? "Signed " + S.formatDate(enacted.date) + "; clocks run from that day." : "The President has not signed the bill, so no clock has started.")),
+      el("p", { class: "facts", role: "status" }, acts.length + " duties. " +
+        (enacted ? "Clocks started " + S.formatDate(enacted.date) + "." : "Clocks start when the President signs.")),
       el("div", { class: "pos-list" }, bands.map(([id, title, test]) => {
         const list = acts.filter(test).sort((a, b) => (days(a[1]) || 0) - (days(b[1]) || 0));
         if (!list.length) return null;
@@ -2163,19 +2162,17 @@
     const shared = A.index.all_agencies;
     return [
       el("div", { class: "lede" }, el("h1", null, "Implementation"),
-        el("p", null, "What the bill asks of each federal agency once it is law, and where each duty stands: " + n + " actions in " + A.sections.filter((s) => s.actions.length).length + " sections."),
-        el("p", { class: "facts" }, AG_NOTE),
-        el("p", null, el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "Download the full table (CSV)"), ": one row per action, agency and role, with the text's words, stakes and likely offices.")),
+        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),
+        el("p", { class: "facts" }, AG_NOTE)),
       trackerBlock(A),
       el("section", { class: "block", "aria-labelledby": "h-ag-list" },
         el("h2", { id: "h-ag-list" }, "By agency"),
-        el("p", { class: "facts" }, "Bureaus count toward their department.",
-          order.some((k) => A.deep[k]) ? [" Agencies marked “closer reading” also show which office inside would likely take each action."] : null),
+        null,
         el("div", { class: "table-wrap" }, el("table", { class: "tally agency-table" },
           el("thead", null, el("tr", null, el("th", { scope: "col" }, "Agency"), el("th", { scope: "col", class: "n" }, "Leads"),
             el("th", { scope: "col", class: "n" }, "Supports"), el("th", { scope: "col", class: "n" }, "Has a stake"))),
           el("tbody", null, order.map((k) => el("tr", null,
-            el("th", { scope: "row" }, el("a", { href: "#/implementation/" + k }, reg[k].name), A.deep[k] ? el("span", { class: "facts" }, " · closer reading") : null),
+            el("th", { scope: "row" }, el("a", { href: "#/implementation/" + k }, reg[k].name), null),
             el("td", { class: "n" }, String(A.index[k].lead.length)),
             el("td", { class: "n" }, String(A.index[k].support.length)),
             el("td", { class: "n" }, String(A.index[k].equity.length)))))))),
@@ -2195,11 +2192,11 @@
         bureau.length ? " · " + [...new Set(bureau)].map((k) => reg[k].short).join(", ") : null,
         role === "support" ? " · " + [...new Set(mine.map((p) => AG_ROLE[p.role] || p.role))].join(", ") : null),
       el("p", null, x.action),
-      role === "equity" ? mine.map((e) => el("p", { class: "facts" }, "Why it has a stake, in this site's reading: " + e.why))
+      role === "equity" ? mine.map((e) => el("p", { class: "facts" }, "Stake: " + e.why))
         : role === "office" ? null : mine.map((p) => el("blockquote", { class: "voice-quote" }, p.span)),
       x.tracked ? statusLine(A, x) : x.deadline ? el("p", { class: "facts" }, "Deadline: “" + x.deadline + "”") : null,
       others.length ? el("p", { class: "facts" }, "Also named: " + others.map((p) => reg[p.agency].short + (!p.role ? " (leads)" : p.role === "other" ? "" : " (" + (AG_ROLE[p.role] || p.role) + ")")).join(", ")) : null,
-      offices.map((o) => el("p", { class: "facts ag-office" }, "Would likely take point, in this site's reading: ", el("strong", null, o.office), ". " + o.why)));
+      offices.map((o) => el("p", { class: "facts ag-office" }, "Likely office: ", el("strong", null, o.office), ". " + o.why)));
   }
 
   function agencyPage(A, ag) {
@@ -2226,10 +2223,10 @@
       el("div", { class: "lede" }, el("h1", null, reg[ag].name),
         el("p", null, "Leads " + ix.lead.length + " · named in support of " + ix.support.length + " · a stake in " + ix.equity.length + ", in this site's reading"),
         el("p", { class: "facts" }, el("a", { href: "#/implementation" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
-          " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "Download the table (CSV)"))),
+          " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"))),
       d ? el("section", { class: "block", "aria-labelledby": "h-ag-deep" },
         el("h2", { id: "h-ag-deep" }, "Inside " + reg[ag].short + ": who would take what"),
-        el("p", { class: "facts" }, "This site's reading of which office would likely take point on each action, from what each office does today. The bill names none of them."),
+        el("p", { class: "facts" }, AG_NOTE),
         d.overview ? el("p", null, d.overview) : null,
         el("ul", { class: "house-list" }, (d.offices || []).map((o) => el("li", { class: "voice" },
           el("p", { class: "voice-who" }, el("strong", null, o.office), o.actions && o.actions.length ? " · " + plural(o.actions.length, "action", "actions") : null),
@@ -2238,8 +2235,7 @@
         (d.gaps || []).length ? el("p", { class: "facts" }, "Hard to place: " + d.gaps.join(" ")) : null) : null,
       el("section", { class: "block", "aria-labelledby": "h-ag-acts" },
         el("h2", { id: "h-ag-acts" }, "Actions"),
-        el("p", { class: "facts" }, AG_NOTE),
-        el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Not named, with a stake"), group("office", "Only an office call (this site's reading)")))];
+        el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Has a stake"), group("office", "Office only")))];
   }
 
   function renderAgencies(ag) {
