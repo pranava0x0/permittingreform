@@ -1,0 +1,2779 @@
+{
+ "agencies": {
+  "doe": {
+   "overview": "The bill hands DOE one new recurring duty, a transmission constraint and congestion study and report every 3 years (new FPA section 224), and takes away two it holds today: designating national interest transmission corridors and leading the coordination of Federal transmission authorizations under FPA section 216(h). Most of the rest is programs: a distributed energy permitting program, a Data Center Community Assistance Program, a new EIA data line on data centers, offshore cable routes with Interior, public posting for DOE-authorized nuclear facilities, and a pay system for the power marketing administrations. After the November 2025 reorganization, the Office of Electricity, which absorbed most of the Grid Deployment Office, would likely carry the largest share; the Office of Nuclear Energy, the Office of Critical Minerals and Energy Innovation, EIA and the power marketing administrations carry the rest, and the Office of NEPA Policy and Compliance absorbs the NEPA rewrite.",
+   "offices": [
+    {
+     "office": "Office of Electricity",
+     "what": "It would likely carry the 3-year congestion study and report (section 2103), the Data Center Community Assistance Program (section 2117), DOE's part in offshore cable routing (section 2252) and DOE's technical input to FERC's transmission rules. It absorbed most of the Grid Deployment Office in November 2025, including the needs study, the national interest corridor work and the 216(h) permit coordination program, so it is also the office that loses corridor designation and the lead-agency role.",
+     "actions": [
+      "1102-7",
+      "2101-1",
+      "2101-2",
+      "2101-6",
+      "2101-8",
+      "2103-1",
+      "2103-2",
+      "2103-3",
+      "2103-4",
+      "2103-5",
+      "2103-6",
+      "2103-7",
+      "2103-8",
+      "2103-12",
+      "2104-1",
+      "2106-1",
+      "2107-1",
+      "2108-1",
+      "2109-1",
+      "2109-4",
+      "2110-1",
+      "2111-1",
+      "2111-6",
+      "2111-7",
+      "2117-1",
+      "2117-2",
+      "2117-3",
+      "2117-4",
+      "2214-1",
+      "2252-1",
+      "2252-2"
+     ]
+    },
+    {
+     "office": "Office of NEPA Policy and Compliance",
+     "what": "It maintains DOE's NEPA rules at 10 CFR part 1021 and its categorical exclusion list, so it would revise them under the amended Act, file the exclusion notice with CEQ and answer adoption requests.",
+     "actions": [
+      "1103-1",
+      "1105-1",
+      "1107-1",
+      "1108-1",
+      "1108-4",
+      "1132-1",
+      "1602-4",
+      "2213-5"
+     ]
+    },
+    {
+     "office": "Office of Energy Dominance Financing",
+     "what": "The former Loan Programs Office, renamed in 2025. Its borrowers are DOE's main non-Federal project sponsors, so the loan-only NEPA exclusion, the completeness clock and the area identifications that gate Transmission Facilitation Program and IRA section 50151 lending all land here.",
+     "actions": [
+      "1102-4",
+      "1102-5",
+      "1105-4",
+      "1109-1"
+     ]
+    },
+    {
+     "office": "Office of Nuclear Energy",
+     "what": "It runs the Reactor Pilot Program and the HALEU Availability Program, so it would post safety analyses and authorization agreements for DOE-authorized reactors and file the annual report under section 2261.",
+     "actions": [
+      "1502-1",
+      "1503-1",
+      "2261-2",
+      "2261-3",
+      "2261-4"
+     ]
+    },
+    {
+     "office": "Office of Environment, Health, Safety and Security",
+     "what": "It owns DOE's nuclear safety directives and standards and would post any change within 72 hours under section 2261(a).",
+     "actions": [
+      "2261-1"
+     ]
+    },
+    {
+     "office": "Office of Critical Minerals and Energy Innovation",
+     "what": "It holds the former EERE solar and water power programs. It would likely run the distributed energy permitting program (section 2108(e)), building on SolarAPP+, and advise FERC on the hydropower market barriers report (section 2231).",
+     "actions": [
+      "2108-9",
+      "2108-10",
+      "2108-11",
+      "2108-12",
+      "2108-13",
+      "2231-1"
+     ]
+    },
+    {
+     "office": "Office of Environmental Management",
+     "what": "It manages former weapons-complex land that DOE offered for data center and energy siting in 2025, the nearest DOE stake in EPA's brownfield permitting guidance.",
+     "actions": [
+      "1602-15"
+     ]
+    },
+    {
+     "office": "Office of the Under Secretary of Energy",
+     "what": "The power marketing administrations report here after the 2025 reorganization, so the Secretary's approval of their pay plans and the periodic review of Administrator pay would likely run through this office.",
+     "actions": [
+      "2112-2",
+      "2112-4"
+     ]
+    },
+    {
+     "office": "Office of Energy Statistics",
+     "what": "It would add a data center line to Form 861 (section 2114) and supply the electricity data under the congestion study, the data center program and the grid data specification.",
+     "actions": [
+      "2103-1",
+      "2103-6",
+      "2106-1",
+      "2107-5",
+      "2111-7",
+      "2114-1",
+      "2117-1"
+     ]
+    },
+    {
+     "office": "Administrators of the four power marketing administrations",
+     "what": "Each Administrator would build, publish and annually update a pay plan benchmarked to utilities in its interconnection and hire outside several civil service chapters (section 2112).",
+     "actions": [
+      "2112-1",
+      "2112-2",
+      "2112-3",
+      "2112-5",
+      "2112-6",
+      "2112-7"
+     ]
+    },
+    {
+     "office": "Western Area Power Administration",
+     "what": "WAPA, with Bonneville alongside, is the Federal transmission owner most exposed to the planning, interconnection and data center pricing rules and to the existing right-of-way NEPA exclusion.",
+     "actions": [
+      "1102-5",
+      "2103-1",
+      "2103-7",
+      "2106-1",
+      "2107-2"
+     ]
+    },
+    {
+     "office": "Bonneville Power Administration",
+     "what": "Bonneville owns most of the Northwest's high-voltage grid and does its own NEPA for rebuilds, so the existing right-of-way exclusion applies to its own work.",
+     "actions": [
+      "1102-5"
+     ]
+    }
+   ],
+   "gaps": [
+    "Section 2261 covers every Hazard Category 1 to 3 DOE nuclear facility, so NNSA and Environmental Management sites also owe 72-hour postings; no one DOE office owns all covered facilities, and this reading names the Office of Nuclear Energy only for the Reactor Pilot Program side.",
+    "The Data Center Community Assistance Program (section 2117) asks for water, tax and jobs analysis as well as grid analysis; the Office of Electricity is the nearest owner, but no DOE office runs a community technical assistance program of this kind today after State and Community Energy Programs was folded into the Office of Critical Minerals and Energy Innovation.",
+    "Section 2101(j) rewrites the eligibility tests for the Transmission Facilitation Program, IRA section 50151 loans and EPAct 2005 section 1222 participation to point to areas identified under new FPA section 224; no action in the first pass captures that, and it links the Office of Electricity's report to lending by the Office of Energy Dominance Financing and to WAPA and Southwestern.",
+    "Offshore route identification (section 2252) is joint with Interior; DOE's offshore wind transmission work was split between the Grid Deployment Office and the Wind Energy Technologies Office before 2025, and which successor office would sign for DOE is not settled."
+   ]
+  },
+  "ferc": {
+   "overview": "The bill gives FERC more new work than any other agency in Title I: it becomes the transmission permitting agency under a rewritten FPA section 216(b), the lead agency for coordinating Federal authorizations of those lines, and the regulator of new regional and interregional planning, consolidated interconnection and planning, grid-enhancing technologies, grid data access, data center transmission pricing and distributed energy market access. It also reshapes hydropower licensing (post-license alterations, micro hydrokinetic licenses, a limit on reservation conditions) and removes NEPA review for gas pipeline work in existing corridors. The Office of Energy Market Regulation would likely own the rate, tariff and planning rules; the Office of Energy Projects owns permits, licenses and the NEPA-side changes; the Office of Enforcement takes the penalty and compliance pieces.",
+   "offices": [
+    {
+     "office": "Office of Energy Market Regulation",
+     "what": "It would likely own most of Title I: the section 225 planning rule and compliance filings, the consolidated interconnection and planning rule, data center transmission pricing, distributed energy market access, grid-enhancing technologies, grid data access and the interconnection computing rule. It wrote Order Nos. 1000, 1920, 2023 and 2222, which these sections extend.",
+     "actions": [
+      "2101-6",
+      "2101-7",
+      "2103-1",
+      "2103-2",
+      "2103-4",
+      "2103-7",
+      "2103-8",
+      "2103-9",
+      "2103-10",
+      "2103-11",
+      "2103-13",
+      "2104-1",
+      "2104-4",
+      "2104-5",
+      "2106-1",
+      "2106-2",
+      "2106-3",
+      "2107-1",
+      "2107-2",
+      "2107-3",
+      "2107-4",
+      "2107-5",
+      "2108-1",
+      "2108-2",
+      "2108-3",
+      "2108-6",
+      "2108-8",
+      "2109-1",
+      "2109-2",
+      "2109-3",
+      "2109-4",
+      "2109-5",
+      "2110-1",
+      "2110-2",
+      "2111-1",
+      "2111-2",
+      "2111-3",
+      "2111-5",
+      "2111-6",
+      "2111-7",
+      "2111-8",
+      "2114-1",
+      "2116-1",
+      "2116-2",
+      "2117-1",
+      "2231-1",
+      "2231-2",
+      "2251-1",
+      "2252-1",
+      "2252-3",
+      "2252-4",
+      "2252-5"
+     ]
+    },
+    {
+     "office": "Office of Energy Projects",
+     "what": "It would run transmission permits under the rewritten section 216(b), the lead-agency coordination role for those lines, and the NEPA-side changes for pipelines (existing corridor work, section 401 periods, completeness and decision clocks). It already applies the 2024 backstop siting rule, Order No. 1977.",
+     "actions": [
+      "1102-5",
+      "1106-28",
+      "1109-1",
+      "1202-1",
+      "1202-3",
+      "1202-4",
+      "1202-5",
+      "1202-6",
+      "1302-1",
+      "1403-1",
+      "2101-1",
+      "2101-2",
+      "2101-3",
+      "2101-4",
+      "2101-5",
+      "2101-8",
+      "2102-1",
+      "2102-2",
+      "2103-12",
+      "2103-14"
+     ]
+    },
+    {
+     "office": "Office of Energy Projects, Division of Hydropower Licensing",
+     "what": "It would issue micro hydrokinetic licenses on the 1-year clock and apply the new limit on reservation conditions under FPA section 4(e).",
+     "actions": [
+      "2232-1",
+      "2234-1",
+      "2234-2",
+      "2234-3",
+      "2234-4",
+      "2234-5"
+     ]
+    },
+    {
+     "office": "Office of Energy Projects, Division of Hydropower Administration and Compliance",
+     "what": "It would write the rule sorting hydropower changes into substantial, non-substantial and routine maintenance, building on the November 2025 inquiry in Docket RM26-3.",
+     "actions": [
+      "2233-1",
+      "2233-2",
+      "2233-3",
+      "2233-4"
+     ]
+    },
+    {
+     "office": "Office of Enforcement",
+     "what": "It would take the investigative team for State referrals on local planning, disgorgement and penalties for double compensation, and compliance orders under the grid data and distribution interconnection sections.",
+     "actions": [
+      "2104-2",
+      "2104-3",
+      "2108-4",
+      "2108-5",
+      "2108-7",
+      "2111-4"
+     ]
+    },
+    {
+     "office": "Office of the General Counsel",
+     "what": "It would handle remands, the no-reopening rule for covered projects and the disparate-treatment data in court.",
+     "actions": [
+      "1110-1",
+      "1401-1",
+      "1402-1"
+     ]
+    },
+    {
+     "office": "Office of the Executive Director",
+     "what": "It would run the 5-year fee review, the expanded direct-hire authority and the protective detail for Commissioners.",
+     "actions": [
+      "2113-1",
+      "2113-2",
+      "2241-1",
+      "2242-1"
+     ]
+    }
+   ],
+   "gaps": [
+    "The investigative team for State referrals (section 2104) has no current FERC counterpart; the Office of Enforcement's audit staff and the Office of Energy Market Regulation's planning staff each fit part of it, and the text requires only that the team be non-decisional.",
+    "Transmission siting under section 216(b) has sat in the Office of Energy Projects since Order No. 1977, but the new permit findings lean on plan selection and cost allocation handled by the Office of Energy Market Regulation; the two would share every permit.",
+    "Defining 'advanced transmission conductors' and their voltages (section 2101) is engineering work closer to the Office of Electric Reliability, but it sets permit eligibility, so this reading places it with the Office of Energy Projects.",
+    "The policy office FERC dissolved in February 2026 (the Office of Energy Policy and Innovation) used to draft cross-cutting rules like these; its duties moved to the Office of Technical Reporting and Economics and the Office of the General Counsel, which may share some of the rule drafting given here to the Office of Energy Market Regulation."
+   ]
+  },
+  "doi": {
+   "overview": "Interior touches 134 of the 353 actions, more than DOE or FERC. The bill asks it to build and run a program letting States take over ESA section 7 consultation, speed State wildlife plan approvals, and evaluate State and Tribal historic preservation programs every 2 years with power to take over or suspend them; it rewrites BLM geothermal leasing and permitting end to end, sets 30-day clocks for renewable energy rights-of-way, opens hardrock leasing on acquired lands, lets Tribes grant their own rights-of-way, and makes Interior the lead agency for offshore transmission. FWS Ecological Services, BLM's National Renewable Energy Coordination Office and Division of Fluid Minerals, BOEM's Office of Renewable Energy Programs and NPS's historic preservation grants staff would likely carry most of it.",
+   "offices": [
+    {
+     "office": "FWS Ecological Services",
+     "what": "It runs ESA section 7 consultation and would build and run the State assumption program (section 1304), work to the shorter consultation clocks and appear in most energy permitting actions as the consulting agency.",
+     "actions": [
+      "1105-3",
+      "1105-5",
+      "1106-4",
+      "1106-10",
+      "1106-15",
+      "1106-17",
+      "1106-24",
+      "1106-28",
+      "1106-31",
+      "1204-4",
+      "1204-6",
+      "1302-1",
+      "1302-2",
+      "1302-3",
+      "1303-1",
+      "1304-1",
+      "1304-2",
+      "1304-3",
+      "1304-4",
+      "1304-5",
+      "1304-6",
+      "1304-7",
+      "1304-8",
+      "1304-9",
+      "1304-10",
+      "1304-11",
+      "1304-12",
+      "1304-13",
+      "1304-14",
+      "1305-1",
+      "1306-1",
+      "1307-1",
+      "1308-1",
+      "2101-1",
+      "2212-1",
+      "2213-4",
+      "2213-6",
+      "2214-1",
+      "2221-1",
+      "2223-1",
+      "2223-3",
+      "2224-3",
+      "2226-1",
+      "2229-1",
+      "2233-1",
+      "2233-3",
+      "2234-2",
+      "2234-3"
+     ]
+    },
+    {
+     "office": "FWS Wildlife and Sport Fish Restoration Program",
+     "what": "It administers Pittman-Robertson apportionments and would approve State wildlife action plans within 180 days (section 1309).",
+     "actions": [
+      "1309-1",
+      "1309-2",
+      "1309-3"
+     ]
+    },
+    {
+     "office": "BLM National Renewable Energy Coordination Office",
+     "what": "Named in the text. It would write renewable energy review standards, run the 30-day clocks for solar, wind and storage rights-of-way (section 2213), host the Geothermal Ombudsman and Task Force (section 2224) and anchor annual geothermal lease sales.",
+     "actions": [
+      "2213-1",
+      "2213-2",
+      "2213-3",
+      "2213-4",
+      "2213-5",
+      "2213-6",
+      "2223-1",
+      "2224-1",
+      "2224-2",
+      "2224-3",
+      "2224-4",
+      "2224-5",
+      "2224-6"
+     ]
+    },
+    {
+     "office": "BLM Division of Fluid Minerals",
+     "what": "It runs oil, gas and geothermal leasing and permitting, so it would carry the geothermal rewrite: drilling permit clocks, the test project exclusion, cost recovery, the Gold Book and the drilling permit exemptions on non-Federal land.",
+     "actions": [
+      "1102-5",
+      "2211-1",
+      "2211-2",
+      "2221-1",
+      "2221-2",
+      "2221-3",
+      "2223-2",
+      "2223-3",
+      "2223-4",
+      "2225-1",
+      "2225-2",
+      "2226-1",
+      "2227-1",
+      "2227-2",
+      "2228-1",
+      "2228-2",
+      "2228-3",
+      "2228-4",
+      "2229-1"
+     ]
+    },
+    {
+     "office": "BLM Division of Lands and Realty",
+     "what": "It manages rights-of-way and section 368 corridors, so it would apply the existing right-of-way exclusion and corridor exclusions and grant rights-of-way for FERC-permitted lines.",
+     "actions": [
+      "1109-1",
+      "1202-1",
+      "1302-1",
+      "1304-1",
+      "1403-1",
+      "2101-1",
+      "2102-1",
+      "2103-4",
+      "2214-1"
+     ]
+    },
+    {
+     "office": "BLM Division of Solid Minerals",
+     "what": "It runs mining claims and hardrock leasing and would collect the new mill site fees and lease hardrock minerals on acquired lands (section 2215).",
+     "actions": [
+      "1109-3",
+      "2215-1",
+      "2215-2",
+      "2215-3"
+     ]
+    },
+    {
+     "office": "BLM Division of Decision Support, Planning, and NEPA",
+     "what": "It sets BLM's planning and NEPA practice and would apply the 10-year reuse period and the narrower alternatives rule.",
+     "actions": [
+      "1106-7",
+      "1106-14",
+      "1107-1"
+     ]
+    },
+    {
+     "office": "BOEM Office of Renewable Energy Programs",
+     "what": "It issues OCS leases, easements and rights-of-way and would identify offshore cable routes with DOE, write the offshore transmission rule and act as lead agency (section 2252).",
+     "actions": [
+      "2101-8",
+      "2234-1",
+      "2251-1",
+      "2251-2",
+      "2251-3",
+      "2252-1",
+      "2252-2",
+      "2252-3",
+      "2252-4",
+      "2252-5"
+     ]
+    },
+    {
+     "office": "BIA Division of Real Estate Services",
+     "what": "It approves rights-of-way on trust land under 25 CFR part 169 and would review Tribal right-of-way regulations and enforce Tribal grants (section 2212).",
+     "actions": [
+      "2212-1",
+      "2212-2",
+      "2212-3",
+      "2212-4",
+      "2212-5",
+      "2212-6"
+     ]
+    },
+    {
+     "office": "BIA Division of Environmental and Cultural Resources Management",
+     "what": "It runs NEPA and cultural resource compliance for BIA actions on trust land.",
+     "actions": [
+      "1106-8",
+      "1110-1",
+      "2301-5",
+      "2301-11",
+      "2302-2"
+     ]
+    },
+    {
+     "office": "Indian Energy Service Center",
+     "what": "It processes oil, gas and geothermal work on trust land, which stays outside the new drilling permit exemptions.",
+     "actions": [
+      "2211-1",
+      "2225-1"
+     ]
+    },
+    {
+     "office": "NPS State, Tribal, Local, Plans and Grants Division",
+     "what": "It administers the State and Tribal historic preservation programs and the Historic Preservation Fund, so it would run the 2-year evaluations, takeovers and suspensions in section 2301 and the new THPO database grants.",
+     "actions": [
+      "2301-1",
+      "2301-2",
+      "2301-3",
+      "2301-4",
+      "2301-5",
+      "2301-6",
+      "2301-7",
+      "2301-8",
+      "2301-9",
+      "2301-10",
+      "2301-11",
+      "2301-21",
+      "2301-23",
+      "2301-31",
+      "2302-1",
+      "2302-2"
+     ]
+    },
+    {
+     "office": "Office of Environmental Policy and Compliance",
+     "what": "It owns Interior's NEPA rules and would revise them; its Environmental Compliance and Cleanup Division runs the Abandoned Hardrock Mine Reclamation Program the new fund pays for.",
+     "actions": [
+      "1102-4",
+      "1103-1",
+      "1105-1",
+      "1132-1",
+      "2101-3",
+      "2215-4"
+     ]
+    },
+    {
+     "office": "Office of the Solicitor",
+     "what": "It would advise on the no-reopening rule, the disparate-treatment data and the new limit on hydropower conditions.",
+     "actions": [
+      "1401-1",
+      "1402-1",
+      "2232-1"
+     ]
+    },
+    {
+     "office": "Office of Natural Resources Revenue",
+     "what": "It collects geothermal royalties and would apply the new 10-year rate period.",
+     "actions": [
+      "2222-1"
+     ]
+    },
+    {
+     "office": "U.S. Wildland Fire Service",
+     "what": "Created in January 2026, it holds the prescribed fire programs of BLM, NPS, FWS and BIA.",
+     "actions": [
+      "1601-1"
+     ]
+    },
+    {
+     "office": "USGS Water Resources Mission Area",
+     "what": "It holds the water use data local officials would rely on when considering data centers.",
+     "actions": [
+      "2117-1"
+     ]
+    },
+    {
+     "office": "USGS Office of Science Quality and Integrity",
+     "what": "It oversees USGS publication practices; new USGS science would no longer have to be considered once a review is under way.",
+     "actions": [
+      "1106-16"
+     ]
+    },
+    {
+     "office": "Reclamation Power Resources Office",
+     "what": "It manages Reclamation's hydropower fleet and would supply the hydropower report.",
+     "actions": [
+      "2231-1"
+     ]
+    }
+   ],
+   "gaps": [
+    "Section 2301 lets the Secretary of the Interior designate a lead Federal agency for section 106 when agencies fail to, and approve extensions of the consultation deadline; no Interior office does this today (ACHP sets section 106 procedure), and this reading places it with NPS only because NPS holds Interior's other National Historic Preservation Act functions.",
+    "The Geothermal Ombudsman and Task Force are new positions; this reading hosts them in the National Renewable Energy Coordination Office because the text ties them to it, but the Ombudsman reports to the BLM Director and could sit in the Director's office instead.",
+    "Abandoned Hardrock Mine Fund spending is tied to IIJA section 40704, which the Office of Environmental Policy and Compliance runs, not BLM or OSMRE; BLM would collect the fees and receipts that fill it, so two Interior offices share the section.",
+    "The ESA State assumption program (section 1304) names the Secretary of the Interior, but NOAA Fisheries holds the same section 7 duties for marine species and the program does not reach them; States would assume FWS consultation only."
+   ]
+  }
+ },
+ "action_offices": {
+  "1102-4": [
+   {
+    "agency": "doe",
+    "office": "Office of Energy Dominance Financing",
+    "why": "It runs DOE's loan programs (the former Loan Programs Office), whose borrowers' projects are the non-Federal projects whose NEPA coverage turns on the substantial Federal control test; the Office of NEPA Policy and Compliance would likely write the department's reading of it."
+   },
+   {
+    "agency": "doi",
+    "office": "Office of Environmental Policy and Compliance",
+    "why": "It sets Interior's NEPA policy (516 DM and the 43 CFR part 46 rules) and would issue the department's reading of the substantial Federal control test for BLM and Reclamation authorizations."
+   }
+  ],
+  "1102-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "Its gas certificate and environmental staff would apply clause (xiii), which takes covered pipeline work in existing corridors out of NEPA, and would stop preparing NEPA documents for it."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Energy Dominance Financing",
+    "why": "The definition's loan-only exclusion would take the projects this office finances out of NEPA when DOE's only involvement is the loan or loan guarantee."
+   },
+   {
+    "agency": "bpa",
+    "office": "Bonneville Power Administration",
+    "why": "Clause (xii) covers work in existing rights-of-way under new FPA section 216A, and Bonneville prepares its own NEPA documents today for rebuilds and reconductoring on the Federal transmission system it owns."
+   },
+   {
+    "agency": "wapa",
+    "office": "Western Area Power Administration",
+    "why": "WAPA owns and maintains Federal transmission lines across 15 western and central States and does its own NEPA for line rebuilds that clause (xii) would exclude."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It runs geothermal leasing and permitting, so it would apply clause (xi), which takes geothermal observation test projects out of NEPA."
+   }
+  ],
+  "1102-7": [
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It now runs the grid resilience grants (the Grid Resilience and Innovation Partnerships and the State and Tribal formula grants under IIJA section 40101) that fund repair and hardening work this exclusion would cover."
+   }
+  ],
+  "1103-1": [
+   {
+    "agency": "doe",
+    "office": "Office of NEPA Policy and Compliance",
+    "why": "It maintains DOE's NEPA rules at 10 CFR part 1021 and the department's NEPA guidance, so it would draft the revisions."
+   },
+   {
+    "agency": "doi",
+    "office": "Office of Environmental Policy and Compliance",
+    "why": "It owns 43 CFR part 46 and the departmental NEPA manual and would draft the revisions, with each bureau revising its own handbook."
+   }
+  ],
+  "1105-1": [
+   {
+    "agency": "doe",
+    "office": "Office of NEPA Policy and Compliance",
+    "why": "It keeps the categorical exclusion list in appendix B to 10 CFR part 1021 that program offices would combine."
+   },
+   {
+    "agency": "doi",
+    "office": "Office of Environmental Policy and Compliance",
+    "why": "It maintains the departmental categorical exclusion list at 43 CFR 46.210 and would issue guidance on combining exclusions."
+   }
+  ],
+  "1105-3": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It runs ESA section 7 consultation, which an action agency could cite as serving a function similar to NEPA."
+   }
+  ],
+  "1105-4": [
+   {
+    "agency": "doe",
+    "office": "Office of Energy Dominance Financing",
+    "why": "Loan applicants are the DOE project sponsors most likely to ask to skip from an environmental assessment to an environmental impact statement, and this office manages those applications."
+   }
+  ],
+  "1105-5": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Its consultations follow the lead agency's threshold finding and would proceed with no NEPA document beside them."
+   }
+  ],
+  "1106-4": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Its field offices are frequent cooperating agencies on endangered species issues in other agencies' environmental documents."
+   }
+  ],
+  "1106-7": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Decision Support, Planning, and NEPA",
+    "why": "It sets BLM's land use planning and NEPA policy and would apply the narrower alternatives rule to BLM documents."
+   }
+  ],
+  "1106-8": [
+   {
+    "agency": "bia",
+    "office": "BIA Division of Environmental and Cultural Resources Management",
+    "why": "It runs NEPA compliance for BIA approvals of leases, rights-of-way and mineral agreements on trust land, where the presumption would apply."
+   }
+  ],
+  "1106-10": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Section 7 consultation and incidental take permits are the authorizations that would draw cooperating-agency invitations."
+   }
+  ],
+  "1106-14": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Decision Support, Planning, and NEPA",
+    "why": "When BLM cooperates on another agency's document, it would be bound to that agency's purpose, need and alternatives; this division sets BLM's cooperating-agency practice."
+   }
+  ],
+  "1106-15": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Its section 7 consultation would run alongside the single environmental document."
+   }
+  ],
+  "1106-16": [
+   {
+    "agency": "usgs",
+    "office": "USGS Office of Science Quality and Integrity",
+    "why": "It oversees USGS's fundamental science practices and publication review; USGS data released after the notice would not need to be considered."
+   }
+  ],
+  "1106-17": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Biological opinions could no longer hold an authorization past its deadline."
+   }
+  ],
+  "1106-24": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Incidental take statements and permits would need to issue within 90 days of the environmental assessment."
+   }
+  ],
+  "1106-28": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It issues the hydropower licenses and gas certificates that would have to follow the environmental impact statement within 90 days."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Incidental take statements and permits would need to issue within 90 days of the environmental impact statement."
+   }
+  ],
+  "1106-31": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "A CEQ order could treat an open section 7 consultation as satisfied, so its consultation staff would bear the outcome."
+   }
+  ],
+  "1107-1": [
+   {
+    "agency": "doe",
+    "office": "Office of NEPA Policy and Compliance",
+    "why": "It tracks DOE's programmatic environmental impact statements and would decide which ones stay usable under the 10-year period."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Decision Support, Planning, and NEPA",
+    "why": "It oversees resource management plans and programmatic documents, which would stay usable for 10 years."
+   }
+  ],
+  "1108-1": [
+   {
+    "agency": "doe",
+    "office": "Office of NEPA Policy and Compliance",
+    "why": "It keeps DOE's categorical exclusion list and would send the Council the notice."
+   }
+  ],
+  "1108-4": [
+   {
+    "agency": "doe",
+    "office": "Office of NEPA Policy and Compliance",
+    "why": "It answers other agencies' requests to adopt DOE categorical exclusions and would handle the consultation the section requires."
+   }
+  ],
+  "1109-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It runs pre-filing and application deficiency review for pipeline, LNG and hydropower applications and would apply the 60-day completeness notice."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Energy Dominance Financing",
+    "why": "Loan and loan guarantee applications are where DOE most often receives applications from project sponsors, so this office would run the 60-day completeness clock, with the Office of NEPA Policy and Compliance supporting."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Lands and Realty",
+    "why": "It reviews right-of-way applications for completeness, with the Division of Solid Minerals doing the same for mining plans of operations."
+   }
+  ],
+  "1109-3": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Solid Minerals",
+    "why": "It administers mining claim and notice filings that would start the threshold and lead-agency review."
+   }
+  ],
+  "1110-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of the General Counsel",
+    "why": "Its Solicitor's staff defends FERC orders in the courts of appeals under FPA section 313 and NGA section 19 and would manage remand schedules, with the Office of Energy Projects redoing the analysis."
+   },
+   {
+    "agency": "bia",
+    "office": "BIA Division of Environmental and Cultural Resources Management",
+    "why": "It prepares BIA's NEPA documents for trust actions, which would face NEPA claims only from the Tribe or for effects outside trust land; the Office of the Solicitor would handle remands."
+   }
+  ],
+  "1132-1": [
+   {
+    "agency": "doe",
+    "office": "Office of NEPA Policy and Compliance",
+    "why": "It coordinates DOE's environmental impact statement schedules and would supply DOE's entries to the Permitting Dashboard tracker."
+   },
+   {
+    "agency": "doi",
+    "office": "Office of Environmental Policy and Compliance",
+    "why": "It coordinates Interior's environmental review schedules and Permitting Dashboard entries across bureaus."
+   }
+  ],
+  "1202-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It holds hydropower licenses and pipeline certificates until section 401 certification is granted or waived, and would apply the new rule."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Lands and Realty",
+    "why": "Rights-of-way for projects that discharge to waters would wait on the State section 401 step."
+   }
+  ],
+  "1202-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It sets the section 401 reasonable period in hydropower and pipeline proceedings today under 18 CFR parts 4, 5 and 157."
+   }
+  ],
+  "1202-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "Its gas certificate staff would set the 9-month period for interstate pipelines, and its transmission siting staff for lines permitted under section 216(b)."
+   }
+  ],
+  "1202-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It administers the licenses and certificates that would be suspended, with the Office of the General Counsel running the hearing."
+   }
+  ],
+  "1202-6": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It writes certificate and license conditions and would carry the certifying authority's limits into them."
+   }
+  ],
+  "1204-4": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Endangered species and habitat effects would drop out of the Corps' general permit finding that its staff comment on."
+   }
+  ],
+  "1204-6": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would no longer be consulted on nationwide permit reissuance."
+   }
+  ],
+  "1302-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It designates applicants as non-Federal representatives and requests ESA consultation for hydropower and pipeline projects, so it would work to the 60-day clock."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It runs section 7 consultation and would work to the 60-day clock."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Lands and Realty",
+    "why": "BLM requests consultation on rights-of-way and leases and would get answers on the shorter clock."
+   }
+  ],
+  "1302-2": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Its field offices would send the 145-day statement or seek the applicant's consent."
+   }
+  ],
+  "1302-3": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would finish consultation by the date the NEPA document is complete, with the Director or Secretary approving extensions."
+   }
+  ],
+  "1303-1": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would drop section 7 consultation for MAP-21 section 1316 projects in the operational right-of-way."
+   }
+  ],
+  "1304-1": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It runs section 7 consultation for the Secretary and would draft the State assumption rule, with the Office of the Solicitor."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Lands and Realty",
+    "why": "BLM would consult with State agencies in place of FWS on rights-of-way and land use actions within one State."
+   }
+  ],
+  "1304-2": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would run the State assumption program, since the duties assigned are the Secretary's consultation duties it performs."
+   }
+  ],
+  "1304-3": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would negotiate each memorandum of understanding with the State wildlife or environmental agency."
+   }
+  ],
+  "1304-4": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would set and check the application requirements, with the Office of the Solicitor on sovereign immunity waivers."
+   }
+  ],
+  "1304-5": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would decide applications within 180 days."
+   }
+  ],
+  "1304-6": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would review each State's legal, financial and staff capability and give written reasons and help on denial."
+   }
+  ],
+  "1304-7": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would prepare each agreement for the Secretary's personal signature and Federal Register publication."
+   }
+  ],
+  "1304-8": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Its regional offices would meet each State within 180 days."
+   }
+  ],
+  "1304-9": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would run the annual audits for the first 4 years."
+   }
+  ],
+  "1304-10": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would answer public comments on each audit within 60 days."
+   }
+  ],
+  "1304-11": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would monitor State compliance and funding after year 4."
+   }
+  ],
+  "1304-12": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would write the annual report to Congress."
+   }
+  ],
+  "1304-13": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would recommend termination after notice and a corrective period, with the Office of the Solicitor."
+   }
+  ],
+  "1304-14": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "The text names the FWS Director for outreach and training and lets the Director delegate it to field and regional offices."
+   }
+  ],
+  "1305-1": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It issues most biological opinions and would post them where the lead agency's clock can start."
+   }
+  ],
+  "1306-1": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It runs listing and delisting decisions and would weigh State data."
+   }
+  ],
+  "1307-1": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "The $150,000,000 a year would fund its section 7 staff and State program support."
+   }
+  ],
+  "1308-1": [
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "FWS works with the National Fish and Wildlife Foundation on coastal habitat grant programs and would likely partner on the new fund."
+   }
+  ],
+  "1309-1": [
+   {
+    "agency": "fws",
+    "office": "FWS Wildlife and Sport Fish Restoration Program",
+    "why": "It administers Pittman-Robertson apportionments and State wildlife action plan reviews and would conditionally authorize programs and set aside funds."
+   }
+  ],
+  "1309-2": [
+   {
+    "agency": "fws",
+    "office": "FWS Wildlife and Sport Fish Restoration Program",
+    "why": "It would build the 180-day review process with the States."
+   }
+  ],
+  "1309-3": [
+   {
+    "agency": "fws",
+    "office": "FWS Wildlife and Sport Fish Restoration Program",
+    "why": "It would write the status report to the House and Senate committees."
+   }
+  ],
+  "1401-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of the General Counsel",
+    "why": "It would advise on whether any rehearing, reopening or compliance action on an issued certificate or license counts as interfering with a covered project."
+   },
+   {
+    "agency": "doi",
+    "office": "Office of the Solicitor",
+    "why": "It would advise BOEM and BLM on whether any action on an issued authorization for a covered project is barred."
+   }
+  ],
+  "1402-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of the General Counsel",
+    "why": "It would assemble and defend the 10-year approval statistics in litigation, drawing on Office of Energy Projects docket records."
+   },
+   {
+    "agency": "doi",
+    "office": "Office of the Solicitor",
+    "why": "It would assemble and defend 10 years of BLM, BOEM and FWS approval statistics in litigation."
+   }
+  ],
+  "1403-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It decides the certificate amendments and minor license changes that need no environmental document and would face the 1-year clock."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Lands and Realty",
+    "why": "Rights-of-way and lease actions that need no environmental document would face the 1-year clock."
+   }
+  ],
+  "1502-1": [
+   {
+    "agency": "doe",
+    "office": "Office of Nuclear Energy",
+    "why": "It runs the HALEU Availability Program and DOE's enrichment and fuel supply contracts that depend on commercial enrichment plants being built."
+   }
+  ],
+  "1503-1": [
+   {
+    "agency": "doe",
+    "office": "Office of Nuclear Energy",
+    "why": "It runs the Reactor Pilot Program, under which DOE itself authorizes test reactors outside NRC licensing, so those authorizations would keep the NEPA deadlines."
+   }
+  ],
+  "1601-1": [
+   {
+    "agency": "doi",
+    "office": "U.S. Wildland Fire Service",
+    "why": "Since January 2026 it holds Interior's fuels and prescribed fire programs that BLM, NPS, FWS and BIA ran, so it would support EPA on prescribed fire as an exceptional event."
+   }
+  ],
+  "1602-4": [
+   {
+    "agency": "doe",
+    "office": "Office of NEPA Policy and Compliance",
+    "why": "DOE's stake is thin: the ranking is EPA's brownfield grant scoring, and DOE would at most comment through its NEPA and permitting staff."
+   }
+  ],
+  "1602-15": [
+   {
+    "agency": "doe",
+    "office": "Office of Environmental Management",
+    "why": "It manages the DOE cleanup sites (such as Paducah and Savannah River) that DOE offered in 2025 for data center and energy development, which are the brownfield projects the guidance would reach."
+   }
+  ],
+  "2101-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It handles electric transmission siting applications under FERC's 2024 backstop siting rule (Order No. 1977) and would run the permit process, with the Office of Energy Market Regulation supporting on the benefit findings."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It took over the Grid Deployment Office's transmission siting work in the November 2025 reorganization, including the national interest corridor designations this section ends."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Lands and Realty",
+    "why": "It grants the rights-of-way across public land that a FERC-permitted line would need."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would consult on routes through listed-species habitat."
+   }
+  ],
+  "2101-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "The voltage threshold is a permit eligibility test, so its siting staff would define it, with the Office of Electric Reliability supporting on conductor engineering."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It funds and studies advanced conductors and reconductoring and would likely supply FERC with technical input on voltages and throughput."
+   }
+  ],
+  "2101-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It runs the notice and comment process in siting proceedings, and the Office of Public Participation would support landowners and Tribes taking part."
+   },
+   {
+    "agency": "doi",
+    "office": "Office of Environmental Policy and Compliance",
+    "why": "It coordinates Interior's comments on other agencies' proceedings and would collect bureau views for FERC."
+   }
+  ],
+  "2101-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "Order No. 1977 already built landowner notice and engagement into siting, and this office would take the input into account in each permit."
+   }
+  ],
+  "2101-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It would review the State record filed in each siting docket."
+   }
+  ],
+  "2101-6": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It reviews transmission tariff filings under FPA section 205 and would apply the cost-causation and roughly-commensurate test to the cost allocation filing."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It publishes the transmission needs and congestion analysis that parties would cite to show benefits, with EIA data underneath."
+   }
+  ],
+  "2101-7": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It handles section 211A service obligations for non-public utilities and would order service from an exempt transmitting utility."
+   }
+  ],
+  "2101-8": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It would coordinate Federal authorizations for permitted lines, as it already coordinates other agencies' schedules for gas pipelines under the Natural Gas Act."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It now runs the Coordinated Interagency Transmission Authorizations and Permits program (10 CFR part 900), DOE's 216(h) coordination role, which passes to FERC for 216(b) and 225 facilities."
+   },
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "Interior is lead agency for lines on outer Continental Shelf rights-of-way under OCSLA section 8(p)(1)(C), which this office issues."
+   }
+  ],
+  "2102-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "Its environmental staff prepare NEPA documents for the few transmission upgrades FERC authorizes and would stop doing so for covered work."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Lands and Realty",
+    "why": "It authorizes work on existing rights-of-way across public land and would drop NEPA for covered upgrades."
+   }
+  ],
+  "2102-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It authorizes pipeline replacement, looping and compression under NGA section 7, including through the blanket certificate program, and would stop NEPA review for covered work."
+   }
+  ],
+  "2103-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "Its transmission planning staff would use DOE's study in planning and permit proceedings."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It inherited the National Transmission Needs Study from the Grid Deployment Office, which is the nearest existing product to the new 3-year study."
+   },
+   {
+    "agency": "eia",
+    "office": "Office of Energy Statistics",
+    "why": "EIA's electricity surveys and wholesale price data would be the study's base data."
+   },
+   {
+    "agency": "wapa",
+    "office": "Western Area Power Administration",
+    "why": "WAPA and Bonneville own large transmission systems the study would cover and would supply their own congestion data; WAPA is named here as the larger multi-region system, with Bonneville supporting."
+   }
+  ],
+  "2103-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "The report's identified areas feed cost allocation and planning decisions this office drafts."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It would write and issue the report, as it issued the 2023 National Transmission Needs Study when the work sat in the Grid Deployment Office."
+   }
+  ],
+  "2103-3": [
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It runs the comment process on the study and report, as the needs study did with States and Tribes."
+   }
+  ],
+  "2103-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "Areas DOE identifies would shape which projects qualify in planning and cost allocation proceedings it handles."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It would recommend which areas to identify; the identification now also decides eligibility for the Transmission Facilitation Program and IRA section 50151 loans run by the Office of Energy Dominance Financing."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Lands and Realty",
+    "why": "It manages section 368 corridors and would see which areas DOE identifies as constrained."
+   }
+  ],
+  "2103-5": [
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It already consults planning regions and NERC regional entities for the needs study."
+   }
+  ],
+  "2103-6": [
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It would run the Alaska part of the study, with the Arctic Energy Office and the Regulatory Commission of Alaska consulted."
+   },
+   {
+    "agency": "eia",
+    "office": "Office of Energy Statistics",
+    "why": "EIA publishes Alaska electricity data, including the Railbelt, that the review would use."
+   }
+  ],
+  "2103-7": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It drafted the Order No. 1000 and Order No. 1920 planning rules and would draft the section 225 rule."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It funds regional and interregional planning studies and would likely comment in FERC's rulemaking."
+   },
+   {
+    "agency": "wapa",
+    "office": "Western Area Power Administration",
+    "why": "WAPA takes part in western planning regions as a transmission owner and would file under the new processes if it opts in; Bonneville and Southwestern are in the same position."
+   }
+  ],
+  "2103-8": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would write the common assumptions, benefits and selection criteria into the rule, as Order No. 1920 did for long-term planning."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "DOE's national laboratories, funded through this office, maintain the planning models and input assumptions many regions use."
+   }
+  ],
+  "2103-9": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It reviews regional planning compliance filings and would review each submitted process."
+   }
+  ],
+  "2103-10": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It reviews the tariffs that allocate costs of selected facilities."
+   }
+  ],
+  "2103-11": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It handles section 211A service orders for non-public utilities."
+   }
+  ],
+  "2103-12": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "It would issue the 216(b) permit and apply the deemed findings, with the Office of Energy Market Regulation confirming plan selection."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "The national-interest finding that section 216(a) corridors once supplied would no longer come from DOE, so the office loses that link to FERC permits."
+   }
+  ],
+  "2103-13": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It tracks compliance deadlines for planning filings and would recommend extensions."
+   }
+  ],
+  "2103-14": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects",
+    "why": "Its environmental staff would apply the NEPA status of plan approvals and permits, with the Office of the General Counsel on the legal reading."
+   }
+  ],
+  "2104-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It handles local and supplemental transmission planning issues under Order No. 890 and would draft the referral rule."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It works with State regulators on distribution and local transmission planning and would be a technical commenter."
+   }
+  ],
+  "2104-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Enforcement",
+    "why": "Its Division of Audits and Accounting already audits transmission owners' practices with non-decisional staff, which makes it the natural home for the investigative team, with the Office of Energy Market Regulation supporting."
+   }
+  ],
+  "2104-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Enforcement",
+    "why": "The investigative team would issue the preliminary and final reports."
+   }
+  ],
+  "2104-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "The Commission, not the team, notices the report within 14 business days, so decisional staff in this office would handle it, kept apart from the investigative team."
+   }
+  ],
+  "2104-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It drafts Commission orders on transmission planning and return on equity and would draft the remedy order, with the Office of the General Counsel."
+   }
+  ],
+  "2106-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It runs generator interconnection rules (Order No. 2023) and regional planning rules and would draft the consolidated process rule."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It runs DOE's interconnection and resource adequacy work inherited from the Grid Deployment Office and would comment on the 20-year consolidated process."
+   },
+   {
+    "agency": "eia",
+    "office": "Office of Energy Statistics",
+    "why": "EIA's generator inventory (Form 860) and load data would be common inputs to the 20-year evaluation."
+   },
+   {
+    "agency": "wapa",
+    "office": "Western Area Power Administration",
+    "why": "WAPA runs its own interconnection queue outside RTOs in much of its footprint and would see the rule only where it joins an RTO, as in the Southwest Power Pool."
+   }
+  ],
+  "2106-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It reviews RTO compliance filings and would review each consolidated process."
+   }
+  ],
+  "2106-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would decide whether existing RTO processes already comply, in the compliance review."
+   }
+  ],
+  "2107-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It owns transmission pricing policy and would revise the 1994 statement, with the large-load interconnection work FERC opened in 2025 as the base."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It tracks large-load growth and its effect on transmission planning and would likely supply analysis to FERC's revision of the pricing statement."
+   }
+  ],
+  "2107-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would draft the proposed rule on data center transmission rates."
+   },
+   {
+    "agency": "wapa",
+    "office": "Western Area Power Administration",
+    "why": "WAPA and Bonneville offer open access transmission service and would face data center requests under rates set to match FERC's rule; WAPA is named for the larger number of data center inquiries in its footprint, with Bonneville supporting."
+   }
+  ],
+  "2107-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would draft the final rule."
+   }
+  ],
+  "2107-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would decide the customer class question in the rule."
+   }
+  ],
+  "2107-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would define eligible computational load customers in the rule."
+   },
+   {
+    "agency": "eia",
+    "office": "Office of Energy Statistics",
+    "why": "EIA's new Form 861 data center line under section 2114 would define the set of sites FERC's definition would likely track."
+   }
+  ],
+  "2108-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It runs Order No. 2222 on distributed energy aggregations and would review the RTO filings."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It runs DOE's distributed energy and virtual power plant integration work, which bears on how aggregations reach wholesale markets."
+   }
+  ],
+  "2108-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It processes complaints against RTOs and would meet the 180-day clock."
+   }
+  ],
+  "2108-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would decide whether to open a section 206 proceeding on double compensation."
+   }
+  ],
+  "2108-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Enforcement",
+    "why": "Disgorgement of unjust gains is a remedy its enforcement staff pursue today."
+   }
+  ],
+  "2108-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Enforcement",
+    "why": "It would investigate knowing retention and recommend penalties up to 3 times the amount."
+   }
+  ],
+  "2108-6": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would set the aggregator certification schedule in RTO tariffs."
+   }
+  ],
+  "2108-7": [
+   {
+    "agency": "ferc",
+    "office": "Office of Enforcement",
+    "why": "It would enforce distribution utility interconnection and metering data obligations."
+   }
+  ],
+  "2108-8": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would decide complaints about distribution utility interconnection and metering data within 180 days."
+   }
+  ],
+  "2108-9": [
+   {
+    "agency": "doe",
+    "office": "Office of Critical Minerals and Energy Innovation",
+    "why": "It holds the former Solar Energy Technologies Office, which built and funded SolarAPP+, the online permitting platform the program would likely expand."
+   }
+  ],
+  "2108-10": [
+   {
+    "agency": "doe",
+    "office": "Office of Critical Minerals and Energy Innovation",
+    "why": "SolarAPP+ is the exemplary online platform, and its funding and adoption targets sit with the solar program now in this office."
+   }
+  ],
+  "2108-11": [
+   {
+    "agency": "doe",
+    "office": "Office of Critical Minerals and Energy Innovation",
+    "why": "It runs the technical assistance and awards that support local permitting authorities and software vendors adopting SolarAPP+."
+   }
+  ],
+  "2108-12": [
+   {
+    "agency": "doe",
+    "office": "Office of Critical Minerals and Energy Innovation",
+    "why": "Certification and prizes would run through its existing programs, which the text allows ('through existing programs within the Department')."
+   }
+  ],
+  "2108-13": [
+   {
+    "agency": "doe",
+    "office": "Office of Critical Minerals and Energy Innovation",
+    "why": "The $20,000,000 a year would be spent through the solar and buildings programs now in this office."
+   }
+  ],
+  "2109-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would draft the rule requiring grid-enhancing technology evaluations, building on its 2021 dynamic line rating inquiry and its ambient-adjusted ratings rule (Order No. 881)."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It funds and reports on dynamic line ratings, power flow control and advanced conductors, the technologies utilities would evaluate."
+   }
+  ],
+  "2109-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It applies prudence and just-and-reasonable presumptions in rate filings."
+   }
+  ],
+  "2109-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would draft the order or rule with evaluation cycles and deployment schedules."
+   }
+  ],
+  "2109-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would own the best-available conductor methodology, with the Office of Electric Reliability on engineering and DOE consulted."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It would be DOE's consulting office on the best-available conductor methodology, drawing on national laboratory conductor testing."
+   }
+  ],
+  "2109-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "Return on equity adjustments are rate matters this office drafts, with the Office of Enforcement supporting."
+   }
+  ],
+  "2110-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It owns the pro forma Large Generator Interconnection Procedures and would revise them."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It funds national laboratory work on automated interconnection study tools that the rulemaking would draw on."
+   }
+  ],
+  "2110-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would run the 4-year repeat rulemaking."
+   }
+  ],
+  "2111-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would define grid data categories in consultation with DOE, NERC and transmission providers, with the Office of Electric Reliability supporting on models."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It would be DOE's consulting office on grid data categories, drawing on national laboratory study tools."
+   }
+  ],
+  "2111-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would set data-category deadlines in the rule."
+   }
+  ],
+  "2111-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would set the update timelines in the rule."
+   }
+  ],
+  "2111-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Enforcement",
+    "why": "It would recommend compliance orders against persons who withhold grid data."
+   }
+  ],
+  "2111-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would decide expedited complaints and interim relief in interconnection-study disputes."
+   }
+  ],
+  "2111-6": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would draft the grid data rule or order due within a year."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "National laboratory study tools it funds would be used under the grid data rule."
+   }
+  ],
+  "2111-7": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would co-publish the reference specification with DOE, with the Office of Electric Reliability on data formats and validation."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "DOE co-publishes the reference specification with FERC, and this office directs the laboratory work on automated interconnection studies."
+   },
+   {
+    "agency": "eia",
+    "office": "Office of Energy Statistics",
+    "why": "EIA's generator and grid data formats would feed the specification."
+   }
+  ],
+  "2111-8": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would run any noticed proceeding to update the specification."
+   }
+  ],
+  "2112-1": [
+   {
+    "agency": "pmas",
+    "office": "Administrators of the four power marketing administrations",
+    "why": "Each Administrator would develop and run its own plan; Bonneville already sets pay outside the General Schedule under its own statutes, so the others would likely follow its survey method."
+   }
+  ],
+  "2112-2": [
+   {
+    "agency": "pmas",
+    "office": "Administrators of the four power marketing administrations",
+    "why": "Each Administrator would draft its initial plan with OPM."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of the Under Secretary of Energy",
+    "why": "The power marketing administrations report to the Under Secretary of Energy after the 2025 reorganization, so the Secretary's approval would likely run through this office, with the Office of the Chief Human Capital Officer supporting."
+   }
+  ],
+  "2112-3": [
+   {
+    "agency": "pmas",
+    "office": "Administrators of the four power marketing administrations",
+    "why": "Each Administrator would run the annual review against the prevailing-pay survey."
+   }
+  ],
+  "2112-4": [
+   {
+    "agency": "doe",
+    "office": "Office of the Under Secretary of Energy",
+    "why": "The Administrators report to the Under Secretary of Energy, which would review their pay against the comparable-utility standard."
+   }
+  ],
+  "2112-5": [
+   {
+    "agency": "pmas",
+    "office": "Administrators of the four power marketing administrations",
+    "why": "Each Administrator already holds quarterly public business reviews where the plan and salaries above Executive Level IV would be reported."
+   }
+  ],
+  "2112-6": [
+   {
+    "agency": "pmas",
+    "office": "Administrators of the four power marketing administrations",
+    "why": "Each Administrator would hire and set pay under the plan, outside the listed civil service chapters, through its own human resources office."
+   }
+  ],
+  "2112-7": [
+   {
+    "agency": "pmas",
+    "office": "Administrators of the four power marketing administrations",
+    "why": "Each Administrator would keep bargaining under title 5 chapter 71 as it stood on March 26, 2025, and honor existing agreements."
+   }
+  ],
+  "2113-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of the Executive Director",
+    "why": "It prepares FERC's budget and administers the annual charges and filing fees that fund it, so it would run the 5-year review."
+   }
+  ],
+  "2113-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of the Executive Director",
+    "why": "It would prepare the report to the four committees."
+   }
+  ],
+  "2114-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "Its large-load pricing and interconnection work under section 2107 would use the new EIA data."
+   },
+   {
+    "agency": "eia",
+    "office": "Office of Energy Statistics",
+    "why": "EIA's electricity survey staff maintain Form 861 and would add the data center line."
+   }
+  ],
+  "2116-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It reviews RTO governance filings under section 205 today and would handle governance as a rate matter, with the Office of the General Counsel."
+   }
+  ],
+  "2116-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would handle section 206 complaints and investigations about RTO governance."
+   }
+  ],
+  "2117-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "Its large-load pricing and interconnection rules set the costs communities would ask DOE about."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It holds the State and local grid technical assistance work inherited from the Grid Deployment Office; water and economic analysis would come from national laboratories it can task."
+   },
+   {
+    "agency": "eia",
+    "office": "Office of Energy Statistics",
+    "why": "EIA's demand and price data would feed the projected-demand analysis the program offers."
+   },
+   {
+    "agency": "usgs",
+    "office": "USGS Water Resources Mission Area",
+    "why": "It holds the water supply and use data local officials and DOE would rely on."
+   }
+  ],
+  "2117-2": [
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It would write the toolkit; its utility rate and load analysis covers most of the listed contents."
+   }
+  ],
+  "2117-3": [
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It would review developers' load and infrastructure assumptions, with national laboratory staff doing the modeling."
+   }
+  ],
+  "2117-4": [
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It would attach the assumptions and limitations to each analysis and keep the no-recommendation rule."
+   }
+  ],
+  "2211-1": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It approves applications for permit to drill on Federal leases and would stop requiring them for qualifying wells on non-Federal land."
+   },
+   {
+    "agency": "bia",
+    "office": "Indian Energy Service Center",
+    "why": "It processes drilling and lease work on Indian trust land, which stays outside the exemption."
+   }
+  ],
+  "2211-2": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would drop bonding, consent, mitigation and reclamation approvals for these wells."
+   }
+  ],
+  "2212-1": [
+   {
+    "agency": "bia",
+    "office": "BIA Division of Real Estate Services",
+    "why": "It reviews Tribal leasing regulations under the HEARTH Act today and would review Tribal right-of-way regulations on the 180-day clock."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "ESA consultation would no longer attach to the approval."
+   }
+  ],
+  "2212-2": [
+   {
+    "agency": "bia",
+    "office": "BIA Division of Real Estate Services",
+    "why": "It would check each regulation against 25 CFR part 169 and the environmental review requirement."
+   }
+  ],
+  "2212-3": [
+   {
+    "agency": "bia",
+    "office": "BIA Division of Real Estate Services",
+    "why": "It would review petitions about Tribal compliance, with the Office of the Solicitor."
+   }
+  ],
+  "2212-4": [
+   {
+    "agency": "bia",
+    "office": "BIA Division of Real Estate Services",
+    "why": "It would give notice and arrange the on-the-record hearing before any remedy, with the Office of the Solicitor."
+   }
+  ],
+  "2212-5": [
+   {
+    "agency": "bia",
+    "office": "BIA Division of Real Estate Services",
+    "why": "It enforces and cancels rights-of-way under 25 CFR part 169 and would do so for Tribal grants on request."
+   }
+  ],
+  "2212-6": [
+   {
+    "agency": "bia",
+    "office": "BIA Division of Real Estate Services",
+    "why": "It keeps right-of-way records and would decide whether direct-payment documentation meets the trust duty."
+   }
+  ],
+  "2213-1": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "Renewable energy rights-of-way are processed by the coordination offices it oversees, with the Division of Lands and Realty supporting."
+   }
+  ],
+  "2213-2": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "It would track the 90-day notice of intent for solar, wind and storage rights-of-way."
+   }
+  ],
+  "2213-3": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "Cost recovery agreements under 43 CFR 2804.14 are issued by the field and coordination offices it oversees."
+   }
+  ],
+  "2213-4": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "It would decide or defer each complete application within 30 days."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "ESA consultation often decides whether a 30-day grant is possible."
+   }
+  ],
+  "2213-5": [
+   {
+    "agency": "doe",
+    "office": "Office of NEPA Policy and Compliance",
+    "why": "The 'previously disturbed or developed' test is DOE's own definition at 10 CFR 1021.410(g)(1), which this office maintains and could explain to Interior and USDA."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "It would write the categorical exclusions for low-disturbance renewable activities with the Office of Environmental Policy and Compliance."
+   }
+  ],
+  "2213-6": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "The text names this office to promulgate review standards for the regional offices."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Standard reviews would set the terms of ESA consultations on solar and wind sites."
+   }
+  ],
+  "2214-1": [
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "DOE co-designated the section 368 energy corridors with Interior and USDA in 2009, and this office ran DOE's part."
+   },
+   {
+    "agency": "blm",
+    "office": "BLM Division of Lands and Realty",
+    "why": "It manages section 368 corridors and would write the categorical exclusions for line work in them."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Line work in corridors still touches listed species and migratory bird habitat."
+   }
+  ],
+  "2215-1": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Solid Minerals",
+    "why": "It collects mining claim and mill site maintenance fees today."
+   }
+  ],
+  "2215-2": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Solid Minerals",
+    "why": "It runs hardrock leasing on acquired lands and would lease hardrock minerals there, with USFS consent on National Forest land."
+   }
+  ],
+  "2215-3": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Solid Minerals",
+    "why": "Its fee and lease receipts would go to the new fund."
+   }
+  ],
+  "2215-4": [
+   {
+    "agency": "doi",
+    "office": "Office of Environmental Policy and Compliance",
+    "why": "Its Environmental Compliance and Cleanup Division runs the Abandoned Hardrock Mine Reclamation Program under IIJA section 40704, the only use the fund allows."
+   }
+  ],
+  "2221-1": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It runs geothermal exploration permitting and would write the test project exclusion with the Office of Environmental Policy and Compliance."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Test wells would still need ESA review where listed species occur."
+   }
+  ],
+  "2221-2": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would decide extension requests."
+   }
+  ],
+  "2221-3": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It applies casual-use rules under 43 CFR part 3200 and issued 2026 guidance on when exploration counts as casual use."
+   }
+  ],
+  "2222-1": [
+   {
+    "agency": "doi",
+    "office": "Office of Natural Resources Revenue",
+    "why": "It collects and audits geothermal royalties and would apply the statutory rates for 10 years from each plant's in-service date."
+   }
+  ],
+  "2223-1": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "BLM guidance IM 2026-004 already directs annual geothermal lease sales, with State offices sending sale plans to this office."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "Annual sale parcels would need habitat screening every year."
+   }
+  ],
+  "2223-2": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would send the 30-day completeness notice on geothermal drilling permits."
+   }
+  ],
+  "2223-3": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would issue or defer each drilling permit within 30 days."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "ESA consultation decides whether the permit can issue within 30 days."
+   }
+  ],
+  "2223-4": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would decide deferred permits within 10 days."
+   }
+  ],
+  "2224-1": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "The text has the Ombudsman liaise with this office's Division Chief, and BLM routes geothermal leasing plans here today."
+   }
+  ],
+  "2224-2": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "It would host the Task Force under the Ombudsman."
+   }
+  ],
+  "2224-3": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "It would support the Ombudsman's liaison and dispute work."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "ESA consultation is one of the steps the Ombudsman would monitor."
+   }
+  ],
+  "2224-4": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "It would arrange details from other bureaus to BLM geothermal offices."
+   }
+  ],
+  "2224-5": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "It would pay retention allowances to assigned staff, subject to appropriations."
+   }
+  ],
+  "2224-6": [
+   {
+    "agency": "blm",
+    "office": "BLM National Renewable Energy Coordination Office",
+    "why": "It would write the annual report to the committees."
+   }
+  ],
+  "2225-1": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would stop requiring Federal drilling permits on qualifying non-Federal surface."
+   },
+   {
+    "agency": "bia",
+    "office": "Indian Energy Service Center",
+    "why": "Trust and restricted land is carved out, so geothermal wells there keep the Federal permit."
+   }
+  ],
+  "2225-2": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "Its production inspection staff would review measurement and reporting, with ONRR on royalties."
+   }
+  ],
+  "2226-1": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would act on lease applications within 60 days even with litigation pending."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "ESA consultation is a prerequisite and a frequent litigation issue."
+   }
+  ],
+  "2227-1": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would set and collect cost recovery fees for geothermal processing and inspection."
+   }
+  ],
+  "2227-2": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would write the 5-year report."
+   }
+  ],
+  "2228-1": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It co-publishes the Gold Book on oil and gas surface operations and would identify geothermal gaps."
+   }
+  ],
+  "2228-2": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would publish the updated Gold Book."
+   }
+  ],
+  "2228-3": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would consult field offices, other agencies and developers."
+   }
+  ],
+  "2228-4": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It would review the Gold Book every 5 years."
+   }
+  ],
+  "2229-1": [
+   {
+    "agency": "blm",
+    "office": "BLM Division of Fluid Minerals",
+    "why": "It authorizes oil, gas and geothermal exploration and development activities that would leave NEPA."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "With no NEPA review, ESA consultation would be the main remaining Federal check."
+   }
+  ],
+  "2231-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "The barriers are mostly RTO market rules and FERC rate policy, so it would write the report, with the Office of Energy Projects hydropower staff and DOE supporting."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Critical Minerals and Energy Innovation",
+    "why": "It holds the Water Power Technologies Office, which runs DOE's hydropower and pumped storage research and market work that FERC would consult."
+   },
+   {
+    "agency": "bor",
+    "office": "Reclamation Power Resources Office",
+    "why": "Reclamation owns and operates Federal hydropower plants whose compensation the report addresses."
+   }
+  ],
+  "2231-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It would convene the technical conference and take comments on the draft."
+   }
+  ],
+  "2232-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Licensing",
+    "why": "It writes hydropower licenses and receives mandatory section 4(e) conditions from Interior and USDA, and would apply the new 'reasonably related' limit, with the Office of the General Counsel on disputes."
+   },
+   {
+    "agency": "doi",
+    "office": "Office of the Solicitor",
+    "why": "It defends Interior's mandatory section 4(e) conditions in hydropower proceedings and would apply the 'reasonably related' limit, with the conditioning bureaus."
+   }
+  ],
+  "2233-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Administration and Compliance",
+    "why": "It reviews post-license amendment and variance requests today and would stop requiring approval for the classes the rule sets."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It would lose a review point on alterations that no longer need a license amendment."
+   }
+  ],
+  "2233-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Administration and Compliance",
+    "why": "It handles license compliance and would stop requiring amendments for routine maintenance, repair and replacement."
+   }
+  ],
+  "2233-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Administration and Compliance",
+    "why": "It runs the November 2025 inquiry on post-licensing activities (Docket RM26-3) and would draft the proposed rule."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "It commented in FERC's inquiry on how alterations affect fish and wildlife conditions."
+   }
+  ],
+  "2233-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Administration and Compliance",
+    "why": "It would draft the final rule and the process for deciding whether an alteration is substantial."
+   }
+  ],
+  "2234-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Licensing",
+    "why": "It issues hydropower licenses, including hydrokinetic pilot licenses, and would issue the 10 to 20 year micro hydrokinetic licenses."
+   },
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "It leases wave and tidal projects on the outer Continental Shelf, which a micro hydrokinetic license could overlap."
+   }
+  ],
+  "2234-2": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Licensing",
+    "why": "It would process applications on the 1-year clock."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "ESA consultation has to fit in the 1-year clock."
+   }
+  ],
+  "2234-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Licensing",
+    "why": "It sets processing schedules with conditioning agencies in licensing today."
+   },
+   {
+    "agency": "fws",
+    "office": "FWS Ecological Services",
+    "why": "ESA consultation is typically on the joint schedule."
+   }
+  ],
+  "2234-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Licensing",
+    "why": "It would draft the implementing rules and categorical exclusions."
+   }
+  ],
+  "2234-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Projects, Division of Hydropower Licensing",
+    "why": "It would write the report to Congress."
+   }
+  ],
+  "2241-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of the Executive Director",
+    "why": "Its human resources staff use the section 401(k) direct-hire and pay certification authority and would apply it to economic and legal positions."
+   }
+  ],
+  "2242-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of the Executive Director",
+    "why": "It runs FERC's physical security and would set up the protective detail."
+   }
+  ],
+  "2251-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "It regulates rates and interconnection for transmission that sanctuary cables would serve."
+   },
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "It issues OCS rights-of-way under OCSLA section 8(p) and would grant them in sanctuaries after consulting NOAA."
+   }
+  ],
+  "2251-2": [
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "It applies the section 8(p)(4) factors in leasing and would use the new interference test."
+   }
+  ],
+  "2251-3": [
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "Its right-of-way term would set the sanctuary permit term."
+   }
+  ],
+  "2252-1": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "Onshore landing points depend on interconnection queues it regulates."
+   },
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It holds the offshore transmission planning work the Grid Deployment Office ran, and would co-identify routes with BOEM, with the wind program in the Office of Critical Minerals and Energy Innovation supporting."
+   },
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "It would identify routes with DOE, using its offshore wind leasing and transmission studies."
+   }
+  ],
+  "2252-2": [
+   {
+    "agency": "doe",
+    "office": "Office of Electricity",
+    "why": "It would run DOE's part of the 3-year route review."
+   },
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "It would run Interior's part of the 3-year review."
+   }
+  ],
+  "2252-3": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "Its interconnection and rate jurisdiction attaches to offshore transmission facilities that Interior coordinates."
+   },
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "It would coordinate all Federal authorizations for offshore transmission."
+   }
+  ],
+  "2252-4": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "Interior's rule would refer to the pro forma Large Generator Interconnection Procedures this office maintains."
+   },
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "It would draft the OCSLA section 5 rule."
+   }
+  ],
+  "2252-5": [
+   {
+    "agency": "ferc",
+    "office": "Office of Energy Market Regulation",
+    "why": "Developers with interconnection requests under its procedures would compete for Interior rights-of-way."
+   },
+   {
+    "agency": "boem",
+    "office": "BOEM Office of Renewable Energy Programs",
+    "why": "It would issue rights-of-way, leases and easements under the amended section 8(p)(3)."
+   }
+  ],
+  "2261-1": [
+   {
+    "agency": "doe",
+    "office": "Office of Environment, Health, Safety and Security",
+    "why": "It owns DOE's nuclear safety directives and safety standards under 10 CFR part 830 and would post changes to them."
+   }
+  ],
+  "2261-2": [
+   {
+    "agency": "doe",
+    "office": "Office of Nuclear Energy",
+    "why": "It approves safety analyses for reactors authorized under the Reactor Pilot Program, the newest and most watched covered facilities; NNSA and Environmental Management approve their own."
+   }
+  ],
+  "2261-3": [
+   {
+    "agency": "doe",
+    "office": "Office of Nuclear Energy",
+    "why": "It signs the authorization agreements with Reactor Pilot Program and fuel line pilot participants."
+   }
+  ],
+  "2261-4": [
+   {
+    "agency": "doe",
+    "office": "Office of Nuclear Energy",
+    "why": "It would assemble the January 31 report, drawing on NNSA and Environmental Management for their facilities."
+   }
+  ],
+  "2301-1": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It administers the State historic preservation programs and Historic Preservation Fund grants for the Secretary and would evaluate each every 2 years."
+   }
+  ],
+  "2301-2": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would apply the new consistency test on timelines and metrics."
+   }
+  ],
+  "2301-3": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would take over SHPO functions where a State stays inconsistent."
+   }
+  ],
+  "2301-4": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would run fiscal audits every 4 years."
+   }
+  ],
+  "2301-5": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It administers Tribal historic preservation programs and would evaluate each every 2 years with ACHP."
+   },
+   {
+    "agency": "bia",
+    "office": "BIA Division of Environmental and Cultural Resources Management",
+    "why": "It works with Tribes on trust land cultural resources and receives the Tribal audits."
+   }
+  ],
+  "2301-6": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would disapprove programs and suspend their grants."
+   }
+  ],
+  "2301-7": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would issue written determinations and give technical help before disapproval."
+   }
+  ],
+  "2301-8": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would set up reinstatement."
+   }
+  ],
+  "2301-9": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would set oversight methods for Tribal programs."
+   }
+  ],
+  "2301-10": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would give technical help and training on request."
+   }
+  ],
+  "2301-11": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would run Tribal fiscal audits, with BIA and ACHP receiving ISDEAA audits."
+   },
+   {
+    "agency": "bia",
+    "office": "BIA Division of Environmental and Cultural Resources Management",
+    "why": "The BIA Director receives ISDEAA audits that count for the Tribal program audit."
+   }
+  ],
+  "2301-21": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "Interior's section 106 functions sit with NPS today, so it would likely designate lead agencies when agencies fail to; see gaps."
+   }
+  ],
+  "2301-23": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would decide extension requests; see gaps."
+   }
+  ],
+  "2301-31": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It would develop the standard THPO requirements with Tribes."
+   }
+  ],
+  "2302-1": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It administers the Historic Preservation Fund."
+   }
+  ],
+  "2302-2": [
+   {
+    "agency": "nps",
+    "office": "NPS State, Tribal, Local, Plans and Grants Division",
+    "why": "It runs Historic Preservation Fund grants to THPOs and would run the database grants."
+   },
+   {
+    "agency": "bia",
+    "office": "BIA Division of Environmental and Cultural Resources Management",
+    "why": "It holds trust land records that overlap the databases."
+   }
+  ]
+ },
+ "corrections": [
+  {
+   "action": "1102-5",
+   "field": "equities",
+   "change": "Replace the doe equity reason with one for pmas (Bonneville and WAPA), and keep doe only for the loan-only exclusion.",
+   "why": "FPA section 216A is the new existing-right-of-way section added by section 2102, which no DOE office administers; DOE's stakes in this list are the loan-only exclusion and the PMAs' own line work."
+  },
+  {
+   "action": "2102-1",
+   "field": "equities",
+   "change": "Add pmas: Bonneville and WAPA prepare their own NEPA documents for rebuilds, reconductoring and upgrades on lines they own.",
+   "why": "The exclusion applies to 'any Federal agency action authorizing such activities', and the PMAs are the Federal agencies that both own and authorize this work."
+  },
+  {
+   "action": "2101-1",
+   "field": "equities",
+   "change": "Rewrite the doe reason to name the Office of Electricity, not the Grid Deployment Office.",
+   "why": "DOE's November 2025 reorganization removed the Grid Deployment Office and moved its corridor and transmission work to the Office of Electricity."
+  },
+  {
+   "action": "2103-7",
+   "field": "equities",
+   "change": "Rewrite the doe reason to name the Office of Electricity, not the Grid Deployment Office.",
+   "why": "The Grid Deployment Office no longer exists after the November 2025 reorganization."
+  },
+  {
+   "action": "2106-1",
+   "field": "equities",
+   "change": "Drop the Grid Deployment Office from the doe reason and name the Office of Electricity alone.",
+   "why": "The Grid Deployment Office no longer exists after the November 2025 reorganization."
+  },
+  {
+   "action": "2109-1",
+   "field": "equities",
+   "change": "Drop the Grid Deployment Office from the doe reason and name the Office of Electricity alone.",
+   "why": "The Grid Deployment Office no longer exists after the November 2025 reorganization."
+  },
+  {
+   "action": "2103-4",
+   "field": "equities",
+   "change": "Add pmas, and add to the doe-side note that an identified area becomes the test for Transmission Facilitation Program, IRA section 50151 and EPAct 2005 section 1222 eligibility.",
+   "why": "Section 2101(j) rewrites those three programs to point to areas identified under new FPA section 224; section 1222 is how WAPA and Southwestern join third-party transmission projects."
+  },
+  {
+   "action": "2231-1",
+   "field": "equities",
+   "change": "Add pmas: Bonneville, WAPA, Southwestern and Southeastern market the output of Federal hydropower plants.",
+   "why": "The report is about compensation for hydropower's grid services, which is the PMAs' business; Reclamation is listed, and the Corps-owned plants the PMAs market are not."
+  },
+  {
+   "action": "1602-4",
+   "field": "equities",
+   "change": "Drop doe.",
+   "why": "FAST Act section 41001 defines FAST-41 covered projects, which the Permitting Council tracks, not DOE; DOE has no program that turns on EPA's brownfield grant ranking."
+  },
+  {
+   "action": "1304-6",
+   "field": "lead",
+   "change": "Remove the duplicate doi lead entry.",
+   "why": "The same agency is listed twice as lead."
+  },
+  {
+   "action": "1304-1",
+   "field": "lead",
+   "change": "Keep doi as lead but add fws as support for every action in section 1304.",
+   "why": "The Secretary's consultation duties being assigned are the ones FWS performs, and the text names the FWS Director in subsection (l); only 1304-9 and 1304-14 carry fws today."
+  },
+  {
+   "action": "1601-1",
+   "field": "equities",
+   "change": "Replace the nps and blm equities with doi, giving the U.S. Wildland Fire Service as the reason.",
+   "why": "Since January 2026 Interior's fuels and prescribed fire work for BLM, NPS, FWS and BIA sits in the U.S. Wildland Fire Service."
+  },
+  {
+   "action": "2224-1",
+   "field": "support",
+   "change": "Add blm as support.",
+   "why": "The Ombudsman is appointed 'from within the Bureau' and works with BLM's National Renewable Energy Coordination Office; the first pass lists doi alone."
+  },
+  {
+   "action": "2224-2",
+   "field": "support",
+   "change": "Add blm as support.",
+   "why": "The Task Force is established 'within the Bureau'."
+  },
+  {
+   "action": "2215-4",
+   "field": "equities",
+   "change": "Add a doi equity naming the Office of Environmental Policy and Compliance, or note it in the lead reason.",
+   "why": "The fund can be spent only on IIJA section 40704, which that office runs, not BLM or OSMRE."
+  },
+  {
+   "action": "2222-1",
+   "field": "equities",
+   "change": "Name the Office of Natural Resources Revenue in the lead reason.",
+   "why": "The rate change would be applied in royalty collection, which ONRR runs, not BLM."
+  },
+  {
+   "action": "2252-3",
+   "field": "lead",
+   "change": "Add boem alongside doi.",
+   "why": "The text makes the Department of the Interior lead agency, and BOEM is the bureau that issues OCS rights-of-way and coordinates authorizations for offshore projects."
+  }
+ ]
+}

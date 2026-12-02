@@ -2128,7 +2128,7 @@
       role === "equity" ? mine.map((e) => el("p", { class: "facts" }, "Why it has a stake, in this site's reading: " + e.why))
         : mine.map((p) => el("blockquote", { class: "voice-quote" }, p.span)),
       x.deadline ? el("p", { class: "facts" }, "Deadline: “" + x.deadline + "”") : null,
-      others.length ? el("p", { class: "facts" }, "Also named: " + others.map((p) => reg[p.agency].short + (p.role ? " (" + (AG_ROLE[p.role] || p.role) + ")" : " (leads)")).join(", ")) : null,
+      others.length ? el("p", { class: "facts" }, "Also named: " + others.map((p) => reg[p.agency].short + (!p.role ? " (leads)" : p.role === "other" ? "" : " (" + (AG_ROLE[p.role] || p.role) + ")")).join(", ")) : null,
       offices.map((o) => el("p", { class: "facts ag-office" }, "Would likely take point, in this site's reading: ", el("strong", null, o.office), ". " + o.why)));
   }
 

@@ -1660,21 +1660,17 @@
        "span": "State foresters, State fish and wildlife agencies, and Indian tribes"
       }
      ],
-     "equities": [
-      {
-       "agency": "nps",
-       "why": "It runs prescribed fire on park lands and would see its burns treated as exceptional events."
-      },
-      {
-       "agency": "blm",
-       "why": "It runs prescribed burns on public lands."
-      }
-     ],
+     "equities": [],
      "offices": [
       {
        "agency": "epa",
        "office": "Office of Air and Radiation (Office of Air Quality Planning and Standards)",
        "why": "It writes the exceptional events rule and reviews State demonstrations today."
+      },
+      {
+       "agency": "doi",
+       "office": "U.S. Wildland Fire Service",
+       "why": "Interior moved prescribed fire work for BLM, NPS, FWS and BIA into this service in January 2026, so it would likely run the burns this exception covers."
       }
      ]
     },
@@ -1910,10 +1906,6 @@
       {
        "agency": "dod",
        "why": "Former military installations are the sites in question and DoD runs base realignment and cleanup transfers."
-      },
-      {
-       "agency": "doe",
-       "why": "FAST Act section 41001 covers energy and infrastructure projects DOE tracks."
       }
      ],
      "offices": [

@@ -877,6 +877,13 @@
        "office": "Bureau of Land Management, Office of the Director",
        "why": "The Ombudsman reports into the Director's office and works with the National Renewable Energy Coordination Office, which the text names."
       }
+     ],
+     "support": [
+      {
+       "agency": "blm",
+       "role": "provides",
+       "span": "the Secretary of the Interior shall appoint from within the Bureau an individual to serve as Geothermal"
+      }
      ]
     },
     {
@@ -895,6 +902,13 @@
        "agency": "doi",
        "office": "Bureau of Land Management, National Renewable Energy Coordination Office",
        "why": "The text ties the Ombudsman to this office's Division Chief, so it would likely host the Task Force."
+      }
+     ],
+     "support": [
+      {
+       "agency": "blm",
+       "role": "other",
+       "span": "the Secretary of the Interior shall establish within the Bureau a task force"
       }
      ]
     },
@@ -1337,6 +1351,10 @@
       {
        "agency": "bor",
        "why": "Reclamation owns and operates Federal hydropower plants whose compensation the report addresses."
+      },
+      {
+       "agency": "pmas",
+       "why": "Bonneville, Western, Southwestern and Southeastern market the output of federal hydropower plants, whose grid services the report would value."
       }
      ],
      "offices": [
