@@ -1363,7 +1363,10 @@ def agency_order(a: dict) -> list[str]:
     """Departments and agencies by how many actions they lead, then support; bureaus fold into their department's page."""
     reg = a["registry"]
     top = [k for k in a["index"] if "parent" not in reg[k] and reg[k]["kind"] != "other"]
-    return sorted(top, key=lambda k: (-len(a["index"][k]["lead"]), -len(a["index"][k]["support"]), -len(a["index"][k]["equity"]), k))
+    # Duties the text gives every agency (or whichever leads a review) come last, so the static page and
+    # llms-full.txt carry every action the browser view does.
+    shared = ["all_agencies"] if "all_agencies" in a["index"] else []
+    return sorted(top, key=lambda k: (-len(a["index"][k]["lead"]), -len(a["index"][k]["support"]), -len(a["index"][k]["equity"]), k)) + shared
 
 
 def agency_detail_html(x: dict, ag: str, role: str, reg: dict, esc) -> str:

@@ -94,6 +94,14 @@ class AgencyMap(unittest.TestCase):
         errors, _ = self.run_build(self.action(lead=[{"agency": "states", "span": "shall issue a rule not later than"}]))
         self.assertTrue(any("cannot lead" in e for e in errors), errors)
 
+    def test_static_exports_carry_every_action(self):
+        # Codex, PR #38: the shared duties (all_agencies, 92 leads) were missing from agencies.html and llms-full.txt.
+        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
+        ids = {a["id"] for s in doc["sections"] for a in s["actions"]}
+        full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
+        self.assertEqual(sorted(i for i in ids if f"({i})" not in full), [])
+        self.assertIn('id="agency-all_agencies"', (ROOT / "site/agencies.html").read_text(encoding="utf-8"))
+
     def test_committed_map_is_clean(self):
         errors = []
         agencies.build(errors)

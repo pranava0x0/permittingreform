@@ -91,10 +91,9 @@ def main() -> int:
     secs = json.loads(SECTIONS.read_text())["sections"]
     sec_sh = {s["number"]: shingles(words(s["text"])) for s in secs}
     heads = {s["number"]: s["heading"] for s in secs}
-    amend = json.loads((ROOT / "data" / "amendments.json").read_text())["sponsor_summary"]
-    sponsors = {"label": f"{amend['publisher']}, summary of changes ({amend['date']})", "url": amend["url"]}
+    # Only BPC Action's House list: each row needs its description and House status, which the build requires.
+    # The Senate bills the substitute adds (SENATE) have neither and stay out until the page has a place for them.
     todo = [(g, b, nm, w, p, st, SOURCE) for g, b, nm, w, p, st in BILLS]
-    todo += [("substitute", b, nm, None, "Section " + sec, None, sponsors) for b, nm, sec in SENATE]
     rows = []
     for group, number, name, what, provision, status, src in todo:
         code, url, text = bill_text(number)
