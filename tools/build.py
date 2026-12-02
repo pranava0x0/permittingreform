@@ -95,6 +95,9 @@ def browser_core(core: dict) -> dict:
         "positions": positions_summary(core),
         "votes": [{k: rc[k] for k in ("number", "date", "question", "yeas", "nays", "not_voting")} for rc in core["votes"]["roll_calls"]],
         "house": {"tally": [[g[1], g[3]] for g in core["house"]["summary"] if g[3]], "voting": core["house"]["voting"]},
+        "implementation": ({"actions": sum(len(x["actions"]) for x in core["agencies"]["sections"]),
+                            "tracked": sum(1 for x in core["agencies"]["sections"] for a in x["actions"] if a.get("tracked"))}
+                           if core.get("agencies") else None),
         "house_votes": [{k: rc[k] for k in ("number", "date", "question", "yeas", "nays", "not_voting")} for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"],
         "estimates": {"count": len(core["estimates"]["estimates"]), "publishers": len({e["publisher"] for e in core["estimates"]["estimates"]})},
     }
@@ -406,7 +409,7 @@ def votes_markdown(core: dict) -> list[str]:
         out += ["", f"## House roll call {rc['number']}, {rc['date']}: {rc['question']}", "",
                 f"- The Clerk's wording: {rc['official_question']}. Result: {rc['result']}.",
                 f"- Tally: {rc['yeas']} yea, {rc['nays']} nay, {rc['present']} present, {rc['not_voting']} not voting. Source: [House roll call {rc['number']}]({rc['url']})",
-                "- By party: " + "; ".join(f"{party[c]} {y} yea, {n} nay, {nv} not voting" for c, y, n, pr, nv in rc["parties"])]
+                ]
         for cast in HOUSE_CAST:
             names = [f"{m[1]} ({seat(m)})" for m in rc["members"] if m[4] == cast]
             if names:
@@ -420,7 +423,7 @@ def votes_markdown(core: dict) -> list[str]:
         out += [f"### Vote {rc['number']}, {rc['date']}: {rc['question']}", "",
                 f"- Senate's wording: {rc['official_question']}. Needed: {rc['required_text']}. Result: {rc['result']}.",
                 f"- Tally: {rc['yeas']} yea, {rc['nays']} nay, {rc['not_voting']} not voting. Source: [Senate roll call {rc['number']}]({rc['url']})",
-                "- By party: " + "; ".join(f"{party[c]} {y} yea, {n} nay, {nv} not voting" for c, y, n, nv in rc["parties"])]
+                ]
         for cast in VOTE_CAST:
             names = [f"{m[0]} ({m[1]}-{m[2]})" for m in rc["members"] if m[3] == cast]
             out.append(f"- {cast} ({len(names)}): " + ", ".join(names))
@@ -1594,7 +1597,6 @@ def reader_html(core: dict, page: str) -> str:
             seat = lambda m: f'{m[2]}-{m[3]}' + (f'-{m[5]}' if m[5] and m[5] != "AL" else "")
             out.append(f'<section id="hvote-{rc["number"]}"><h2>House: {esc(rc["question"])}</h2><p><time datetime="{esc(rc["date"])}">{esc(rc["date"])}</time> · '
                        f'{rc["yeas"]} yea, {rc["nays"]} nay, {rc["not_voting"]} not voting · {esc(rc["result"])} · ' + link(rc["url"], f'House roll call {rc["number"]}') + '</p>')
-            out.append('<p>' + '; '.join(f'{party[c]}: {y} yea, {n} nay' + (f', {pr} present' if pr else '') + f', {nv} not voting' for c, y, n, pr, nv in rc["parties"]) + '</p>')
             for cast in HOUSE_CAST:
                 names = [m for m in rc["members"] if m[4] == cast]
                 if names:
@@ -1628,7 +1630,6 @@ def reader_html(core: dict, page: str) -> str:
             out.append(f'<section id="vote-{rc["number"]}"><h3>{esc(rc["question"])}</h3><p><time datetime="{esc(rc["date"])}">{esc(rc["date"])}</time> · '
                        f'{rc["yeas"]} yea, {rc["nays"]} nay, {rc["not_voting"]} not voting · needed {esc(rc["required_text"])} · {esc(rc["result"])} · '
                        + link(rc["url"], f'Senate roll call {rc["number"]}') + '</p>')
-            out.append('<p>' + '; '.join(f'{party[c]}: {y} yea, {n} nay, {nv} not voting' for c, y, n, nv in rc["parties"]) + '</p>')
             for cast in VOTE_CAST:
                 names = [f'{m[0]} ({m[1]}-{m[2]})' for m in rc["members"] if m[3] == cast]
                 out.append(f'<p><strong>{cast} ({len(names)}):</strong> ' + esc(', '.join(names)) + '</p>')

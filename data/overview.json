@@ -10,7 +10,7 @@
   "as_of": "2026-12-01",
   "points": [
    {
-    "text": "On December 1 the House agreed to the Senate amendment, 249 to 176, so both chambers have passed the same text and the bill goes to the President. Republicans voted 202 to 11 and Democrats 46 to 165; the one Independent voted yea. The House first adopted the rule, 213 to 210.",
+    "text": "On December 1 the House agreed to the Senate amendment, 249 to 176, so both chambers have passed the same text and the bill goes to the President. The House first adopted the rule, 213 to 210.",
     "source": {
      "label": "House roll call 332",
      "url": "https://clerk.house.gov/Votes/2026332"
@@ -45,7 +45,7 @@
     }
    },
    {
-    "text": "The Senate agreed on November 9, 73 to 25, to end debate on taking up H.R. 2347, the vehicle for the permitting bill. Voting no were 23 Democrats, Republican Mike Rounds and independent Bernie Sanders.",
+    "text": "The Senate agreed on November 9, 73 to 25, to end debate on taking up H.R. 2347, the vehicle for the permitting bill.",
     "source": {
      "label": "Senate roll call vote 257",
      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00257.htm"
@@ -400,5 +400,12 @@
    "quote": "There is authorized to be appropriated to carry out this Act $5,000,000 for each fiscal year"
   }
  ],
- "money_note": "These are authorizations. Congress would still have to appropriate the money."
+ "money_note": "These are authorizations. Congress would still have to appropriate the money.",
+ "stage": {
+  "text": "Passed both chambers; the President is next.",
+  "source": {
+   "label": "House roll call 332",
+   "url": "https://clerk.house.gov/Votes/2026332"
+  }
+ }
 }
