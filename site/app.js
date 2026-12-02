@@ -1795,8 +1795,7 @@
         el("blockquote", { class: "voice-quote" }, c.quote))))]) : null;
     return el("section", { class: "block", "aria-labelledby": "h-house" },
       el("h2", { id: "h-house" }, "House: what members said before the vote"),
-      el("p", { class: "facts", role: "status" }, said + " of " + h.voting + " voting members have a statement on record; " + h.vote_stated + " say how they will vote · as of " + S.formatDate(h.as_of)),
-      el("p", { class: "facts" }, h.note),
+      el("p", { class: "facts", role: "status" }, said + " of " + h.voting + " voting members had a statement on record; " + h.vote_stated + " said how they would vote. " + h.note),
       el("div", { class: "pos-list" }, rows, silent, rules, groups, counts));
   }
 
@@ -1860,27 +1859,25 @@
       return list.length ? rollGroup(pass, h, "roll" + pass.number + "-cross-" + c, PARTY[c] + " who voted " + list[0][4].toLowerCase(), list) : null;
     });
     const byCast = HCAST.map((c) => rollGroup(pass, h, "roll" + pass.number + "-" + c[0].toLowerCase().replace(" ", "-"), "Voted " + c[1].toLowerCase(), pass.members.filter((m) => m[4] === c[0])));
-    const others = rolls.filter((rc) => rc !== pass).map((rc) => {
-      const head = el("span", { class: "event-head" },
-        el("span", { class: "event-date" }, datedShort(rc.date)), " ",
-        el("span", { class: "pos-count" }, rc.yeas + " to " + rc.nays), " ",
-        el("span", { class: "event-title" }, rc.question));
-      return openRow("pos-house pos-hvote", "hvote-" + rc.number, head, [
-        el("p", null, rc.yeas + " yea, " + rc.nays + " nay, " + rc.not_voting + " not voting. ", ext(rc.url, "House roll call " + rc.number)),
-        el("p", { class: "facts" }, "The Clerk's wording: " + rc.official_question + ". Result: " + rc.result + "."),
+    const rules = rolls.filter((rc) => rc !== pass).reverse();
+    const others = rules.length ? openRow("pos-house pos-hvote", "hvote-rule", el("span", { class: "event-head" },
+        el("span", { class: "event-date" }, datedShort(rules[0].date)), " ",
+        el("span", { class: "pos-count" }, rules.map((rc) => rc.yeas + " to " + rc.nays).join(", ")), " ",
+        el("span", { class: "event-title" }, "The rule for the vote (" + rules[0].measure + ")")),
+      rules.map((rc) => el("div", { id: "hvote-" + rc.number },
+        el("h4", null, rc.question),
+        el("p", null, rc.yeas + " yea, " + rc.nays + " nay, " + rc.not_voting + " not voting. The Clerk's wording: " + rc.official_question + ". ", ext(rc.url, "Roll call " + rc.number)),
         partyTable(rc, HCAST),
         HCAST.map((c) => {
           const names = rc.members.filter((m) => m[4] === c[0]);
           return names.length ? el("div", { class: "vote-names" }, el("h4", null, c[1] + " (" + names.length + ")"),
             el("p", null, names.map((m) => m[1] + " (" + hseat(m) + ")").join(", "))) : null;
-        })]);
-    });
+        })))) : null;
     return el("section", { class: "block", "aria-labelledby": "h-house-roll" },
       el("h2", { id: "h-house-roll" }, "House passage"),
-      el("p", { class: "facts", role: "status" }, datedShort(pass.date) + " · " + pass.yeas + " to " + pass.nays + ", " + pass.not_voting + " not voting · ", ext(pass.url, "House roll call " + pass.number)),
-      el("p", null, pass.question + ". The Clerk's wording: " + pass.official_question + ". Result: " + pass.result + "."),
+      el("p", { class: "facts", role: "status" }, datedShort(pass.date) + " · " + pass.official_question + ": " + pass.result.toLowerCase() + ", " + pass.yeas + " to " + pass.nays + ", " + pass.not_voting + " not voting · ", ext(pass.url, "Roll call " + pass.number)),
       el("div", { class: "house-roll-tally" }, partyTable(pass, HCAST)),
-      el("p", { class: "facts" }, "Each member's own words come from a statement after the vote where this page holds one, else from what they said before it (below). A member with neither has no statement here; nothing is filled in from party."),
+      el("p", { class: "facts" }, "Members' words come from their statements after the vote, else before it. Nothing is filled in from party."),
       el("div", { class: "pos-list" }, crossed, byCast, others));
   }
 
