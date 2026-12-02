@@ -47,6 +47,7 @@ document.documentElement.setAttribute("data-theme",t)})();
     <a href="index.html" data-tab="overview">Overview</a>
     <a href="reading.html" data-tab="bill">Bill</a>
     <a href="issues.html" data-tab="issues">Key issues</a>
+    <a href="agencies.html" data-tab="agencies">Agencies</a>
     <a href="timeline.html" data-tab="timeline">Timeline</a>
     <a href="coverage.html" data-tab="media">Coverage</a>
   </nav>
@@ -55,7 +56,7 @@ document.documentElement.setAttribute("data-theme",t)})();
   /* The section menu is drawn before first paint, so the page does not jump when app.js starts.
      app.js reads PR_GROUPS (the one list of grouped pages) and PR_V (bundle versions, stamped by tools/build.py). */
   window.PR_GROUPS={bill:[["bill","Sections"],["amendments","Amendments"],["votes","Votes"],["compare","Compare bills"]],issues:[["datacenters","Data centers"],["speed","Delays"],["communities","Communities"],["positions","Debate"],["people","People"]]};
-  window.PR_V={"bill":"4ffa9e66","news":"448364d6","takes":"e7683b63","amend":"01edd0a7"};
+  window.PR_V={"bill":"4ffa9e66","news":"448364d6","takes":"e7683b63","amend":"01edd0a7","agencies":"d8a707ac"};
   (function(){var r=location.hash.replace(/^#\/?/,"").split("/")[0],n=document.getElementById("section-nav"),g=null,k;
   if(r==="issues")r="datacenters";
   if(r&&r!=="overview")document.documentElement.classList.add("deep");
@@ -131,7 +132,7 @@ document.documentElement.setAttribute("data-theme",t)})();
 <li><strong>Historic preservation and tribal consultation.</strong> Narrows the effects covered by historic-preservation review and sets deadlines. Adds a 150-day challenge window and limits remedies, with separate rules for missed deadlines.</li>
 <li><strong>Digital permitting.</strong> Requires a public tracker of defined transparency projects, and targets December 1, 2028 for an interagency ePermit system, to the maximum extent practicable.</li>
 </ul>
-<p>Text editions: <a href="reading.html">every section</a> · <a href="amendments.html">amendments</a> · <a href="comparisons.html">Data center and digital permitting bills compared</a> · <a href="issues.html">Key issues in permitting reform</a> · <a href="votes.html">Votes on the permitting bill</a> · <a href="timeline.html">Permitting reform timeline</a> · <a href="coverage.html">Permitting reform news and coverage</a></p><!-- /static overview --></div>
+<p>Text editions: <a href="reading.html">every section</a> · <a href="amendments.html">amendments</a> · <a href="comparisons.html">Data center and digital permitting bills compared</a> · <a href="issues.html">Key issues in permitting reform</a> · <a href="votes.html">Votes on the permitting bill</a> · <a href="agencies.html">Agencies and what the bill asks of them</a> · <a href="timeline.html">Permitting reform timeline</a> · <a href="coverage.html">Permitting reform news and coverage</a></p><!-- /static overview --></div>
   <script>/* A linked page other than the overview starts empty instead of flashing the overview text. */
   if(document.documentElement.classList.contains("deep"))document.getElementById("view").textContent="";</script>
 </main>
@@ -140,6 +141,6 @@ document.documentElement.setAttribute("data-theme",t)})();
 </footer>
 <script src="data/core.js?v=48c690df"></script>
 <script src="search.js?v=a7216de8"></script>
-<script src="app.js?v=dbe30a1b"></script>
+<script src="app.js?v=41d8ab67"></script>
 </body>
 </html>

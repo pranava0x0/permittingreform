@@ -32,6 +32,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agencies as agencymap  # noqa: E402
 import amendments  # noqa: E402
 import billtext  # noqa: E402
 import claims as claimrefs  # noqa: E402
@@ -83,7 +84,7 @@ def browser_core(core: dict) -> dict:
     """What core.js carries on every page. The outside readings (takes.js) and
     the timeline, people and media (news.js) load on demand; the Overview gets
     its short lists from "recent"."""
-    out = {k: v for k, v in core.items() if k not in ("takes", "amend") and k not in NEWS_KEYS + NEWS_EXTRA}
+    out = {k: v for k, v in core.items() if k not in ("takes", "amend", "agencies") and k not in NEWS_KEYS + NEWS_EXTRA}
     out["amend_index"] = amendments.index(core.get("amend"))
     media = sorted(core["media"], key=lambda it: it["date"], reverse=True)[:6]
     marks = sorted((e for e in core["timeline"] if e.get("milestone")), key=lambda e: e["date"], reverse=True)[:6]
@@ -981,6 +982,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "estimates": estimates,
         "checks": checks,
         "amend": amendments.build(errors),
+        "agencies": agencymap.build(errors),
     }
     return core, paras, errors
 
@@ -1296,11 +1298,12 @@ def llms_full(core: dict, paras: dict) -> str:
 
 
 # Bundles app.js fetches on demand; index.html carries a content hash for each (window.PR_V).
-LAZY_BUNDLES = ("bill", "news", "takes", "amend")
+LAZY_BUNDLES = ("bill", "news", "takes", "amend", "agencies")
 READER_PAGES = {
     "comparisons": ("Data center and digital permitting bills compared", "Compare BAAJA with data center siting and disclosure proposals, current E-NEPA law and the House and Senate ePermit bills."),
     "issues": ("Key issues in permitting reform", "What S. 5653 would change, the bill sections behind each provision, and how supporters and critics read them."),
-    "votes": ("Votes on the permitting bill", "What House members have said about their vote on the Senate-passed bill, each in a quoted sentence, and every Senate roll call on H.R. 2347 with how each senator voted."),
+    "votes": ("Votes on the permitting bill", "How every House member voted on final passage of H.R. 2347, with each member's own words where the tracker holds them, and every Senate roll call on the bill with how each senator voted."),
+    "agencies": ("Agencies and what the bill asks of them", "Each action the Senate-passed text gives a federal agency, the agency it names to lead, the agencies it names in support, which others have a stake, and which office would likely take point."),
     "timeline": ("Permitting reform timeline", "Dated legislative, legal and agency events, with source records for each event."),
     "coverage": ("Permitting reform news and coverage", "Reporting, analysis and statements about the permitting bill, with publication dates and links to the originals."),
 }
@@ -1327,6 +1330,31 @@ def static_head(core: dict, page: str, title: str, description: str) -> str:
         '</head>'])
 
 
+AGENCIES_NOTE = ("Who the Senate-passed text puts to work. \"Named to lead\" and \"named in support\" come from the text, each with the words "
+                 "that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's reading, not the text.")
+
+
+def agency_order(a: dict) -> list[str]:
+    """Departments and agencies by how many actions they lead, then support; bureaus fold into their department's page."""
+    reg = a["registry"]
+    top = [k for k in a["index"] if "parent" not in reg[k] and reg[k]["kind"] != "other"]
+    return sorted(top, key=lambda k: (-len(a["index"][k]["lead"]), -len(a["index"][k]["support"]), -len(a["index"][k]["equity"]), k))
+
+
+def agency_detail_html(x: dict, ag: str, role: str, reg: dict, esc) -> str:
+    """One action's line on an agency's page: the words that name the agency, the deadline, and the office call."""
+    fam = lambda k: k == ag or reg.get(k, {}).get("parent") == ag
+    bits = []
+    if role in ("lead", "support"):
+        bits += [f' “{esc(n["span"])}”' for n in x.get(role, []) if fam(n["agency"])]
+    else:
+        bits += [f' {esc(reg[e["agency"]]["short"])}: {esc(e["why"])}' for e in x.get("equities", []) if fam(e["agency"])]
+    if x.get("deadline"):
+        bits.append(f' Deadline: “{esc(x["deadline"])}”.')
+    bits += [f' Likely point office: {esc(o["office"])}. {esc(o["why"])}' for o in x.get("offices", []) if fam(o["agency"])]
+    return "".join(bits)
+
+
 def reader_html(core: dict, page: str) -> str:
     esc = html.escape
 
@@ -1336,7 +1364,7 @@ def reader_html(core: dict, page: str) -> str:
     title, description = READER_PAGES[page]
     route = {"coverage": "media", "comparisons": "compare"}.get(page, page)
     nav = [link("index.html", "Overview"), link("reading.html", "Bill")]
-    nav.extend(link(key + ".html", name) for key, name in (("issues", "Key issues"), ("timeline", "Timeline"), ("coverage", "Coverage")))
+    nav.extend(link(key + ".html", name) for key, name in (("issues", "Key issues"), ("agencies", "Agencies"), ("timeline", "Timeline"), ("coverage", "Coverage")))
     out = [static_head(core, page, title, description),
            '<body><main><nav aria-label="Tracker pages">' + ' · '.join(nav) + '</nav>',
            f'<h1>{esc(title)}</h1><p>{esc(description)}</p>',
@@ -1407,6 +1435,23 @@ def reader_html(core: dict, page: str) -> str:
                 method = (' · ' + link(row["method_url"], "Method")) if row.get("method_url") else ''
                 out.append(f'<p id="est-{esc(row["id"])}"><strong>{esc(publisher_label(core, row["publisher"]))}</strong>, {esc(row["date"])}: {esc(row["text"])} '
                            f'Measured against: {esc(row["scenario"])} Covers: {esc(row["covers"])} “{esc(row["quote"])}” ' + link(row["url"], "Source") + method + '</p>')
+    elif page == "agencies":
+        a = core["agencies"]
+        reg = a["registry"]
+        acts = {x["id"]: (sec, x) for sec in a["sections"] for x in sec["actions"]}
+        out.append(f'<p>{esc(AGENCIES_NOTE)}</p>')
+        for ag in agency_order(a):
+            ix = a["index"][ag]
+            out.append(f'<section id="agency-{esc(ag)}"><h2>{esc(reg[ag]["name"])}</h2><p>Leads {len(ix["lead"])} · named in support of {len(ix["support"])} · '
+                       f'a stake in {len(ix["equity"])}, in this site\'s reading</p>')
+            d = a.get("deep", {}).get(ag)
+            if d:
+                out.append(f'<p>{esc(d.get("overview", ""))}</p><ul>' + ''.join(f'<li><strong>{esc(o["office"])}</strong>: {esc(o["what"])}</li>' for o in d.get("offices", [])) + '</ul>')
+            for role, label in (("lead", "Named to lead"), ("support", "Named in support"), ("equity", "Not named, with a stake (this site's reading)")):
+                if ix[role]:
+                    out.append(f'<h3>{label} ({len(ix[role])})</h3><ul>' + ''.join(
+                        f'<li>Sec. {esc(acts[i][0]["section"])}: {esc(acts[i][1]["action"])}' + agency_detail_html(acts[i][1], ag, role, reg, esc) + '</li>' for i in ix[role]) + '</ul>')
+            out.append('</section>')
     elif page == "votes":
         votes, party = core["votes"], dict(PARTIES)
         out.append(f'<p>{esc(votes["note"])}</p>')
@@ -1613,6 +1658,7 @@ def main() -> int:
     (SITE / "data/takes.js").write_text(dump_js("PR_TAKES", core["takes"]), encoding="utf-8")
     (SITE / "data/news.js").write_text(dump_js("PR_NEWS", browser_news(core)), encoding="utf-8")
     (SITE / "data/amend.js").write_text(dump_js("PR_AMEND", core["amend"]), encoding="utf-8")
+    (SITE / "data/agencies.js").write_text(dump_js("PR_AGENCIES", core["agencies"]), encoding="utf-8")
     (SITE / "amendments.html").write_text(amendments_html(core), encoding="utf-8")
     (SITE / "llms.txt").write_text(llms_txt(core), encoding="utf-8")
     (SITE / "llms-full.txt").write_text(llms_full(core, paras), encoding="utf-8")
@@ -1674,7 +1720,7 @@ def main() -> int:
         raise SystemExit("build: missing static overview markers")
     if stamped != page:
         index.write_text(stamped, encoding="utf-8")
-    for name, data in (("core", browser_core(core)), ("bill", paras), ("takes", core["takes"]), ("news", browser_news(core)), ("amend", core["amend"])):
+    for name, data in (("core", browser_core(core)), ("bill", paras), ("takes", core["takes"]), ("news", browser_news(core)), ("amend", core["amend"]), ("agencies", core["agencies"])):
         (SITE / f"data/{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (SITE / "sections").mkdir(exist_ok=True)
     for sec in core["sections"]:
@@ -1691,7 +1737,7 @@ def main() -> int:
         f"{sum(len(g['rows']) for g in core['compare']['groups'])} comparison rows, "
         f"{len(core['timeline'])} events, {len(core['people'])} people, {len(core['media'])} media items -> site/data/"
     )
-    for name in ("core.js", "bill.js", "takes.js", "news.js", "amend.js"):
+    for name in ("core.js", "bill.js", "takes.js", "news.js", "amend.js", "agencies.js"):
         print(f"build:   site/data/{name} {(SITE / 'data' / name).stat().st_size / 1024:.0f} KB")
     return 0
 

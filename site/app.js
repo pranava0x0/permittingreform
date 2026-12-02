@@ -2065,6 +2065,118 @@
       } }, h.firstChild.textContent)), extra || null));
   }
 
+  /* ---------- agencies: what the passed text asks of each one ---------- */
+
+  let agenciesPromise = null;
+  function ensureAgencies() {
+    if (window.PR_AGENCIES) return Promise.resolve(window.PR_AGENCIES);
+    if (!agenciesPromise) {
+      agenciesPromise = new Promise((resolve, reject) => {
+        const tag = document.createElement("script");
+        tag.src = "data/agencies.js?v=" + window.PR_V.agencies;
+        tag.onload = () => (window.PR_AGENCIES ? resolve(window.PR_AGENCIES) : reject(new Error("agencies did not load")));
+        tag.onerror = () => { agenciesPromise = null; reject(new Error("agencies could not be fetched")); };
+        document.head.appendChild(tag);
+      });
+    }
+    return agenciesPromise;
+  }
+
+  const AG_KIND = { rule: "Rule", report: "Report", decision: "Decision", program: "Program", funding: "Funding", deadline: "Deadline", consultation: "Consultation", study: "Study", data: "Data", staffing: "Staffing", other: "Other" };
+  const AG_ROLE = { consulted: "consulted", concurs: "concurs", coordinates: "coordinates", jointly: "acts jointly", receives: "receives it", provides: "provides input", reviews: "reviews", other: "named" };
+  const AG_NOTE = "\"Named to lead\" and \"named in support\" come from the Senate-passed text, each with the words that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's reading, not the text.";
+
+  function agencyOrder(A) {
+    const reg = A.registry;
+    return Object.keys(A.index).filter((k) => !reg[k].parent && reg[k].kind !== "other")
+      .sort((a, b) => (A.index[b].lead.length - A.index[a].lead.length) || (A.index[b].support.length - A.index[a].support.length) || (A.index[b].equity.length - A.index[a].equity.length) || a.localeCompare(b));
+  }
+
+  function agencyIndex(A) {
+    const reg = A.registry;
+    const order = agencyOrder(A);
+    const n = A.sections.reduce((t, s) => t + s.actions.length, 0);
+    const shared = A.index.all_agencies;
+    return [
+      el("div", { class: "lede" }, el("h1", null, "Agencies"),
+        el("p", null, "What the Senate-passed text asks of each federal agency: " + n + " actions in " + A.sections.filter((s) => s.actions.length).length + " sections."),
+        el("p", { class: "facts" }, AG_NOTE)),
+      el("section", { class: "block", "aria-labelledby": "h-ag-list" },
+        el("h2", { id: "h-ag-list" }, "By agency"),
+        el("p", { class: "facts" }, "Bureaus count toward their department.",
+          ["doe", "ferc", "doi"].some((k) => A.deep[k]) ? [" Closer readings of who inside would take what: ",
+            ["doe", "ferc", "doi"].filter((k) => A.deep[k]).map((k, i) => [i ? ", " : null, el("a", { href: "#/agencies/" + k }, reg[k].short)]), "."] : null),
+        el("div", { class: "table-wrap" }, el("table", { class: "tally agency-table" },
+          el("thead", null, el("tr", null, el("th", { scope: "col" }, "Agency"), el("th", { scope: "col", class: "n" }, "Leads"),
+            el("th", { scope: "col", class: "n" }, "Supports"), el("th", { scope: "col", class: "n" }, "Has a stake"))),
+          el("tbody", null, order.map((k) => el("tr", null,
+            el("th", { scope: "row" }, el("a", { href: "#/agencies/" + k }, reg[k].name), A.deep[k] ? el("span", { class: "facts" }, " · closer reading") : null),
+            el("td", { class: "n" }, String(A.index[k].lead.length)),
+            el("td", { class: "n" }, String(A.index[k].support.length)),
+            el("td", { class: "n" }, String(A.index[k].equity.length)))))))),
+      shared ? el("p", { class: "facts" }, el("a", { href: "#/agencies/all_agencies" }, shared.lead.length + " more actions"), " fall to every agency, or to whichever agency leads a review.") : null];
+  }
+
+  /* One action on an agency's page: section, kind, deadline, the words that name this agency, others named, the office call. */
+  function agencyAction(A, sec, x, ag, role) {
+    const reg = A.registry;
+    const fam = (k) => k === ag || reg[k].parent === ag;
+    const mine = role === "equity" ? (x.equities || []).filter((e) => fam(e.agency)) : (x[role] || []).filter((p) => fam(p.agency));
+    const others = (x.lead || []).concat(x.support || []).filter((p) => !fam(p.agency));
+    const offices = (x.offices || []).filter((o) => fam(o.agency));
+    const bureau = mine.map((p) => p.agency).filter((k) => k !== ag);
+    return el("li", { class: "voice ag-action", id: "ag-" + x.id },
+      el("p", { class: "voice-who" }, el("a", { href: "#/amendments/sec/" + sec.section }, "Sec. " + sec.section), " · " + (AG_KIND[x.kind] || x.kind),
+        bureau.length ? " · " + [...new Set(bureau)].map((k) => reg[k].short).join(", ") : null,
+        role === "support" ? " · " + [...new Set(mine.map((p) => AG_ROLE[p.role] || p.role))].join(", ") : null),
+      el("p", null, x.action),
+      role === "equity" ? mine.map((e) => el("p", { class: "facts" }, "Why it has a stake, in this site's reading: " + e.why))
+        : mine.map((p) => el("blockquote", { class: "voice-quote" }, p.span)),
+      x.deadline ? el("p", { class: "facts" }, "Deadline: “" + x.deadline + "”") : null,
+      others.length ? el("p", { class: "facts" }, "Also named: " + others.map((p) => reg[p.agency].short + (p.role ? " (" + (AG_ROLE[p.role] || p.role) + ")" : " (leads)")).join(", ")) : null,
+      offices.map((o) => el("p", { class: "facts ag-office" }, "Would likely take point, in this site's reading: ", el("strong", null, o.office), ". " + o.why)));
+  }
+
+  function agencyPage(A, ag) {
+    const reg = A.registry;
+    const ix = A.index[ag];
+    if (!ix) return [el("div", { class: "lede" }, el("h1", null, "Agencies"), el("p", null, "No agency with that name. "), el("a", { href: "#/agencies" }, "All agencies"))];
+    const acts = {};
+    A.sections.forEach((s) => s.actions.forEach((x) => { acts[x.id] = [s, x]; }));
+    const d = A.deep[ag];
+    const kids = Object.keys(reg).filter((k) => reg[k].parent === ag && A.index[k]);
+    const group = (role, title, open) => {
+      if (!ix[role].length) return null;
+      const row = openRow("pos-house", "ag-" + ag + "-" + role, el("span", { class: "event-head" },
+        el("span", { class: "pos-count" }, String(ix[role].length)), " ", el("span", { class: "event-title" }, title)),
+        el("ul", { class: "house-list" }, ix[role].map((id) => agencyAction(A, acts[id][0], acts[id][1], ag, role))));
+      if (open) { row.classList.add("open"); row.querySelector(".event-toggle").setAttribute("aria-expanded", "true"); }
+      return row;
+    };
+    return [
+      el("div", { class: "lede" }, el("h1", null, reg[ag].name),
+        el("p", null, "Leads " + ix.lead.length + " · named in support of " + ix.support.length + " · a stake in " + ix.equity.length + ", in this site's reading"),
+        el("p", { class: "facts" }, el("a", { href: "#/agencies" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null)),
+      d ? el("section", { class: "block", "aria-labelledby": "h-ag-deep" },
+        el("h2", { id: "h-ag-deep" }, "Inside " + reg[ag].short + ": who would take what"),
+        el("p", { class: "facts" }, "This site's reading of which office would likely take point on each action, from what each office does today. The bill names none of them."),
+        d.overview ? el("p", null, d.overview) : null,
+        el("ul", { class: "house-list" }, (d.offices || []).map((o) => el("li", { class: "voice" },
+          el("p", { class: "voice-who" }, el("strong", null, o.office), o.actions && o.actions.length ? " · " + plural(o.actions.length, "action", "actions") : null),
+          el("p", null, o.what),
+          o.actions && o.actions.length ? el("p", { class: "facts" }, o.actions.map((id, i) => [i ? ", " : null, el("a", { href: "#ag-" + id, onclick: (ev) => { ev.preventDefault(); const t = document.getElementById("ag-" + id); if (t) { const r = t.closest(".pos-row"); if (r && !r.classList.contains("open")) r.querySelector(".event-toggle").click(); t.scrollIntoView(); } } }, "Sec. " + id.split("-")[0] + " (" + id + ")")])) : null))),
+        (d.gaps || []).length ? el("p", { class: "facts" }, "Hard to place: " + d.gaps.join(" ")) : null) : null,
+      el("section", { class: "block", "aria-labelledby": "h-ag-acts" },
+        el("h2", { id: "h-ag-acts" }, "Actions"),
+        el("p", { class: "facts" }, AG_NOTE),
+        el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Not named, with a stake")))];
+  }
+
+  function renderAgencies(ag) {
+    const A = window.PR_AGENCIES;
+    return ag ? agencyPage(A, ag) : agencyIndex(A);
+  }
+
   /* ---------- amendments ---------- */
 
   /* The substitute's comparison loads with the first Amendments page; the promise is shared. */
@@ -2378,7 +2490,7 @@
 
   /* ---------- router ---------- */
 
-  const TITLES = { overview: "Overview", issues: "Key issues", bill: "BAAJA", compare: "Compare", amendments: "Amendments", communities: "Communities", datacenters: "Data centers", speed: "Research on project delays", timeline: "Timeline", positions: "Positions", votes: "Votes", people: "People", media: "Coverage", method: "Method" };
+  const TITLES = { overview: "Overview", issues: "Key issues", bill: "BAAJA", compare: "Compare", amendments: "Amendments", communities: "Communities", datacenters: "Data centers", speed: "Research on project delays", timeline: "Timeline", positions: "Positions", votes: "Votes", agencies: "Agencies", people: "People", media: "Coverage", method: "Method" };
   // Page URLs stay independent of the navigation groups. Keep sibling links in
   // the DOM while switching pages so keyboard focus survives content updates.
   // Defined in index.html, which draws the menu before first paint.
@@ -2431,7 +2543,14 @@
         .catch((err) => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) fill(view, failure(err, "The amendments")); });
       return;
     }
-    if (tab === "amendments") { nodes = parts[1] === "sec" ? renderAmendSection(parts[2]) : renderAmendments(); keepScroll = parts[1] === "reactions"; }
+    if (tab === "agencies" && !window.PR_AGENCIES) {
+      fill(view, loading("Loading"));
+      ensureAgencies().then(() => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) route(); })
+        .catch((err) => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) fill(view, failure(err, "The agencies")); });
+      return;
+    }
+    if (tab === "agencies") nodes = renderAgencies(parts[1]);
+    else if (tab === "amendments") { nodes = parts[1] === "sec" ? renderAmendSection(parts[2]) : renderAmendments(); keepScroll = parts[1] === "reactions"; }
     else if (tab === "bill" && parts[1] === "sec") { nodes = renderSection(parts[2], parts[3], parts[4]); keepScroll = Boolean(parts[3]); }
     else if (tab === "bill" && parts[1] === "search") nodes = renderSearch(parts.slice(2).join("/"));
     else if (tab === "bill") nodes = renderBillIndex();
