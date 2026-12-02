@@ -1203,7 +1203,7 @@ def llms_txt(core: dict) -> str:
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             *([f"- [House passage]({m['site_url']}votes.html#hvote-{rc['number']}): {rc['date']}, {rc['yeas']} to {rc['nays']} (roll call {rc['number']}); every member's vote, with members' own words where held."
                for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
-            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv): one row per action, agency and role, with the text's words, the reason for each stake and the likely office."]
+            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake, the likely office and the deadline."]
               if core.get("agencies") else []),
             *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support (each with the text's words), and this site's reading of which agencies have a stake and which office would likely take point."]
               if core.get("agencies") else []),
@@ -1447,48 +1447,40 @@ AGENCIES_NOTE = ("Who the Senate-passed text puts to work. \"Named to lead\" and
                  "that name the agency. Agencies \"with a stake\" and the office that would likely take point are this site's own reading; the text names neither.")
 
 
-AGENCY_CSV_FIELDS = ("section", "section_heading", "action_id", "action", "kind", "deadline", "role", "agency_id", "agency",
-                     "department", "support_role", "words_in_text", "stake_reason", "likely_office", "office_reason", "basis", "clock", "due", "status")
+AGENCY_CSV_FIELDS = ("section", "section_heading", "provision_id", "provision", "clause", "passed_text_page", "lead_agency",
+                     "other_named_agencies", "agencies_with_a_stake", "likely_office", "deadline", "kind")
+SUPPORT_ROLE = {"consulted": "consulted", "concurs": "concurs", "coordinates": "coordinates", "jointly": "jointly",
+                "receives": "receives", "provides": "provides", "reviews": "reviews", "other": "named"}
 
 
 def agencies_csv(a: dict) -> str:
-    """Every action as rows, one per agency and role: what the text names (with its words) and this site's reading
-    (stakes and likely offices), marked in `basis`. Opens in any spreadsheet."""
+    """One row per provision: what the text asks, the clause that asks it (verbatim, with its page in the passed
+    print), the agencies the text names, the agencies with a stake, the likely office and the deadline."""
     import csv
     import io
     reg = a["registry"]
-    dept = lambda k: reg[reg[k]["parent"]]["name"] if reg[k].get("parent") else reg[k]["name"]
+    passed = {x["number"]: x for x in load(DATA / "bill/passed_sections.json")["sections"]}
+    uniq = lambda xs: list(dict.fromkeys(xs))
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=AGENCY_CSV_FIELDS, lineterminator="\n")
     w.writeheader()
     for sec in a["sections"]:
         for x in sec["actions"]:
-            base = {"section": sec["section"], "section_heading": sec["heading"], "action_id": x["id"], "action": x["action"],
-                    "kind": x["kind"], "deadline": x.get("deadline", ""), "clock": clock_text(x), "due": x.get("due", ""),
-                    "status": action_status(a, x) if x.get("tracked") else "standing rule"}
-            offices = x.get("offices", [])
-            def office_for(k):
-                fam = [o for o in offices if o["agency"] == k or reg.get(o["agency"], {}).get("parent") == k
-                       or o["agency"] == reg[k].get("parent", k)]
-                return ("; ".join(o["office"] for o in fam), " ".join(o["why"] for o in fam))
-            for role, key in (("lead", "lead"), ("support", "support")):
-                for n in x.get(key, []):
-                    off, why = office_for(n["agency"])
-                    w.writerow({**base, "role": role, "agency_id": n["agency"], "agency": reg[n["agency"]]["name"], "department": dept(n["agency"]),
-                                "support_role": n.get("role", ""), "words_in_text": n["span"], "likely_office": off, "office_reason": why,
-                                "basis": "named in the text; office is this site's reading" if off else "named in the text"})
-            rowed = {n["agency"] for key in ("lead", "support") for n in x.get(key, [])}
-            for e in x.get("equities", []):
-                off, why = office_for(e["agency"])
-                rowed.add(e["agency"])
-                w.writerow({**base, "role": "stake", "agency_id": e["agency"], "agency": reg[e["agency"]]["name"], "department": dept(e["agency"]),
-                            "stake_reason": e["why"], "likely_office": off, "office_reason": why, "basis": "this site's reading"})
-            # Every office call appears on some row: one no other row printed gets its own (Codex, PR #38).
-            printed = {name for k in rowed for name in office_for(k)[0].split("; ") if name}
-            for o in offices:
-                if o["office"] not in printed:
-                    w.writerow({**base, "role": "office", "agency_id": o["agency"], "agency": reg[o["agency"]]["name"], "department": dept(o["agency"]),
-                                "likely_office": o["office"], "office_reason": o["why"], "basis": "this site's reading"})
+            lead = x.get("lead", [])
+            clause = lead[0]["span"] if lead else ""
+            loc = billtext.locate(passed[sec["section"]]["lines"], clause) if clause and sec["section"] in passed else None
+            deadline = ""
+            if x.get("clock") or x.get("deadline"):
+                deadline = clock_text(x) if x.get("clock", {}).get("type") in ("enactment", "date", "sunset") else (x.get("deadline") or "")
+                if x.get("due"):
+                    deadline += f" (due {x['due']})"
+            w.writerow({"section": sec["section"], "section_heading": sec["heading"], "provision_id": x["id"], "provision": x["action"],
+                        "clause": clause, "passed_text_page": (loc or {}).get("p1", ""),
+                        "lead_agency": "; ".join(uniq(reg[n["agency"]]["name"] for n in lead)),
+                        "other_named_agencies": "; ".join(uniq(f"{reg[n['agency']]['name']} ({SUPPORT_ROLE.get(n.get('role'), 'named')})" for n in x.get("support", []))),
+                        "agencies_with_a_stake": "; ".join(uniq(reg[e["agency"]]["name"] for e in x.get("equities", []))),
+                        "likely_office": "; ".join(uniq(o["office"] for o in x.get("offices", []))),
+                        "deadline": deadline, "kind": x["kind"]})
     return buf.getvalue()
 
 
@@ -1506,7 +1498,7 @@ def clock_text(x: dict) -> str:
     return {"recurring": "recurring: ", "after_event": "counted from an earlier step: "}.get(c["type"], "each time: ") + x["deadline"]
 
 
-def action_status(a: dict, x: dict) -> str:
+def action_status(a: dict, x: dict) -> str:  # noqa: used by the static page
     """Where a tracked action stands: a sourced status, else awaiting enactment, not started or overdue."""
     st = a["implementation"]["status"].get(x["id"])
     if st:
