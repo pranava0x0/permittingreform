@@ -41,6 +41,15 @@ class Rolls(unittest.TestCase):
             R.house(327, errors)
         self.assertTrue(errors, errors)
 
+    def test_house_count_is_the_chamber_total_not_the_first_party(self):
+        # Roll 332 on December 1 printed "202-11", the Republican subtotal, for a 249-176 vote.
+        xml = Path(__file__).resolve().parent.parent.joinpath("data/votes/house/roll332.xml").read_text()
+        errors = []
+        with patch.object(R, "fetch", fake({R.HOUSE_XML.format(n=332): (200, xml)})):
+            out = R.house(331, errors)
+        self.assertEqual(out[0]["count"], "249-176")
+        self.assertTrue(out[0]["bill"])
+
 
 class FloorLog(unittest.TestCase):
     def run_main(self, lines, seen):

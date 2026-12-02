@@ -103,11 +103,13 @@ def house(after: int, errors: list[str]) -> list[dict]:
             continue
         misses = 0
         legis = tag(xml, "legis-num")
+        totals = xml[xml.find("<totals-by-vote>"):] if "<totals-by-vote>" in xml else ""
         q = tag(xml, "vote-question")
         desc = tag(xml, "vote-desc")
         out.append({"number": n, "date": tag(xml, "action-date"), "legis": legis, "question": q, "desc": desc,
                     "result": tag(xml, "vote-result"),
-                    "count": f'{tag(xml, "yea-total")}-{tag(xml, "nay-total")}',
+                    # The first yea-total in the file is the first party's; the chamber's total sits under totals-by-vote.
+                    "count": f'{tag(totals, "yea-total")}-{tag(totals, "nay-total")}',
                     "bill": bool(re.search(r"H R 2347", legis) or BILL.search(desc)), "url": HOUSE_XML.format(n=n)})
         n += 1
     return out

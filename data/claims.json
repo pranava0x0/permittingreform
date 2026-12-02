@@ -2653,25 +2653,6 @@
    ]
   },
   {
-   "id": "c-2026-11-19-thomashochman-1",
-   "media_url": "https://x.com/ThomasHochman/status/2123627467768213904",
-   "speaker": "Thomas Hochman",
-   "quote": "there is only one Clean Air Act provision in BAAJA",
-   "about": "Clean Air Act provisions",
-   "review": [
-    {
-     "section": "1601",
-     "text": "Section 319(b) of the Clean Air Act (42 U.S.C. 7619(b)) is amended",
-     "look": "which Clean Air Act provision is amended"
-    },
-    {
-     "section": "2102",
-     "text": "Nothing in this subsection affects the applicability of any requirement under— “(A) the Federal Water Pollution Control Act (33 U.S.C. 1251 et seq.) (commonly known as the ‘Clean Water Act’); “(B) the Clean Air Act (42 U.S.C. 7401 et seq.);",
-     "look": "which other laws still apply"
-    }
-   ]
-  },
-  {
    "id": "c-2026-11-25-newsmax-1",
    "media_url": "https://www.yahoo.com/news/politics/articles/house-eyes-vote-energy-permitting-223400989.html",
    "speaker": "Newsmax (Theodore Bunker)",
@@ -2942,7 +2923,7 @@
   },
   {
    "id": "c-2026-11-25-the-hill-1",
-   "media_url": "https://thehill.com/policy/energy-environment/6243540-house-permitting-reform-bill-energy-infrastructure",
+   "media_url": "https://thehill.com/policy/energy-environment/6243540-house-permitting-reform-bill-energy-infrastructure/",
    "speaker": "The Hill (Rachel Frazin)",
    "quote": "Other provisions opposed by Democrats are limitations on protections under the Clean Water Act and Endangered Species Act.",
    "about": "Clean Water Act and Endangered Species Act provisions",
@@ -3577,6 +3558,141 @@
      "look": "what the rate includes"
     }
    ]
+  },
+  {
+   "id": "c-2026-11-25-roll-call-2",
+   "media_url": "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears",
+   "speaker": "Rep. Sean Casten, as reported by Roll Call",
+   "quote": "In a statement Casten said the bill would make it “impossible” for a future administration “to undo the damage being done by the Trump Administration’s willful disregard of current environmental law and judicial precedent,”",
+   "about": "Revoking permits and court review",
+   "review": [
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which actions are barred and from what date"
+    },
+    {
+     "section": "1401",
+     "text": "(B) the holder of the Federal authorization or permit has materially breached the terms of the Federal authorization or permit or otherwise materially violated applicable law; (C) the Federal authorization or permit was obtained through fraud, intentional concealment, or material misrepresentation;",
+     "look": "the exceptions to the bar"
+    },
+    {
+     "section": "1110",
+     "text": "the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency with—",
+     "look": "which remedies a court may order"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-24-jayapal-2",
+   "media_url": "https://jayapal.house.gov/2026/11/24/jayapal-statement-on-the-bipartisan-american-affordability-and-jobs-act/",
+   "speaker": "Rep. Pramila Jayapal",
+   "quote": "This bill rolls back environmental protections, catastrophically undermining the Clean Water Act, and allowing new offshore drilling.",
+   "about": "Clean Water Act certification and offshore leasing",
+   "review": [
+    {
+     "section": "1202",
+     "text": "deny certification for any reason other than making a determination by clear and convincing evidence that— “(I) no modification to or reasonable condition on the certification would make it possible to grant the certification without violating water quality requirements;",
+     "look": "when a State may deny certification"
+    },
+    {
+     "section": "1202",
+     "text": "Notwithstanding the first sentence of subsection (a)(1), any applicant for a certificate of public convenience and necessity for a project under section 7 of the Natural Gas Act (15 U.S.C. 717f) or a Federal authorization or permit required to construct, modify, or operate an interstate transmission line project that may result in a direct point source discharge into the waters of the United States",
+     "look": "which projects need a State certification"
+    },
+    {
+     "section": "2201",
+     "text": "agency approvals of lease sales, permits, rights-of-way, or plans required to explore for, develop, or produce energy or minerals under",
+     "look": "which approvals the claims provisions cover"
+    },
+    {
+     "section": "2201",
+     "text": "the Outer Continental Shelf Lands Act (43 U.S.C. 1331 et seq.);",
+     "look": "whether offshore lease approvals are among them"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-23-levin-4",
+   "media_url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "speaker": "Rep. Mike Levin",
+   "quote": "The bill would limit California’s ability to protect its own water, weaken the science behind endangered species decisions, and keep courts from halting a project even when an agency skips the review the law requires.",
+   "about": "Water, Endangered Species Act data and court remedies",
+   "review": [
+    {
+     "section": "1202",
+     "text": "deny certification for any reason other than making a determination by clear and convincing evidence that— “(I) no modification to or reasonable condition on the certification would make it possible to grant the certification without violating water quality requirements;",
+     "look": "when a State may deny certification"
+    },
+    {
+     "section": "1301",
+     "text": "The terms ‘best scientific and commercial data available’ and ‘best scientific data available’— “(A) mean all relevant and objective scientific and commercial information available at the time of the agency action; and “(B) include credible and reliable data, quantitative analyses, conceptual and numerical models, and model results that—",
+     "look": "what counts as the best available data"
+    },
+    {
+     "section": "1110",
+     "text": "the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency with—",
+     "look": "which remedies a court may order"
+    },
+    {
+     "section": "1110",
+     "text": "a court may issue a preliminary injunction for the applicable authorization when— “(I) there is a substantial likelihood the authorization violates a Federal law other than— “(aa) this Act; or “(bb) division A of subtitle III of title 54, United States Code;",
+     "look": "which laws can support a preliminary injunction"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-23-levin-5",
+   "media_url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "speaker": "Rep. Mike Levin",
+   "quote": "It would also make this administration’s fossil fuel approvals, offshore leases included, extremely hard for a future president or a judge to undo.",
+   "about": "Permit certainty for existing approvals",
+   "review": [
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which actions are barred and from what date"
+    },
+    {
+     "section": "1401",
+     "text": "The term “Federal authorization or permit” means an authorization, permit, record of decision, right-of-way, finding of no significant impact, verification, extension, construction and operations plan, biological opinion, incidental take statement, concurrence, variance, departure, determination, or any other similar approval or order that is necessary",
+     "look": "which approvals count"
+    },
+    {
+     "section": "1110",
+     "text": "the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency with—",
+     "look": "which remedies a court may order"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-11-23-levin-6",
+   "media_url": "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill",
+   "speaker": "Rep. Mike Levin",
+   "quote": "The bill would modernize a power grid that too often can’t carry affordable clean energy to the homes that need it, and it would require data centers to pay for their own grid upgrades instead of passing the cost on to families.",
+   "about": "Transmission technology and data center costs",
+   "review": [
+    {
+     "section": "2109",
+     "text": "The term ‘best-available class of transmission conductor’ means a class of high-performance transmission conductors that, as determined by the Commission—",
+     "look": "what the section requires of transmission conductors"
+    },
+    {
+     "section": "2103",
+     "text": "Criteria governing the selection by transmission planning regions, for construction or modification, of regional and interregional transmission facilities that— “(A) provide improved reliability; “(B) protect or benefit consumers; and “(C) are consistent with the public interest.",
+     "look": "the selection criteria"
+    },
+    {
+     "section": "2107",
+     "text": "it is the policy of the United States that computational load owners and computational load operators bear the full cost of any electric service that they require and the full cost of any infrastructure built to serve them, regardless of whether they take the electric service that they request, so that such costs are not borne by other customers, including residential customers;",
+     "look": "who pays the cost"
+    },
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "who pays the cost"
+    }
+   ]
   }
  ],
  "skipped": [
@@ -3864,6 +3980,11 @@
    "media_url": "https://x.com/SenatorHeinrich/status/2125317677627376017",
    "quote": "Our permitting reform bill will unlock even more clean energy, bringing more power onto the grid and lowering costs for",
    "why": "A forecast about clean energy deployment and costs."
+  },
+  {
+   "media_url": "https://jayapal.house.gov/2026/11/24/jayapal-statement-on-the-bipartisan-american-affordability-and-jobs-act/",
+   "quote": "This bill completely disregards Tribal sovereignty.",
+   "why": "A judgment on the bill as a whole."
   }
  ]
 }

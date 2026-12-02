@@ -149,7 +149,7 @@ class Page(unittest.TestCase):
     def test_votes_and_estimates_headings_name_the_category_only(self):
         # Headings carry no direction of change; whether a figure rises or falls is in the publisher's sentence.
         self.assertIn('el("h1", null, "Votes")', JS)
-        self.assertIn('el("h2", { id: "h-house" }, "House: what members have said")', JS)
+        self.assertIn('el("h2", { id: "h-house" }, "House: what members said before the vote")', JS)
         self.assertIn('el("h2", { id: "h-votes" }, "Senate roll calls")', JS)
         self.assertIn('el("h2", { id: "h-estimates" }, "Published estimates")', JS)
         news = json.loads((ROOT / "site/data/news.json").read_text(encoding="utf-8"))

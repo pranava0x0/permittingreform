@@ -36,6 +36,7 @@ import amendments  # noqa: E402
 import billtext  # noqa: E402
 import claims as claimrefs  # noqa: E402
 import roll_call  # noqa: E402
+import house_roll_call  # noqa: E402
 
 ROOT = billtext.ROOT
 DATA = ROOT / "data"
@@ -44,7 +45,7 @@ SITE_URL = "https://pranava0x0.github.io/permittingreform/"
 REPO_URL = "https://github.com/pranava0x0/permittingreform"
 PDF_NAME = "bill.pdf"
 # The date the datasets were last captured and checked. Bump on a data refresh, not on a rebuild.
-DATA_AS_OF = "2026-11-30"
+DATA_AS_OF = "2026-12-01"
 # The day a build is for. The latest step is the newest timeline milestone on or before that day, and a
 # `next` whose day has passed is left out of every output: core data, llms.txt, llms-full.txt and the
 # no-script pages. A committed build is dated to DATA_AS_OF, so it stays deterministic and ci can prove
@@ -173,6 +174,74 @@ def load_votes(people: list[dict], errors: list[str], doc: dict | None = None) -
             if p.get("inside_government") and p["sector"] == "congress" and p["affiliation"].startswith("U.S. Senate") and p["id"] not in linked:
                 errors.append(f"{where}: {p['name']} is held as a senator and matches no name in the roll call")
     return doc
+
+
+HOUSE_CAST = ("Yea", "Nay", "Present", "Not Voting")
+# What a member said after a House roll call about their own vote: their release, post, floor remarks or an interview.
+HOUSE_AFTER_KINDS = ("release", "x_post", "floor", "interview", "letter")
+
+
+def load_house_votes(doc: dict, house: dict, errors: list[str], roster: dict | None = None) -> None:
+    """House roll calls on the bill, each member keyed by Bioguide id. Every field copied from the
+    Clerk's XML must equal the committed file under data/votes/house/. A member's full name and
+    district come from the Clerk's member list; a member the list does not hold yet keeps the
+    name the roll call prints. What members said after a vote (house.json `after_vote`) must name
+    a roll call held here and a member who voted in it, and record the vote the roll call shows."""
+    roster = roster if roster is not None else load(HOUSE_ROSTER)
+    by_id = {r[0]: r for r in roster["members"]}
+    rolls = {}
+    for rc in doc.get("house_roll_calls", []):
+        where = f"house roll {rc['number']}"
+        raw = house_roll_call.RAW / f"roll{rc['number']}.xml"
+        if not raw.is_file():
+            errors.append(f"{where}: the Clerk's XML is not committed under data/votes/house/; run tools/house_roll_call.py {rc['number']}")
+        else:
+            errors += [f"{where}: {d}" for d in house_roll_call.differences(rc, house_roll_call.read(raw))]
+        cast = [m[4] for m in rc["members"]]
+        if set(cast) - set(HOUSE_CAST):
+            errors.append(f"{where}: unknown vote value {sorted(set(cast) - set(HOUSE_CAST))}")
+        tally = tuple(cast.count(c) for c in HOUSE_CAST)
+        if tally != (rc["yeas"], rc["nays"], rc["present"], rc["not_voting"]):
+            errors.append(f"{where}: members add up to {tally}, the record says {(rc['yeas'], rc['nays'], rc['present'], rc['not_voting'])}")
+        if len({m[0] for m in rc["members"]}) != len(rc["members"]):
+            errors.append(f"{where}: a member is listed twice")
+        for m in rc["members"]:
+            row = by_id.get(m[0])
+            del m[5:]
+            # [id, name, party, state, vote, district]: the Clerk's list supplies the full name and district.
+            if row:
+                m[1] = row[1]
+                m.append(row[4])
+            else:
+                m.append("")
+        rc["parties"] = [[code, *(sum(1 for m in rc["members"] if m[2] == code and m[4] == v) for v in HOUSE_CAST)]
+                         for code, _ in PARTIES if any(m[2] == code for m in rc["members"])]
+        rolls[rc["number"]] = {m[0]: m for m in rc["members"]}
+    seen = set()
+    after = []
+    for a in house.get("after_vote", []):
+        where = f"house after_vote {a.get('id')}"
+        for key in ("id", "roll", "vote", "kind", "basis", "date", "quote", "url", "outlet"):
+            if not str(a.get(key, "")).strip():
+                errors.append(f"{where}: missing {key}")
+        member = rolls.get(a.get("roll"), {}).get(a.get("id"))
+        if not member:
+            errors.append(f"{where}: not a member of a House roll call held in data/votes.json")
+            continue
+        if member[4] != a.get("vote"):
+            errors.append(f"{where}: says the vote was {a.get('vote')!r}; roll {a['roll']} shows {member[4]!r}")
+        if a.get("kind") not in HOUSE_AFTER_KINDS:
+            errors.append(f"{where}: unknown kind {a.get('kind')!r}")
+        if a.get("basis") not in ("stated", "reported"):
+            errors.append(f"{where}: unknown basis {a.get('basis')!r}")
+        if a.get("basis") == "reported" and not a.get("speaker"):
+            errors.append(f"{where}: a reported row names the outlet whose sentence it quotes as speaker")
+        if (a.get("roll"), a.get("id")) in seen:
+            errors.append(f"{where}: listed twice for roll {a.get('roll')}; keep the statement that gives the reason")
+        seen.add((a.get("roll"), a.get("id")))
+        after.append({**a, "name": member[1], "party": member[2], "state": member[3], "district": member[5]})
+    after.sort(key=lambda a: (a["roll"], HOUSE_CAST.index(a["vote"]) if a["vote"] in HOUSE_CAST else 9, a["state"], a["district"].zfill(2)))
+    house["after_vote"] = after
 
 
 # What a House member has said about the bill the Senate passed, keyed off the words quoted in the row.
@@ -314,7 +383,23 @@ def votes_markdown(core: dict) -> list[str]:
     """The Senate roll calls as text: question, threshold, tally, party split and every name."""
     v = core["votes"]
     party = dict(PARTIES)
-    out = ["", "## Senate votes", "", v["note"], ""]
+    out = []
+    after = {(a["roll"], a["id"]): a for a in core["house"].get("after_vote", [])}
+    for rc in reversed(v.get("house_roll_calls", [])):
+        seat = lambda m: f"{m[2]}-{m[3]}" + (f"-{m[5]}" if m[5] and m[5] != "AL" else "")
+        out += ["", f"## House roll call {rc['number']}, {rc['date']}: {rc['question']}", "",
+                f"- The Clerk's wording: {rc['official_question']}. Result: {rc['result']}.",
+                f"- Tally: {rc['yeas']} yea, {rc['nays']} nay, {rc['present']} present, {rc['not_voting']} not voting. Source: [House roll call {rc['number']}]({rc['url']})",
+                "- By party: " + "; ".join(f"{party[c]} {y} yea, {n} nay, {nv} not voting" for c, y, n, pr, nv in rc["parties"])]
+        for cast in HOUSE_CAST:
+            names = [f"{m[1]} ({seat(m)})" for m in rc["members"] if m[4] == cast]
+            if names:
+                out.append(f"- {cast} ({len(names)}): " + ", ".join(names))
+        said = [after[(rc["number"], m[0])] for m in rc["members"] if (rc["number"], m[0]) in after]
+        if said:
+            out += ["", "What members said after the vote:", "",
+                    *(f"- {a['name']} ({a['party']}-{a['state']}), voted {a['vote'].lower()}, {a['date']}: \"{a['quote']}\" Source: [{a['outlet']}]({a['url']})" for a in said)]
+    out += ["", "## Senate votes", "", v["note"], ""]
     for rc in v["roll_calls"]:
         out += [f"### Vote {rc['number']}, {rc['date']}: {rc['question']}", "",
                 f"- Senate's wording: {rc['official_question']}. Needed: {rc['required_text']}. Result: {rc['result']}.",
@@ -342,7 +427,7 @@ def house_markdown(core: dict) -> list[str]:
     """What House members have said about the vote, as text: the count, then every row with its source."""
     h = core["house"]
     said = h["voting"] - h["silent"]
-    out = ["", "## House: what members have said", "", h["note"], "",
+    out = ["", "## House: what members said before the vote", "", h["note"], "",
            f"{said} of {h['voting']} voting members have a statement on record here, as of {h['as_of']}. "
            + "; ".join(f"{g[1]}: {g[3]}" for g in h["summary"] if g[3]) + ".", ""]
     for key, _, heading in HOUSE_SAYS:
@@ -577,6 +662,23 @@ def build() -> tuple[dict, dict, list[str]]:
                 if not cell.get("text"):
                     errors.append(f"compare bills {r['id']}: empty cell {k}")
                 check_refs(f"compare bills {r['id']}", cell.get("sections", []))
+    # House bills BAAJA takes in whole or in part (tools/included_bills.py): BPC Action's list, with the share
+    # of each bill's 8-word phrases found word for word in the passed text.
+    passed_nums = {x["number"] for x in load(DATA / "bill/substitute_sections.json")["sections"]}
+    inc_path = DATA / "included_bills.json"
+    if inc_path.exists():
+        inc = load(inc_path)
+        inc.pop("_about", None)
+        for b in inc["bills"]:
+            for key in ("bill", "name", "group", "what", "status", "version", "url"):
+                if not b.get(key):
+                    errors.append(f"included bill {b.get('bill')}: missing {key}")
+            if not 0 <= b.get("share", -1) <= 1:
+                errors.append(f"included bill {b.get('bill')}: share must be a fraction")
+            missing = [x["n"] for x in b["sections"] if x["n"] not in passed_nums]
+            if missing:
+                errors.append(f"included bill {b.get('bill')}: sections {missing} are not in the passed text")
+        compare["included"] = inc
     for g in compare.get("focused", []):
         check_refs("focused comparison " + g["id"], [g["section"]])
     for a in compare["added"]:
@@ -793,6 +895,7 @@ def build() -> tuple[dict, dict, list[str]]:
     votes = load_votes(extra["people"], errors)
     errors += roll_calls_without_events(votes, extra["timeline"])
     house = load_house(errors)
+    load_house_votes(votes, house, errors)
     estimates = load_estimates(errors)
     # Claims in coverage and the passed-text passages to check them against
     # (data/claims.json; tools/claims.py). The site points at the text and
@@ -888,7 +991,7 @@ def roll_calls_without_events(votes: dict, timeline: list[dict]) -> list[str]:
     cited = {s["url"] for e in timeline for s in e.get("sources", [])}
     return [f"roll call {rc['number']} ({rc['date']}): no timeline event cites it; add one to "
             "data/research/timeline_extra.json, marked milestone if it moved the bill"
-            for rc in votes["roll_calls"] if rc["url"] not in cited]
+            for rc in votes["roll_calls"] + votes.get("house_roll_calls", []) if rc["url"] not in cited]
 
 
 # The Overview's first phone screen holds the latest step in two lines; a longer milestone title pushes
@@ -1314,7 +1417,22 @@ def reader_html(core: dict, page: str) -> str:
             out.append(f'<p><strong>Next:</strong> {esc(upcoming["date"]) + ": " if upcoming.get("date") else ""}{esc(upcoming["text"])} ' + link(upcoming["source"]["url"], upcoming["source"]["label"]) + '</p>')
         h = core["house"]
         labels = {k: label for k, label, _ in HOUSE_SAYS}
-        out.append(f'<section id="house"><h2>House: what members have said</h2><p>{esc(h["note"])}</p>'
+        after = {(a["roll"], a["id"]): a for a in h.get("after_vote", [])}
+        for rc in reversed(votes.get("house_roll_calls", [])):
+            seat = lambda m: f'{m[2]}-{m[3]}' + (f'-{m[5]}' if m[5] and m[5] != "AL" else "")
+            out.append(f'<section id="hvote-{rc["number"]}"><h2>House: {esc(rc["question"])}</h2><p><time datetime="{esc(rc["date"])}">{esc(rc["date"])}</time> · '
+                       f'{rc["yeas"]} yea, {rc["nays"]} nay, {rc["not_voting"]} not voting · {esc(rc["result"])} · ' + link(rc["url"], f'House roll call {rc["number"]}') + '</p>')
+            out.append('<p>' + '; '.join(f'{party[c]}: {y} yea, {n} nay' + (f', {pr} present' if pr else '') + f', {nv} not voting' for c, y, n, pr, nv in rc["parties"]) + '</p>')
+            for cast in HOUSE_CAST:
+                names = [m for m in rc["members"] if m[4] == cast]
+                if names:
+                    out.append(f'<p><strong>{cast} ({len(names)}):</strong> ' + esc(', '.join(f'{m[1]} ({seat(m)})' for m in names)) + '</p>')
+            said = [after[(rc["number"], m[0])] for m in rc["members"] if (rc["number"], m[0]) in after]
+            if said:
+                out.append('<h3>What members said after the vote</h3><ul>' + ''.join(
+                    f'<li>{esc(a["name"])} ({esc(a["party"])}-{esc(a["state"])}), voted {esc(a["vote"].lower())}, {esc(a["date"])}: “{esc(a["quote"])}” ' + link(a["url"], a["outlet"]) + '</li>' for a in said) + '</ul>')
+            out.append('</section>')
+        out.append(f'<section id="house"><h2>House: what members said before the vote</h2><p>{esc(h["note"])}</p>'
                    f'<p>{h["voting"] - h["silent"]} of {h["voting"]} voting members have a statement on record here, as of {esc(h["as_of"])}. '
                    + esc("; ".join(f"{g[1]}: {g[3]}" for g in h["summary"] if g[3])) + '.</p>')
         for key, _, heading in HOUSE_SAYS:

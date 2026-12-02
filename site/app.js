@@ -831,7 +831,27 @@
       tables, bills && (billsOnly || !groupId) ? renderBills(bills) : null,
       selection ? focusedComparison(selection) : (!groupId || billsOnly) ? el("section", {class:"block"}, el("h2", null, "Related bill comparisons"),
         el("ul", {class:"plain-list"}, focused.filter(g => !billsOnly || g.id.startsWith("data-center-")).map(g =>
-          el("li", null, el("a", {href:"#/compare/" + g.id}, g.label), ": " + g.question)))) : null, groupId ? null : lists];
+          el("li", null, el("a", {href:"#/compare/" + g.id}, g.label), ": " + g.question)))) : null,
+      !groupId && c.included ? renderIncluded(c.included) : null, groupId ? null : lists];
+  }
+
+  /* House bills BAAJA takes in, from BPC Action's list, with how much of each bill's text the passed text carries
+     word for word. The share measures carried-over text, not whether the provisions do the same thing. */
+  function renderIncluded(inc) {
+    const GROUP = { incorporated: "Incorporated", overlapping: "Overlapping" };
+    const pct = (x) => Math.round(x * 100) + "%";
+    return el("section", { class: "block", "aria-labelledby": "h-included" },
+      el("h2", { id: "h-included" }, "House bills the passed text takes in"),
+      el("p", { class: "facts" }, "The list, each bill's description and its House status come from ", ext(inc.source.url, inc.source.label),
+        ". The share is this site's count: how many of the bill's " + inc.phrase_words + "-word phrases appear word for word in the Senate-passed text, overall and by section (sections under " + pct(inc.floor) + " are left out). It measures carried-over text, not whether the provisions have the same effect."),
+      el("div", { class: "table-wrap" }, el("table", { class: "tally included-bills" },
+        el("thead", null, el("tr", null, el("th", { scope: "col" }, "Bill"), el("th", { scope: "col" }, "BPC Action's list"),
+          el("th", { scope: "col", class: "n" }, "Text carried"), el("th", { scope: "col" }, "Where in BAAJA"))),
+        el("tbody", null, inc.bills.map((b) => el("tr", null,
+          el("th", { scope: "row" }, ext(b.url, b.bill), " " + b.name, el("p", { class: "facts" }, b.what + " " + b.status + ". Text compared: " + b.version + ".")),
+          el("td", null, GROUP[b.group] || b.group),
+          el("td", { class: "n" }, pct(b.share)),
+          el("td", null, b.sections.slice(0, 3).map((x, i) => [i ? ", " : null, el("a", { href: "#/amendments/sec/" + x.n }, "Sec. " + x.n), " (" + pct(x.share) + ")"]))))))));
   }
 
   /* Long lists open brief: two lines of summary, the rest behind More. */
@@ -1678,7 +1698,7 @@
     const held = v.roll_calls[0].members.filter((m) => m[4] && people[m[4]]);
     if (!held.length) return null;
     const head = el("span", { class: "event-head" },
-      el("span", { class: "event-title" }, "Senators with a stated position"),
+      el("span", { class: "event-title" }, "Senators with a stated position, and what they said"),
       el("span", { class: "pos-tally" }, held.length + " senators, with each one's vote on " + plural(v.roll_calls.length, "question", "questions")));
     return openRow("pos-stated", "votes-stated", head, [
       el("p", { class: "facts" }, "Stated positions are the ones on the ", el("a", { href: "#/people" }, "People"), " page. Some were stated before the " +
@@ -1689,7 +1709,13 @@
         el("tbody", null, held.map((m) => el("tr", null,
           el("th", { scope: "row" }, people[m[4]].name + " (" + m[1] + "-" + m[2] + ")"),
           el("td", null, STANCE[people[m[4]].stance] || "No position stated"),
-          cast.map((by) => el("td", null, (CAST.filter((c) => c[0] === by[m[0] + "|" + m[2]])[0] || ["", "No record"])[1])))))))]);
+          cast.map((by) => el("td", null, (CAST.filter((c) => c[0] === by[m[0] + "|" + m[2]])[0] || ["", "No record"])[1]))))))),
+      el("ul", { class: "house-list" }, held.filter((m) => people[m[4]].quote).map((m) => {
+        const p = people[m[4]];
+        return el("li", { class: "voice" },
+          el("p", { class: "voice-who" }, el("strong", null, p.name), " (" + m[1] + "-" + m[2] + ") · " + (STANCE[p.stance] || "").toLowerCase() + (p.quote.date ? " · " + shortDate(p.quote.date) : "") + " · ", ext(p.quote.source_url, "Source")),
+          el("blockquote", { class: "voice-quote" }, p.quote.text));
+      }))]);
   }
 
   /* ---------- House: what members have said about the vote ---------- */
@@ -1764,7 +1790,7 @@
         el("p", null, c.text),
         el("blockquote", { class: "voice-quote" }, c.quote))))]) : null;
     return el("section", { class: "block", "aria-labelledby": "h-house" },
-      el("h2", { id: "h-house" }, "House: what members have said"),
+      el("h2", { id: "h-house" }, "House: what members said before the vote"),
       el("p", { class: "facts", role: "status" }, said + " of " + h.voting + " voting members have a statement on record; " + h.vote_stated + " say how they will vote · as of " + S.formatDate(h.as_of)),
       el("p", { class: "facts" }, h.note),
       used.length ? el("div", { class: "table-wrap" }, el("table", { class: "tally house-tally" },
@@ -1779,6 +1805,90 @@
       el("div", { class: "pos-list" }, rows, silent, rules, groups, counts));
   }
 
+  /* ---------- House roll calls: who voted how, and what each said ---------- */
+
+  const HCAST = [["Yea", "Yea"], ["Nay", "Nay"], ["Present", "Present"], ["Not Voting", "Not voting"]];
+  const hseat = (m) => m[2] + "-" + m[3] + (m[5] && m[5] !== "AL" ? "-" + m[5] : "");
+
+  /* What one member said: after the vote when the page holds that, else before it. Nothing is inferred from party. */
+  function rollVoice(m, rc, h) {
+    const after = (h.after_vote || []).filter((a) => a.roll === rc.number && a.id === m[0])[0];
+    const before = h.members.filter((x) => x.id === m[0])[0];
+    const s = after || before;
+    const says = {};
+    h.says.forEach((x) => { says[x[0]] = x[1]; });
+    return el("li", { class: "voice", id: "roll" + rc.number + "-" + m[0] },
+      el("p", { class: "voice-who" }, el("strong", null, m[1]), " (" + hseat(m) + ") · voted " + (HCAST.filter((c) => c[0] === m[4])[0] || ["", m[4]])[1].toLowerCase() + " · ",
+        after ? "after the vote, " + shortDate(after.date) + " · " : "before the vote" + (says[before.says] ? " (" + says[before.says].toLowerCase() + ")" : "") + ", " + shortDate(before.date) + " · ",
+        s.basis === "reported" ? "as reported by " + s.speaker + ", " : s.basis === "signed" ? "with other members, " : null, ext(s.url, s.outlet)),
+      el("blockquote", { class: "voice-quote" }, s.quote));
+  }
+
+  /* One group of members: those with a statement first, quoted, then the rest by name. */
+  function rollGroup(rc, h, id, title, list) {
+    if (!list.length) return null;
+    const held = new Set((h.after_vote || []).filter((a) => a.roll === rc.number).map((a) => a.id).concat(h.members.map((m) => m.id)));
+    const said = list.filter((m) => held.has(m[0]));
+    const rest = list.filter((m) => !held.has(m[0]));
+    const parties = Object.keys(PARTY).filter((c) => list.some((m) => m[2] === c));
+    const head = el("span", { class: "event-head" },
+      el("span", { class: "pos-count" }, String(list.length)), " ",
+      el("span", { class: "event-title" }, title),
+      el("span", { class: "pos-tally" }, parties.map((c) => list.filter((m) => m[2] === c).length + " " + c).join(", ") + " · " + said.length + " with a statement here"));
+    return openRow("pos-house", id, head, [
+      said.length ? el("ul", { class: "house-list" }, said.map((m) => rollVoice(m, rc, h))) : null,
+      rest.length ? el("div", { class: "vote-names" }, el("h4", null, said.length ? "No statement held here (" + rest.length + ")" : "Members"),
+        el("p", null, rest.map((m) => m[1] + " (" + hseat(m) + ")").join(", "))) : null]);
+  }
+
+  function partyTable(rc, cast) {
+    const cols = cast.filter((c, i) => rc.parties.some((p) => p[i + 1]));
+    return el("div", { class: "table-wrap" }, el("table", { class: "tally vote-party" },
+      el("thead", null, el("tr", null, el("th", { scope: "col" }, "Party"), cols.map((c) => el("th", { scope: "col", class: "n" }, c[1])))),
+      el("tbody", null, rc.parties.map((p) => el("tr", null, el("th", { scope: "row" }, PARTY[p[0]]),
+        cols.map((c) => el("td", { class: "n" }, String(p[cast.indexOf(c) + 1]))))))));
+  }
+
+  /* The passage vote in full: the party split, members who voted against most of their party, then everyone by
+     vote cast. A procedural vote (the rule) shows its split and names only. */
+  function houseRollBlock(v, h) {
+    const rolls = (v.house_roll_calls || []).slice().reverse();
+    if (!rolls.length) return null;
+    const pass = rolls.filter((rc) => rc.measure === "H.R. 2347")[0] || rolls[0];
+    const majority = (code) => {
+      const p = pass.parties.filter((x) => x[0] === code)[0];
+      return p ? (p[1] >= p[2] ? "Yea" : "Nay") : null;
+    };
+    const crossed = Object.keys(PARTY).filter((c) => c !== "I").map((c) => {
+      const usual = majority(c);
+      const list = pass.members.filter((m) => m[2] === c && usual && (m[4] === "Yea" || m[4] === "Nay") && m[4] !== usual);
+      return list.length ? rollGroup(pass, h, "roll" + pass.number + "-cross-" + c, PARTY[c] + " who voted " + list[0][4].toLowerCase(), list) : null;
+    });
+    const byCast = HCAST.map((c) => rollGroup(pass, h, "roll" + pass.number + "-" + c[0].toLowerCase().replace(" ", "-"), "Voted " + c[1].toLowerCase(), pass.members.filter((m) => m[4] === c[0])));
+    const others = rolls.filter((rc) => rc !== pass).map((rc) => {
+      const head = el("span", { class: "event-head" },
+        el("span", { class: "event-date" }, datedShort(rc.date)), " ",
+        el("span", { class: "pos-count" }, rc.yeas + " to " + rc.nays), " ",
+        el("span", { class: "event-title" }, rc.question));
+      return openRow("pos-vote", "hvote-" + rc.number, head, [
+        el("p", null, rc.yeas + " yea, " + rc.nays + " nay, " + rc.not_voting + " not voting. ", ext(rc.url, "House roll call " + rc.number)),
+        el("p", { class: "facts" }, "The Clerk's wording: " + rc.official_question + ". Result: " + rc.result + "."),
+        partyTable(rc, HCAST),
+        HCAST.map((c) => {
+          const names = rc.members.filter((m) => m[4] === c[0]);
+          return names.length ? el("div", { class: "vote-names" }, el("h4", null, c[1] + " (" + names.length + ")"),
+            el("p", null, names.map((m) => m[1] + " (" + hseat(m) + ")").join(", "))) : null;
+        })]);
+    });
+    return el("section", { class: "block", "aria-labelledby": "h-house-roll" },
+      el("h2", { id: "h-house-roll" }, "House passage"),
+      el("p", { class: "facts", role: "status" }, datedShort(pass.date) + " · " + pass.yeas + " to " + pass.nays + ", " + pass.not_voting + " not voting · ", ext(pass.url, "House roll call " + pass.number)),
+      el("p", null, pass.question + ". The Clerk's wording: " + pass.official_question + ". Result: " + pass.result + "."),
+      partyTable(pass, HCAST),
+      el("p", { class: "facts" }, "Each member's own words come from a statement after the vote where this page holds one, else from what they said before it (below). A member with neither has no statement here; nothing is filled in from party."),
+      el("div", { class: "pos-list" }, crossed, byCast, others));
+  }
+
   /* The Votes page: what House members say about the vote ahead, then every Senate roll call on the bill, newest
      first, with stated positions beside each senator's votes. It sits beside Amendments under Bill, since each vote
      is a step in the bill's progress (moved off Debate 2026-11-18; the House block was added 2026-11-30). */
@@ -1786,7 +1896,7 @@
     const v = D.votes;
     const h = D.house;
     const lede = el("div", { class: "lede" }, el("h1", null, "Votes"), nextStep());
-    return [lede, h && h.members.length ? houseBlock(h) : null,
+    return [lede, v && h ? houseRollBlock(v, h) : null, h && h.members.length ? houseBlock(h) : null,
       v && v.roll_calls.length ? el("section", { class: "block", "aria-labelledby": "h-votes" },
         el("h2", { id: "h-votes" }, "Senate roll calls"),
         el("p", { class: "facts", role: "status" }, plural(v.roll_calls.length, "roll call", "roll calls") + " on H.R. 2347 · as of " + S.formatDate(v.as_of)),
