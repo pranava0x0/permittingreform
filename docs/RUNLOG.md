@@ -160,3 +160,14 @@ Mapped SA 7022's 14 edit instructions to sections of the substitute, with all th
 - The Amendments page lists the seven changes, and each affected section page shows its change and the passed-text pages.
 - Not done: the Bill pages still read the September 30 text.
 - Agents: none. Claude Opus 5.5 (main session).
+
+## December 3, 2026: before the signing
+
+- Floor: no roll call touched the bill (Senate 283 to 287, House 334 to 338 were other measures). Congress.gov's newest action is still December 1; it lists no presentment or signature yet.
+- Next step: a White House official told reporters on December 2 that the President is expected to sign the bill December 3 at the Interior Department (POWER, Transport Topics); the Overview's next line says so with POWER as the source.
+- Also removed the likely-office calls from the Implementation map (PR #48) and rebalanced the table's columns.
+- Coverage: 27 items dated December 2 and 3 (wire, trade press, three law-firm alerts, the American Gas Association, Rep. Smucker, NCAI via Native News Online, two Substack analyses). Seven carry section links; the AGA statement names none.
+- Claims: 38 tied to passages of the passed text, most reusing passages already checked (150-day filing window, remand without vacatur, the permit-revocation bar, data center cost allocation, the 1- and 2-year review deadlines); new passages for nuclear licensing without a hearing (1501) and the tax provision (3001).
+- Gate repair: Yahoo's copy of The Hill's November 30 story now prints "Jan. 2nd" where it read "January 2nd"; the Jeffries quote follows the page.
+- Not done: no X sweep in the logged-in Chrome tab. Pages from The Hill, Energy-Storage.News, Renewable Energy World, PV Tech and US News answered 403 or timed out, and Sheppard Mullin answered 429.
+- Agents: Claude Sonnet 5.5 (article sweep, 271K tokens). Claude Opus 5.5 (main session: integration, claim passages, gates).
