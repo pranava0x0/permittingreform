@@ -126,6 +126,16 @@ class AgencyMap(unittest.TestCase):
             if not rec.get("doe"):
                 self.assertEqual(r["doe_recommended_supporting_offices"], "")
 
+    def test_xlsx_has_the_csv_rows(self):
+        import csv, re, zipfile
+        path = ROOT / "site/data/implementation.xlsx"
+        sheet = zipfile.ZipFile(path).read("xl/worksheets/sheet1.xml").decode("utf-8")
+        ids = re.findall(r'<c r="C\d+" s="\d+" t="inlineStr"><is><t xml:space="preserve">([^<]+)</t>', sheet)
+        rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
+        self.assertEqual(ids, ["ID"] + [r["provision_id"] for r in rows])
+        self.assertIn('state="frozen"', sheet)
+        self.assertIn("<autoFilter", sheet)
+
     def test_recommendations_are_clean(self):
         import recommend
         errors = []

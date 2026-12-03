@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agencies as agencymap  # noqa: E402
 import amendments  # noqa: E402
 import recommend  # noqa: E402
+import xlsx  # noqa: E402
 import billtext  # noqa: E402
 import claims as claimrefs  # noqa: E402
 import roll_call  # noqa: E402
@@ -1202,7 +1203,7 @@ def llms_txt(core: dict) -> str:
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             *([f"- [House passage]({m['site_url']}votes.html#hvote-{rc['number']}): {rc['date']}, {rc['yeas']} to {rc['nays']} (roll call {rc['number']}); every member's vote, with members' own words where held."
                for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
-            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake and the deadline, plus recommended supporting agencies and, where DOE has a part, the DOE offices recommended to lead and support it (recommendations, not the text)."]
+            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv) (also [as Excel]({m['site_url']}data/implementation.xlsx)): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake and the deadline, plus recommended supporting agencies and, where DOE has a part, the DOE offices recommended to lead and support it (recommendations, not the text)."]
               if core.get("agencies") else []),
             *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support and agencies with a stake."]
               if core.get("agencies") else []),
@@ -1454,6 +1455,59 @@ SUPPORT_ROLE = {"consulted": "consulted", "concurs": "concurs", "coordinates": "
 
 
 def agencies_csv(a: dict) -> str:
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=AGENCY_CSV_FIELDS, lineterminator="\n")
+    w.writeheader()
+    w.writerows(agency_rows(a))
+    return buf.getvalue()
+
+
+# Header, width and group for each CSV field in the spreadsheet; group 1 marks the recommendation columns.
+AGENCY_XLSX_COLUMNS = {
+    "section": ("Sec.", 7, 0), "section_heading": ("Section heading", 24, 0), "provision_id": ("ID", 9, 0),
+    "provision": ("Provision", 48, 0), "clause": ("Clause in the passed text", 40, 0), "passed_text_page": ("Page", 7, 0),
+    "lead_agency": ("Lead agency", 24, 0), "other_named_agencies": ("Other agencies the text names", 28, 0),
+    "agencies_with_a_stake": ("Agencies with a stake", 28, 0), "deadline": ("Deadline", 26, 0), "kind": ("Kind", 12, 0),
+    "recommended_supporting_agencies": ("Recommended supporting agencies", 60, 1),
+    "doe_recommended_lead_office": ("DOE: recommended lead office", 26, 1),
+    "doe_recommended_supporting_offices": ("DOE: recommended supporting offices", 30, 1),
+    "doe_office_reason": ("DOE: why this office", 50, 1),
+}
+
+
+def agencies_xlsx(a: dict, path: Path) -> None:
+    """The CSV as a formatted workbook: lists one per line, recommendation columns shaded, and a sheet that
+    says what each column is."""
+    assert tuple(AGENCY_XLSX_COLUMNS) == AGENCY_CSV_FIELDS
+    rows = []
+    for r in agency_rows(a):
+        vals = []
+        for f in AGENCY_CSV_FIELDS:
+            v = r[f]
+            if f in ("lead_agency", "other_named_agencies", "agencies_with_a_stake", "doe_recommended_supporting_offices"):
+                v = v.replace("; ", "\n")
+            elif f == "recommended_supporting_agencies":
+                v = v.replace(" | ", "\n")
+            elif f in ("section", "passed_text_page") and str(v).isdigit():
+                v = int(v)
+            vals.append(v)
+        rows.append(vals)
+    about = [
+        ["What this is", "Each action the Senate-passed text of H.R. 2347 gives a federal agency, one row per action."],
+        ["Columns A-K", "From the passed text: the clause that asks for the action, its page, the agencies it names, agencies with a stake and the deadline."],
+        ["Columns L-O (shaded)", "Recommendations, not the text: agencies to bring in, and where DOE has a part, the DOE office to lead it and the offices to support it. DOE columns are blank where DOE has no part."],
+        ["Data as of", DATA_AS_OF],
+        ["Source", "https://pranava0x0.github.io/permittingreform/#/implementation"],
+    ]
+    xlsx.write(path, [
+        {"name": "Implementation", "columns": list(AGENCY_XLSX_COLUMNS.values()), "rows": rows, "freeze": True},
+        {"name": "About", "columns": [("Item", 22, 0), ("", 110, 0)], "rows": about},
+    ])
+
+
+def agency_rows(a: dict) -> list[dict]:
     """One row per provision: what the text asks, the clause that asks it (verbatim, with its page in the passed
     print), the agencies the text names, the agencies with a stake and the deadline."""
     import csv
@@ -1465,9 +1519,7 @@ def agencies_csv(a: dict) -> str:
         raise SystemExit("\n".join(errors))
     passed = {x["number"]: x for x in load(DATA / "bill/passed_sections.json")["sections"]}
     uniq = lambda xs: list(dict.fromkeys(xs))
-    buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=AGENCY_CSV_FIELDS, lineterminator="\n")
-    w.writeheader()
+    out = []
     for sec in a["sections"]:
         for x in sec["actions"]:
             lead = x.get("lead", [])
@@ -1478,7 +1530,7 @@ def agencies_csv(a: dict) -> str:
                 deadline = clock_text(x) if x.get("clock", {}).get("type") in ("enactment", "date", "sunset") else (x.get("deadline") or "")
                 if x.get("due"):
                     deadline += f" (due {x['due']})"
-            w.writerow({"section": sec["section"], "section_heading": sec["heading"], "provision_id": x["id"], "provision": x["action"],
+            out.append({"section": sec["section"], "section_heading": sec["heading"], "provision_id": x["id"], "provision": x["action"],
                         "clause": clause, "passed_text_page": (loc or {}).get("p1", ""),
                         "lead_agency": "; ".join(uniq(reg[n["agency"]]["name"] for n in lead)),
                         "other_named_agencies": "; ".join(uniq(f"{reg[n['agency']]['name']} ({SUPPORT_ROLE.get(n.get('role'), 'named')})" for n in x.get("support", []))),
@@ -1489,7 +1541,7 @@ def agencies_csv(a: dict) -> str:
                         "doe_recommended_lead_office": recs[x["id"]].get("doe", {}).get("lead", ""),
                         "doe_recommended_supporting_offices": "; ".join(recs[x["id"]].get("doe", {}).get("support", [])),
                         "doe_office_reason": recs[x["id"]].get("doe", {}).get("why", "")})
-    return buf.getvalue()
+    return out
 
 
 def clock_text(x: dict) -> str:
@@ -1624,7 +1676,7 @@ def reader_html(core: dict, page: str) -> str:
         a = core["agencies"]
         reg = a["registry"]
         acts = {x["id"]: (sec, x) for sec in a["sections"] for x in sec["actions"]}
-        out.append(f'<p>{esc(AGENCIES_NOTE)} ' + link("data/implementation.csv", "CSV") + '</p>')
+        out.append(f'<p>{esc(AGENCIES_NOTE)} ' + link("data/implementation.csv", "CSV") + ' · ' + link("data/implementation.xlsx", "Excel") + '</p>')
         tracked = [(sec, x) for sec in a["sections"] for x in sec["actions"] if x.get("tracked")]
         out.append(f'<section id="tracker"><h2>Tracker</h2><p>{len(tracked)} one-time duties. ' + (f'Signed {esc(a["implementation"]["enacted"]["date"])}.' if a["implementation"].get("enacted") else "The President has not signed the bill, so no clock has started.") + '</p><ul>'
                    + ''.join(f'<li>Sec. {esc(sec["section"])}: {esc(x["action"])} ({esc(clock_text(x))}; {esc(action_status(a, x))})</li>' for sec, x in tracked) + '</ul></section>')
@@ -1846,6 +1898,7 @@ def main() -> int:
     (SITE / "data/amend.js").write_text(dump_js("PR_AMEND", core["amend"]), encoding="utf-8")
     (SITE / "data/agencies.js").write_text(dump_js("PR_AGENCIES", core["agencies"]), encoding="utf-8")
     (SITE / "data/implementation.csv").write_text(agencies_csv(core["agencies"]), encoding="utf-8")
+    agencies_xlsx(core["agencies"], SITE / "data/implementation.xlsx")
     (SITE / "amendments.html").write_text(amendments_html(core), encoding="utf-8")
     (SITE / "llms.txt").write_text(llms_txt(core), encoding="utf-8")
     (SITE / "llms-full.txt").write_text(llms_full(core, paras), encoding="utf-8")

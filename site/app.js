@@ -2194,7 +2194,7 @@
       select("Agency", impState.agency, [["all", "All agencies"]].concat(agencies.map((a) => [a, a])), (v) => { impState.agency = v; }),
       select("Deadline", impState.band, BANDS, (v) => { impState.band = v; }),
       el("label", { class: "imp-filter" }, "Search ", el("input", { type: "search", value: impState.q, placeholder: "Section or words", oninput: (ev) => { impState.q = ev.target.value; draw(); } })),
-      el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"));
+      el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"), " · ", el("a", { href: "data/implementation.xlsx", download: "baaja-implementation.xlsx" }, "Excel"));
     const table = el("div", { class: "table-wrap imp-wrap" }, el("table", { class: "imp-table" }, head, body));
     draw();
     const enacted = A.implementation.enacted;
@@ -2216,7 +2216,7 @@
     const n = A.sections.reduce((t, s) => t + s.actions.length, 0);
     return [
       el("div", { class: "lede" }, el("h1", null, "By agency"),
-        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV")),),
+        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"), " · ", el("a", { href: "data/implementation.xlsx", download: "baaja-implementation.xlsx" }, "Excel")),),
       el("section", { class: "block", "aria-labelledby": "h-ag-list" },
         el("div", { class: "table-wrap" }, el("table", { class: "tally agency-table" },
           el("thead", null, el("tr", null, el("th", { scope: "col" }, "Agency"), el("th", { scope: "col", class: "n" }, "Leads"),
@@ -2269,7 +2269,7 @@
       el("div", { class: "lede" }, el("h1", null, reg[ag].name),
         el("p", null, "Leads " + ix.lead.length + " · supports " + ix.support.length + " · stake in " + ix.equity.length),
         el("p", { class: "facts" }, el("a", { href: "#/agencies" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
-          " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"))),
+          " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"), " · ", el("a", { href: "data/implementation.xlsx", download: "baaja-implementation.xlsx" }, "Excel"))),
       el("section", { class: "block", "aria-labelledby": "h-ag-acts" },
         el("h2", { id: "h-ag-acts" }, "Actions"),
         el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Has a stake")))];
