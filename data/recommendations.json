@@ -66,7 +66,9 @@
    ],
    "doe": {
     "lead": "Office of Energy Dominance Financing",
-    "support": [],
+    "support": [
+     "Office of NEPA Policy and Compliance"
+    ],
     "why": "It runs DOE's loan programs (the former Loan Programs Office), whose borrowers' projects are the non-Federal projects whose NEPA coverage turns on the substantial Federal control test; the Office of NEPA Policy and Compliance would likely write the department's reading of it."
    }
   },
@@ -935,7 +937,9 @@
    ],
    "doe": {
     "lead": "Office of Energy Dominance Financing",
-    "support": [],
+    "support": [
+     "Office of NEPA Policy and Compliance"
+    ],
     "why": "Loan and loan guarantee applications are where DOE most often receives applications from project sponsors, so this office would run the 60-day completeness clock, with the Office of NEPA Policy and Compliance supporting."
    }
   },
@@ -2473,7 +2477,9 @@
    ],
    "doe": {
     "lead": "Office of Electricity",
-    "support": [],
+    "support": [
+     "Energy Information Administration"
+    ],
     "why": "It publishes the transmission needs and congestion analysis that parties would cite to show benefits, with EIA data underneath."
    }
   },
@@ -2672,7 +2678,9 @@
    ],
    "doe": {
     "lead": "Office of Electricity",
-    "support": [],
+    "support": [
+     "Office of Energy Dominance Financing"
+    ],
     "why": "It would recommend which areas to identify; the identification now also decides eligibility for the Transmission Facilitation Program and IRA section 50151 loans run by the Office of Energy Dominance Financing."
    }
   },
@@ -3007,9 +3015,12 @@
     }
    ],
    "doe": {
-    "lead": "Western Area Power Administration",
-    "support": [],
-    "why": "WAPA and Bonneville offer open access transmission service and would face data center requests under rates set to match FERC's rule; WAPA is named for the larger number of data center inquiries in its footprint, with Bonneville supporting."
+    "lead": "Office of Electricity",
+    "support": [
+     "Western Area Power Administration",
+     "Bonneville Power Administration"
+    ],
+    "why": "It would comment for DOE on FERC's proposed data center rate rule; Western and Bonneville offer open access transmission service and would face data center requests under rates set to match it."
    }
   },
   "2107-3": {
@@ -3030,9 +3041,11 @@
    "doe": {
     "lead": "Office of Electricity",
     "support": [
+     "Western Area Power Administration",
+     "Bonneville Power Administration",
      "Energy Information Administration"
     ],
-    "why": "Tracks electricity demand and data center load growth."
+    "why": "It would comment for DOE on the final rule; Western and Bonneville would set their own rates to match it, and EIA tracks electricity demand and data center load growth."
    }
   },
   "2107-4": {
@@ -3060,9 +3073,11 @@
     }
    ],
    "doe": {
-    "lead": "Energy Information Administration",
-    "support": [],
-    "why": "EIA's new Form 861 data center line under section 2114 would define the set of sites FERC's definition would likely track."
+    "lead": "Office of Electricity",
+    "support": [
+     "Energy Information Administration"
+    ],
+    "why": "It would comment for DOE on who counts as an eligible customer; EIA's new Form 861 data center line under section 2114 describes the set of sites FERC's definition would likely track."
    }
   },
   "2108-1": {
@@ -4749,7 +4764,9 @@
    "none_why": "The Department of Energy posts these notices itself, and no other agency has separate work in this step.",
    "doe": {
     "lead": "Office of Nuclear Energy",
-    "support": [],
+    "support": [
+     "Office of Environmental Management"
+    ],
     "why": "It approves safety analyses for reactors authorized under the Reactor Pilot Program, the newest and most watched covered facilities; NNSA and Environmental Management approve their own."
    }
   },
@@ -4779,7 +4796,9 @@
    "none_why": "The Department of Energy reports from its own authorization records and Congress is already named, so no other agency has separate work in this step.",
    "doe": {
     "lead": "Office of Nuclear Energy",
-    "support": [],
+    "support": [
+     "Office of Environmental Management"
+    ],
     "why": "It would assemble the January 31 report, drawing on NNSA and Environmental Management for their facilities."
    }
   },
