@@ -118,6 +118,35 @@ class AgencyMap(unittest.TestCase):
                 self.assertTrue(r["lead_agency"], r["provision_id"])
                 self.assertTrue(r["passed_text_page"], r["provision_id"])
         self.assertNotIn("likely_office", rows[0])
+        recs = json.loads((ROOT / "data/recommendations.json").read_text(encoding="utf-8"))["actions"]
+        for r in rows:
+            rec = recs[r["provision_id"]]
+            self.assertTrue(r["recommended_supporting_agencies"], r["provision_id"])
+            self.assertEqual(r["doe_recommended_lead_office"], rec.get("doe", {}).get("lead", ""))
+            if not rec.get("doe"):
+                self.assertEqual(r["doe_recommended_supporting_offices"], "")
+
+    def test_xlsx_has_the_csv_rows(self):
+        import csv, re, zipfile
+        path = ROOT / "site/data/implementation.xlsx"
+        sheet = zipfile.ZipFile(path).read("xl/worksheets/sheet1.xml").decode("utf-8")
+        ids = re.findall(r'<c r="C\d+" s="\d+" t="inlineStr"><is><t xml:space="preserve">([^<]+)</t>', sheet)
+        rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
+        self.assertEqual(ids, ["ID"] + [r["provision_id"] for r in rows])
+        self.assertIn('state="frozen"', sheet)
+        self.assertIn("<autoFilter", sheet)
+
+    def test_recommendations_keep_sibling_bureaus(self):
+        # FWS leads 1302-1; BLM is another Interior bureau with its own work, not FWS under another name.
+        recs = json.loads((ROOT / "data/recommendations.json").read_text(encoding="utf-8"))["actions"]
+        self.assertIn("blm", [x["agency"] for x in recs["1302-1"]["supporting"]])
+        self.assertTrue({"blm", "fws"} <= {x["agency"] for x in recs["2101-1"]["supporting"]})
+
+    def test_recommendations_are_clean(self):
+        import recommend
+        errors = []
+        recommend.check(errors)
+        self.assertEqual(errors, [])
 
     def test_committed_map_is_clean(self):
         errors = []

@@ -1,0 +1,88 @@
+{
+ "_about": "DOE office calls written by hand: the two DOE actions the 2026-12-01 closer reading did not cover, and rows corrected on review (2026-12-03) where the reason named an office missing from the row or the lead did not fit the action.",
+ "doe": {
+  "2101-9": {
+   "lead": "Office of Energy Dominance Financing",
+   "support": [
+    "Office of Electricity",
+    "Western Area Power Administration",
+    "Southwestern Power Administration"
+   ],
+   "why": "It runs the IRA section 50151 transmission loans; the Office of Electricity recommends the section 224 areas, and Western and Southwestern run the section 1222 partnerships."
+  },
+  "2102-1": {
+   "lead": "Bonneville Power Administration",
+   "support": [
+    "Western Area Power Administration",
+    "Office of NEPA Policy and Compliance"
+   ],
+   "why": "Bonneville and Western prepare their own NEPA documents for rebuilds and upgrades on lines they own, and would apply the exclusion to that work."
+  },
+  "1102-4": {
+   "lead": "Office of Energy Dominance Financing",
+   "support": [
+    "Office of NEPA Policy and Compliance"
+   ],
+   "why": "It runs DOE's loan programs (the former Loan Programs Office), whose borrowers' projects are the non-Federal projects whose NEPA coverage turns on the substantial Federal control test; the Office of NEPA Policy and Compliance would likely write the department's reading of it."
+  },
+  "1109-1": {
+   "lead": "Office of Energy Dominance Financing",
+   "support": [
+    "Office of NEPA Policy and Compliance"
+   ],
+   "why": "Loan and loan guarantee applications are where DOE most often receives applications from project sponsors, so this office would run the 60-day completeness clock, with the Office of NEPA Policy and Compliance supporting."
+  },
+  "2101-6": {
+   "lead": "Office of Electricity",
+   "support": [
+    "Energy Information Administration"
+   ],
+   "why": "It publishes the transmission needs and congestion analysis that parties would cite to show benefits, with EIA data underneath."
+  },
+  "2103-4": {
+   "lead": "Office of Electricity",
+   "support": [
+    "Office of Energy Dominance Financing"
+   ],
+   "why": "It would recommend which areas to identify; the identification now also decides eligibility for the Transmission Facilitation Program and IRA section 50151 loans run by the Office of Energy Dominance Financing."
+  },
+  "2261-2": {
+   "lead": "Office of Nuclear Energy",
+   "support": [
+    "Office of Environmental Management"
+   ],
+   "why": "It approves safety analyses for reactors authorized under the Reactor Pilot Program, the newest and most watched covered facilities; NNSA and Environmental Management approve their own."
+  },
+  "2261-4": {
+   "lead": "Office of Nuclear Energy",
+   "support": [
+    "Office of Environmental Management"
+   ],
+   "why": "It would assemble the January 31 report, drawing on NNSA and Environmental Management for their facilities."
+  },
+  "2107-2": {
+   "lead": "Office of Electricity",
+   "support": [
+    "Western Area Power Administration",
+    "Bonneville Power Administration"
+   ],
+   "why": "It would comment for DOE on FERC's proposed data center rate rule; Western and Bonneville offer open access transmission service and would face data center requests under rates set to match it."
+  },
+  "2107-3": {
+   "lead": "Office of Electricity",
+   "support": [
+    "Western Area Power Administration",
+    "Bonneville Power Administration",
+    "Energy Information Administration"
+   ],
+   "why": "It would comment for DOE on the final rule; Western and Bonneville would set their own rates to match it, and EIA tracks electricity demand and data center load growth."
+  },
+  "2107-5": {
+   "lead": "Office of Electricity",
+   "support": [
+    "Energy Information Administration"
+   ],
+   "why": "It would comment for DOE on who counts as an eligible customer; EIA's new Form 861 data center line under section 2114 describes the set of sites FERC's definition would likely track."
+  }
+ }
+}
