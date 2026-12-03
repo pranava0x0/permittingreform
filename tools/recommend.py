@@ -44,7 +44,11 @@ def load(p: Path):
 def merge() -> int:
     reg = load(REGISTRY)["agencies"]
     doe = {k for k, v in reg.items() if k == "doe" or v.get("parent") == "doe"}
-    family = lambda k: {k, reg.get(k, {}).get("parent", k)}
+    parent = lambda k: reg.get(k, {}).get("parent")
+
+    def related(x: str, y: str) -> bool:
+        """The same agency, or a bureau and its own department. Sibling bureaus stay distinct."""
+        return x == y or parent(x) == y or parent(y) == x
     deep: dict[str, list] = {}
     for f in sorted(DEEP.glob("deep*.json")):
         for aid, xs in load(f)["action_offices"].items():
@@ -55,11 +59,11 @@ def merge() -> int:
     for s in load(AGENCIES)["sections"]:
         for a in s["actions"]:
             aid = a["id"]
-            named = set().union(*[family(x["agency"]) for r in ("lead", "support") for x in a.get(r, [])] or [set()])
+            named = {x["agency"] for r in ("lead", "support") for x in a.get(r, [])}
             sup: dict[str, str] = {}
 
             def offer(ag: str, why: str) -> None:
-                if ag in PLACEHOLDERS or family(ag) & named or any(family(ag) & family(k) for k in sup):
+                if ag in PLACEHOLDERS or any(related(ag, k) for k in named | set(sup)):
                     return
                 sup[ag] = why
             for e in a.get("equities", []):

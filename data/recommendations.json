@@ -75,6 +75,14 @@
     {
      "agency": "pmas",
      "why": "Bonneville and Western Area Power Administration own transmission lines and prepare their own NEPA documents for work in existing rights-of-way, which clause (xii) reaches."
+    },
+    {
+     "agency": "bpa",
+     "why": "Clause (xii) covers work in existing rights-of-way under new FPA section 216A, and Bonneville prepares its own NEPA documents today for rebuilds and reconductoring on the Federal transmission system it owns."
+    },
+    {
+     "agency": "wapa",
+     "why": "WAPA owns and maintains Federal transmission lines across 15 western and central States and does its own NEPA for line rebuilds that clause (xii) would exclude."
     }
    ],
    "doe": {
@@ -455,6 +463,10 @@
     {
      "agency": "epa",
      "why": "EPA science and data released after the notice would not need to be considered."
+    },
+    {
+     "agency": "nmfs",
+     "why": "New stock assessments and protected species surveys published after a notice of intent would not need to be considered."
     }
    ]
   },
@@ -1268,6 +1280,10 @@
      "why": "The Corps is the action agency on many 404 permits that need a biological opinion."
     },
     {
+     "agency": "blm",
+     "why": "BLM requests consultation on rights-of-way and leases."
+    },
+    {
      "agency": "ferc",
      "why": "FERC requests consultation on pipelines and hydropower licenses."
     }
@@ -1929,6 +1945,10 @@
      "why": "BLM grants rights-of-way across Federal land that a FERC-permitted line would cross."
     },
     {
+     "agency": "fws",
+     "why": "A permitted line needs consultation under the Endangered Species Act on routes through listed-species habitat."
+    },
+    {
      "agency": "usace",
      "why": "Line crossings of waters and wetlands need Clean Water Act section 404 permits from the Corps."
     }
@@ -2430,6 +2450,10 @@
     {
      "agency": "pmas",
      "why": "Federal power marketing administrations that offer transmission service under open access tariffs would see data center customers in their queues."
+    },
+    {
+     "agency": "wapa",
+     "why": "WAPA and Bonneville offer open access transmission service and would face data center requests under rates set to match FERC's rule; WAPA is named for the larger number of data center inquiries in its footprint, with Bonneville supporting."
     }
    ],
    "doe": {
@@ -3180,6 +3204,10 @@
   "2213-6": {
    "supporting": [
     {
+     "agency": "fws",
+     "why": "Standardized reviews would set the terms of ESA consultations on solar and wind sites."
+    },
+    {
      "agency": "usfs",
      "why": "The standards govern BLM offices, but projects on adjoining National Forest land would see different procedures."
     }
@@ -3348,6 +3376,10 @@
   },
   "2224-3": {
    "supporting": [
+    {
+     "agency": "fws",
+     "why": "ESA consultation is one of the interagency steps the Ombudsman would monitor."
+    },
     {
      "agency": "usfs",
      "why": "Geothermal projects crossing National Forest land need Forest Service consent and consultation the Ombudsman cannot direct."
@@ -3670,6 +3702,10 @@
     {
      "agency": "dod",
      "why": "Military ranges and testing areas are other ocean uses the test weighs."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Commercial fishing is among the main other uses BOEM weighs in siting, and the unreasonable-interference test would set how much conflict with fisheries is acceptable."
     }
    ]
   },

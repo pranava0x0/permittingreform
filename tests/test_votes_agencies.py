@@ -136,6 +136,12 @@ class AgencyMap(unittest.TestCase):
         self.assertIn('state="frozen"', sheet)
         self.assertIn("<autoFilter", sheet)
 
+    def test_recommendations_keep_sibling_bureaus(self):
+        # FWS leads 1302-1; BLM is another Interior bureau with its own work, not FWS under another name.
+        recs = json.loads((ROOT / "data/recommendations.json").read_text(encoding="utf-8"))["actions"]
+        self.assertIn("blm", [x["agency"] for x in recs["1302-1"]["supporting"]])
+        self.assertTrue({"blm", "fws"} <= {x["agency"] for x in recs["2101-1"]["supporting"]})
+
     def test_recommendations_are_clean(self):
         import recommend
         errors = []
