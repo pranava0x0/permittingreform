@@ -1,0 +1,1232 @@
+{
+ "actions": [
+  {
+   "id": "1103-3",
+   "section": "1103",
+   "heading": "Implementing procedures",
+   "action": "Provide technical assistance to an agency that asks for help changing its NEPA procedures.",
+   "kind": "other",
+   "lead": [
+    "ceq"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-1",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Treat the Federal agency that proposed the action as the lead agency.",
+   "kind": "decision",
+   "lead": [
+    "lead_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-9",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Notify the Chairman when another Federal agency's action may cause the schedule to be missed.",
+   "kind": "report",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": [
+    "ceq"
+   ]
+  },
+  {
+   "id": "1106-12",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Invite an agency that was missed to cooperate within 7 days of learning it has jurisdiction, and fold it into the schedule within 14 days of acceptance.",
+   "kind": "decision",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-19",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Hold a comment period of 45 to 60 days after notice of intent publication, up to 75 days by agreement with the project sponsor.",
+   "kind": "deadline",
+   "lead": [
+    "lead_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-21",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Complete and make public an environmental assessment within 1 year.",
+   "kind": "deadline",
+   "lead": [
+    "lead_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-22",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Issue a finding of no significant impact within 7 days of making the environmental assessment public.",
+   "kind": "deadline",
+   "lead": [
+    "lead_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-23",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Publish a notice of intent to prepare an environmental impact statement within 7 days of completing an environmental assessment that finds one is needed.",
+   "kind": "deadline",
+   "lead": [
+    "lead_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-25",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "After an environmental assessment, decide all outstanding authorizations within 120 days if the agency did not take part in the review.",
+   "kind": "deadline",
+   "lead": [
+    "all_agencies"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-26",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Publish an environmental impact statement within 2 years.",
+   "kind": "deadline",
+   "lead": [
+    "lead_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-27",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Issue the record of decision within 45 days of publishing the environmental impact statement.",
+   "kind": "deadline",
+   "lead": [
+    "lead_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-29",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "After an environmental impact statement, decide all outstanding authorizations within 120 days if the agency did not take part in the review.",
+   "kind": "deadline",
+   "lead": [
+    "all_agencies"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-32",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Extend a statutory deadline only with the project sponsor's approval, not in consultation with the applicant.",
+   "kind": "decision",
+   "lead": [
+    "lead_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1106-36",
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "action": "Compile the lead agency reports each year, recommend ways to improve deadline performance, and send both to the Senate and House committees by June 15.",
+   "kind": "report",
+   "lead": [
+    "ceq"
+   ],
+   "named_support": [
+    "congress"
+   ]
+  },
+  {
+   "id": "1108-2",
+   "section": "1108",
+   "heading": "Use of categorical exclusions by other agencies",
+   "action": "Notify the Chairman within 7 days when the agency creates, adopts or gets a new categorical exclusion from Congress.",
+   "kind": "report",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": [
+    "ceq"
+   ]
+  },
+  {
+   "id": "1121-5",
+   "section": "1121",
+   "heading": "Council on Environmental Quality",
+   "action": "Send the Chairman and the OMB Director a progress report at least twice a year, prepared by the agency's chief information officer with its CERPO.",
+   "kind": "report",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": [
+    "ceq",
+    "omb"
+   ]
+  },
+  {
+   "id": "1121-6",
+   "section": "1121",
+   "heading": "Council on Environmental Quality",
+   "action": "Design, test and build prototype tools that help agencies meet the minimum functional requirements.",
+   "kind": "program",
+   "lead": [
+    "ceq"
+   ],
+   "named_support": [
+    "gsa",
+    "omb",
+    "fpisc"
+   ]
+  },
+  {
+   "id": "1121-8",
+   "section": "1121",
+   "heading": "Council on Environmental Quality",
+   "action": "Develop and implement the ePermit unified interagency data system, to the maximum extent practicable, by December 1, 2028.",
+   "kind": "deadline",
+   "lead": [
+    "ceq"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1121-9",
+   "section": "1121",
+   "heading": "Council on Environmental Quality",
+   "action": "Oversee a pilot of the shared services, including the authorization portal, within 1 year.",
+   "kind": "program",
+   "lead": [
+    "ceq"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1121-11",
+   "section": "1121",
+   "heading": "Council on Environmental Quality",
+   "action": "Give Congress technical assistance on request for using the portal and the artificial intelligence systems for oversight.",
+   "kind": "other",
+   "lead": [
+    "ceq"
+   ],
+   "named_support": [
+    "congress"
+   ]
+  },
+  {
+   "id": "1121-14",
+   "section": "1121",
+   "heading": "Council on Environmental Quality",
+   "action": "Report to the Senate and House committees at least once a year on progress toward the ePermit system and each key permitting agency's performance compared to the prior year.",
+   "kind": "report",
+   "lead": [
+    "ceq"
+   ],
+   "named_support": [
+    "congress",
+    "fpisc"
+   ]
+  },
+  {
+   "id": "1304-9",
+   "section": "1304",
+   "heading": "State assumption of consultation responsibilities",
+   "action": "Audit each participating State every year for its first 4 years, with each audit done within 180 days including public comment.",
+   "kind": "program",
+   "lead": [
+    "doi",
+    "fws"
+   ],
+   "named_support": [
+    "states"
+   ]
+  },
+  {
+   "id": "1304-14",
+   "section": "1304",
+   "heading": "State assumption of consultation responsibilities",
+   "action": "Have the Fish and Wildlife Service Director run outreach and education for States, and provide training and peer-exchange for States building capacity.",
+   "kind": "program",
+   "lead": [
+    "doi",
+    "fws"
+   ],
+   "named_support": [
+    "states"
+   ]
+  },
+  {
+   "id": "1306-1",
+   "section": "1306",
+   "heading": "Listing determinations",
+   "action": "Accept and integrate State-collected data in listing and delisting decisions, if it meets the definition of best scientific and commercial data available.",
+   "kind": "decision",
+   "lead": [
+    "fws",
+    "nmfs"
+   ],
+   "named_support": [
+    "states"
+   ]
+  },
+  {
+   "id": "1308-2",
+   "section": "1308",
+   "heading": "National Fish and Wildlife Foundation Coastal State Fund",
+   "action": "Divide each year's money 70 percent equally among coastal States, 15 percent by tidal shoreline length and 15 percent by coastal county population density, with no State over 5 percent.",
+   "kind": "program",
+   "lead": [
+    "nfwf"
+   ],
+   "named_support": [
+    "noaa",
+    "doc"
+   ]
+  },
+  {
+   "id": "1308-3",
+   "section": "1308",
+   "heading": "National Fish and Wildlife Foundation Coastal State Fund",
+   "action": "Authorize $50 million a year for fiscal years 2028 through 2032 for the Fund.",
+   "kind": "funding",
+   "lead": [
+    "nfwf"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1308-4",
+   "section": "1308",
+   "heading": "National Fish and Wildlife Foundation Coastal State Fund",
+   "action": "Send appropriated Fund money to the Foundation within 60 days.",
+   "kind": "funding",
+   "lead": [
+    "treasury"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1401-2",
+   "section": "1401",
+   "heading": "Maintaining Federal authorizations or permits for projects with non-Federal sponsors",
+   "action": "Keep any permitted exception action narrow in scope, duration and degree when it responds to new information about urgent harm.",
+   "kind": "decision",
+   "lead": [
+    "all_agencies"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1401-3",
+   "section": "1401",
+   "heading": "Maintaining Federal authorizations or permits for projects with non-Federal sponsors",
+   "action": "Before taking an exception action, give the permit holder written notice with a detailed explanation, the statutory authority and the evidence.",
+   "kind": "decision",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1501-1",
+   "section": "1501",
+   "heading": "Updating Hearing Procedures",
+   "action": "Issue construction permits, operating licenses, combined licenses and their amendments without a hearing when no one requests one, after 30 days notice in the Federal Register.",
+   "kind": "decision",
+   "lead": [
+    "nrc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1501-2",
+   "section": "1501",
+   "heading": "Updating Hearing Procedures",
+   "action": "Use informal adjudicatory procedures for any hearing it holds on these licensing actions.",
+   "kind": "decision",
+   "lead": [
+    "nrc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1502-2",
+   "section": "1502",
+   "heading": "Licensing of uranium enrichment facilities",
+   "action": "Require each enrichment license applicant to certify that it will notify the Governor, local governments and certain Tribes in writing at least 15 days before starting construction.",
+   "kind": "decision",
+   "lead": [
+    "nrc"
+   ],
+   "named_support": [
+    "states",
+    "tribes"
+   ]
+  },
+  {
+   "id": "1502-3",
+   "section": "1502",
+   "heading": "Licensing of uranium enrichment facilities",
+   "action": "Issue or revise regulations to carry out the section within 180 days.",
+   "kind": "rule",
+   "lead": [
+    "nrc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1601-1",
+   "section": "1601",
+   "heading": "Wildfire emissions prevention",
+   "action": "Publish proposed revisions to the exceptional events rule that cut States' burden, clarify that prescribed fires qualify, and set the procedure for reviewing State petitions.",
+   "kind": "rule",
+   "lead": [
+    "epa"
+   ],
+   "named_support": [
+    "usfs",
+    "doi",
+    "states",
+    "tribes"
+   ]
+  },
+  {
+   "id": "1601-2",
+   "section": "1601",
+   "heading": "Wildfire emissions prevention",
+   "action": "Finalize the exceptional events revisions within 180 days after publishing the proposal, after offering oral presentations.",
+   "kind": "rule",
+   "lead": [
+    "epa"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1601-5",
+   "section": "1601",
+   "heading": "Wildfire emissions prevention",
+   "action": "At the request of multiple State, local or Tribal agencies, analyze or collaborate to lead regional, national or international exceptional event demonstrations.",
+   "kind": "program",
+   "lead": [
+    "epa"
+   ],
+   "named_support": [
+    "states"
+   ]
+  },
+  {
+   "id": "1601-7",
+   "section": "1601",
+   "heading": "Wildfire emissions prevention",
+   "action": "Waive the cost share for a smoke grant when the facility is in an economically distressed community.",
+   "kind": "decision",
+   "lead": [
+    "epa"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1602-1",
+   "section": "1602",
+   "heading": "Brownfields revitalization",
+   "action": "Fund brownfield cleanup grants of up to $1,000,000 for each site to be remediated.",
+   "kind": "funding",
+   "lead": [
+    "epa"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1602-2",
+   "section": "1602",
+   "heading": "Brownfields revitalization",
+   "action": "Fund multipurpose brownfield grants of up to $2,000,000.",
+   "kind": "funding",
+   "lead": [
+    "epa"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1602-3",
+   "section": "1602",
+   "heading": "Brownfields revitalization",
+   "action": "Cap site assessment grants at $500,000 for any individual brownfield site and allow up to 10 percent of a cleanup or assessment grant to go to demolition if approved.",
+   "kind": "funding",
+   "lead": [
+    "epa"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1602-5",
+   "section": "1602",
+   "heading": "Brownfields revitalization",
+   "action": "Give one noncompetitive grant in each of fiscal years 2028 and 2029 to an experienced entity to provide technical assistance to 5 applicants from small communities.",
+   "kind": "funding",
+   "lead": [
+    "epa"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1602-6",
+   "section": "1602",
+   "heading": "Brownfields revitalization",
+   "action": "Waive the matching share for grants to small communities and disadvantaged areas.",
+   "kind": "decision",
+   "lead": [
+    "epa"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1602-7",
+   "section": "1602",
+   "heading": "Brownfields revitalization",
+   "action": "Review or audit the Administrator's use of brownfield funds, grants and loans, and State and Tribal grants, within 2 years and every 2 years after.",
+   "kind": "report",
+   "lead": [
+    "epa"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "1602-11",
+   "section": "1602",
+   "heading": "Brownfields revitalization",
+   "action": "Report to Congress on the technical assistance grant, the applicants chosen and how their later applications went.",
+   "kind": "report",
+   "lead": [
+    "epa"
+   ],
+   "named_support": [
+    "congress"
+   ]
+  },
+  {
+   "id": "1602-12",
+   "section": "1602",
+   "heading": "Brownfields revitalization",
+   "action": "Send an updated report on the technical assistance grant.",
+   "kind": "report",
+   "lead": [
+    "epa"
+   ],
+   "named_support": [
+    "congress"
+   ]
+  },
+  {
+   "id": "2101-5",
+   "section": "2101",
+   "heading": "Transmission permitting",
+   "action": "Consider any part of a State's record that the State finds relevant when deciding on a permit.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": [
+    "states"
+   ]
+  },
+  {
+   "id": "2103-3",
+   "section": "2103",
+   "heading": "Transmission planning",
+   "action": "Give affected States and Indian Tribes an opportunity to comment before issuing the report, and take their comments into account.",
+   "kind": "consultation",
+   "lead": [
+    "doe"
+   ],
+   "named_support": [
+    "states",
+    "tribes"
+   ]
+  },
+  {
+   "id": "2103-5",
+   "section": "2103",
+   "heading": "Transmission planning",
+   "action": "Consult affected transmission planning regions and regional entities under section 215 in conducting the study and issuing the report.",
+   "kind": "consultation",
+   "lead": [
+    "doe"
+   ],
+   "named_support": [
+    "rtos",
+    "ero"
+   ]
+  },
+  {
+   "id": "2103-9",
+   "section": "2103",
+   "heading": "Transmission planning",
+   "action": "Review each submitted planning process and approve it if it meets section 225(d), allocates costs under subsection (g), is just and reasonable and is in the public interest. Regions must submit processes within 2 years and run planning cycles at least every 4 years.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": [
+    "rtos"
+   ]
+  },
+  {
+   "id": "2103-10",
+   "section": "2103",
+   "heading": "Transmission planning",
+   "action": "Require that tariffs for facilities selected in a plan are just and reasonable and charge customers in proportion to the benefits they receive.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2103-13",
+   "section": "2103",
+   "heading": "Transmission planning",
+   "action": "Extend by up to 6 months, as appropriate, the deadline for a region that fails to submit a planning process.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": [
+    "rtos"
+   ]
+  },
+  {
+   "id": "2104-2",
+   "section": "2104",
+   "heading": "Improvements relating to local transmission planning and development",
+   "action": "On receiving a referral, either dismiss it as unsupported with public reasons or notice an investigation for public comment and set up an investigative team of non-decisional FERC staff and up to three State appointees.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": [
+    "states"
+   ]
+  },
+  {
+   "id": "2104-3",
+   "section": "2104",
+   "heading": "Improvements relating to local transmission planning and development",
+   "action": "Issue a preliminary findings report 120 days after the investigation notice, and a final report with a recommended remedy if the team finds local planning is not producing efficient or cost-effective facilities or interferes with regional planning.",
+   "kind": "report",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2104-4",
+   "section": "2104",
+   "heading": "Improvements relating to local transmission planning and development",
+   "action": "Notice the team's final report for public comment.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2106-2",
+   "section": "2106",
+   "heading": "Consolidated planning process",
+   "action": "Review each consolidated process filed under the rule and approve it if it is just and reasonable and consistent with the rule. Organizations must file within 2 years and run the process at least every 2 years.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2106-3",
+   "section": "2106",
+   "heading": "Consolidated planning process",
+   "action": "Decide whether current interconnection and planning processes already comply with the rule, or whether a Transmission Organization meets its aims through comparable processes.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2107-3",
+   "section": "2107",
+   "heading": "Ratepayer protection",
+   "action": "Issue a final rule requiring public utilities and transmitting utilities to establish or revise transmission rates for data center customers, within one year of the notice of proposed rulemaking.",
+   "kind": "rule",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2107-4",
+   "section": "2107",
+   "heading": "Ratepayer protection",
+   "action": "Decide whether to treat data center customers as a customer class and assign some or all costs to the class rather than to individual customers.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2108-2",
+   "section": "2108",
+   "heading": "Dispatchable energy systems market access",
+   "action": "Act on the merits of any complaint alleging a Transmission Organization does not comply with the market-access section, within 180 days of the complaint, and consolidate related complaints where useful.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2108-3",
+   "section": "2108",
+   "heading": "Dispatchable energy systems market access",
+   "action": "Decide whether to start a proceeding under section 206 to eliminate double compensation by adjusting wholesale market terms, where double payment (wholesale plus State retail program) for the same service could be avoided.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": [
+    "states"
+   ]
+  },
+  {
+   "id": "2108-4",
+   "section": "2108",
+   "heading": "Dispatchable energy systems market access",
+   "action": "Order disgorgement of the full amount of any double compensation found to have been received.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2108-5",
+   "section": "2108",
+   "heading": "Dispatchable energy systems market access",
+   "action": "Decide whether to order penalties for knowingly retained double compensation: up to 3 times the amount, outside the limits in section 206(b), and suspension or termination of wholesale market participation.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2108-6",
+   "section": "2108",
+   "heading": "Dispatchable energy systems market access",
+   "action": "Set the schedule on which aggregators certify to Transmission Organizations the State retail programs that paid each facility and that no facility kept double compensation; certifications count as statements to FERC under sections 316 and 316A.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2108-8",
+   "section": "2108",
+   "heading": "Dispatchable energy systems market access",
+   "action": "Act on the merits of any complaint that a distribution utility violated the interconnection or metering-data section, within 180 days of the complaint.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2108-9",
+   "section": "2108",
+   "heading": "Dispatchable energy systems market access",
+   "action": "Run a program, in consultation with installer trade associations, State, local and Tribal permitting organizations and other stakeholders, to develop, expand and support a voluntary streamlined permitting and inspection process for distributed energy systems such as rooftop solar, home batteries, EV chargers and hydrogen vehicle refueling.",
+   "kind": "program",
+   "lead": [
+    "doe"
+   ],
+   "named_support": [
+    "states",
+    "tribes"
+   ]
+  },
+  {
+   "id": "2108-10",
+   "section": "2108",
+   "heading": "Dispatchable energy systems market access",
+   "action": "Build an online permitting platform, set targets for local adoption, provide technical assistance and training (including building code adoption), and develop a voluntary inspection protocol that investigates remote and sample-based inspection.",
+   "kind": "program",
+   "lead": [
+    "doe"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2108-12",
+   "section": "2108",
+   "heading": "Dispatchable energy systems market access",
+   "action": "Decide whether to certify local authorities that adopt the streamlined permitting process, and whether to award prizes to encourage adoption of the process or the inspection protocol.",
+   "kind": "decision",
+   "lead": [
+    "doe"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2109-2",
+   "section": "2109",
+   "heading": "Grid-enhancing advanced transmission technologies",
+   "action": "Presume that using a grid-enhancing technology is prudent, that its costs are just and reasonable, and that it is an economically reasonable alternative, in any filing or proceeding to recover its cost.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2109-3",
+   "section": "2109",
+   "heading": "Grid-enhancing advanced transmission technologies",
+   "action": "Issue an order or rule to implement the section, including recurring utility evaluations, deployment schedules when the benefit-cost ratio exceeds 1, and reporting of deployment decisions to FERC.",
+   "kind": "rule",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2109-4",
+   "section": "2109",
+   "heading": "Grid-enhancing advanced transmission technologies",
+   "action": "Establish a methodology, in consultation with the Secretary of Energy, for deciding whether a conductor is in the best-available class, and review and update it at least annually.",
+   "kind": "program",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": [
+    "doe"
+   ]
+  },
+  {
+   "id": "2109-5",
+   "section": "2109",
+   "heading": "Grid-enhancing advanced transmission technologies",
+   "action": "Set a penalty, including a cut to the effective return on equity, for a public utility that fails to deploy grid-enhancing technologies when the benefit-cost ratio exceeds 1.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2110-2",
+   "section": "2110",
+   "heading": "Expediting generator interconnection queues",
+   "action": "Initiate and finalize a repeat rulemaking at least every 4 years to decide whether more steps are needed to make sure transmission providers are using advanced computing technology.",
+   "kind": "rule",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2111-1",
+   "section": "2111",
+   "heading": "Grid data access",
+   "action": "Identify the data categories that count as grid data for covered studies, in consultation with DOE, NERC, transmission providers, National Laboratories and grid-study software firms.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": [
+    "doe",
+    "ero",
+    "rtos"
+   ]
+  },
+  {
+   "id": "2111-2",
+   "section": "2111",
+   "heading": "Grid data access",
+   "action": "Decide whether to set shorter or longer deadlines, by data category, than the 15-day default for handing over grid data requested for a study.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2111-3",
+   "section": "2111",
+   "heading": "Grid data access",
+   "action": "Set the timelines on which data providers report material changes needed to keep grid data and related models accurate.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2111-4",
+   "section": "2111",
+   "heading": "Grid data access",
+   "action": "Decide whether to order compliance with the grid data duties by any person who must provide or make available grid data.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2111-5",
+   "section": "2111",
+   "heading": "Grid data access",
+   "action": "Resolve an expedited complaint of violation of the grid data section by ordering compliance, including interim relief to prevent delay in a covered study, when a violation is found.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2111-8",
+   "section": "2111",
+   "heading": "Grid data access",
+   "action": "Decide whether to update the reference specification through a noticed proceeding, no more often than once every 3 years.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2112-3",
+   "section": "2112",
+   "heading": "Power marketing administrations",
+   "action": "Review and update the compensation plan every year.",
+   "kind": "program",
+   "lead": [
+    "pmas"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2112-5",
+   "section": "2112",
+   "heading": "Power marketing administrations",
+   "action": "Publish the compensation plan each year, and report the annual review, including salaries above the Executive Schedule Level IV rate, in the quarterly public business review.",
+   "kind": "data",
+   "lead": [
+    "pmas"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2113-2",
+   "section": "2113",
+   "heading": "FERC fee assessments",
+   "action": "Report the review and its results to the Senate Energy and Natural Resources, House Energy and Commerce, and both Appropriations Committees.",
+   "kind": "report",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": [
+    "congress"
+   ]
+  },
+  {
+   "id": "2117-2",
+   "section": "2117",
+   "heading": "Data Center Community Assistance Program",
+   "action": "Develop a public, plain-English Data Center Community Toolkit for nontechnical local officials, with model questions, definitions, cooling and rate-structure explainers, case studies and a guide to benefits and tradeoffs.",
+   "kind": "program",
+   "lead": [
+    "doe"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2117-4",
+   "section": "2117",
+   "heading": "Data Center Community Assistance Program",
+   "action": "Identify material assumptions, limitations and uncertainties in any analysis provided, and make no recommendation on whether a site should be approved, rejected or permitted.",
+   "kind": "other",
+   "lead": [
+    "doe"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2212-7",
+   "section": "2212",
+   "heading": "Modification of Tribal leases and rights-of-way across Indian land",
+   "action": "Approve long-term leases of trust or restricted land for any federally recognized Tribe under the Long-Term Leasing Act, with the lease term limits in subsection (h)(1) struck.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2224-1",
+   "section": "2224",
+   "heading": "Geothermal Ombudsman and Permitting Task Force",
+   "action": "Appoint a Geothermal Ombudsman from within the Bureau of Land Management within 60 days of enactment.",
+   "kind": "staffing",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "blm"
+   ]
+  },
+  {
+   "id": "2224-2",
+   "section": "2224",
+   "heading": "Geothermal Ombudsman and Permitting Task Force",
+   "action": "Establish a Geothermal Permitting Task Force within the Bureau of Land Management within 60 days of enactment, headed by the Ombudsman.",
+   "kind": "program",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "blm"
+   ]
+  },
+  {
+   "id": "2224-6",
+   "section": "2224",
+   "heading": "Geothermal Ombudsman and Permitting Task Force",
+   "action": "Submit an annual report to the Senate and House committees on the Task Force's activities and how well geothermal authorization processing worked.",
+   "kind": "report",
+   "lead": [
+    "blm"
+   ],
+   "named_support": [
+    "congress"
+   ]
+  },
+  {
+   "id": "2228-3",
+   "section": "2228",
+   "heading": "Publication of Gold Book for geothermal operations on Federal land",
+   "action": "Consult other Federal agencies, BLM field offices, developers and other experts before publishing the updated Gold Book.",
+   "kind": "consultation",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "blm"
+   ]
+  },
+  {
+   "id": "2231-2",
+   "section": "2231",
+   "heading": "Identifying and removing market barriers to hydropower",
+   "action": "Convene a technical conference and take written comments on a draft of the hydropower market barriers report.",
+   "kind": "consultation",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2233-2",
+   "section": "2233",
+   "heading": "Hydropower maintenance and temporary adjustments",
+   "action": "Stop requiring approval or a license amendment for routine maintenance, repair or replacement of project works.",
+   "kind": "decision",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2234-5",
+   "section": "2234",
+   "heading": "Micro hydrokinetic energy projects",
+   "action": "Report to Congress on the environmental, economic, reliability and affordability effects of licensed micro hydrokinetic projects, by the earlier of 5 years after enactment or when the first 50 projects have operated for a year.",
+   "kind": "report",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": [
+    "congress"
+   ]
+  },
+  {
+   "id": "2241-2",
+   "section": "2241",
+   "heading": "Federal Energy Regulatory Commission staffing",
+   "action": "Review and update the FERC pay plan each year, weighing vacancies, hiring and retention, market pay, internal pay equity and available funds.",
+   "kind": "staffing",
+   "lead": [
+    "ferc"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2261-1",
+   "section": "2261",
+   "heading": "Public announcement requirements for Department of Energy actions relating to certain nuclear facilities",
+   "action": "Post an announcement within 72 hours after altering a directive or safety standard for covered DOE nuclear facilities, summarizing the change.",
+   "kind": "data",
+   "lead": [
+    "doe"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2261-2",
+   "section": "2261",
+   "heading": "Public announcement requirements for Department of Energy actions relating to certain nuclear facilities",
+   "action": "Post an announcement within 72 hours after issuing a documented safety analysis or preliminary documented safety analysis for a covered facility, including the analysis with only commercially sensitive, classified or controlled information removed.",
+   "kind": "data",
+   "lead": [
+    "doe"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2261-4",
+   "section": "2261",
+   "heading": "Public announcement requirements for Department of Energy actions relating to certain nuclear facilities",
+   "action": "Report each January 31 on the activities DOE took to authorize covered DOE nuclear facilities during the previous calendar year.",
+   "kind": "report",
+   "lead": [
+    "doe"
+   ],
+   "named_support": [
+    "congress"
+   ]
+  },
+  {
+   "id": "2301-11",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Conduct fiscal audits of Tribal programs at least every 4 years and check that they meet accountability standards; an ISDEAA audit counts if sent to the Director, the BIA Director and the Advisory Council.",
+   "kind": "other",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "nps",
+    "bia",
+    "achp"
+   ]
+  },
+  {
+   "id": "2301-17",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "If no agreement is reached after the 90-day and 60-day consultation periods, request formal advisory comments from the Advisory Council on Historic Preservation.",
+   "kind": "consultation",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": [
+    "achp"
+   ]
+  },
+  {
+   "id": "2301-18",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Submit formal advisory comments to the agency head within 45 days of the request.",
+   "kind": "consultation",
+   "lead": [
+    "achp"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2301-19",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Within 30 days of receiving the Council's comments, make a final determination on the undertaking that shows how the comments were considered; that satisfies the agency's obligations.",
+   "kind": "decision",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": [
+    "achp"
+   ]
+  },
+  {
+   "id": "2301-22",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Start Section 106 consultation no later than the start of environmental review when NEPA applies.",
+   "kind": "consultation",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2301-25",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Within 30 days of substantive objections from a consulting party, respond in writing on how the agency considered them; the agency may add a supplemental report.",
+   "kind": "consultation",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": []
+  },
+  {
+   "id": "2301-27",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Enter an agreement with the Advisory Council in place of a State or Tribal Historic Preservation Officer who fails to respond.",
+   "kind": "decision",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": [
+    "achp"
+   ]
+  },
+  {
+   "id": "2301-30",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Develop and implement program alternatives, such as programmatic agreements, exempted categories and program comments, for undertakings that normally have no adverse effect, are repetitive, or are routine management activities.",
+   "kind": "program",
+   "lead": [
+    "acting_agency"
+   ],
+   "named_support": [
+    "achp"
+   ]
+  }
+ ]
+}

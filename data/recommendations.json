@@ -1,0 +1,4079 @@
+{
+ "_about": "These are judgment calls, not what the text says. For each action: agencies the text does not name that an implementer should bring in (each with a reason), and, where DOE has a part, the DOE office that would most likely take point and the offices that would support it.",
+ "actions": {
+  "1102-1": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "The Permitting Council already convenes agency CERPOs for FAST-41 covered projects."
+    },
+    {
+     "agency": "omb",
+     "why": "OMB oversees agency permitting performance and would see a new senior officer in each listed agency."
+    }
+   ]
+  },
+  "1102-2": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Permitting Council member agencies are the existing core of the permitting community the list would extend."
+    },
+    {
+     "agency": "gsa",
+     "why": "GSA hosts shared services whose obligations (the eNEPA portal and data standards) attach to key permitting agencies."
+    }
+   ]
+  },
+  "1102-3": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA funds water infrastructure through its own State Revolving Fund and grant programs that overlap these Corps assistance authorities."
+    }
+   ]
+  },
+  "1102-4": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA reviews environmental impact statements under Clean Air Act section 309, so fewer major Federal actions means fewer documents it reviews."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE loan and grant programs fund non-Federal projects whose NEPA status turns on this definition."
+    },
+    {
+     "agency": "usda",
+     "why": "USDA rural loan and grant programs fall under the loan, grant and cost-share exclusions."
+    },
+    {
+     "agency": "doi",
+     "why": "BLM and Bureau of Reclamation authorizations for private projects depend on how Federal control is read."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Energy Dominance Financing",
+    "support": [],
+    "why": "It runs DOE's loan programs (the former Loan Programs Office), whose borrowers' projects are the non-Federal projects whose NEPA coverage turns on the substantial Federal control test; the Office of NEPA Policy and Compliance would likely write the department's reading of it."
+   }
+  },
+  "1102-5": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "Clauses (xii) and (xiii) take FERC-related transmission and natural gas activities outside NEPA review."
+    },
+    {
+     "agency": "usace",
+     "why": "Clause (xv) removes continuing authority and environmental infrastructure projects with a Federal share of $50,000,000 or less."
+    },
+    {
+     "agency": "blm",
+     "why": "Clause (xi) removes geothermal observation test projects under the Geothermal Steam Act, which BLM administers."
+    },
+    {
+     "agency": "pmas",
+     "why": "Bonneville and Western Area Power Administration own transmission lines and prepare their own NEPA documents for work in existing rights-of-way, which clause (xii) reaches."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Energy Dominance Financing",
+    "support": [
+     "Bonneville Power Administration",
+     "Western Area Power Administration"
+    ],
+    "why": "The definition's loan-only exclusion would take the projects this office finances out of NEPA when DOE's only involvement is the loan or loan guarantee."
+   }
+  },
+  "1102-6": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State DOTs carry out most DOT-funded projects and would see NEPA attach to larger grants."
+    }
+   ]
+  },
+  "1102-7": {
+   "supporting": [
+    {
+     "agency": "dot",
+     "why": "Highways, bridges and transit are lifeline infrastructure and DOT funds most of their repair."
+    },
+    {
+     "agency": "dhs",
+     "why": "FEMA public assistance funds repair of damaged lifeline infrastructure."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE-funded grid and pipeline repair would use this exclusion."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It now runs the grid resilience grants (the Grid Resilience and Innovation Partnerships and the State and Tribal formula grants under IIJA section 40101) that fund repair and hardening work this exclusion would cover."
+   }
+  },
+  "1103-1": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "Interior's NEPA rules sit at 43 CFR part 46 and in its departmental manual."
+    },
+    {
+     "agency": "dot",
+     "why": "FHWA, FTA and FRA share the joint NEPA rule at 23 CFR part 771."
+    },
+    {
+     "agency": "usace",
+     "why": "Corps NEPA procedures are at 33 CFR part 325 appendix B."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE's NEPA rules are at 10 CFR part 1021."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [],
+    "why": "It maintains DOE's NEPA rules at 10 CFR part 1021 and the department's NEPA guidance, so it would draft the revisions."
+   }
+  },
+  "1103-2": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB's Office of Information and Regulatory Affairs would see common procedures change what agencies send it for review."
+    }
+   ]
+  },
+  "1103-3": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Runs the cross-agency permitting process improvements under FAST-41 and can share what other agencies have changed in their procedures."
+    },
+    {
+     "agency": "doj",
+     "why": "Defends agency NEPA decisions in court and can flag litigation risk in revised procedures."
+    }
+   ]
+  },
+  "1104-1": {
+   "supporting": [
+    {
+     "agency": "gsa",
+     "why": "GSA hosts the shared authorization portal the standards are meant to feed."
+    },
+    {
+     "agency": "omb",
+     "why": "OMB receives agency eNEPA progress reports and sets federal IT policy."
+    }
+   ]
+  },
+  "1104-2": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA files and rates environmental impact statements under Clean Air Act section 309."
+    }
+   ]
+  },
+  "1105-1": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "The Forest Service uses a large set of categorical exclusions at 36 CFR 220.6."
+    },
+    {
+     "agency": "dot",
+     "why": "FHWA, FTA and FRA lists of categorical exclusions at 23 CFR 771.117 would be combinable."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE's categorical exclusions at 10 CFR part 1021 appendix B would be combinable."
+    },
+    {
+     "agency": "doi",
+     "why": "BLM and other Interior bureaus rely on categorical exclusions listed at 43 CFR 46.210 and in statute."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [],
+    "why": "It keeps the categorical exclusion list in appendix B to 10 CFR part 1021 that program offices would combine."
+   }
+  },
+  "1105-2": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State environmental review laws (for example California's CEQA) would count if the lead agency finds them similar."
+    },
+    {
+     "agency": "tribes",
+     "why": "Tribal environmental review laws and ordinances would count."
+    },
+    {
+     "agency": "dot",
+     "why": "DOT already assigns NEPA duties to States through the 23 U.S.C. 327 assignment program."
+    }
+   ]
+  },
+  "1105-3": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "Clean Air Act and Clean Water Act reviews are the usual candidates for functional equivalence."
+    },
+    {
+     "agency": "fws",
+     "why": "Endangered Species Act review and section 7 consultation could be cited as a similar function."
+    },
+    {
+     "agency": "achp",
+     "why": "National Historic Preservation Act section 106 review could be cited as a similar function."
+    }
+   ]
+  },
+  "1105-4": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "Corps permit applicants (Clean Water Act section 404 and Rivers and Harbors Act section 10) could use the request."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE loan and grant applicants could use the request."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Energy Dominance Financing",
+    "support": [],
+    "why": "Loan applicants are the DOE project sponsors most likely to ask to skip from an environmental assessment to an environmental impact statement, and this office manages those applications."
+   }
+  },
+  "1105-5": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "Corps permits are often the second Federal action on a project another agency leads."
+    },
+    {
+     "agency": "fws",
+     "why": "Wildlife agency reviews follow the lead agency's threshold finding."
+    },
+    {
+     "agency": "epa",
+     "why": "EPA review of environmental documents would not occur for actions with no document."
+    }
+   ]
+  },
+  "1106-1": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Designates the facilitating agency and lead for covered projects today and keeps the Permitting Dashboard that records which agency leads."
+    }
+   ]
+  },
+  "1106-2": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "The Permitting Council already names a facilitating agency for FAST-41 covered projects."
+    }
+   ]
+  },
+  "1106-3": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Its facilitating-agency role for FAST-41 projects overlaps this designation power."
+    }
+   ]
+  },
+  "1106-4": {
+   "supporting": [
+    {
+     "agency": "fws",
+     "why": "FWS Ecological Services offices are frequent cooperating agencies on endangered species issues."
+    },
+    {
+     "agency": "nmfs",
+     "why": "NOAA Fisheries is a frequent cooperating agency on marine and anadromous species."
+    },
+    {
+     "agency": "usace",
+     "why": "The Corps is often cooperating agency for Clean Water Act section 404 permits."
+    }
+   ]
+  },
+  "1106-5": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Its permitting timetables for FAST-41 covered projects are the existing model for such schedules."
+    },
+    {
+     "agency": "usace",
+     "why": "Corps permit decisions would fall under the lead agency's schedule."
+    }
+   ]
+  },
+  "1106-6": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "The Corps defines its own basic project purpose under the section 404(b)(1) guidelines."
+    },
+    {
+     "agency": "epa",
+     "why": "EPA reviews alternatives analyses under Clean Air Act section 309 and the section 404(b)(1) guidelines."
+    }
+   ]
+  },
+  "1106-7": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "The Corps' least environmentally damaging practicable alternative finding under section 404 follows from this screen."
+    },
+    {
+     "agency": "blm",
+     "why": "BLM land use planning alternatives may include land under its jurisdiction."
+    }
+   ]
+  },
+  "1106-8": {
+   "supporting": [
+    {
+     "agency": "bia",
+     "why": "BIA approves leases, rights-of-way and mineral agreements on Tribal trust land."
+    },
+    {
+     "agency": "tribes",
+     "why": "Applies only where the Tribe that owns the trust resource started the action."
+    }
+   ]
+  },
+  "1106-9": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Tracks each covered project's schedule on the Permitting Dashboard and can show where another agency's action threatens it."
+    }
+   ]
+  },
+  "1106-10": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "Section 106 historic preservation consultation is a recurring authorization the lead agency would have to identify."
+    },
+    {
+     "agency": "fws",
+     "why": "Section 7 endangered species consultation is a recurring authorization."
+    },
+    {
+     "agency": "usace",
+     "why": "Section 404 and section 10 permits are recurring authorizations."
+    }
+   ]
+  },
+  "1106-11": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State agencies invited as cooperating agencies would face the same 7-day clock."
+    },
+    {
+     "agency": "tribes",
+     "why": "Tribal governments invited as cooperating agencies would face the same 7-day clock."
+    }
+   ]
+  },
+  "1106-12": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Identifies participating agencies for covered projects under FAST-41 and can point to agencies with jurisdiction that were left out."
+    },
+    {
+     "agency": "ceq",
+     "why": "Coordinates NEPA practice across agencies and can help an overlooked agency join the existing review."
+    }
+   ]
+  },
+  "1106-13": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA's comments on environmental documents under Clean Air Act section 309 would be bounded by this limit when it cooperates."
+    }
+   ]
+  },
+  "1106-14": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "The Corps now defines its own basic purpose for section 404 permits and would defer to the lead agency's."
+    },
+    {
+     "agency": "blm",
+     "why": "BLM land use and resource management decisions would follow the lead agency's alternatives."
+    }
+   ]
+  },
+  "1106-15": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "Its Clean Air Act section 309 review would run alongside, not after, other reviews."
+    },
+    {
+     "agency": "fws",
+     "why": "Its Endangered Species Act section 7 consultation would run concurrently."
+    },
+    {
+     "agency": "achp",
+     "why": "Its section 106 consultation would run concurrently."
+    }
+   ]
+  },
+  "1106-16": {
+   "supporting": [
+    {
+     "agency": "noaa",
+     "why": "NOAA science, such as new stock assessments, would be cut off by the publication date."
+    },
+    {
+     "agency": "usgs",
+     "why": "USGS publications and mapping released after the notice would not need to be considered."
+    },
+    {
+     "agency": "epa",
+     "why": "EPA science and data released after the notice would not need to be considered."
+    }
+   ]
+  },
+  "1106-17": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA's comments under Clean Air Act section 309 would no longer hold up a document."
+    },
+    {
+     "agency": "fws",
+     "why": "Biological opinions would no longer hold up an authorization past the deadline."
+    },
+    {
+     "agency": "achp",
+     "why": "ACHP comments would not hold up an authorization past the deadline."
+    }
+   ]
+  },
+  "1106-18": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA publishes the weekly notice of availability for environmental impact statements."
+    }
+   ]
+  },
+  "1106-19": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "Publishes the weekly notice of environmental impact statements in the Federal Register, which starts the comment period clock for the public."
+    }
+   ]
+  },
+  "1106-20": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State environmental documents (for example under CEQA) would be the usual material adopted."
+    },
+    {
+     "agency": "tribes",
+     "why": "Tribal documents would be considered on the same terms."
+    }
+   ]
+  },
+  "1106-21": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Tracks environmental review milestones on the Permitting Dashboard so a missed one-year mark is visible."
+    }
+   ]
+  },
+  "1106-22": {
+   "supporting": [],
+   "none_why": "The lead agency issues the finding on its own environmental assessment, and no other agency has separate work in this step."
+  },
+  "1106-23": {
+   "supporting": [],
+   "none_why": "The lead agency publishes its own notice of intent, and no other agency has separate work in this step."
+  },
+  "1106-24": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "Corps section 404 and section 10 permits would need to issue within the window."
+    },
+    {
+     "agency": "fws",
+     "why": "Incidental take authorizations would need to issue within the window."
+    }
+   ]
+  },
+  "1106-25": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Tracks authorization deadlines across agencies for covered projects and can see which agencies still owe decisions."
+    },
+    {
+     "agency": "ceq",
+     "why": "Coordinates NEPA practice across agencies and can help agencies that did not take part in the review rely on its record."
+    }
+   ]
+  },
+  "1106-26": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Tracks environmental impact statement schedules on the Permitting Dashboard for covered projects."
+    },
+    {
+     "agency": "epa",
+     "why": "Reviews draft environmental impact statements under the Clean Air Act, which affects how fast a statement can be finished."
+    }
+   ]
+  },
+  "1106-27": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Tracks record of decision dates on the Permitting Dashboard for covered projects."
+    }
+   ]
+  },
+  "1106-28": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "Corps section 404 and section 10 permits would need to issue within the window."
+    },
+    {
+     "agency": "fws",
+     "why": "Incidental take authorizations would need to issue within the window."
+    },
+    {
+     "agency": "ferc",
+     "why": "FERC certificate and license decisions that rely on the document would be tied to the window."
+    }
+   ]
+  },
+  "1106-29": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Tracks authorization deadlines across agencies for covered projects and can see which agencies still owe decisions."
+    },
+    {
+     "agency": "ceq",
+     "why": "Coordinates NEPA practice across agencies and can help agencies that did not take part in the review rely on its record."
+    }
+   ]
+  },
+  "1106-30": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Its FAST-41 dispute elevation process overlaps this CEQ role."
+    }
+   ]
+  },
+  "1106-31": {
+   "supporting": [
+    {
+     "agency": "fws",
+     "why": "An order could end Endangered Species Act section 7 consultation by treating it as satisfied."
+    },
+    {
+     "agency": "nmfs",
+     "why": "An order could end section 7 consultation and Essential Fish Habitat consultation by treating them as satisfied."
+    },
+    {
+     "agency": "achp",
+     "why": "An order could end National Historic Preservation Act section 106 consultation by treating it as satisfied."
+    },
+    {
+     "agency": "epa",
+     "why": "An order could settle a dispute with EPA over its section 309 comments or Clean Water Act role."
+    }
+   ]
+  },
+  "1106-32": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Maintains the schedules and any modifications for covered projects on the Permitting Dashboard."
+    }
+   ]
+  },
+  "1106-33": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM sets Senior Executive Service duty and performance rules that a 50 percent assignment would cut across."
+    }
+   ]
+  },
+  "1106-34": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "The Assistant Secretary of the Army for Civil Works is treated as head of the Corps for this rule."
+    },
+    {
+     "agency": "epa",
+     "why": "The travel bar reaches the EPA Administrator as head of a key permitting agency."
+    },
+    {
+     "agency": "usda",
+     "why": "The travel bar reaches the Secretary of Agriculture as head of a key permitting agency."
+    },
+    {
+     "agency": "doc",
+     "why": "The travel bar reaches the Secretary of Commerce as head of a key permitting agency."
+    }
+   ]
+  },
+  "1106-35": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB would see agency-by-agency timeliness numbers that bear on budget and performance reviews."
+    }
+   ]
+  },
+  "1106-36": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Already reports to Congress each year on permitting timetables and performance for covered projects."
+    },
+    {
+     "agency": "omb",
+     "why": "Oversees agency performance reporting and the Permitting Council's budget and can help set comparable measures."
+    }
+   ]
+  },
+  "1107-1": {
+   "supporting": [
+    {
+     "agency": "blm",
+     "why": "BLM resource management plans and programmatic documents would stay usable for twice as long."
+    },
+    {
+     "agency": "usfs",
+     "why": "Forest plan and programmatic documents would stay usable for twice as long."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE programmatic environmental impact statements would stay usable for twice as long."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [],
+    "why": "It tracks DOE's programmatic environmental impact statements and would decide which ones stay usable under the 10-year period."
+   }
+  },
+  "1108-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's categorical exclusions at 10 CFR part 1021 appendix B would be listed."
+    },
+    {
+     "agency": "usfs",
+     "why": "The Forest Service's many categorical exclusions at 36 CFR 220.6 would be listed."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [],
+    "why": "It keeps DOE's categorical exclusion list and would send the Council the notice."
+   }
+  },
+  "1108-2": {
+   "supporting": [],
+   "none_why": "CEQ is already named to receive the notice, and no other agency has separate work in this step."
+  },
+  "1108-3": {
+   "supporting": [
+    {
+     "agency": "gsa",
+     "why": "GSA's Technology Transformation Services hosts federal web infrastructure the record could use."
+    }
+   ]
+  },
+  "1108-4": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE categorical exclusions for transmission and energy projects would be available to other agencies."
+    },
+    {
+     "agency": "dot",
+     "why": "DOT categorical exclusions for transportation projects would be available to other agencies."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [],
+    "why": "It answers other agencies' requests to adopt DOE categorical exclusions and would handle the consultation the section requires."
+   }
+  },
+  "1109-1": {
+   "supporting": [
+    {
+     "agency": "blm",
+     "why": "Mining plans of operations and rights-of-way applications go through BLM completeness review."
+    },
+    {
+     "agency": "usace",
+     "why": "Corps permit applications already have a completeness step this sets a 60-day limit on."
+    },
+    {
+     "agency": "ferc",
+     "why": "FERC pre-filing and application rules set their own completeness steps; the shorter-period language would apply."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE loan and grant applications would be subject to the clock."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Energy Dominance Financing",
+    "support": [],
+    "why": "Loan and loan guarantee applications are where DOE most often receives applications from project sponsors, so this office would run the 60-day completeness clock, with the Office of NEPA Policy and Compliance supporting."
+   }
+  },
+  "1109-2": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Forest Service special use permit applications would be decided into a NEPA level within 60 days."
+    },
+    {
+     "agency": "faa",
+     "why": "FAA airport and airspace actions would be decided into a NEPA level within 60 days."
+    }
+   ]
+  },
+  "1109-3": {
+   "supporting": [
+    {
+     "agency": "blm",
+     "why": "Mining claim staking notices and similar pre-permit filings are BLM records."
+    },
+    {
+     "agency": "usfs",
+     "why": "Notices of operations for mining claims on National Forest System land would start the clock."
+    }
+   ]
+  },
+  "1110-1": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "The Environment and Natural Resources Division defends NEPA claims against agencies and would handle remand schedules."
+    },
+    {
+     "agency": "ferc",
+     "why": "Natural Gas Act section 19(b) and Federal Power Act section 313(b) review stays with the court those statutes name."
+    },
+    {
+     "agency": "bia",
+     "why": "Tribal trust actions would have no NEPA review except for claims brought by the Tribe or about effects outside trust land."
+    },
+    {
+     "agency": "usace",
+     "why": "Corps permits are among the authorizations most often challenged on NEPA grounds."
+    }
+   ]
+  },
+  "1121-1": {
+   "supporting": [
+    {
+     "agency": "gsa",
+     "why": "GSA runs the Digital Analytics Program and would host the system the standards feed."
+    }
+   ]
+  },
+  "1121-2": {
+   "supporting": [
+    {
+     "agency": "gsa",
+     "why": "GSA's Technology Transformation Services builds shared federal digital services the guidance would draw on."
+    },
+    {
+     "agency": "omb",
+     "why": "OMB's Federal Chief Information Officer sets federal IT policy the guidance must fit."
+    }
+   ]
+  },
+  "1121-3": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB would see the agency IT plans and gap assessments."
+    },
+    {
+     "agency": "gsa",
+     "why": "GSA's shared services are the alternative to agency-built systems."
+    }
+   ]
+  },
+  "1121-4": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB's budget review of agency IT spending would reflect the build."
+    }
+   ]
+  },
+  "1121-5": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Oversees permitting information technology for covered projects and can compare the agencies' progress reports."
+    },
+    {
+     "agency": "gsa",
+     "why": "Provides shared federal technology services whose use the agencies' reports would describe."
+    }
+   ]
+  },
+  "1121-6": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Its national laboratories already build AI and data tools for NEPA documents, which can serve as prototypes."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [
+     "Office of the Under Secretary of Energy"
+    ],
+    "why": "Its national laboratories already build AI and data tools for NEPA documents, which can serve as prototypes."
+   }
+  },
+  "1121-7": {
+   "supporting": [
+    {
+     "agency": "dhs",
+     "why": "CISA reviews security for portal projects that coordinate with agencies with stringent security requirements."
+    },
+    {
+     "agency": "omb",
+     "why": "OMB sets the FISMA and Privacy Act implementation rules the portal must meet."
+    }
+   ]
+  },
+  "1121-8": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "Runs the Permitting Dashboard and the FAST-41 data that an interagency data system would build on."
+    },
+    {
+     "agency": "gsa",
+     "why": "Provides shared cloud, identity and software services that a federal data system commonly uses."
+    },
+    {
+     "agency": "doe",
+     "why": "Its national laboratories have built permitting data and AI tools that could feed the system."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [
+     "Office of the Under Secretary of Energy"
+    ],
+    "why": "Its national laboratories have built permitting data and AI tools that could feed the system."
+   }
+  },
+  "1121-9": {
+   "supporting": [
+    {
+     "agency": "gsa",
+     "why": "Runs shared federal technology services and can host or support a pilot of shared services."
+    },
+    {
+     "agency": "fpisc",
+     "why": "Runs the Permitting Dashboard and works with agencies on the permitting steps a pilot would test."
+    }
+   ]
+  },
+  "1121-10": {
+   "supporting": [
+    {
+     "agency": "dhs",
+     "why": "CISA reviews portal security."
+    },
+    {
+     "agency": "omb",
+     "why": "OMB sets federal cloud authorization policy that the portal would have to meet; the FedRAMP program office sits in GSA."
+    }
+   ]
+  },
+  "1121-11": {
+   "supporting": [
+    {
+     "agency": "gsa",
+     "why": "Runs federal technology and AI acquisition and guidance programs that bear on using AI systems for oversight."
+    }
+   ]
+  },
+  "1121-12": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM sets federal performance appraisal and Senior Executive Service rules that personnel measures must fit."
+    },
+    {
+     "agency": "fpisc",
+     "why": "Its existing FAST-41 performance reporting overlaps these measures."
+    }
+   ]
+  },
+  "1121-13": {
+   "supporting": [
+    {
+     "agency": "gsa",
+     "why": "GSA schedules and acquisition services are a likely route for the contracts."
+    }
+   ]
+  },
+  "1121-14": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "Oversees agency performance reporting and can help set comparable measures of each key permitting agency's performance."
+    }
+   ]
+  },
+  "1121-15": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "The Council is the agency that administers NEPA and the new eNEPA duties."
+    },
+    {
+     "agency": "omb",
+     "why": "OMB would carry the request in the President's budget."
+    }
+   ]
+  },
+  "1132-1": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "BLM and other Interior bureaus lead many environmental impact statements that would be listed."
+    },
+    {
+     "agency": "dot",
+     "why": "DOT agencies lead many environmental impact statements that would be listed."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE leads environmental impact statements for energy projects that would be listed."
+    },
+    {
+     "agency": "usace",
+     "why": "The Corps leads many environmental assessments and impact statements that would be listed."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [],
+    "why": "It coordinates DOE's environmental impact statement schedules and would supply DOE's entries to the Permitting Dashboard tracker."
+   }
+  },
+  "1132-2": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "The Executive Director would then fill each entry with project information."
+    }
+   ]
+  },
+  "1132-3": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "Litigation status for each project would come from court dockets and the Environment and Natural Resources Division."
+    }
+   ]
+  },
+  "1132-4": {
+   "supporting": [
+    {
+     "agency": "gsa",
+     "why": "GSA hosts parts of the Dashboard infrastructure."
+    }
+   ]
+  },
+  "1133-1": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB would apportion the Fund and track transfers between agency accounts."
+    },
+    {
+     "agency": "opm",
+     "why": "OPM runs government-wide detail and rotation programs the detailee use would draw on."
+    },
+    {
+     "agency": "treasury",
+     "why": "The fund would be an account in the Treasury, kept by the Bureau of the Fiscal Service; Treasury takes no action in the Chairman's transfers."
+    }
+   ]
+  },
+  "1133-2": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM rules on detailees and professional development apply to the uses listed."
+    }
+   ]
+  },
+  "1133-3": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB would carry the request in the President's budget."
+    },
+    {
+     "agency": "treasury",
+     "why": "Treasury would hold the Fund and make transfers."
+    }
+   ]
+  },
+  "1201-1": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "Corps section 404 and section 10 reviews apply state water quality standards that rest on EPA's published criteria."
+    },
+    {
+     "agency": "states",
+     "why": "States adopt water quality standards from EPA's section 304(a) criteria and certify under section 401 against them."
+    }
+   ]
+  },
+  "1202-1": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC cannot issue a hydropower license or gas pipeline certificate until section 401 is granted or waived."
+    },
+    {
+     "agency": "usace",
+     "why": "Corps section 404 permits and section 10 permits wait on section 401 certification."
+    },
+    {
+     "agency": "blm",
+     "why": "Rights-of-way for projects that discharge to waters follow the same certification step."
+    }
+   ]
+  },
+  "1202-2": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "Corps permits on Tribal or other lands without a State certifier would depend on EPA's certification."
+    },
+    {
+     "agency": "tribes",
+     "why": "Tribes treated as States under 40 CFR 131.8 hold the same certifying role and the same new limits."
+    }
+   ]
+  },
+  "1202-3": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC sets section 401 review periods in hydropower and gas pipeline proceedings today."
+    },
+    {
+     "agency": "usace",
+     "why": "The Corps sets section 401 review periods on nationwide and individual 404 permits today."
+    },
+    {
+     "agency": "epa",
+     "why": "EPA's section 401 rules currently frame how long a certifying authority has to act."
+    },
+    {
+     "agency": "nrc",
+     "why": "Reactor construction permits and combined licenses need a section 401 certification, so NRC would set the reasonable period as a licensing agency."
+    }
+   ]
+  },
+  "1202-4": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC certificates interstate gas pipelines under the Natural Gas Act and would apply the shorter period."
+    },
+    {
+     "agency": "usace",
+     "why": "Corps 404 permits for line and pipeline crossings carry the shorter period."
+    }
+   ]
+  },
+  "1202-5": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC would hold the hearing for hydropower licenses and gas certificates it has issued."
+    },
+    {
+     "agency": "usace",
+     "why": "The Corps would hold the hearing for 404 permits it has issued."
+    }
+   ]
+  },
+  "1202-6": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "Pipeline certificate conditions and transmission authorizations would carry these limits."
+    },
+    {
+     "agency": "usace",
+     "why": "404 permits for pipeline and line crossings would carry these limits."
+    },
+    {
+     "agency": "epa",
+     "why": "EPA's national and state NPDES programs set the discharge limits the certification must reference."
+    }
+   ]
+  },
+  "1203-1": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "Authorized States write most NPDES permits and would have to meet the 10-year ceiling in their programs."
+    },
+    {
+     "agency": "usace",
+     "why": "Section 404 permits are separate, but dredge and fill projects with discharges often pair with an NPDES permit."
+    }
+   ]
+  },
+  "1204-1": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State 404 programs and applicants lose the post-permit uncertainty a later veto created."
+    }
+   ]
+  },
+  "1204-2": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA has a review and veto role on general permits under section 404."
+    }
+   ]
+  },
+  "1204-3": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA comments on general permit changes under section 404."
+    }
+   ]
+  },
+  "1204-4": {
+   "supporting": [
+    {
+     "agency": "fws",
+     "why": "Endangered species and habitat effects drop out of the general-permit finding."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Essential fish habitat and listed marine species effects drop out of the general-permit finding."
+    },
+    {
+     "agency": "epa",
+     "why": "EPA's section 404(b)(1) guidelines look at more than water quality compliance."
+    }
+   ]
+  },
+  "1204-5": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "Nationwide permit conditions interact with EPA's 404 guidelines."
+    },
+    {
+     "agency": "dot",
+     "why": "Permit 14 covers road crossings and linear transportation projects."
+    }
+   ]
+  },
+  "1204-6": {
+   "supporting": [
+    {
+     "agency": "fws",
+     "why": "It would no longer be consulted on nationwide permit reissuance."
+    },
+    {
+     "agency": "nmfs",
+     "why": "It would no longer be consulted on nationwide permit reissuance."
+    },
+    {
+     "agency": "achp",
+     "why": "It would no longer be consulted on nationwide permit reissuance under the historic preservation act."
+    }
+   ]
+  },
+  "1205-1": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "It defends the permit and State-approval decisions and would handle the remand schedule."
+    },
+    {
+     "agency": "states",
+     "why": "State-run 404 programs are on the same 150-day filing clock and remand schedule."
+    }
+   ]
+  },
+  "1302-1": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "The Corps is the action agency on many 404 permits that need a biological opinion."
+    },
+    {
+     "agency": "ferc",
+     "why": "FERC requests consultation on pipelines and hydropower licenses."
+    }
+   ]
+  },
+  "1302-2": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "It would defend suits for relief under section 706(1) of the Administrative Procedure Act."
+    }
+   ]
+  },
+  "1302-3": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "It oversees the NEPA document timelines the consultation is now tied to."
+    },
+    {
+     "agency": "usace",
+     "why": "The Corps prepares many of the environmental documents the consultation must match."
+    }
+   ]
+  },
+  "1303-1": {
+   "supporting": [
+    {
+     "agency": "dot",
+     "why": "FHWA and the FTA apply the MAP-21 section 1316 categorical exclusion to work in existing right-of-way."
+    },
+    {
+     "agency": "states",
+     "why": "State transportation departments carry out most of these projects."
+    }
+   ]
+  },
+  "1304-1": {
+   "supporting": [
+    {
+     "agency": "nmfs",
+     "why": "It keeps consultation on marine and anadromous species, which the program does not cover."
+    },
+    {
+     "agency": "usace",
+     "why": "The Corps is a frequent action agency and would be consulting with State agencies in assuming States."
+    }
+   ]
+  },
+  "1304-2": {
+   "supporting": [
+    {
+     "agency": "nmfs",
+     "why": "Its section 7 jurisdiction over marine species stays outside the program."
+    },
+    {
+     "agency": "states",
+     "why": "State wildlife agencies would take on consultation staff and resources."
+    }
+   ]
+  },
+  "1304-3": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "It would defend the Federal side of suits over assumed consultations."
+    }
+   ]
+  },
+  "1304-4": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "Advises on the legal terms of a sovereign immunity waiver and the form of an agreement."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Manages marine and anadromous species, so can speak to application requirements for States that work on them."
+    }
+   ]
+  },
+  "1304-5": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "It oversees the NEPA section 107(g) failure-to-act framework the date is tied to."
+    }
+   ]
+  },
+  "1304-6": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "Advises on the legal terms of a sovereign immunity waiver and agreement."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Can review applications from States that work on marine and anadromous species."
+    }
+   ]
+  },
+  "1304-7": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "Governors or State agency heads sign the other side and consent to Federal court jurisdiction."
+    }
+   ]
+  },
+  "1304-8": {
+   "supporting": [
+    {
+     "agency": "nmfs",
+     "why": "Can join the meeting for States that work on marine and anadromous species."
+    }
+   ]
+  },
+  "1304-9": {
+   "supporting": [
+    {
+     "agency": "nmfs",
+     "why": "Manages listed marine and anadromous species and can audit State programs that cover them."
+    }
+   ]
+  },
+  "1304-10": {
+   "supporting": [],
+   "none_why": "The Department of the Interior answers audit comments itself, and no other agency has separate work in this step."
+  },
+  "1304-11": {
+   "supporting": [
+    {
+     "agency": "nmfs",
+     "why": "Can join compliance monitoring for States that work on marine and anadromous species."
+    }
+   ]
+  },
+  "1304-12": {
+   "supporting": [],
+   "none_why": "The Department of the Interior reports from its own agreement and audit records, and Congress is already named."
+  },
+  "1304-13": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "It would defend the termination decision in court."
+    }
+   ]
+  },
+  "1304-14": {
+   "supporting": [
+    {
+     "agency": "nmfs",
+     "why": "Works with States on marine and anadromous species and can join training and peer exchange for those species."
+    }
+   ]
+  },
+  "1305-1": {
+   "supporting": [
+    {
+     "agency": "fws",
+     "why": "It issues most biological opinions and would time its postings to the new filing clock."
+    },
+    {
+     "agency": "nmfs",
+     "why": "It issues biological opinions on marine and anadromous species and would post them the same way."
+    },
+    {
+     "agency": "doj",
+     "why": "It defends opinions in the D.C. Circuit."
+    }
+   ]
+  },
+  "1306-1": {
+   "supporting": [],
+   "none_why": "The listed lead agencies already include the bureaus that run species science, and no other agency has separate work in this step."
+  },
+  "1307-1": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "It decides how much of the authorization reaches the President's budget request."
+    }
+   ]
+  },
+  "1308-1": {
+   "supporting": [
+    {
+     "agency": "noaa",
+     "why": "It runs coastal resilience grant programs that overlap with the Fund's purposes."
+    },
+    {
+     "agency": "doi",
+     "why": "The Fish and Wildlife Service funds coastal habitat restoration and works with the Foundation on existing grant programs."
+    },
+    {
+     "agency": "states",
+     "why": "Coastal States receive the grants and run the programs."
+    }
+   ]
+  },
+  "1308-2": {
+   "supporting": [
+    {
+     "agency": "fws",
+     "why": "Already works closely with the Foundation and funds many of the same coastal conservation projects."
+    }
+   ]
+  },
+  "1308-3": {
+   "supporting": [],
+   "none_why": "This sets an authorization amount, which is Congress's step, and no agency has separate work in it."
+  },
+  "1308-4": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "Apportions appropriated funds to agencies before they can be sent out."
+    }
+   ]
+  },
+  "1309-1": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "Write and submit the wildlife action plans and hold the data behind them."
+    }
+   ]
+  },
+  "1309-2": {
+   "supporting": [
+    {
+     "agency": "nmfs",
+     "why": "Co-manages marine species that State wildlife action plans cover, so can help set review steps."
+    }
+   ]
+  },
+  "1309-3": {
+   "supporting": [],
+   "none_why": "The Department of the Interior reports from its own review records, and Congress is already named."
+  },
+  "1401-1": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "BOEM and BLM authorizations for offshore wind and onshore energy projects are among the permits it would freeze."
+    },
+    {
+     "agency": "usace",
+     "why": "Section 404 and section 10 permits are covered authorizations."
+    },
+    {
+     "agency": "ferc",
+     "why": "Certificates and licenses it has issued become harder to reopen."
+    },
+    {
+     "agency": "doj",
+     "why": "It defends agency actions and would carry the burden of proof the section sets."
+    },
+    {
+     "agency": "epa",
+     "why": "EPA's NPDES and Class VI permits for completed projects are covered authorizations whose reopening would need a listed exception."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Reinitiating consultation on a completed project would reopen a biological opinion, a covered authorization."
+    }
+   ]
+  },
+  "1401-2": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "Defends agency permit actions in court and can advise on whether an exception action is narrow enough to stand."
+    }
+   ]
+  },
+  "1401-3": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "Defends agency permit actions in court and can advise on the content of the written notice."
+    }
+   ]
+  },
+  "1401-4": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "It would run the litigation and the classified-information filings."
+    }
+   ]
+  },
+  "1401-5": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "It manages the cases whose awards the Judgment Fund pays."
+    }
+   ]
+  },
+  "1402-1": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "BLM, BOEM and FWS keep the application and decision records for energy projects on Federal land and waters."
+    },
+    {
+     "agency": "ferc",
+     "why": "It keeps pipeline, hydropower and LNG permit records."
+    },
+    {
+     "agency": "nrc",
+     "why": "It keeps nuclear licensing records."
+    },
+    {
+     "agency": "doj",
+     "why": "It would assemble and defend the data in litigation."
+    },
+    {
+     "agency": "fpisc",
+     "why": "The Permitting Dashboard holds years of covered-project schedules a court could ask for."
+    },
+    {
+     "agency": "epa",
+     "why": "Geologic carbon storage is a listed project type, and EPA issues the Class VI permits whose records the data duty reaches."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Biological opinions and incidental take statements are listed authorizations whose records the data duty reaches."
+    }
+   ]
+  },
+  "1402-2": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "It manages the cases whose awards the Judgment Fund pays."
+    }
+   ]
+  },
+  "1403-1": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "Many nationwide and verification decisions fall in the covered group."
+    },
+    {
+     "agency": "blm",
+     "why": "Rights-of-way and many leases that need no EIS or EA fall in the covered group."
+    },
+    {
+     "agency": "ferc",
+     "why": "Certain authorizations and amendments need no environmental document and would face the clock."
+    },
+    {
+     "agency": "epa",
+     "why": "Most EPA permits (EPA-issued NPDES and PSD permits, Class VI injection wells) are exempt from NEPA by statute, so they would fall under the 1-year clock."
+    },
+    {
+     "agency": "nrc",
+     "why": "Section 1503 takes NRC's reactor, fuel facility and waste licenses out of this deadline."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Biological opinions are Federal authorizations, so consultations on actions that need no environmental document would fall under the 1-year clock."
+    }
+   ]
+  },
+  "1403-2": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "It would carry the evidentiary showing in court."
+    }
+   ]
+  },
+  "1403-3": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "It would handle the order and any request to extend."
+    }
+   ]
+  },
+  "1501-1": {
+   "supporting": [],
+   "none_why": "The Commission's own staff and Office of the Secretary run these licensing steps, and no other agency has separate work in them."
+  },
+  "1501-2": {
+   "supporting": [],
+   "none_why": "The Commission sets its own hearing procedures, and no other agency has separate work in this step."
+  },
+  "1502-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's enrichment programs and the HALEU supply chain depend on commercial enrichment facilities getting built."
+    },
+    {
+     "agency": "epa",
+     "why": "Pre-license construction on a site can touch Clean Water Act and Clean Air Act permits it issues or reviews."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Nuclear Energy",
+    "support": [],
+    "why": "It runs the HALEU Availability Program and DOE's enrichment and fuel supply contracts that depend on commercial enrichment plants being built."
+   }
+  },
+  "1502-2": {
+   "supporting": [
+    {
+     "agency": "bia",
+     "why": "Publishes the list of federally recognized Tribes, which tells an applicant whom to notify."
+    },
+    {
+     "agency": "doe",
+     "why": "Funds domestic enrichment capacity and works with enrichment developers on their projects."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Nuclear Energy",
+    "support": [],
+    "why": "Funds domestic enrichment capacity and works with enrichment developers on their projects."
+   }
+  },
+  "1502-3": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "Reviews significant federal rules through the Office of Information and Regulatory Affairs, including for independent agencies since a 2025 executive order."
+    }
+   ]
+  },
+  "1503-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE authorizations of its own nuclear facilities are outside the NRC list in the text and would still carry the deadlines."
+    },
+    {
+     "agency": "ceq",
+     "why": "It oversees the NEPA section 107(g) deadlines this carve-out sits against."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Nuclear Energy",
+    "support": [],
+    "why": "It runs the Reactor Pilot Program, under which DOE itself authorizes test reactors outside NRC licensing, so those authorizations would keep the NEPA deadlines."
+   }
+  },
+  "1504-1": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "It sets SES pay rules and certifies performance appraisal systems that the section says must stay unaffected."
+    }
+   ]
+  },
+  "1601-1": {
+   "supporting": [
+    {
+     "agency": "noaa",
+     "why": "Runs weather and smoke forecasting and mapping that States and the Environmental Protection Agency use to show smoke came from a fire."
+    },
+    {
+     "agency": "dod",
+     "why": "Carries out prescribed fires on its own lands and can report how those burns are run and tracked."
+    }
+   ]
+  },
+  "1601-2": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "Reviews significant final rules through the Office of Information and Regulatory Affairs before they are issued."
+    }
+   ]
+  },
+  "1601-3": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Its prescribed fire program would depend on States' petitions and EPA's approval to avoid air quality penalties."
+    }
+   ]
+  },
+  "1601-4": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State implementation plans and nonattainment status turn on whether event data counts."
+    }
+   ]
+  },
+  "1601-5": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Keeps wildfire and prescribed-fire records that regional analyses of smoke would use."
+    },
+    {
+     "agency": "noaa",
+     "why": "Runs weather and smoke forecasting and mapping that regional analyses would use."
+    }
+   ]
+  },
+  "1601-6": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "It manages wildfire response and smoke programs that run alongside these grants."
+    },
+    {
+     "agency": "states",
+     "why": "States and Tribes are the main eligible recipients."
+    },
+    {
+     "agency": "tribes",
+     "why": "Federally recognized Tribes are named eligible recipients."
+    }
+   ]
+  },
+  "1601-7": {
+   "supporting": [
+    {
+     "agency": "doc",
+     "why": "Its Economic Development Administration defines and designates economically distressed areas."
+    }
+   ]
+  },
+  "1602-1": {
+   "supporting": [],
+   "none_why": "The Environmental Protection Agency awards brownfield cleanup grants itself under CERCLA, and no other agency has separate work in this step."
+  },
+  "1602-2": {
+   "supporting": [],
+   "none_why": "The Environmental Protection Agency awards these grants itself under CERCLA, and no other agency has separate work in this step."
+  },
+  "1602-3": {
+   "supporting": [],
+   "none_why": "The Environmental Protection Agency sets and administers these grant limits itself, and no other agency has separate work in this step."
+  },
+  "1602-4": {
+   "supporting": [
+    {
+     "agency": "dod",
+     "why": "Former military installations are the sites in question and DoD runs base realignment and cleanup transfers."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE's stake is thin: the ranking is EPA's brownfield grant scoring, and DOE would at most comment through its NEPA and permitting staff."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [],
+    "why": "DOE's stake is thin: the ranking is EPA's brownfield grant scoring, and DOE would at most comment through its NEPA and permitting staff."
+   }
+  },
+  "1602-5": {
+   "supporting": [],
+   "none_why": "The Environmental Protection Agency awards this grant itself, and no other agency has separate work in this step."
+  },
+  "1602-6": {
+   "supporting": [],
+   "none_why": "The Environmental Protection Agency decides these waivers itself, and no other agency has separate work in this step."
+  },
+  "1602-7": {
+   "supporting": [
+    {
+     "agency": "gao",
+     "why": "Audits federal programs for Congress and has reviewed Environmental Protection Agency grant management."
+    }
+   ]
+  },
+  "1602-8": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "It decides how much of the authorization reaches the President's budget request."
+    }
+   ]
+  },
+  "1602-9": {
+   "supporting": [
+    {
+     "agency": "tribes",
+     "why": "Tribal response programs receive the grants and must keep the public inventory."
+    }
+   ]
+  },
+  "1602-10": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "It administers the cleanup grants that capitalized the funds being reviewed."
+    }
+   ]
+  },
+  "1602-11": {
+   "supporting": [],
+   "none_why": "The Environmental Protection Agency prepares this report from its own grant records, and no other agency has separate work in it."
+  },
+  "1602-12": {
+   "supporting": [],
+   "none_why": "The Environmental Protection Agency prepares this report from its own grant records, and no other agency has separate work in it."
+  },
+  "1602-13": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "A federal loan program's cost would be scored under the Federal Credit Reform Act, with OMB setting the subsidy rules."
+    }
+   ]
+  },
+  "1602-14": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "It keeps the National Priorities List and decides on deletions."
+    },
+    {
+     "agency": "states",
+     "why": "State agencies coordinate with EPA on deletions."
+    }
+   ]
+  },
+  "1602-15": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "It sets Government-wide NEPA practice the guidance must fit."
+    },
+    {
+     "agency": "usace",
+     "why": "Its section 404 permits and reviews for brownfield projects are covered."
+    },
+    {
+     "agency": "doe",
+     "why": "Brownfield sites are targets for energy and data center siting."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Environmental Management",
+    "support": [],
+    "why": "It manages the DOE cleanup sites (such as Paducah and Savannah River) that DOE offered in 2025 for data center and energy development, which are the brownfield projects the guidance would reach."
+   }
+  },
+  "2101-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's Office of Electricity, which took over corridor and transmission work in the November 2025 reorganization, runs the national interest corridor designations that section 216(a) set up and this section replaces."
+    },
+    {
+     "agency": "blm",
+     "why": "BLM grants rights-of-way across Federal land that a FERC-permitted line would cross."
+    },
+    {
+     "agency": "usace",
+     "why": "Line crossings of waters and wetlands need Clean Water Act section 404 permits from the Corps."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It took over the Grid Deployment Office's transmission siting work in the November 2025 reorganization, including the national interest corridor designations this section ends."
+   }
+  },
+  "2101-2": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's Office of Electricity and its grid programs fund and track advanced conductor and reconductoring work."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It funds and studies advanced conductors and reconductoring and would likely supply FERC with technical input on voltages and throughput."
+   }
+  },
+  "2101-3": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "Interior bureaus such as BLM and the Fish and Wildlife Service manage land and species a line would affect."
+    }
+   ]
+  },
+  "2101-4": {
+   "supporting": [
+    {
+     "agency": "usda",
+     "why": "NRCS conservation easements restrict utility rights-of-way, and a crossing would need NRCS approval."
+    }
+   ]
+  },
+  "2101-5": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Designates national interest electric transmission corridors under section 216 and holds the corridor record a permit decision draws on."
+    },
+    {
+     "agency": "blm",
+     "why": "Manages federal land that transmission lines often cross and permits rights-of-way on it."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Office of NEPA Policy and Compliance"
+    ],
+    "why": "Designates national interest electric transmission corridors under section 216 and holds the corridor record a permit decision draws on."
+   }
+  },
+  "2101-6": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's Office of Electricity and Energy Information Administration publish the congestion and reliability analysis that parties would use to show benefits."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It publishes the transmission needs and congestion analysis that parties would cite to show benefits, with EIA data underneath."
+   }
+  },
+  "2101-7": {
+   "supporting": [
+    {
+     "agency": "usda",
+     "why": "USDA's Rural Utilities Service finances the cooperatives that the exempt-utility definition in section 2103 reaches."
+    }
+   ]
+  },
+  "2101-8": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE is the lead agency for section 216(h) coordination today and would lose that role."
+    },
+    {
+     "agency": "fpisc",
+     "why": "The Permitting Council already coordinates schedules and dashboards for FAST-41 covered projects, including transmission."
+    },
+    {
+     "agency": "epa",
+     "why": "Section 401 water quality certifications are now Federal authorizations and fall under the lead agency's schedule."
+    },
+    {
+     "agency": "usace",
+     "why": "The Corps issues section 404 and section 10 permits for line crossings of waters."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It now runs the Coordinated Interagency Transmission Authorizations and Permits program (10 CFR part 900), DOE's 216(h) coordination role, which passes to FERC for 216(b) and 225 facilities."
+   }
+  },
+  "2101-9": {
+   "supporting": [
+    {
+     "agency": "treasury",
+     "why": "Administers the tax and credit rules that sit beside federal loan programs and Treasury borrowing."
+    },
+    {
+     "agency": "omb",
+     "why": "Scores credit subsidy costs and reviews loan and loan guarantee programs."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Energy Dominance Financing",
+    "support": [
+     "Office of Electricity",
+     "Western Area Power Administration",
+     "Southwestern Power Administration"
+    ],
+    "why": "It runs the IRA section 50151 transmission loans; the Office of Electricity recommends the section 224 areas, and Western and Southwestern run the section 1222 partnerships."
+   }
+  },
+  "2102-1": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC would no longer prepare NEPA documents for covered upgrades that need its authorization."
+    },
+    {
+     "agency": "blm",
+     "why": "BLM authorizes work on existing rights-of-way across public land and would drop NEPA review for covered upgrades."
+    },
+    {
+     "agency": "usfs",
+     "why": "The Forest Service administers transmission rights-of-way on National Forest land and would skip NEPA for covered work."
+    },
+    {
+     "agency": "achp",
+     "why": "The Advisory Council on Historic Preservation loses section 106 consultation on covered activities."
+    },
+    {
+     "agency": "pmas",
+     "why": "Bonneville and Western Area Power Administration prepare their own NEPA documents for rebuilds, reconductoring and upgrades on lines they own."
+    }
+   ],
+   "doe": {
+    "lead": "Bonneville Power Administration",
+    "support": [
+     "Western Area Power Administration",
+     "Office of NEPA Policy and Compliance"
+    ],
+    "why": "Bonneville and Western prepare their own NEPA documents for rebuilds and upgrades on lines they own, and would apply the exclusion to that work."
+   }
+  },
+  "2102-2": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC authorizes these modifications under Natural Gas Act section 7 and would no longer prepare NEPA documents for covered work."
+    },
+    {
+     "agency": "phmsa",
+     "why": "PHMSA's pipeline safety rules still govern the construction and operation of the same facilities."
+    },
+    {
+     "agency": "epa",
+     "why": "Clean Water Act and Clean Air Act requirements are expressly kept in place, so EPA permits stay in the path."
+    },
+    {
+     "agency": "achp",
+     "why": "The Advisory Council on Historic Preservation loses section 106 consultation on covered pipeline work."
+    }
+   ]
+  },
+  "2103-1": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC staff already track congestion in RTO markets and its permit and planning work under sections 216 and 225 would draw on this study."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Energy Information Administration",
+     "Western Area Power Administration"
+    ],
+    "why": "It inherited the National Transmission Needs Study from the Grid Deployment Office, which is the nearest existing product to the new 3-year study."
+   }
+  },
+  "2103-2": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "The report's findings feed FERC's section 216 permit and section 225 planning decisions."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It would write and issue the report, as it issued the 2023 National Transmission Needs Study when the work sat in the Grid Deployment Office."
+   }
+  },
+  "2103-3": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "Regulates interstate transmission and can supply the technical record on regional needs and costs."
+    },
+    {
+     "agency": "bia",
+     "why": "Maintains government-to-government contact with Tribes and can help reach affected Tribes."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It runs the comment process on the study and report, as the needs study did with States and Tribes."
+   }
+  },
+  "2103-4": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "Section 2101 conforming edits point permit and cost-allocation provisions to areas identified under this section, so FERC would work from DOE's list."
+    },
+    {
+     "agency": "doi",
+     "why": "BLM and other Interior land managers would see which corridors the Federal government treats as priority areas."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It would recommend which areas to identify; the identification now also decides eligibility for the Transmission Facilitation Program and IRA section 50151 loans run by the Office of Energy Dominance Financing."
+   }
+  },
+  "2103-5": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "Approves and oversees the reliability standards that the Electric Reliability Organization and regional entities carry out."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It already consults planning regions and NERC regional entities for the needs study."
+   }
+  },
+  "2103-6": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "Regulates interstate transmission and has the technical record on transmission costs and congestion."
+    },
+    {
+     "agency": "bia",
+     "why": "Maintains government-to-government contact with Tribes and Alaska Native entities."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Energy Information Administration"
+    ],
+    "why": "It would run the Alaska part of the study, with the Arctic Energy Office and the Regulatory Commission of Alaska consulted."
+   }
+  },
+  "2103-7": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's Office of Electricity funds regional and interregional transmission planning work and would see the new processes in the regions it supports."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Western Area Power Administration"
+    ],
+    "why": "It funds regional and interregional planning studies and would likely comment in FERC's rulemaking."
+   }
+  },
+  "2103-8": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's national laboratories maintain the planning models and input assumptions many regions use."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "DOE's national laboratories, funded through this office, maintain the planning models and input assumptions many regions use."
+   }
+  },
+  "2103-9": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions regulate retail rates and siting and can speak to how regional plans fit State cost recovery."
+    },
+    {
+     "agency": "doe",
+     "why": "Studies transmission needs and has the national studies a plan would be checked against."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "Studies transmission needs and has the national studies a plan would be checked against."
+   }
+  },
+  "2103-10": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions set retail rates and can speak to how transmission costs reach customers."
+    }
+   ]
+  },
+  "2103-11": {
+   "supporting": [
+    {
+     "agency": "usda",
+     "why": "USDA's Rural Utilities Service finances the cooperatives that fall within the exempt-utility definition."
+    }
+   ]
+  },
+  "2103-12": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE would no longer make the national-interest finding that section 216(a) corridor designation once supported."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "The national-interest finding that section 216(a) corridors once supplied would no longer come from DOE, so the office loses that link to FERC permits."
+   }
+  },
+  "2103-13": {
+   "supporting": [],
+   "none_why": "The Commission decides on its own whether to extend a deadline, and no other agency has separate work in this step."
+  },
+  "2103-14": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "CEQ oversees agency NEPA practice and the major Federal action definition used here."
+    },
+    {
+     "agency": "epa",
+     "why": "EPA would no longer review an environmental document for planning approvals but would for the permitted interregional projects."
+    }
+   ]
+  },
+  "2104-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's Office of Electricity works with State regulators on local transmission and resilience planning."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It works with State regulators on distribution and local transmission planning and would be a technical commenter."
+   }
+  },
+  "2104-2": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Studies transmission needs and can inform whether a referred local project is supported."
+    },
+    {
+     "agency": "ero",
+     "why": "Develops reliability standards and assessments that bear on the referred transmission issue."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "Studies transmission needs and can inform whether a referred local project is supported."
+   }
+  },
+  "2104-3": {
+   "supporting": [
+    {
+     "agency": "ero",
+     "why": "Develops reliability standards and assessments that bear on the team's findings."
+    },
+    {
+     "agency": "doe",
+     "why": "Studies transmission needs and can supply analysis to the team."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "Studies transmission needs and can supply analysis to the team."
+   }
+  },
+  "2104-4": {
+   "supporting": [],
+   "none_why": "The Commission notices the report itself, and no other agency has separate work in this step."
+  },
+  "2104-5": {
+   "supporting": [
+    {
+     "agency": "rtos",
+     "why": "Regional planning bodies see any local process found to interfere with their plans."
+    }
+   ]
+  },
+  "2106-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's Office of Electricity works on interconnection queue reform and resource adequacy."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Energy Information Administration",
+     "Western Area Power Administration"
+    ],
+    "why": "It runs DOE's interconnection and resource adequacy work inherited from the Grid Deployment Office and would comment on the 20-year consolidated process."
+   }
+  },
+  "2106-2": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions regulate retail service and siting and can speak to how a consolidated process fits State rules."
+    },
+    {
+     "agency": "doe",
+     "why": "Studies grid needs and generation trends and can inform review of the 20-year evaluation."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Energy Information Administration"
+    ],
+    "why": "Studies grid needs and generation trends and can inform review of the 20-year evaluation."
+   }
+  },
+  "2106-3": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Studies grid needs and generation trends and can inform whether current processes meet the rule."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Energy Information Administration"
+    ],
+    "why": "Studies grid needs and generation trends and can inform whether current processes meet the rule."
+   }
+  },
+  "2107-1": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State utility commissions set retail rates for data centers and would see transmission charges pass through."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE's Office of Electricity and Energy Information Administration track large-load growth and its effect on transmission cost."
+    },
+    {
+     "agency": "ero",
+     "why": "NERC's large-load work looks at the reliability side of the same interconnections."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It tracks large-load growth and its effect on transmission planning and would likely supply analysis to FERC's revision of the pricing statement."
+   }
+  },
+  "2107-2": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions would review the retail effects of rate changes for existing customers."
+    },
+    {
+     "agency": "pmas",
+     "why": "Federal power marketing administrations that offer transmission service under open access tariffs would see data center customers in their queues."
+    }
+   ],
+   "doe": {
+    "lead": "Western Area Power Administration",
+    "support": [],
+    "why": "WAPA and Bonneville offer open access transmission service and would face data center requests under rates set to match FERC's rule; WAPA is named for the larger number of data center inquiries in its footprint, with Bonneville supporting."
+   }
+  },
+  "2107-3": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions set retail rates and can speak to how transmission rates for data centers fit State practice."
+    },
+    {
+     "agency": "doe",
+     "why": "Tracks electricity demand and data center load growth."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Energy Information Administration"
+    ],
+    "why": "Tracks electricity demand and data center load growth."
+   }
+  },
+  "2107-4": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions set retail rates and class assignments and can speak to precedents."
+    }
+   ]
+  },
+  "2107-5": {
+   "supporting": [
+    {
+     "agency": "eia",
+     "why": "EIA's new data center line on Form 861 (section 2114) will define the set of sites that retail-side data would cover."
+    }
+   ],
+   "doe": {
+    "lead": "Energy Information Administration",
+    "support": [],
+    "why": "EIA's new Form 861 data center line under section 2114 would define the set of sites FERC's definition would likely track."
+   }
+  },
+  "2108-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's Office of Electricity runs distributed energy and virtual power plant integration work."
+    },
+    {
+     "agency": "ero",
+     "why": "NERC registers and sets standards for aggregated distributed resources that dispatch into bulk markets."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It runs DOE's distributed energy and virtual power plant integration work, which bears on how aggregations reach wholesale markets."
+   }
+  },
+  "2108-2": {
+   "supporting": [],
+   "none_why": "The Commission decides complaints on its own record, and no other agency has separate work in this step."
+  },
+  "2108-3": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Studies distributed energy and grid operations and can inform how double compensation arises."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "Studies distributed energy and grid operations and can inform how double compensation arises."
+   }
+  },
+  "2108-4": {
+   "supporting": [],
+   "none_why": "The Commission orders disgorgement itself on the record it builds, and no other agency has separate work in this step."
+  },
+  "2108-5": {
+   "supporting": [],
+   "none_why": "The Commission decides penalties itself under its own enforcement process, and no other agency has separate work in this step."
+  },
+  "2108-6": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions and agencies run the retail programs that aggregators would be certifying, so they hold the records."
+    }
+   ]
+  },
+  "2108-7": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State regulators keep authority over distribution-level interconnection rates and retail bill treatment."
+    }
+   ]
+  },
+  "2108-8": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions regulate distribution utilities and their interconnection and metering practices."
+    }
+   ]
+  },
+  "2108-9": {
+   "supporting": [
+    {
+     "agency": "doc",
+     "why": "Its standards institute researches building and fire safety codes that bear on installer permitting requirements."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "It holds the former Solar Energy Technologies Office, which built and funded SolarAPP+, the online permitting platform the program would likely expand."
+   }
+  },
+  "2108-10": {
+   "supporting": [
+    {
+     "agency": "gsa",
+     "why": "Runs shared federal digital services and can advise on building and running an online platform."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "SolarAPP+ is the exemplary online platform, and its funding and adoption targets sit with the solar program now in this office."
+   }
+  },
+  "2108-11": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB would apportion and score the $20,000,000 per year authorization."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "It runs the technical assistance and awards that support local permitting authorities and software vendors adopting SolarAPP+."
+   }
+  },
+  "2108-12": {
+   "supporting": [],
+   "none_why": "The Department of Energy decides certification and prizes on its own, and no other agency has separate work in this step.",
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "Certification and prizes would run through its existing programs, which the text allows ('through existing programs within the Department')."
+   }
+  },
+  "2108-13": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB would apportion and score the authorization."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "The $20,000,000 a year would be spent through the solar and buildings programs now in this office."
+   }
+  },
+  "2109-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's Office of Electricity funds and reports on advanced conductors, dynamic line ratings and power flow control."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It funds and reports on dynamic line ratings, power flow control and advanced conductors, the technologies utilities would evaluate."
+   }
+  },
+  "2109-2": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions decide prudence and rate recovery for retail utilities and can speak to how the presumption fits State practice."
+    },
+    {
+     "agency": "doe",
+     "why": "Researches grid-enhancing technologies and has deployment data and benefit-cost studies."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "Researches grid-enhancing technologies and has deployment data and benefit-cost studies."
+   }
+  },
+  "2109-3": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions oversee utilities' planning and cost recovery and can speak to how an order fits State practice."
+    },
+    {
+     "agency": "doe",
+     "why": "Researches grid-enhancing technologies and has deployment data and benefit-cost studies."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "Researches grid-enhancing technologies and has deployment data and benefit-cost studies."
+   }
+  },
+  "2109-4": {
+   "supporting": [
+    {
+     "agency": "ero",
+     "why": "Sets and tracks reliability standards and ratings for conductors and other transmission equipment."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It would be DOE's consulting office on the best-available conductor methodology, drawing on national laboratory conductor testing."
+   }
+  },
+  "2109-5": {
+   "supporting": [],
+   "none_why": "The Commission sets penalties itself in its own proceedings, and no other agency has separate work in this step."
+  },
+  "2110-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's national laboratories and Office of Electricity work on automated interconnection study tools."
+    },
+    {
+     "agency": "rtos",
+     "why": "RTOs and utilities that run interconnection queues would have to adopt the practices."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It funds national laboratory work on automated interconnection study tools that the rulemaking would draw on."
+   }
+  },
+  "2110-2": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Studies transmission and grid needs and can supply analysis for each repeat review."
+    },
+    {
+     "agency": "ero",
+     "why": "Assesses reliability and can speak to whether more steps are needed."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "Studies transmission and grid needs and can supply analysis for each repeat review."
+   }
+  },
+  "2111-1": {
+   "supporting": [],
+   "none_why": "The Department of Energy, the Electric Reliability Organization and the planning organizations are already named, and no other agency has separate work in this step.",
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It would be DOE's consulting office on grid data categories, drawing on national laboratory study tools."
+   }
+  },
+  "2111-2": {
+   "supporting": [
+    {
+     "agency": "rtos",
+     "why": "Hold much of the grid data and know how long it takes to produce each category."
+    },
+    {
+     "agency": "ero",
+     "why": "Keeps reliability models and data and can speak to realistic deadlines."
+    }
+   ]
+  },
+  "2111-3": {
+   "supporting": [
+    {
+     "agency": "rtos",
+     "why": "Maintain the grid models and data and receive updates from members."
+    },
+    {
+     "agency": "ero",
+     "why": "Keeps reliability models and data and can speak to update schedules."
+    }
+   ]
+  },
+  "2111-4": {
+   "supporting": [],
+   "none_why": "The Commission decides compliance orders itself, and no other agency has separate work in this step."
+  },
+  "2111-5": {
+   "supporting": [],
+   "none_why": "The Commission resolves complaints itself on an expedited basis, and no other agency has separate work in this step."
+  },
+  "2111-6": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "DOE's national laboratories hold study tools and models that would be used under the rule."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "National laboratory study tools it funds would be used under the grid data rule."
+   }
+  },
+  "2111-7": {
+   "supporting": [
+    {
+     "agency": "doc",
+     "why": "Its standards institute develops data formats and conversion standards used across federal programs."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Energy Information Administration"
+    ],
+    "why": "DOE co-publishes the reference specification with FERC, and this office directs the laboratory work on automated interconnection studies."
+   }
+  },
+  "2111-8": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Its national laboratories have grid-study and data-format work that a specification would draw on."
+    },
+    {
+     "agency": "ero",
+     "why": "Keeps reliability models and data standards."
+    },
+    {
+     "agency": "rtos",
+     "why": "Run the studies and data exchanges the specification would govern."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "Its national laboratories have grid-study and data-format work that a specification would draw on."
+   }
+  },
+  "2112-1": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM sets government-wide pay and Senior Executive Service rules that these plans would depart from."
+    },
+    {
+     "agency": "omb",
+     "why": "The plans must fit each administration's approved annual budget, which OMB reviews."
+    }
+   ],
+   "doe": {
+    "lead": "Bonneville Power Administration",
+    "support": [
+     "Western Area Power Administration",
+     "Southwestern Power Administration",
+     "Southeastern Power Administration"
+    ],
+    "why": "Each Administrator would develop and run its own plan; Bonneville already sets pay outside the General Schedule under its own statutes, so the others would likely follow its survey method."
+   }
+  },
+  "2112-2": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB reviews the budget effect of higher pay."
+    }
+   ],
+   "doe": {
+    "lead": "Bonneville Power Administration",
+    "support": [
+     "Western Area Power Administration",
+     "Southwestern Power Administration",
+     "Southeastern Power Administration",
+     "Office of the Under Secretary of Energy"
+    ],
+    "why": "Each Administrator would draft its initial plan with OPM."
+   }
+  },
+  "2112-3": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "Sets federal pay and classification rules that the compensation plan has to be compared with."
+    },
+    {
+     "agency": "omb",
+     "why": "Reviews federal compensation costs and budget effects."
+    }
+   ],
+   "doe": {
+    "lead": "Bonneville Power Administration",
+    "support": [
+     "Western Area Power Administration",
+     "Southwestern Power Administration",
+     "Southeastern Power Administration"
+    ],
+    "why": "Each Administrator would run the annual review against the prevailing-pay survey."
+   }
+  },
+  "2112-4": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "The provision applies notwithstanding other laws on pay of the Administrators, which OPM otherwise administers."
+    }
+   ],
+   "doe": {
+    "lead": "Office of the Under Secretary of Energy",
+    "support": [],
+    "why": "The Administrators report to the Under Secretary of Energy, which would review their pay against the comparable-utility standard."
+   }
+  },
+  "2112-5": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "Sets federal pay and classification rules and the Executive Schedule rates the report compares against."
+    }
+   ],
+   "doe": {
+    "lead": "Bonneville Power Administration",
+    "support": [
+     "Western Area Power Administration",
+     "Southwestern Power Administration",
+     "Southeastern Power Administration"
+    ],
+    "why": "Each Administrator already holds quarterly public business reviews where the plan and salaries above Executive Level IV would be reported."
+   }
+  },
+  "2112-6": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM administers the civil service chapters (34, 43, 51, 53, 57, 59) that the Administrators would be exempt from."
+    }
+   ],
+   "doe": {
+    "lead": "Bonneville Power Administration",
+    "support": [
+     "Western Area Power Administration",
+     "Southwestern Power Administration",
+     "Southeastern Power Administration"
+    ],
+    "why": "Each Administrator would hire and set pay under the plan, outside the listed civil service chapters, through its own human resources office."
+   }
+  },
+  "2112-7": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM issues guidance on federal labor relations and the March 2025 order that excluded some agencies from bargaining."
+    }
+   ],
+   "doe": {
+    "lead": "Bonneville Power Administration",
+    "support": [
+     "Western Area Power Administration",
+     "Southwestern Power Administration",
+     "Southeastern Power Administration"
+    ],
+    "why": "Each Administrator would keep bargaining under title 5 chapter 71 as it stood on March 26, 2025, and honor existing agreements."
+   }
+  },
+  "2113-1": {
+   "supporting": [
+    {
+     "agency": "treasury",
+     "why": "FERC annual charges are collected from regulated industries and deposited as offsetting receipts to the Treasury."
+    },
+    {
+     "agency": "omb",
+     "why": "OMB reviews FERC's budget request, which the charges offset."
+    }
+   ]
+  },
+  "2113-2": {
+   "supporting": [],
+   "none_why": "The Commission prepares this report from its own fee and workload records, and no other agency has separate work in this step."
+  },
+  "2114-1": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "OMB's Office of Information and Regulatory Affairs must clear a revised EIA information collection under the Paperwork Reduction Act."
+    },
+    {
+     "agency": "ferc",
+     "why": "FERC's large-load interconnection and data center pricing work (section 2107) would draw on the new data."
+    }
+   ],
+   "doe": {
+    "lead": "Energy Information Administration",
+    "support": [],
+    "why": "EIA's electricity survey staff maintain Form 861 and would add the data center line."
+   }
+  },
+  "2116-1": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions and RTO state committees take part in RTO governance and could see it become a federal filing matter."
+    },
+    {
+     "agency": "rtos",
+     "why": "RTO boards, member committees and bylaws would fall under FERC review."
+    }
+   ]
+  },
+  "2116-2": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State commissions and RTO state committees take part in RTO governance and could see it become a federal filing matter."
+    }
+   ]
+  },
+  "2117-1": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "Data centers' backup generators and cooling water discharges fall under EPA air and water permits."
+    },
+    {
+     "agency": "usgs",
+     "why": "USGS holds water supply and use data that local officials would rely on."
+    },
+    {
+     "agency": "ferc",
+     "why": "FERC's large-load transmission pricing and interconnection rules set the costs communities would ask about."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [
+     "Energy Information Administration"
+    ],
+    "why": "It holds the State and local grid technical assistance work inherited from the Grid Deployment Office; water and economic analysis would come from national laboratories it can task."
+   }
+  },
+  "2117-2": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "Regulates water and air permitting and has guidance on cooling water and discharges that local officials ask about."
+    },
+    {
+     "agency": "usgs",
+     "why": "Publishes water use and groundwater data a community would use to judge a data center's water demand."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It would write the toolkit; its utility rate and load analysis covers most of the listed contents."
+   }
+  },
+  "2117-3": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "Developers' water and emissions projections overlap with data EPA holds from permits."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It would review developers' load and infrastructure assumptions, with national laboratory staff doing the modeling."
+   }
+  },
+  "2117-4": {
+   "supporting": [],
+   "none_why": "This sets how the Department of Energy words its own analysis, and no other agency has separate work in this step.",
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It would attach the assumptions and limitations to each analysis and keep the no-recommendation rule."
+   }
+  },
+  "2201-1": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "DOJ defends these agency decisions in court and would work inside the new 150-day filing window."
+    }
+   ]
+  },
+  "2201-2": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "DOJ litigates the remand and negotiates the schedule with the court."
+    }
+   ]
+  },
+  "2201-3": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "DOJ is usually the party served when a suit names a Federal agency."
+    }
+   ]
+  },
+  "2211-1": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State oil and gas agencies would remain the only drilling permit issuer on these wells."
+    }
+   ]
+  },
+  "2211-2": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State rules on bonding and surface reclamation would be the only ones that apply to these wells."
+    }
+   ]
+  },
+  "2212-1": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "Runs Tribal environmental programs and reviews rights-of-way that affect air and water."
+    }
+   ]
+  },
+  "2212-2": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "Section 306108 consultation, which ACHP advises on, would not apply to the approval."
+    },
+    {
+     "agency": "ceq",
+     "why": "NEPA review of the approval decision would drop out of CEQ's scope."
+    }
+   ]
+  },
+  "2212-3": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "Advises on legal compliance disputes and the notice and hearing process."
+    }
+   ]
+  },
+  "2212-4": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "Advises on the notice, hearing and remedy steps."
+    }
+   ]
+  },
+  "2212-5": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "Brings and defends enforcement actions on federal and Tribal land."
+    }
+   ]
+  },
+  "2212-6": {
+   "supporting": [
+    {
+     "agency": "treasury",
+     "why": "Manages federal payments and Tribal trust accounts and can speak to payment records."
+    }
+   ]
+  },
+  "2212-7": {
+   "supporting": [],
+   "none_why": "The Secretary approves these leases under existing law, and no other agency has separate work in this step."
+  },
+  "2213-1": {
+   "supporting": [
+    {
+     "agency": "fpisc",
+     "why": "The Permitting Council tracks schedules for covered projects and may rely on these completeness dates."
+    }
+   ]
+  },
+  "2213-2": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA publishes the weekly notice of availability for each environmental impact statement and reviews draft statements."
+    },
+    {
+     "agency": "ceq",
+     "why": "NEPA section 107(c) and each agency's procedures govern the notice of intent; CEQ's stake is the Tracker entry it must post 14 days after the notice."
+    }
+   ]
+  },
+  "2213-3": {
+   "supporting": [],
+   "none_why": "The two land-managing departments named as leads handle these application steps themselves."
+  },
+  "2213-4": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "Issues Clean Water Act and Rivers and Harbors Act permits that a right-of-way across waters may also need."
+    }
+   ]
+  },
+  "2213-5": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "CEQ reviews agency NEPA procedures and categorical exclusions."
+    },
+    {
+     "agency": "doe",
+     "why": "The activity list borrows DOE's own categorical exclusion definition at 10 CFR 1021.410(g)(1)."
+    }
+   ],
+   "doe": {
+    "lead": "Office of NEPA Policy and Compliance",
+    "support": [],
+    "why": "The 'previously disturbed or developed' test is DOE's own definition at 10 CFR 1021.410(g)(1), which this office maintains and could explain to Interior and USDA."
+   }
+  },
+  "2213-6": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "The standards govern BLM offices, but projects on adjoining National Forest land would see different procedures."
+    }
+   ]
+  },
+  "2214-1": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "CEQ reviews agency NEPA procedures and categorical exclusions."
+    },
+    {
+     "agency": "doe",
+     "why": "DOE co-designated the section 368 energy corridors named in the text and funds reconductoring and storage."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "DOE co-designated the section 368 energy corridors with Interior and USDA in 2009, and this office ran DOE's part."
+   }
+  },
+  "2215-1": {
+   "supporting": [],
+   "none_why": "The Department of the Interior collects its own claim fees, and no other agency has separate work in this step."
+  },
+  "2215-2": {
+   "supporting": [
+    {
+     "agency": "usda",
+     "why": "Acquired lands include National Forest land, where the Forest Service must consent to leasing."
+    }
+   ]
+  },
+  "2215-3": {
+   "supporting": [
+    {
+     "agency": "treasury",
+     "why": "Treasury holds the new Fund and the revenue that would otherwise go to the general fund."
+    }
+   ]
+  },
+  "2215-4": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA's Superfund program also cleans up abandoned hardrock mine sites."
+    },
+    {
+     "agency": "states",
+     "why": "States and Tribes receive the abandoned mine land allocations under section 40704(e)(1)."
+    }
+   ]
+  },
+  "2221-1": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "CEQ reviews agency NEPA procedures and categorical exclusions."
+    }
+   ]
+  },
+  "2221-2": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Funds geothermal research and has geothermal staff who know observation test projects."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "Funds geothermal research and has geothermal staff who know observation test projects."
+   }
+  },
+  "2221-3": {
+   "supporting": [],
+   "none_why": "The Department of the Interior receives the notice and decides the NEPA treatment itself, and no other agency has separate work in this step."
+  },
+  "2222-1": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "States receive a share of Federal geothermal royalties and would see the rate schedule change."
+    },
+    {
+     "agency": "treasury",
+     "why": "Federal geothermal royalties flow to Treasury and the rate change shifts when they step up."
+    }
+   ]
+  },
+  "2223-1": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Manages national forest land where geothermal leasing needs its consent."
+    },
+    {
+     "agency": "doe",
+     "why": "Funds geothermal research and has geothermal staff."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "Funds geothermal research and has geothermal staff."
+   }
+  },
+  "2223-2": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Reviews drilling permits on national forest land."
+    }
+   ]
+  },
+  "2223-3": {
+   "supporting": [
+    {
+     "agency": "epa",
+     "why": "EPA regulates geothermal injection wells under the Underground Injection Control program, which runs alongside the drilling permit."
+    }
+   ]
+  },
+  "2223-4": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Reviews drilling permits on national forest land."
+    }
+   ]
+  },
+  "2224-1": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Manages national forest land where geothermal leasing needs its consent."
+    },
+    {
+     "agency": "doe",
+     "why": "Funds geothermal research and has geothermal staff."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "Funds geothermal research and has geothermal staff."
+   }
+  },
+  "2224-2": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Manages national forest land where geothermal leasing needs its consent."
+    },
+    {
+     "agency": "doe",
+     "why": "Funds geothermal research and has geothermal staff."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "Funds geothermal research and has geothermal staff."
+   }
+  },
+  "2224-3": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Geothermal projects crossing National Forest land need Forest Service consent and consultation the Ombudsman cannot direct."
+    }
+   ]
+  },
+  "2224-4": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM's rules govern details and retention pay for Federal employees."
+    }
+   ]
+  },
+  "2224-5": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM sets the Government-wide retention allowance rules the Ombudsman's payments would follow."
+    }
+   ]
+  },
+  "2224-6": {
+   "supporting": [],
+   "none_why": "The Bureau of Land Management already leads this report and Congress is already named, and no other agency has separate work in this step."
+  },
+  "2225-1": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State drilling permit systems would be the only permit on these wells."
+    }
+   ]
+  },
+  "2225-2": {
+   "supporting": [],
+   "none_why": "The Department of the Interior's own bureaus inspect and audit royalty reporting, and no other agency has separate work in this step."
+  },
+  "2226-1": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "DOJ defends the lease decisions that are being challenged while the agency keeps processing."
+    },
+    {
+     "agency": "achp",
+     "why": "Section 106 historic preservation review is a listed prerequisite."
+    }
+   ]
+  },
+  "2227-1": {
+   "supporting": [
+    {
+     "agency": "omb",
+     "why": "Offsetting collections that are only available when appropriated are scored and apportioned through OMB."
+    }
+   ]
+  },
+  "2227-2": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Funds geothermal research and can speak to how permit costs affect development."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "Funds geothermal research and can speak to how permit costs affect development."
+   }
+  },
+  "2228-1": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Funds geothermal research and has geothermal staff who know current leasing and permitting practice."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "Funds geothermal research and has geothermal staff who know current leasing and permitting practice."
+   }
+  },
+  "2228-2": {
+   "supporting": [],
+   "none_why": "The Department of the Interior publishes its own guidance, and no other agency has separate work in this step."
+  },
+  "2228-3": {
+   "supporting": [
+    {
+     "agency": "usfs",
+     "why": "Manages national forest land where geothermal leasing needs its consent and has its own leasing procedures."
+    }
+   ]
+  },
+  "2228-4": {
+   "supporting": [],
+   "none_why": "The Department of the Interior reviews its own guidance, and no other agency has separate work in this step."
+  },
+  "2229-1": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "These leasing actions would leave NEPA review, which narrows the set of reviews CEQ tracks and reports on."
+    },
+    {
+     "agency": "epa",
+     "why": "EPA's review of environmental documents would not apply to these activities."
+    }
+   ]
+  },
+  "2231-1": {
+   "supporting": [
+    {
+     "agency": "rtos",
+     "why": "The report reviews the market rules of Transmission Organizations, which are the RTOs and ISOs."
+    },
+    {
+     "agency": "states",
+     "why": "The report covers State laws and policies specific to hydropower."
+    },
+    {
+     "agency": "bor",
+     "why": "Reclamation owns and operates Federal hydropower plants whose compensation the report addresses."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "It holds the Water Power Technologies Office, which runs DOE's hydropower and pumped storage research and market work that FERC would consult."
+   }
+  },
+  "2231-2": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Runs water power research and publishes market and technology studies."
+    },
+    {
+     "agency": "usace",
+     "why": "Owns and operates dams and hydropower projects."
+    },
+    {
+     "agency": "bor",
+     "why": "Owns and operates dams and hydropower projects in the western States."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [
+     "Office of Electricity"
+    ],
+    "why": "Runs water power research and publishes market and technology studies."
+   }
+  },
+  "2232-1": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "Interior bureaus set mandatory conditions for hydropower projects on Interior reservations such as national wildlife refuges and BLM land."
+    },
+    {
+     "agency": "usda",
+     "why": "The Forest Service sets mandatory conditions on projects within National Forests."
+    },
+    {
+     "agency": "dod",
+     "why": "Military reservations can host licensed projects and the Department sets the conditions."
+    }
+   ]
+  },
+  "2233-1": {
+   "supporting": [
+    {
+     "agency": "fws",
+     "why": "Resource agencies lose a review point for alterations that no longer need a license amendment."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Fish passage and flow changes could be made without NMFS input if classed as non-substantial."
+    },
+    {
+     "agency": "states",
+     "why": "State water quality certifications and flow conditions are tied to license amendments."
+    }
+   ]
+  },
+  "2233-2": {
+   "supporting": [],
+   "none_why": "The Commission decides its own license and amendment requirements, and no other agency has separate work in this step."
+  },
+  "2233-3": {
+   "supporting": [
+    {
+     "agency": "fws",
+     "why": "Resource agencies commented in the underlying inquiry on how alterations affect fish and wildlife conditions."
+    }
+   ]
+  },
+  "2233-4": {
+   "supporting": [
+    {
+     "agency": "nmfs",
+     "why": "Alterations to fishways and flows that NMFS prescribes would be classified under the rule."
+    },
+    {
+     "agency": "usace",
+     "why": "Many FERC-licensed projects sit at Corps dams, where alterations need Corps approval under section 408, so the rule's classification bears on Corps reviews."
+    }
+   ]
+  },
+  "2234-1": {
+   "supporting": [
+    {
+     "agency": "boem",
+     "why": "Wave and tidal projects on the outer Continental Shelf also fall under BOEM's offshore renewable energy leasing."
+    },
+    {
+     "agency": "usace",
+     "why": "Projects in navigable waters need Corps permits."
+    }
+   ]
+  },
+  "2234-2": {
+   "supporting": [
+    {
+     "agency": "fws",
+     "why": "ESA consultation has to fit inside the 1-year clock."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Fish and tidal habitat consultation has to fit inside the 1-year clock."
+    }
+   ]
+  },
+  "2234-3": {
+   "supporting": [
+    {
+     "agency": "usace",
+     "why": "Corps section 404 and section 10 permits are typical authorizations on the schedule."
+    },
+    {
+     "agency": "fws",
+     "why": "ESA consultation is typically on the schedule."
+    }
+   ]
+  },
+  "2234-4": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "CEQ reviews agency NEPA procedures and categorical exclusions."
+    }
+   ]
+  },
+  "2234-5": {
+   "supporting": [
+    {
+     "agency": "doe",
+     "why": "Funds hydrokinetic research and tracks the projects' costs and output."
+    },
+    {
+     "agency": "nmfs",
+     "why": "Reviews effects of in-water projects on fish and marine species."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Critical Minerals and Energy Innovation",
+    "support": [],
+    "why": "Funds hydrokinetic research and tracks the projects' costs and output."
+   }
+  },
+  "2241-1": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM administers the General Schedule and the classification rules this plan would set aside for FERC staff."
+    }
+   ]
+  },
+  "2241-2": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "Sets federal pay and classification rules that the pay plan has to be compared with."
+    },
+    {
+     "agency": "omb",
+     "why": "Reviews federal compensation costs and budget effects."
+    }
+   ]
+  },
+  "2242-1": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "DOJ components such as the U.S. Marshals Service and FBI set law enforcement authority and deputation rules."
+    },
+    {
+     "agency": "dhs",
+     "why": "The Federal Protective Service secures Federal buildings, including FERC's headquarters."
+    }
+   ]
+  },
+  "2251-1": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC regulates the rates and interconnection of transmission that cables in sanctuaries would serve."
+    }
+   ]
+  },
+  "2251-2": {
+   "supporting": [
+    {
+     "agency": "noaa",
+     "why": "Fisheries are among the other ocean uses the test weighs."
+    },
+    {
+     "agency": "dod",
+     "why": "Military ranges and testing areas are other ocean uses the test weighs."
+    }
+   ]
+  },
+  "2251-3": {
+   "supporting": [
+    {
+     "agency": "boem",
+     "why": "BOEM sets the right-of-way term that the sanctuary permit term now follows."
+    }
+   ]
+  },
+  "2252-1": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC jurisdiction over transmission interconnection shapes where routes should land onshore."
+    },
+    {
+     "agency": "noaa",
+     "why": "NOAA's fisheries and sanctuary programs weigh in on the marine environment considerations."
+    },
+    {
+     "agency": "dod",
+     "why": "Military ocean ranges and testing areas bear on route placement."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It holds the offshore transmission planning work the Grid Deployment Office ran, and would co-identify routes with BOEM, with the wind program in the Office of Critical Minerals and Energy Innovation supporting."
+   }
+  },
+  "2252-2": {
+   "supporting": [
+    {
+     "agency": "noaa",
+     "why": "It manages national marine sanctuaries and fisheries data that offshore cable routes must account for."
+    },
+    {
+     "agency": "dod",
+     "why": "Its offshore training and testing areas are places routes must avoid or be cleared through."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Electricity",
+    "support": [],
+    "why": "It would run DOE's part of the 3-year route review."
+   }
+  },
+  "2252-3": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "FERC jurisdiction over interconnection and rates attaches to the same facilities."
+    },
+    {
+     "agency": "usace",
+     "why": "Corps permits for cable landfalls and nearshore work are part of the authorizations."
+    },
+    {
+     "agency": "nmfs",
+     "why": "NMFS consults on cable effects on protected species and fisheries."
+    },
+    {
+     "agency": "epa",
+     "why": "Clean Air Act permits for offshore construction activities sit with EPA."
+    }
+   ]
+  },
+  "2252-4": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "The rule's competitive-issuance factors refer to FERC's pro forma Large Generator Interconnection Procedures."
+    }
+   ]
+  },
+  "2252-5": {
+   "supporting": [
+    {
+     "agency": "ferc",
+     "why": "Transmission developers with FERC interconnection requests may compete for these rights-of-way."
+    }
+   ]
+  },
+  "2261-1": {
+   "supporting": [],
+   "none_why": "The Department of Energy posts these notices itself, and no other agency has separate work in this step.",
+   "doe": {
+    "lead": "Office of Environment, Health, Safety and Security",
+    "support": [],
+    "why": "It owns DOE's nuclear safety directives and safety standards under 10 CFR part 830 and would post changes to them."
+   }
+  },
+  "2261-2": {
+   "supporting": [],
+   "none_why": "The Department of Energy posts these notices itself, and no other agency has separate work in this step.",
+   "doe": {
+    "lead": "Office of Nuclear Energy",
+    "support": [],
+    "why": "It approves safety analyses for reactors authorized under the Reactor Pilot Program, the newest and most watched covered facilities; NNSA and Environmental Management approve their own."
+   }
+  },
+  "2261-3": {
+   "supporting": [
+    {
+     "agency": "nrc",
+     "why": "NRC licenses non-DOE reactors and would watch DOE's authorization terms."
+    }
+   ],
+   "doe": {
+    "lead": "Office of Nuclear Energy",
+    "support": [],
+    "why": "It signs the authorization agreements with Reactor Pilot Program and fuel line pilot participants."
+   }
+  },
+  "2261-4": {
+   "supporting": [],
+   "none_why": "The Department of Energy reports from its own authorization records and Congress is already named, so no other agency has separate work in this step.",
+   "doe": {
+    "lead": "Office of Nuclear Energy",
+    "support": [],
+    "why": "It would assemble the January 31 report, drawing on NNSA and Environmental Management for their facilities."
+   }
+  },
+  "2301-1": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "ACHP is consulted on State program evaluations under the Act and relies on SHPO performance in Section 106 reviews."
+    }
+   ]
+  },
+  "2301-2": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "State Historic Preservation Officers would lose contracts, cooperative agreements and Historic Preservation Fund grants on disapproval."
+    }
+   ]
+  },
+  "2301-3": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "The State would lose control of its Section 106 role until it demonstrates consistency."
+    },
+    {
+     "agency": "achp",
+     "why": "ACHP works with SHPOs on every Section 106 case and would deal with the Department instead in the affected State."
+    }
+   ]
+  },
+  "2301-4": {
+   "supporting": [
+    {
+     "agency": "states",
+     "why": "Run the State programs under audit and supply the records and responses."
+    },
+    {
+     "agency": "achp",
+     "why": "Works with State historic preservation offices on consultation and can speak to program quality."
+    }
+   ]
+  },
+  "2301-5": {
+   "supporting": [],
+   "none_why": "The Advisory Council on Historic Preservation and Tribes are already named, and the Bureau of Indian Affairs is already part of the Department of the Interior."
+  },
+  "2301-6": {
+   "supporting": [
+    {
+     "agency": "tribes",
+     "why": "A suspended Tribe loses Historic Preservation Fund funding and its assumed State-level role."
+    }
+   ]
+  },
+  "2301-7": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "Advises on the written determination and the due process around a disapproval or funding suspension."
+    }
+   ]
+  },
+  "2301-8": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "Works with Tribal Historic Preservation Officers on consultation and can help set reinstatement steps."
+    }
+   ]
+  },
+  "2301-9": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "Works with Tribal Historic Preservation Officers on consultation and can speak to consistency."
+    }
+   ]
+  },
+  "2301-10": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "Trains and advises Tribal and State historic preservation staff on consultation."
+    }
+   ]
+  },
+  "2301-11": {
+   "supporting": [
+    {
+     "agency": "tribes",
+     "why": "Run the programs under audit and supply the records and responses."
+    }
+   ]
+  },
+  "2301-12": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "ACHP's rules at 36 CFR part 800 define the review steps this replaces."
+    },
+    {
+     "agency": "ceq",
+     "why": "The Section 106 clock would run beside the NEPA deadlines CEQ tracks."
+    }
+   ]
+  },
+  "2301-13": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "ACHP currently advises on the area of potential effects and effect findings."
+    }
+   ]
+  },
+  "2301-14": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "ACHP currently receives and reviews consultation records."
+    }
+   ]
+  },
+  "2301-15": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "ACHP currently takes part in the consultation the report starts."
+    }
+   ]
+  },
+  "2301-16": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "ACHP currently signs or comments on the agreements this step produces."
+    }
+   ]
+  },
+  "2301-17": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "Maintains the Secretary of the Interior's standards and the National Register process that frame the disagreement."
+    }
+   ]
+  },
+  "2301-18": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "Maintains the Secretary of the Interior's standards and the National Register process that frame the council's advice."
+    }
+   ]
+  },
+  "2301-19": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "Maintains the Secretary of the Interior's standards and the National Register process that frame the determination."
+    }
+   ]
+  },
+  "2301-20": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "The presumption borrows the NEPA lead agency chosen under section 107(a)(1), including a Chairman's designation."
+    }
+   ]
+  },
+  "2301-21": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "ACHP currently helps agencies work out lead agency roles in Section 106 cases."
+    }
+   ]
+  },
+  "2301-22": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "Issues the rules for Section 106 consultation and can advise on lining it up with NEPA review."
+    },
+    {
+     "agency": "ceq",
+     "why": "Coordinates NEPA practice across agencies and can help line up the two reviews."
+    }
+   ]
+  },
+  "2301-23": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "Issues the rules for Section 106 consultation and can speak to when extra time is justified."
+    },
+    {
+     "agency": "ceq",
+     "why": "Coordinates NEPA practice across agencies and can speak to NEPA completion dates."
+    }
+   ]
+  },
+  "2301-24": {
+   "supporting": [
+    {
+     "agency": "opm",
+     "why": "OPM sets rules for how Senior Executive Service members' time is assigned."
+    }
+   ]
+  },
+  "2301-25": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "Issues the rules for Section 106 consultation and handles disputes among consulting parties."
+    }
+   ]
+  },
+  "2301-26": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "ACHP could be asked to consult in place of a silent State or Tribal officer."
+    }
+   ]
+  },
+  "2301-27": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "Maintains the Secretary of the Interior's standards and the State and Tribal Historic Preservation Officer system."
+    }
+   ]
+  },
+  "2301-28": {
+   "supporting": [
+    {
+     "agency": "doj",
+     "why": "DOJ defends the agency action, and the notice starts a 150-day clock for claims."
+    }
+   ]
+  },
+  "2301-29": {
+   "supporting": [
+    {
+     "agency": "ceq",
+     "why": "Section 106 work would be tied to the NEPA document, which agency procedures and NEPA section 107 now govern."
+    }
+   ]
+  },
+  "2301-30": {
+   "supporting": [
+    {
+     "agency": "doi",
+     "why": "Maintains the Secretary of the Interior's standards and has used programmatic agreements and program comments on its own undertakings."
+    }
+   ]
+  },
+  "2301-31": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "Works with Tribal Historic Preservation Officers on consultation and can help set standard requirements."
+    }
+   ]
+  },
+  "2302-1": {
+   "supporting": [],
+   "none_why": "This sets an authorization amount, which is Congress's step, and no agency has separate work in it."
+  },
+  "2302-2": {
+   "supporting": [
+    {
+     "agency": "achp",
+     "why": "ACHP and Federal agencies would use the databases to carry out Section 106 consultation."
+    }
+   ]
+  },
+  "3001-1": {
+   "supporting": [],
+   "none_why": "The Department of the Treasury and the Department of Justice are already named, and the Internal Revenue Service is part of Treasury."
+  }
+ }
+}

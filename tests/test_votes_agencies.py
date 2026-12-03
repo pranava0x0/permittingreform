@@ -118,6 +118,19 @@ class AgencyMap(unittest.TestCase):
                 self.assertTrue(r["lead_agency"], r["provision_id"])
                 self.assertTrue(r["passed_text_page"], r["provision_id"])
         self.assertNotIn("likely_office", rows[0])
+        recs = json.loads((ROOT / "data/recommendations.json").read_text(encoding="utf-8"))["actions"]
+        for r in rows:
+            rec = recs[r["provision_id"]]
+            self.assertTrue(r["recommended_supporting_agencies"], r["provision_id"])
+            self.assertEqual(r["doe_recommended_lead_office"], rec.get("doe", {}).get("lead", ""))
+            if not rec.get("doe"):
+                self.assertEqual(r["doe_recommended_supporting_offices"], "")
+
+    def test_recommendations_are_clean(self):
+        import recommend
+        errors = []
+        recommend.check(errors)
+        self.assertEqual(errors, [])
 
     def test_committed_map_is_clean(self):
         errors = []

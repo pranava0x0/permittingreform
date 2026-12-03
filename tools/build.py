@@ -34,6 +34,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agencies as agencymap  # noqa: E402
 import amendments  # noqa: E402
+import recommend  # noqa: E402
 import billtext  # noqa: E402
 import claims as claimrefs  # noqa: E402
 import roll_call  # noqa: E402
@@ -1201,7 +1202,7 @@ def llms_txt(core: dict) -> str:
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             *([f"- [House passage]({m['site_url']}votes.html#hvote-{rc['number']}): {rc['date']}, {rc['yeas']} to {rc['nays']} (roll call {rc['number']}); every member's vote, with members' own words where held."
                for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
-            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake and the deadline."]
+            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake and the deadline, plus recommended supporting agencies and, where DOE has a part, the DOE offices recommended to lead and support it (recommendations, not the text)."]
               if core.get("agencies") else []),
             *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support and agencies with a stake."]
               if core.get("agencies") else []),
@@ -1445,7 +1446,9 @@ AGENCIES_NOTE = "Each action in the passed text, the agencies it names, and agen
 
 
 AGENCY_CSV_FIELDS = ("section", "section_heading", "provision_id", "provision", "clause", "passed_text_page", "lead_agency",
-                     "other_named_agencies", "agencies_with_a_stake", "deadline", "kind")
+                     "other_named_agencies", "agencies_with_a_stake", "deadline", "kind",
+                     "recommended_supporting_agencies", "doe_recommended_lead_office", "doe_recommended_supporting_offices",
+                     "doe_office_reason")
 SUPPORT_ROLE = {"consulted": "consulted", "concurs": "concurs", "coordinates": "coordinates", "jointly": "jointly",
                 "receives": "receives", "provides": "provides", "reviews": "reviews", "other": "named"}
 
@@ -1456,6 +1459,10 @@ def agencies_csv(a: dict) -> str:
     import csv
     import io
     reg = a["registry"]
+    errors: list[str] = []
+    recs = recommend.check(errors)
+    if errors:
+        raise SystemExit("\n".join(errors))
     passed = {x["number"]: x for x in load(DATA / "bill/passed_sections.json")["sections"]}
     uniq = lambda xs: list(dict.fromkeys(xs))
     buf = io.StringIO()
@@ -1476,7 +1483,12 @@ def agencies_csv(a: dict) -> str:
                         "lead_agency": "; ".join(uniq(reg[n["agency"]]["name"] for n in lead)),
                         "other_named_agencies": "; ".join(uniq(f"{reg[n['agency']]['name']} ({SUPPORT_ROLE.get(n.get('role'), 'named')})" for n in x.get("support", []))),
                         "agencies_with_a_stake": "; ".join(uniq(reg[e["agency"]]["name"] for e in x.get("equities", []))),
-                        "deadline": deadline, "kind": x["kind"]})
+                        "deadline": deadline, "kind": x["kind"],
+                        "recommended_supporting_agencies": " | ".join(f"{reg[e['agency']]['name']}: {e['why']}" for e in recs[x["id"]]["supporting"])
+                            or (f"None: {recs[x['id']]['none_why']}" if recs[x["id"]].get("none_why") else ""),
+                        "doe_recommended_lead_office": recs[x["id"]].get("doe", {}).get("lead", ""),
+                        "doe_recommended_supporting_offices": "; ".join(recs[x["id"]].get("doe", {}).get("support", [])),
+                        "doe_office_reason": recs[x["id"]].get("doe", {}).get("why", "")})
     return buf.getvalue()
 
 
