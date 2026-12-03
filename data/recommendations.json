@@ -1,7 +1,11 @@
 {
- "_about": "These are judgment calls, not what the text says. For each action: agencies the text does not name that an implementer should bring in (each with a reason), and, where DOE has a part, the DOE office that would most likely take point and the offices that would support it.",
+ "_about": "These are judgment calls, not what the text says. For each action: the action in a few words, questions the text leaves open, agencies the text does not name that an implementer should bring in (each with a reason), and, where DOE has a part, the DOE office that would most likely take point and the offices that would support it.",
  "actions": {
   "1102-1": {
+   "key_action": "Appoint chief permitting officer at each agency",
+   "open_questions": [
+    "Must the appointed CERPO hold a particular rank or report to the agency head, and can one person serve several bureaus?"
+   ],
    "supporting": [
     {
      "agency": "fpisc",
@@ -14,6 +18,8 @@
    ]
   },
   "1102-2": {
+   "key_action": "Add agencies to key permitting list",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -26,6 +32,8 @@
    ]
   },
   "1102-3": {
+   "key_action": "Add similar environmental infrastructure authorities",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -34,6 +42,10 @@
    ]
   },
   "1102-4": {
+   "key_action": "Decide substantial Federal control for each action",
+   "open_questions": [
+    "How will DOE's loan office judge substantial Federal control over a loan-backed project when its loan terms give DOE oversight rights?"
+   ],
    "supporting": [
     {
      "agency": "epa",
@@ -59,6 +71,11 @@
    }
   },
   "1102-5": {
+   "key_action": "Apply major Federal action exclusions",
+   "open_questions": [
+    "How does the loan-only exclusion apply to a DOE loan guarantee when the same project also needs other DOE approvals or grants?",
+    "What counts as no or minimal Federal funding or involvement, and who sets that line?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -95,6 +112,8 @@
    }
   },
   "1102-6": {
+   "key_action": "Treat large DOT aid as predominant control",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -103,6 +122,10 @@
    ]
   },
   "1102-7": {
+   "key_action": "Decide lifeline repair exclusion eligibility",
+   "open_questions": [
+    "Does a transmission line or substation count as lifeline infrastructure under the Earthquake Hazards Reduction Act definition the text borrows?"
+   ],
    "supporting": [
     {
      "agency": "dot",
@@ -124,6 +147,10 @@
    }
   },
   "1103-1": {
+   "key_action": "Update agency NEPA procedures within 180 days",
+   "open_questions": [
+    "Which existing DOE NEPA rules, categorical exclusions and guidance must DOE's NEPA office revise, and must changes go through notice and comment?"
+   ],
    "supporting": [
     {
      "agency": "doi",
@@ -149,6 +176,8 @@
    }
   },
   "1103-2": {
+   "key_action": "Standardize NEPA procedures across agencies",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -157,6 +186,8 @@
    ]
   },
   "1103-3": {
+   "key_action": "Provide NEPA technical assistance on request",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -169,6 +200,8 @@
    ]
   },
   "1104-1": {
+   "key_action": "Develop NEPA methods and eNEPA standards",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "gsa",
@@ -181,6 +214,10 @@
    ]
   },
   "1104-2": {
+   "key_action": "Name lead agency as statement author",
+   "open_questions": [
+    "Who prepares the detailed statement when the lead agency is a State or Tribal government agency?"
+   ],
    "supporting": [
     {
      "agency": "epa",
@@ -189,6 +226,10 @@
    ]
   },
   "1105-1": {
+   "key_action": "Use categorical exclusions to skip environmental documents",
+   "open_questions": [
+    "Does the combined-exclusion route still require DOE to check for extraordinary circumstances, which this text does not mention?"
+   ],
    "supporting": [
     {
      "agency": "usfs",
@@ -214,6 +255,8 @@
    }
   },
   "1105-2": {
+   "key_action": "Rely on State or Tribal review",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -230,6 +273,8 @@
    ]
   },
   "1105-3": {
+   "key_action": "Rely on another Federal law instead of NEPA",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -246,6 +291,10 @@
    ]
   },
   "1105-4": {
+   "key_action": "Switch from assessment to impact statement on request",
+   "open_questions": [
+    "Who pays for the larger environmental impact statement when a DOE loan applicant asks to switch from an assessment?"
+   ],
    "supporting": [
     {
      "agency": "usace",
@@ -263,6 +312,8 @@
    }
   },
   "1105-5": {
+   "key_action": "Bar other agencies' environmental documents after exemption",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usace",
@@ -279,6 +330,8 @@
    ]
   },
   "1106-1": {
+   "key_action": "Treat proposing agency as lead agency",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -287,6 +340,8 @@
    ]
   },
   "1106-2": {
+   "key_action": "Agree on lead agency by memorandum",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -295,6 +350,8 @@
    ]
   },
   "1106-3": {
+   "key_action": "Designate lead agency when agencies disagree",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -303,6 +360,8 @@
    ]
   },
   "1106-4": {
+   "key_action": "Supervise multi-agency environmental document preparation",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fws",
@@ -319,6 +378,8 @@
    ]
   },
   "1106-5": {
+   "key_action": "Set schedule for document and authorizations",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -331,6 +392,8 @@
    ]
   },
   "1106-6": {
+   "key_action": "Define purpose, alternatives and effects",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usace",
@@ -343,6 +406,8 @@
    ]
   },
   "1106-7": {
+   "key_action": "Drop alternatives that miss purpose and need",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usace",
@@ -355,6 +420,10 @@
    ]
   },
   "1106-8": {
+   "key_action": "Presume no-action negative for Tribal initiatives",
+   "open_questions": [
+    "What counts as an action initiated by the Tribe on trust resources, and can the presumption be rebutted?"
+   ],
    "supporting": [
     {
      "agency": "bia",
@@ -367,6 +436,8 @@
    ]
   },
   "1106-9": {
+   "key_action": "Warn Chairman of other agencies' schedule risk",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -375,6 +446,8 @@
    ]
   },
   "1106-10": {
+   "key_action": "Invite agencies to cooperate within 30 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "achp",
@@ -391,6 +464,10 @@
    ]
   },
   "1106-11": {
+   "key_action": "Accept or decline cooperating invitation in 7 days",
+   "open_questions": [
+    "How does the schedule treat a cooperating agency that neither accepts nor denies within the 7 days?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -403,6 +480,8 @@
    ]
   },
   "1106-12": {
+   "key_action": "Add missed cooperating agency to schedule",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -415,6 +494,8 @@
    ]
   },
   "1106-13": {
+   "key_action": "Limit cooperating agency comments to jurisdiction",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -423,6 +504,10 @@
    ]
   },
   "1106-14": {
+   "key_action": "Bind cooperating agencies to lead agency framing",
+   "open_questions": [
+    "Can a cooperating agency still require its own alternative analysis for a separate statutory decision?"
+   ],
    "supporting": [
     {
      "agency": "usace",
@@ -435,6 +520,8 @@
    ]
   },
   "1106-15": {
+   "key_action": "Use one document and concurrent reviews",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -451,6 +538,8 @@
    ]
   },
   "1106-16": {
+   "key_action": "Ignore research published after notice of intent",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "noaa",
@@ -471,6 +560,10 @@
    ]
   },
   "1106-17": {
+   "key_action": "Hold deadlines despite late comments or data",
+   "open_questions": [
+    "What happens to an authorization decision when a required consultation is still open at the deadline?"
+   ],
    "supporting": [
     {
      "agency": "epa",
@@ -487,6 +580,8 @@
    ]
   },
   "1106-18": {
+   "key_action": "Publish notice of intent in Federal Register",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -495,6 +590,8 @@
    ]
   },
   "1106-19": {
+   "key_action": "Hold 45 to 60 day scoping comment period",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -503,6 +600,8 @@
    ]
   },
   "1106-20": {
+   "key_action": "Adopt State or Tribal analysis on request",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -515,6 +614,8 @@
    ]
   },
   "1106-21": {
+   "key_action": "Finish environmental assessment within one year",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -523,14 +624,22 @@
    ]
   },
   "1106-22": {
+   "key_action": "Issue finding of no significant impact",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The lead agency issues the finding on its own environmental assessment, and no other agency has separate work in this step."
   },
   "1106-23": {
+   "key_action": "Publish notice of intent after assessment finds impact",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The lead agency publishes its own notice of intent, and no other agency has separate work in this step."
   },
   "1106-24": {
+   "key_action": "Decide authorizations 90 days after assessment",
+   "open_questions": [
+    "Which agencies count as participating in the environmental review, and does the 90 days apply to State-delegated permits?"
+   ],
    "supporting": [
     {
      "agency": "usace",
@@ -543,6 +652,8 @@
    ]
   },
   "1106-25": {
+   "key_action": "Decide authorizations 120 days after assessment",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -555,6 +666,8 @@
    ]
   },
   "1106-26": {
+   "key_action": "Publish impact statement within two years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -567,6 +680,8 @@
    ]
   },
   "1106-27": {
+   "key_action": "Issue record of decision within 45 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -575,6 +690,8 @@
    ]
   },
   "1106-28": {
+   "key_action": "Decide authorizations 90 days after statement",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usace",
@@ -591,6 +708,8 @@
    ]
   },
   "1106-29": {
+   "key_action": "Decide authorizations 120 days after statement",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -603,6 +722,8 @@
    ]
   },
   "1106-30": {
+   "key_action": "Resolve interagency disputes on sponsor notice",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -611,6 +732,10 @@
    ]
   },
   "1106-31": {
+   "key_action": "Decide unresolved disputes within 14 days",
+   "open_questions": [
+    "Does CEQ's resolution order bind an agency's substantive statutory standard, or only interagency procedural steps?"
+   ],
    "supporting": [
     {
      "agency": "fws",
@@ -631,6 +756,10 @@
    ]
   },
   "1106-32": {
+   "key_action": "Extend deadlines only with sponsor approval",
+   "open_questions": [
+    "What happens when a sponsor refuses an extension that the agency says it needs by law?"
+   ],
    "supporting": [
     {
      "agency": "fpisc",
@@ -639,6 +768,10 @@
    ]
   },
   "1106-33": {
+   "key_action": "Redirect senior staff to overdue reviews",
+   "open_questions": [
+    "Who verifies that the senior staff spent half the workweek on the overdue document?"
+   ],
    "supporting": [
     {
      "agency": "opm",
@@ -647,6 +780,10 @@
    ]
   },
   "1106-34": {
+   "key_action": "Restrict travel of agency head for overdue reviews",
+   "open_questions": [
+    "Does the 25-mile limit exempt emergency or other legally required travel?"
+   ],
    "supporting": [
     {
      "agency": "usace",
@@ -667,6 +804,8 @@
    ]
   },
   "1106-35": {
+   "key_action": "Report review deadline performance to Chairman",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -675,6 +814,8 @@
    ]
   },
   "1106-36": {
+   "key_action": "Compile and send annual deadline report to Congress",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -687,6 +828,10 @@
    ]
   },
   "1107-1": {
+   "key_action": "Extend programmatic document reuse to ten years",
+   "open_questions": [
+    "Does the 10-year period apply to programmatic documents completed before enactment?"
+   ],
    "supporting": [
     {
      "agency": "blm",
@@ -708,6 +853,10 @@
    }
   },
   "1108-1": {
+   "key_action": "Notify Council of all categorical exclusions",
+   "open_questions": [
+    "Does DOE's list include exclusions in its NEPA regulations and statutory exclusions that apply only to DOE programs?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -725,10 +874,14 @@
    }
   },
   "1108-2": {
+   "key_action": "Notify Chairman of new exclusions in 7 days",
+   "open_questions": [],
    "supporting": [],
    "none_why": "CEQ is already named to receive the notice, and no other agency has separate work in this step."
   },
   "1108-3": {
+   "key_action": "Maintain public categorical exclusion record",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "gsa",
@@ -737,6 +890,10 @@
    ]
   },
   "1108-4": {
+   "key_action": "Adopt another agency's categorical exclusion",
+   "open_questions": [
+    "What review does DOE's NEPA office need to confirm another agency's exclusion fits a DOE action?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -754,6 +911,10 @@
    }
   },
   "1109-1": {
+   "key_action": "Confirm application completeness within 60 days",
+   "open_questions": [
+    "Is a loan or loan guarantee application to DOE's financing office an application for an authorization that starts the 60-day completeness clock?"
+   ],
    "supporting": [
     {
      "agency": "blm",
@@ -779,6 +940,8 @@
    }
   },
   "1109-2": {
+   "key_action": "Notify sponsor of review level within 60 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usfs",
@@ -791,6 +954,10 @@
    ]
   },
   "1109-3": {
+   "key_action": "Start reviews on notice of staking",
+   "open_questions": [
+    "What counts as a similar pre-permit submission notification, and does an unapproved claim notice start the review clocks?"
+   ],
    "supporting": [
     {
      "agency": "blm",
@@ -803,6 +970,8 @@
    ]
   },
   "1110-1": {
+   "key_action": "Correct NEPA defects within 180 days of remand",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -823,6 +992,8 @@
    ]
   },
   "1121-1": {
+   "key_action": "Publish eNEPA data standards within 60 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "gsa",
@@ -831,6 +1002,8 @@
    ]
   },
   "1121-2": {
+   "key_action": "Issue eNEPA implementation guidance within 120 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "gsa",
@@ -843,6 +1016,8 @@
    ]
   },
   "1121-3": {
+   "key_action": "Assess agency systems against data standards",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -855,6 +1030,10 @@
    ]
   },
   "1121-4": {
+   "key_action": "Begin using eNEPA standards within 180 days",
+   "open_questions": [
+    "Is any money provided for agency systems upgrades, given the only authorization is $5,000,000 a year?"
+   ],
    "supporting": [
     {
      "agency": "omb",
@@ -863,6 +1042,8 @@
    ]
   },
   "1121-5": {
+   "key_action": "Report eNEPA progress twice yearly",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -875,6 +1056,10 @@
    ]
   },
   "1121-6": {
+   "key_action": "Build prototype tools for functional requirements",
+   "open_questions": [
+    "Which DOE NEPA and permitting systems must adopt the prototype tools, and what does to the extent necessary for statutory requirements let DOE skip?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -890,6 +1075,8 @@
    }
   },
   "1121-7": {
+   "key_action": "Build ePermit unified data system",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "dhs",
@@ -902,6 +1089,10 @@
    ]
   },
   "1121-8": {
+   "key_action": "Deliver ePermit system by December 2028",
+   "open_questions": [
+    "Which DOE permitting data and systems must connect to ePermit by December 1, 2028, and who funds that work?"
+   ],
    "supporting": [
     {
      "agency": "fpisc",
@@ -925,6 +1116,10 @@
    }
   },
   "1121-9": {
+   "key_action": "Run pilot of shared services in one year",
+   "open_questions": [
+    "Who selects the agencies and projects that join the shared services pilot?"
+   ],
    "supporting": [
     {
      "agency": "gsa",
@@ -937,6 +1132,8 @@
    ]
   },
   "1121-10": {
+   "key_action": "Host authorization portal as shared service",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "dhs",
@@ -949,6 +1146,8 @@
    ]
   },
   "1121-11": {
+   "key_action": "Assist Congress with portal and AI oversight",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "gsa",
@@ -957,6 +1156,8 @@
    ]
   },
   "1121-12": {
+   "key_action": "Develop performance measures for permitting reviews",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "opm",
@@ -969,6 +1170,8 @@
    ]
   },
   "1121-13": {
+   "key_action": "Contract for NEPA analyses and services",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "gsa",
@@ -977,6 +1180,8 @@
    ]
   },
   "1121-14": {
+   "key_action": "Report annually to Congress on ePermit",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -985,6 +1190,10 @@
    ]
   },
   "1121-15": {
+   "key_action": "Authorize $5,000,000 a year for NEPA work",
+   "open_questions": [
+    "Does the $5,000,000 yearly authorization cover the ePermit system and agency upgrades, or must each agency pay its own costs?"
+   ],
    "supporting": [
     {
      "agency": "ceq",
@@ -997,6 +1206,10 @@
    ]
   },
   "1132-1": {
+   "key_action": "Maintain Environmental Review and Permitting Tracker",
+   "open_questions": [
+    "How will DOE's NEPA office report project status to the Tracker, separate from its reporting to the Permitting Dashboard?"
+   ],
    "supporting": [
     {
      "agency": "doi",
@@ -1022,6 +1235,8 @@
    }
   },
   "1132-2": {
+   "key_action": "Create Tracker entries after set intervals",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fpisc",
@@ -1030,6 +1245,8 @@
    ]
   },
   "1132-3": {
+   "key_action": "Post project details on the Tracker",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1038,6 +1255,8 @@
    ]
   },
   "1132-4": {
+   "key_action": "Treat Dashboard entry as Tracker entry",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "gsa",
@@ -1046,6 +1265,10 @@
    ]
   },
   "1133-1": {
+   "key_action": "Transfer Permitting Improvement Fund amounts to agencies",
+   "open_questions": [
+    "What criteria will the Chairman use to allocate fund transfers among key permitting agencies?"
+   ],
    "supporting": [
     {
      "agency": "omb",
@@ -1062,6 +1285,8 @@
    ]
   },
   "1133-2": {
+   "key_action": "Use fund without affecting impartial decisions",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "opm",
@@ -1070,6 +1295,8 @@
    ]
   },
   "1133-3": {
+   "key_action": "Authorize $20,000,000 yearly for the fund",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -1082,6 +1309,10 @@
    ]
   },
   "1201-1": {
+   "key_action": "Use rulemaking to develop water quality criteria",
+   "open_questions": [
+    "Do existing published criteria need to be reissued by rulemaking, or only new and revised ones?"
+   ],
    "supporting": [
     {
      "agency": "usace",
@@ -1094,6 +1325,10 @@
    ]
   },
   "1202-1": {
+   "key_action": "Treat water quality as satisfied after certification",
+   "open_questions": [
+    "How does a licensing agency reconcile certification conditions with its own license terms when the two overlap or conflict?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -1110,6 +1345,10 @@
    ]
   },
   "1202-2": {
+   "key_action": "Certify when no State can certify",
+   "open_questions": [
+    "Will EPA publish its own list of additional application materials before December 31, 2027, or default to the standard items?"
+   ],
    "supporting": [
     {
      "agency": "usace",
@@ -1122,6 +1361,8 @@
    ]
   },
   "1202-3": {
+   "key_action": "Set certification deadline up to one year",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ferc",
@@ -1142,6 +1383,8 @@
    ]
   },
   "1202-4": {
+   "key_action": "Set 9-month limit for transmission and pipelines",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ferc",
@@ -1154,6 +1397,8 @@
    ]
   },
   "1202-5": {
+   "key_action": "Suspend permit when certification limit is violated",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ferc",
@@ -1166,6 +1411,8 @@
    ]
   },
   "1202-6": {
+   "key_action": "Apply certification effluent limits as permit conditions",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ferc",
@@ -1182,6 +1429,8 @@
    ]
   },
   "1203-1": {
+   "key_action": "Allow ten-year NPDES permit terms",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -1194,6 +1443,10 @@
    ]
   },
   "1204-1": {
+   "key_action": "Limit section 404(c) veto to application period",
+   "open_questions": [
+    "Who determines that an application is complete for the section 404(c) window, and how does EPA learn of that date?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -1202,6 +1455,8 @@
    ]
   },
   "1204-2": {
+   "key_action": "Issue general permits for ten years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -1210,6 +1465,8 @@
    ]
   },
   "1204-3": {
+   "key_action": "Modify general permits during term or renewal",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -1218,6 +1475,10 @@
    ]
   },
   "1204-4": {
+   "key_action": "Weigh only water quality in general permits",
+   "open_questions": [
+    "How does limiting review to water quality requirements interact with Endangered Species Act and historic preservation duties for individual verifications?"
+   ],
    "supporting": [
     {
      "agency": "fws",
@@ -1234,6 +1495,8 @@
    ]
   },
   "1204-5": {
+   "key_action": "Keep six nationwide permits for small fills",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -1246,6 +1509,8 @@
    ]
   },
   "1204-6": {
+   "key_action": "Skip consultations when reissuing nationwide permits",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fws",
@@ -1262,6 +1527,8 @@
    ]
   },
   "1205-1": {
+   "key_action": "Act within 180 days after court remand",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1274,6 +1541,8 @@
    ]
   },
   "1302-1": {
+   "key_action": "Shorten consultation to 60 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usace",
@@ -1290,6 +1559,8 @@
    ]
   },
   "1302-2": {
+   "key_action": "Notify applicant when consultation passes 145 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1298,6 +1569,8 @@
    ]
   },
   "1302-3": {
+   "key_action": "Finish consultation with NEPA document",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ceq",
@@ -1310,6 +1583,10 @@
    ]
   },
   "1303-1": {
+   "key_action": "Exempt operational right-of-way projects from consultation",
+   "open_questions": [
+    "Does the exemption also remove the duty in section 7(a)(2) to avoid adverse modification of critical habitat?"
+   ],
    "supporting": [
     {
      "agency": "dot",
@@ -1322,6 +1599,10 @@
    ]
   },
   "1304-1": {
+   "key_action": "Propose State assumption rule in 270 days",
+   "open_questions": [
+    "Does the program reach NMFS-managed species, since the Secretary here is the Secretary of the Interior?"
+   ],
    "supporting": [
     {
      "agency": "nmfs",
@@ -1334,6 +1615,10 @@
    ]
   },
   "1304-2": {
+   "key_action": "Run State consultation assumption program",
+   "open_questions": [
+    "When an applicant elects Secretary consultation instead of the State, when must the election be made and how does it affect the schedule?"
+   ],
    "supporting": [
     {
      "agency": "nmfs",
@@ -1346,6 +1631,8 @@
    ]
   },
   "1304-3": {
+   "key_action": "Sign agreement with each assuming State",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1354,6 +1641,8 @@
    ]
   },
   "1304-4": {
+   "key_action": "Set State application requirements",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1366,6 +1655,8 @@
    ]
   },
   "1304-5": {
+   "key_action": "Decide State applications within 180 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ceq",
@@ -1374,6 +1665,10 @@
    ]
   },
   "1304-6": {
+   "key_action": "Approve capable State applications",
+   "open_questions": [
+    "What happens to FWS consultation staff and caseload once a State assumes duties?"
+   ],
    "supporting": [
     {
      "agency": "doj",
@@ -1386,6 +1681,8 @@
    ]
   },
   "1304-7": {
+   "key_action": "Sign agreements for up to ten years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -1394,6 +1691,8 @@
    ]
   },
   "1304-8": {
+   "key_action": "Meet State within 180 days of agreement",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "nmfs",
@@ -1402,6 +1701,8 @@
    ]
   },
   "1304-9": {
+   "key_action": "Audit each State yearly for four years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "nmfs",
@@ -1410,10 +1711,14 @@
    ]
   },
   "1304-10": {
+   "key_action": "Answer public comments on audits in 60 days",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Department of the Interior answers audit comments itself, and no other agency has separate work in this step."
   },
   "1304-11": {
+   "key_action": "Monitor States after four years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "nmfs",
@@ -1422,10 +1727,16 @@
    ]
   },
   "1304-12": {
+   "key_action": "Report State assumption status to Congress",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Department of the Interior reports from its own agreement and audit records, and Congress is already named."
   },
   "1304-13": {
+   "key_action": "Terminate State participation after notice",
+   "open_questions": [
+    "Who takes over pending consultations when a State's participation is terminated?"
+   ],
    "supporting": [
     {
      "agency": "doj",
@@ -1434,6 +1745,8 @@
    ]
   },
   "1304-14": {
+   "key_action": "Run State outreach and training",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "nmfs",
@@ -1442,6 +1755,10 @@
    ]
   },
   "1305-1": {
+   "key_action": "Publish biological opinions on agency website",
+   "open_questions": [
+    "Which agency's website carries an opinion when FWS or NMFS issues it for another agency's project?"
+   ],
    "supporting": [
     {
      "agency": "fws",
@@ -1458,10 +1775,16 @@
    ]
   },
   "1306-1": {
+   "key_action": "Accept State data in listing decisions",
+   "open_questions": [
+    "Who decides whether State-collected data meets best scientific and commercial data available, and how are disputes handled?"
+   ],
    "supporting": [],
    "none_why": "The listed lead agencies already include the bureaus that run species science, and no other agency has separate work in this step."
   },
   "1307-1": {
+   "key_action": "Authorize $150 million yearly for consultation",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -1470,6 +1793,10 @@
    ]
   },
   "1308-1": {
+   "key_action": "Set up Coastal State Fund",
+   "open_questions": [
+    "Does the Foundation need appropriations before it can start, and does the one-year date still apply if none arrive?"
+   ],
    "supporting": [
     {
      "agency": "noaa",
@@ -1486,6 +1813,8 @@
    ]
   },
   "1308-2": {
+   "key_action": "Allocate fund by formula with State cap",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fws",
@@ -1494,10 +1823,14 @@
    ]
   },
   "1308-3": {
+   "key_action": "Authorize $50 million yearly for the Fund",
+   "open_questions": [],
    "supporting": [],
    "none_why": "This sets an authorization amount, which is Congress's step, and no agency has separate work in it."
   },
   "1308-4": {
+   "key_action": "Transfer Fund appropriations within 60 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -1506,6 +1839,10 @@
    ]
   },
   "1309-1": {
+   "key_action": "Conditionally authorize State wildlife programs",
+   "open_questions": [
+    "What does conditional authorization permit a State to spend, and what if final approval is later denied?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -1514,6 +1851,8 @@
    ]
   },
   "1309-2": {
+   "key_action": "Build 180-day review process for State plans",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "nmfs",
@@ -1522,10 +1861,16 @@
    ]
   },
   "1309-3": {
+   "key_action": "Report on plans not approved in time",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Department of the Interior reports from its own review records, and Congress is already named."
   },
   "1401-1": {
+   "key_action": "Refrain from revoking permits for covered projects",
+   "open_questions": [
+    "What counts as an action that interferes with normal capacity operation, such as a routine inspection, reopening or a new condition?"
+   ],
    "supporting": [
     {
      "agency": "doi",
@@ -1554,6 +1899,8 @@
    ]
   },
   "1401-2": {
+   "key_action": "Keep exception actions narrow",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1562,6 +1909,8 @@
    ]
   },
   "1401-3": {
+   "key_action": "Give permit holder written notice before action",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1570,6 +1919,8 @@
    ]
   },
   "1401-4": {
+   "key_action": "Carry burden of proof in court",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1578,6 +1929,10 @@
    ]
   },
   "1401-5": {
+   "key_action": "Pay court-awarded relief from Judgment Fund",
+   "open_questions": [
+    "Does the agency whose action caused the award reimburse the Judgment Fund?"
+   ],
    "supporting": [
     {
      "agency": "doj",
@@ -1586,6 +1941,10 @@
    ]
   },
   "1402-1": {
+   "key_action": "Produce permit decision statistics in court",
+   "open_questions": [
+    "Which deadline does the pending-application count use, since the text cites subsection (c) rather than the NEPA or section 1403 deadlines?"
+   ],
    "supporting": [
     {
      "agency": "doi",
@@ -1618,6 +1977,10 @@
    ]
   },
   "1402-2": {
+   "key_action": "Pay damages from the Judgment Fund",
+   "open_questions": [
+    "Does the agency whose action caused the award reimburse the Judgment Fund?"
+   ],
    "supporting": [
     {
      "agency": "doj",
@@ -1626,6 +1989,8 @@
    ]
   },
   "1403-1": {
+   "key_action": "Decide non-NEPA permits within one year",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usace",
@@ -1654,6 +2019,8 @@
    ]
   },
   "1403-2": {
+   "key_action": "Prove excusable cause for missed deadline",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1662,6 +2029,8 @@
    ]
   },
   "1403-3": {
+   "key_action": "Decide application within 60 days of order",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -1670,14 +2039,22 @@
    ]
   },
   "1501-1": {
+   "key_action": "Issue licenses without hearing if none requested",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission's own staff and Office of the Secretary run these licensing steps, and no other agency has separate work in them."
   },
   "1501-2": {
+   "key_action": "Use informal procedures for licensing hearings",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission sets its own hearing procedures, and no other agency has separate work in this step."
   },
   "1502-1": {
+   "key_action": "Allow at-risk enrichment construction",
+   "open_questions": [
+    "Does DOE support for an enrichment plant, such as funding, change how NRC treats construction before the license is issued?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -1695,6 +2072,8 @@
    }
   },
   "1502-2": {
+   "key_action": "Require notice before enrichment construction",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "bia",
@@ -1712,6 +2091,8 @@
    }
   },
   "1502-3": {
+   "key_action": "Issue enrichment licensing rules in 180 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -1720,6 +2101,10 @@
    ]
   },
   "1503-1": {
+   "key_action": "Exempt nuclear licenses from NEPA and permit deadlines",
+   "open_questions": [
+    "Which DOE-run or DOE-supported nuclear projects now fall outside the deadlines, and which NRC schedule governs them?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -1737,6 +2122,8 @@
    }
   },
   "1504-1": {
+   "key_action": "Raise career appointee pay up to 110 percent",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "opm",
@@ -1745,6 +2132,10 @@
    ]
   },
   "1601-1": {
+   "key_action": "Propose revised exceptional events rule in 270 days",
+   "open_questions": [
+    "How will EPA define reduced burden for States, and what does it mean for existing exceptional event demonstration rules?"
+   ],
    "supporting": [
     {
      "agency": "noaa",
@@ -1757,6 +2148,8 @@
    ]
   },
   "1601-2": {
+   "key_action": "Finalize exceptional events revisions in 180 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -1765,6 +2158,10 @@
    ]
   },
   "1601-3": {
+   "key_action": "Act on State exceptional event petitions",
+   "open_questions": [
+    "What standard supports a later finding that a deemed-approved event is not exceptional, and by when?"
+   ],
    "supporting": [
     {
      "agency": "usfs",
@@ -1773,6 +2170,8 @@
    ]
   },
   "1601-4": {
+   "key_action": "Exclude exceptional event data from compliance decisions",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -1781,6 +2180,8 @@
    ]
   },
   "1601-5": {
+   "key_action": "Lead multi-agency exceptional event demonstrations",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usfs",
@@ -1793,6 +2194,8 @@
    ]
   },
   "1601-6": {
+   "key_action": "Award wildfire smoke grants for community buildings",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usfs",
@@ -1809,6 +2212,10 @@
    ]
   },
   "1601-7": {
+   "key_action": "Waive smoke grant cost share for distressed communities",
+   "open_questions": [
+    "What measure defines an economically distressed community, and who determines it?"
+   ],
    "supporting": [
     {
      "agency": "doc",
@@ -1817,18 +2224,28 @@
    ]
   },
   "1602-1": {
+   "key_action": "Fund brownfield cleanup grants to $1,000,000",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Environmental Protection Agency awards brownfield cleanup grants itself under CERCLA, and no other agency has separate work in this step."
   },
   "1602-2": {
+   "key_action": "Fund multipurpose brownfield grants to $2,000,000",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Environmental Protection Agency awards these grants itself under CERCLA, and no other agency has separate work in this step."
   },
   "1602-3": {
+   "key_action": "Cap assessment grants and allow demolition",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Environmental Protection Agency sets and administers these grant limits itself, and no other agency has separate work in this step."
   },
   "1602-4": {
+   "key_action": "Rank applications for military and energy reuse",
+   "open_questions": [
+    "Does former military installation include former DOE defense sites, or only Department of Defense sites?"
+   ],
    "supporting": [
     {
      "agency": "dod",
@@ -1846,14 +2263,20 @@
    }
   },
   "1602-5": {
+   "key_action": "Award technical assistance grant for small communities",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Environmental Protection Agency awards this grant itself, and no other agency has separate work in this step."
   },
   "1602-6": {
+   "key_action": "Waive matching share for small communities",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Environmental Protection Agency decides these waivers itself, and no other agency has separate work in this step."
   },
   "1602-7": {
+   "key_action": "Review brownfield fund use every two years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "gao",
@@ -1862,6 +2285,8 @@
    ]
   },
   "1602-8": {
+   "key_action": "Authorize $200 million yearly for brownfields",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -1870,6 +2295,8 @@
    ]
   },
   "1602-9": {
+   "key_action": "Authorize State and Tribal response program funds",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "tribes",
@@ -1878,6 +2305,8 @@
    ]
   },
   "1602-10": {
+   "key_action": "Report on cleanup revolving loan fund status",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -1886,14 +2315,20 @@
    ]
   },
   "1602-11": {
+   "key_action": "Report on technical assistance grant results",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Environmental Protection Agency prepares this report from its own grant records, and no other agency has separate work in it."
   },
   "1602-12": {
+   "key_action": "Update technical assistance grant report",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Environmental Protection Agency prepares this report from its own grant records, and no other agency has separate work in it."
   },
   "1602-13": {
+   "key_action": "Report on feasibility of brownfield loan program",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "omb",
@@ -1902,6 +2337,8 @@
    ]
   },
   "1602-14": {
+   "key_action": "Study National Priorities List deletion barriers",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -1914,6 +2351,10 @@
    ]
   },
   "1602-15": {
+   "key_action": "Write guidance to speed reviews at brownfield sites",
+   "open_questions": [
+    "Does the CERCLA brownfield site definition cover DOE-owned cleanup sites managed by its Environmental Management office, or are they excluded?"
+   ],
    "supporting": [
     {
      "agency": "ceq",
@@ -1935,6 +2376,10 @@
    }
   },
   "2101-1": {
+   "key_action": "Issue FERC transmission permits after hearing",
+   "open_questions": [
+    "How will DOE's electricity office relate to FERC's permit process now that DOE no longer designates national interest corridors?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -1960,6 +2405,10 @@
    }
   },
   "2101-2": {
+   "key_action": "Define advanced transmission conductors",
+   "open_questions": [
+    "What conductor types count as advanced, and which voltages will FERC treat as appropriate for them, given the 230 kV default?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -1973,6 +2422,8 @@
    }
   },
   "2101-3": {
+   "key_action": "Hear views of States, tribes and owners",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doi",
@@ -1981,6 +2432,8 @@
    ]
   },
   "2101-4": {
+   "key_action": "Weigh landowner input in permit decisions",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usda",
@@ -1989,6 +2442,8 @@
    ]
   },
   "2101-5": {
+   "key_action": "Consider relevant State record",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doe",
@@ -2008,6 +2463,8 @@
    }
   },
   "2101-6": {
+   "key_action": "Require just cost allocation by benefit",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doe",
@@ -2021,6 +2478,8 @@
    }
   },
   "2101-7": {
+   "key_action": "Require exempt utilities to provide service",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usda",
@@ -2029,6 +2488,10 @@
    ]
   },
   "2101-8": {
+   "key_action": "Lead coordination of Federal transmission authorizations",
+   "open_questions": [
+    "Do DOE's schedule and dispute duties for pending transmission projects transfer to FERC, and from what date?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2054,6 +2517,10 @@
    }
   },
   "2101-9": {
+   "key_action": "Redirect DOE transmission financing to section 224 areas",
+   "open_questions": [
+    "How will DOE's financing office treat applications tied to former corridor designations when eligibility turns on section 224 areas that may not yet be identified?"
+   ],
    "supporting": [
     {
      "agency": "treasury",
@@ -2075,6 +2542,10 @@
    }
   },
   "2102-1": {
+   "key_action": "Exempt grid capacity upgrades in existing rights-of-way",
+   "open_questions": [
+    "Who decides whether a Bonneville upgrade stays within the minimum additional area, BPA or the reviewing agency?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -2107,6 +2578,8 @@
    }
   },
   "2102-2": {
+   "key_action": "Exempt pipeline upgrades in covered areas",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ferc",
@@ -2127,6 +2600,10 @@
    ]
   },
   "2103-1": {
+   "key_action": "Study transmission congestion every three years",
+   "open_questions": [
+    "How does the study relate to DOE's existing national transmission needs studies, and what funding supports it?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -2143,6 +2620,8 @@
    }
   },
   "2103-2": {
+   "key_action": "Issue congestion report every three years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ferc",
@@ -2156,6 +2635,10 @@
    }
   },
   "2103-3": {
+   "key_action": "Take State and Tribal comments on report",
+   "open_questions": [
+    "How long must the comment opportunity for States and Tribes run before DOE issues the report?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -2173,6 +2656,10 @@
    }
   },
   "2103-4": {
+   "key_action": "Identify congested areas that harm consumers",
+   "open_questions": [
+    "What evidence or standard shows that a constraint or congestion harms consumers enough to identify an area?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -2190,6 +2677,8 @@
    }
   },
   "2103-5": {
+   "key_action": "Consult planning regions and regional entities",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ferc",
@@ -2203,6 +2692,8 @@
    }
   },
   "2103-6": {
+   "key_action": "Study Alaska transmission congestion",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ferc",
@@ -2222,6 +2713,10 @@
    }
   },
   "2103-7": {
+   "key_action": "Issue regional and interregional planning rule",
+   "open_questions": [
+    "Do the existing FERC orders listed in section 225(h) also excuse the joint interregional process and 2-year submission, or only the regional planning requirement?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2237,6 +2732,8 @@
    }
   },
   "2103-8": {
+   "key_action": "Include common inputs and benefits in rule",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doe",
@@ -2250,6 +2747,8 @@
    }
   },
   "2103-9": {
+   "key_action": "Approve regional planning processes",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -2267,6 +2766,8 @@
    }
   },
   "2103-10": {
+   "key_action": "Require just cost allocation for selected projects",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -2275,6 +2776,8 @@
    ]
   },
   "2103-11": {
+   "key_action": "Require exempt utilities to serve selected projects",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usda",
@@ -2283,6 +2786,8 @@
    ]
   },
   "2103-12": {
+   "key_action": "Treat selected projects as meeting permit findings",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doe",
@@ -2296,10 +2801,14 @@
    }
   },
   "2103-13": {
+   "key_action": "Extend planning deadline by up to six months",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission decides on its own whether to extend a deadline, and no other agency has separate work in this step."
   },
   "2103-14": {
+   "key_action": "Apply NEPA to planning approval and permits",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ceq",
@@ -2312,6 +2821,10 @@
    ]
   },
   "2104-1": {
+   "key_action": "Issue State referral procedures rule",
+   "open_questions": [
+    "Who bears the cost of a State-referred investigation, and does FERC need appropriations to staff the investigative teams?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2325,6 +2838,11 @@
    }
   },
   "2104-2": {
+   "key_action": "Dismiss or open referred investigations",
+   "open_questions": [
+    "Who pays for the State appointees' time and the investigative team's work?",
+    "Does the text leave DOE's Office of Electricity any role in supplying transmission needs analysis to an investigative team?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2342,6 +2860,11 @@
    }
   },
   "2104-3": {
+   "key_action": "Issue preliminary and final findings reports",
+   "open_questions": [
+    "What standard does the team use to find local planning inefficient or interfering with regional planning?",
+    "May DOE or the ERO supply analysis to the team?"
+   ],
    "supporting": [
     {
      "agency": "ero",
@@ -2359,10 +2882,16 @@
    }
   },
   "2104-4": {
+   "key_action": "Notice final report for comment",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission notices the report itself, and no other agency has separate work in this step."
   },
   "2104-5": {
+   "key_action": "Order remedies after investigation report",
+   "open_questions": [
+    "How does FERC measure financial harm to customers when setting a per-facility civil penalty?"
+   ],
    "supporting": [
     {
      "agency": "rtos",
@@ -2371,6 +2900,11 @@
    ]
   },
   "2106-1": {
+   "key_action": "Issue consolidated interconnection and planning rule",
+   "open_questions": [
+    "Which load and generation forecasts, if any, must feed the 20-year evaluation, and does DOE or EIA supply them?",
+    "How do fixed per-megawatt fees relate to existing cost allocation in approved tariffs?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2387,6 +2921,11 @@
    }
   },
   "2106-2": {
+   "key_action": "Approve consolidated interconnection and planning filings",
+   "open_questions": [
+    "Does the Office of Electricity or EIA supply data for FERC to judge whether a filing is just and reasonable?",
+    "What happens to interconnection requests already in a queue when a consolidated process takes effect?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -2406,6 +2945,8 @@
    }
   },
   "2106-3": {
+   "key_action": "Decide compliance of existing processes",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doe",
@@ -2421,6 +2962,10 @@
    }
   },
   "2107-1": {
+   "key_action": "Revise transmission pricing policy statement",
+   "open_questions": [
+    "How are eligible computational load customers identified for the policy statement before FERC defines the term by rule or order?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -2442,6 +2987,11 @@
    }
   },
   "2107-2": {
+   "key_action": "Propose data center transmission rule",
+   "open_questions": [
+    "Who performs the standardized incremental cost analysis, and who reviews it?",
+    "Do power marketing administrations such as WAPA count as transmitting utilities under this rule?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -2463,6 +3013,10 @@
    }
   },
   "2107-3": {
+   "key_action": "Issue final data center transmission rule",
+   "open_questions": [
+    "Does the one-year clock restart if FERC re-proposes the rule after comments?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -2482,6 +3036,10 @@
    }
   },
   "2107-4": {
+   "key_action": "Decide data center customer class treatment",
+   "open_questions": [
+    "What criteria decide between a customer class and individual cost assignment?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -2490,6 +3048,11 @@
    ]
   },
   "2107-5": {
+   "key_action": "Define eligible computational load customer",
+   "open_questions": [
+    "Does the term cover the transmission customer, the data center owner behind it, or both?",
+    "Would EIA's new Form 861 data on computational load sites be used to identify eligible customers?"
+   ],
    "supporting": [
     {
      "agency": "eia",
@@ -2503,6 +3066,11 @@
    }
   },
   "2108-1": {
+   "key_action": "Approve distributed energy aggregation market rules",
+   "open_questions": [
+    "What shows that a Transmission Organization's terms prevent participation by qualifying aggregations?",
+    "Does DOE's Office of Electricity coordinate with FERC on distributed resource participation in wholesale markets?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2520,10 +3088,17 @@
    }
   },
   "2108-2": {
+   "key_action": "Decide market-access complaints",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission decides complaints on its own record, and no other agency has separate work in this step."
   },
   "2108-3": {
+   "key_action": "Decide whether to start double compensation proceeding",
+   "open_questions": [
+    "What triggers a section 206 proceeding, and who must show double payment can be avoided?",
+    "How much does DOE know about State retail program payments to inform this decision?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2537,14 +3112,22 @@
    }
   },
   "2108-4": {
+   "key_action": "Order disgorgement of double compensation",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission orders disgorgement itself on the record it builds, and no other agency has separate work in this step."
   },
   "2108-5": {
+   "key_action": "Decide penalties for retained double compensation",
+   "open_questions": [
+    "What shows that double compensation was knowingly retained?"
+   ],
    "supporting": [],
    "none_why": "The Commission decides penalties itself under its own enforcement process, and no other agency has separate work in this step."
   },
   "2108-6": {
+   "key_action": "Set aggregator certification schedule",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -2553,6 +3136,8 @@
    ]
   },
   "2108-7": {
+   "key_action": "Enforce distribution interconnection and metering duties",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -2561,6 +3146,8 @@
    ]
   },
   "2108-8": {
+   "key_action": "Decide distribution utility violation complaints",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -2569,6 +3156,10 @@
    ]
   },
   "2108-9": {
+   "key_action": "Run voluntary streamlined distributed energy permitting program",
+   "open_questions": [
+    "Which DOE office runs the program, and which existing DOE work forms the exemplary streamlined permitting process?"
+   ],
    "supporting": [
     {
      "agency": "doc",
@@ -2582,6 +3173,11 @@
    }
   },
   "2108-10": {
+   "key_action": "Build online permitting platform and inspection protocol",
+   "open_questions": [
+    "Who administers the online platform after development, and who pays for it?",
+    "Which DOE office builds the platform, and does it use contractors or national laboratories?"
+   ],
    "supporting": [
     {
      "agency": "gsa",
@@ -2595,6 +3191,10 @@
    }
   },
   "2108-11": {
+   "key_action": "Fund technical assistance to permitting authorities",
+   "open_questions": [
+    "What criteria guide the financial assistance the Secretary thinks appropriate?"
+   ],
    "supporting": [
     {
      "agency": "omb",
@@ -2608,6 +3208,10 @@
    }
   },
   "2108-12": {
+   "key_action": "Decide local certification and adoption prizes",
+   "open_questions": [
+    "Which existing DOE program would confer certification, and what benefit does it carry?"
+   ],
    "supporting": [],
    "none_why": "The Department of Energy decides certification and prizes on its own, and no other agency has separate work in this step.",
    "doe": {
@@ -2617,6 +3221,10 @@
    }
   },
   "2108-13": {
+   "key_action": "Spend $20 million yearly on permitting program",
+   "open_questions": [
+    "Which DOE account would request the $20,000,000 for each fiscal year, and what happens to years already past?"
+   ],
    "supporting": [
     {
      "agency": "omb",
@@ -2630,6 +3238,11 @@
    }
   },
   "2109-1": {
+   "key_action": "Require utilities to deploy grid-enhancing technologies",
+   "open_questions": [
+    "What benefit-cost method decides when benefits exceed costs, and who sets it?",
+    "Does DOE's Office of Electricity provide inputs to the evaluations beyond the conductor methodology consultation?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2643,6 +3256,10 @@
    }
   },
   "2109-2": {
+   "key_action": "Presume grid-enhancing technology costs prudent",
+   "open_questions": [
+    "Can an intervenor rebut the presumption, and on what showing?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -2660,6 +3277,11 @@
    }
   },
   "2109-3": {
+   "key_action": "Issue grid-enhancing technology implementation order or rule",
+   "open_questions": [
+    "How are benefits to the current system counted in the benefit-cost ratio?",
+    "Beyond the conductor methodology, does the Secretary of Energy have a role in the evaluations or schedules?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -2677,6 +3299,10 @@
    }
   },
   "2109-4": {
+   "key_action": "Set best-available conductor methodology",
+   "open_questions": [
+    "What form does consultation with the Secretary of Energy take, and which DOE office leads it?"
+   ],
    "supporting": [
     {
      "agency": "ero",
@@ -2690,10 +3316,16 @@
    }
   },
   "2109-5": {
+   "key_action": "Set penalty for failure to deploy technologies",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission sets penalties itself in its own proceedings, and no other agency has separate work in this step."
   },
   "2110-1": {
+   "key_action": "Start rulemaking on advanced interconnection queue tools",
+   "open_questions": [
+    "What does sharing queue management practices mean, and with whom must transmission providers share them?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2711,6 +3343,8 @@
    }
   },
   "2110-2": {
+   "key_action": "Repeat interconnection technology rulemaking every 4 years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doe",
@@ -2728,6 +3362,10 @@
    }
   },
   "2111-1": {
+   "key_action": "Identify grid data categories for studies",
+   "open_questions": [
+    "Which DOE office represents the Secretary in the consultation, and how are the National Laboratories involved?"
+   ],
    "supporting": [],
    "none_why": "The Department of Energy, the Electric Reliability Organization and the planning organizations are already named, and no other agency has separate work in this step.",
    "doe": {
@@ -2737,6 +3375,8 @@
    }
   },
   "2111-2": {
+   "key_action": "Decide shorter or longer data deadlines",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "rtos",
@@ -2749,6 +3389,8 @@
    ]
   },
   "2111-3": {
+   "key_action": "Set material change reporting timelines",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "rtos",
@@ -2761,14 +3403,22 @@
    ]
   },
   "2111-4": {
+   "key_action": "Decide compliance orders for grid data duties",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission decides compliance orders itself, and no other agency has separate work in this step."
   },
   "2111-5": {
+   "key_action": "Resolve grid data complaints within 60 days",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission resolves complaints itself on an expedited basis, and no other agency has separate work in this step."
   },
   "2111-6": {
+   "key_action": "Issue grid data rules or orders",
+   "open_questions": [
+    "Does the Secretary of Energy have any role in rules under this section beyond the data category consultation?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -2782,6 +3432,11 @@
    }
   },
   "2111-7": {
+   "key_action": "Publish interconnection study reference specification",
+   "open_questions": [
+    "How do FERC and DOE split the drafting of the reference specification?",
+    "Who pays DOE's share of drafting and maintaining the specification?"
+   ],
    "supporting": [
     {
      "agency": "doc",
@@ -2797,6 +3452,8 @@
    }
   },
   "2111-8": {
+   "key_action": "Decide whether to update reference specification",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doe",
@@ -2818,6 +3475,10 @@
    }
   },
   "2112-1": {
+   "key_action": "Develop power marketing administration pay plans",
+   "open_questions": [
+    "How does the locality survey define comparable utilities for administrations that span several States?"
+   ],
    "supporting": [
     {
      "agency": "opm",
@@ -2839,6 +3500,10 @@
    }
   },
   "2112-2": {
+   "key_action": "Develop initial pay plan with OPM",
+   "open_questions": [
+    "What does the Secretary of Energy's approval review, and is the plan effective before or after approval?"
+   ],
    "supporting": [
     {
      "agency": "omb",
@@ -2857,6 +3522,8 @@
    }
   },
   "2112-3": {
+   "key_action": "Review and update pay plans annually",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "opm",
@@ -2878,6 +3545,10 @@
    }
   },
   "2112-4": {
+   "key_action": "Review administrator pay periodically",
+   "open_questions": [
+    "What does periodically mean, and which DOE office carries out the review for administrators?"
+   ],
    "supporting": [
     {
      "agency": "opm",
@@ -2891,6 +3562,8 @@
    }
   },
   "2112-5": {
+   "key_action": "Publish pay plan and annual review",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "opm",
@@ -2908,6 +3581,10 @@
    }
   },
   "2112-6": {
+   "key_action": "Hire and pay staff outside civil service chapters",
+   "open_questions": [
+    "Which existing employees move to the new plan, given the exception for some bargaining-unit employees?"
+   ],
    "supporting": [
     {
      "agency": "opm",
@@ -2925,6 +3602,10 @@
    }
   },
   "2112-7": {
+   "key_action": "Preserve federal labor relations and bargaining agreements",
+   "open_questions": [
+    "How does the subsection (c) exclusion for employees under certain agreements interact with the subsection (d) restoration of bargaining rights?"
+   ],
    "supporting": [
     {
      "agency": "opm",
@@ -2942,6 +3623,8 @@
    }
   },
   "2113-1": {
+   "key_action": "Review FERC fees every 5 years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "treasury",
@@ -2954,10 +3637,17 @@
    ]
   },
   "2113-2": {
+   "key_action": "Report fee review to Congress",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission prepares this report from its own fee and workload records, and no other agency has separate work in this step."
   },
   "2114-1": {
+   "key_action": "Revise Form 861 for data centers",
+   "open_questions": [
+    "Which data items about computational load sites will EIA collect, and from which utilities?",
+    "Is the 90 days before April 1 enough time to clear Paperwork Reduction Act review?"
+   ],
    "supporting": [
     {
      "agency": "omb",
@@ -2975,6 +3665,10 @@
    }
   },
   "2116-1": {
+   "key_action": "Treat transmission governance as section 205 matter",
+   "open_questions": [
+    "What counts as corporate governance of a Transmission Organization, and does it include board selection?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -2987,6 +3681,8 @@
    ]
   },
   "2116-2": {
+   "key_action": "Treat transmission governance as section 206 matter",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -2995,6 +3691,10 @@
    ]
   },
   "2117-1": {
+   "key_action": "Establish Data Center Community Assistance Program",
+   "open_questions": [
+    "Is any funding provided for the program, and which DOE office runs it?"
+   ],
    "supporting": [
     {
      "agency": "epa",
@@ -3018,6 +3718,11 @@
    }
   },
   "2117-2": {
+   "key_action": "Develop Data Center Community Toolkit",
+   "open_questions": [
+    "Which DOE office develops the toolkit, and does EIA or a national laboratory supply the technical content?",
+    "Who reviews the toolkit for accuracy, and how often is it updated?"
+   ],
    "supporting": [
     {
      "agency": "epa",
@@ -3035,6 +3740,11 @@
    }
   },
   "2117-3": {
+   "key_action": "Decide whether to assess developer information",
+   "open_questions": [
+    "What standard decides whether the Secretary acts on a government's request, given the word may?",
+    "Does DOE charge the requesting government for an assessment?"
+   ],
    "supporting": [
     {
      "agency": "epa",
@@ -3048,6 +3758,8 @@
    }
   },
   "2117-4": {
+   "key_action": "Disclose analysis limits without recommending outcome",
+   "open_questions": [],
    "supporting": [],
    "none_why": "This sets how the Department of Energy words its own analysis, and no other agency has separate work in this step.",
    "doe": {
@@ -3057,6 +3769,8 @@
    }
   },
   "2201-1": {
+   "key_action": "Publish final authorization decisions within 3 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -3065,6 +3779,10 @@
    ]
   },
   "2201-2": {
+   "key_action": "Act on remanded decisions within court schedule",
+   "open_questions": [
+    "What counts as longer than 180 days being needed to comply with law?"
+   ],
    "supporting": [
     {
      "agency": "doj",
@@ -3073,6 +3791,8 @@
    ]
   },
   "2201-3": {
+   "key_action": "Notify sponsor of challenge within 30 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -3081,6 +3801,10 @@
    ]
   },
   "2211-1": {
+   "key_action": "Stop permits on non-Federal oil and gas tracts",
+   "open_questions": [
+    "How is the minerals share determined in a spacing unit, and who certifies it?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -3089,6 +3813,8 @@
    ]
   },
   "2211-2": {
+   "key_action": "Stop bonds and mitigation on non-Federal tracts",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -3097,6 +3823,10 @@
    ]
   },
   "2212-1": {
+   "key_action": "Decide Tribal right-of-way regulations within 180 days",
+   "open_questions": [
+    "Is there a limit on how long the 180-day review may be extended?"
+   ],
    "supporting": [
     {
      "agency": "epa",
@@ -3105,6 +3835,8 @@
    ]
   },
   "2212-2": {
+   "key_action": "Approve consistent Tribal right-of-way regulations",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "achp",
@@ -3117,6 +3849,10 @@
    ]
   },
   "2212-3": {
+   "key_action": "Review Tribal compliance petitions",
+   "open_questions": [
+    "What shows that Tribal remedies are exhausted?"
+   ],
    "supporting": [
     {
      "agency": "doj",
@@ -3125,6 +3861,8 @@
    ]
   },
   "2212-4": {
+   "key_action": "Give notice and hearing before remedies",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -3133,6 +3871,8 @@
    ]
   },
   "2212-5": {
+   "key_action": "Enforce or cancel Tribal rights-of-way",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -3141,6 +3881,8 @@
    ]
   },
   "2212-6": {
+   "key_action": "Review Tribal right-of-way copies and payments",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "treasury",
@@ -3149,10 +3891,16 @@
    ]
   },
   "2212-7": {
+   "key_action": "Approve Tribal long-term leases without term limits",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Secretary approves these leases under existing law, and no other agency has separate work in this step."
   },
   "2213-1": {
+   "key_action": "Check renewable right-of-way applications for completeness",
+   "open_questions": [
+    "Does the added 'or store' wording extend the 30-day clocks to storage projects already pending?"
+   ],
    "supporting": [
     {
      "agency": "fpisc",
@@ -3161,6 +3909,8 @@
    ]
   },
   "2213-2": {
+   "key_action": "Issue environmental impact statement notice within 90 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -3173,10 +3923,14 @@
    ]
   },
   "2213-3": {
+   "key_action": "Issue cost recovery agreement within 30 days",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The two land-managing departments named as leads handle these application steps themselves."
   },
   "2213-4": {
+   "key_action": "Grant, deny or defer right-of-way within 30 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usace",
@@ -3185,6 +3939,11 @@
    ]
   },
   "2213-5": {
+   "key_action": "Develop renewable energy categorical exclusions",
+   "open_questions": [
+    "The text borrows DOE's definition of previously disturbed or developed land; does DOE's NEPA office advise on applying it?",
+    "How are extraordinary circumstances defined for each activity?"
+   ],
    "supporting": [
     {
      "agency": "ceq",
@@ -3202,6 +3961,10 @@
    }
   },
   "2213-6": {
+   "key_action": "Promulgate renewable review standards for coordination offices",
+   "open_questions": [
+    "How binding are the standards on the regional coordination offices?"
+   ],
    "supporting": [
     {
      "agency": "fws",
@@ -3214,6 +3977,11 @@
    ]
   },
   "2214-1": {
+   "key_action": "Develop transmission and storage categorical exclusions",
+   "open_questions": [
+    "The text borrows DOE's definition of previously disturbed or developed land; is DOE expected to advise on applying it?",
+    "How do these exclusions relate to the approved corridors designated under section 368?"
+   ],
    "supporting": [
     {
      "agency": "ceq",
@@ -3231,10 +3999,16 @@
    }
   },
   "2215-1": {
+   "key_action": "Collect $400 mill site fees",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Department of the Interior collects its own claim fees, and no other agency has separate work in this step."
   },
   "2215-2": {
+   "key_action": "Make hardrock minerals leasable on acquired lands",
+   "open_questions": [
+    "Which acquired lands are covered, and who sets royalty and lease terms?"
+   ],
    "supporting": [
     {
      "agency": "usda",
@@ -3243,6 +4017,8 @@
    ]
   },
   "2215-3": {
+   "key_action": "Deposit fees into Abandoned Hardrock Mine Fund",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "treasury",
@@ -3251,6 +4027,10 @@
    ]
   },
   "2215-4": {
+   "key_action": "Spend mine fund without appropriation",
+   "open_questions": [
+    "How do fund deposits relate to the amounts already appropriated under section 40704 of the Infrastructure Investment and Jobs Act?"
+   ],
    "supporting": [
     {
      "agency": "epa",
@@ -3263,6 +4043,11 @@
    ]
   },
   "2221-1": {
+   "key_action": "Develop geothermal test project categorical exclusion",
+   "open_questions": [
+    "How will agencies track the 100-acre cap when several test projects share a lease?",
+    "Who identifies the off-road route a test project may use?"
+   ],
    "supporting": [
     {
      "agency": "ceq",
@@ -3271,6 +4056,11 @@
    ]
   },
   "2221-2": {
+   "key_action": "Decide extensions for geothermal test projects",
+   "open_questions": [
+    "What justification is enough to extend the 1-year limit?",
+    "Does Interior consult DOE's geothermal office before deciding an extension?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -3284,10 +4074,16 @@
    }
   },
   "2221-3": {
+   "key_action": "Treat casual-use geothermal as non-major action",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Department of the Interior receives the notice and decides the NEPA treatment itself, and no other agency has separate work in this step."
   },
   "2222-1": {
+   "key_action": "Apply geothermal royalty rates from in-service date",
+   "open_questions": [
+    "Who certifies the in-service date, and what documentation is required?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -3300,6 +4096,10 @@
    ]
   },
   "2223-1": {
+   "key_action": "Hold geothermal lease sales every year",
+   "open_questions": [
+    "Does BLM have the staff and funding to run annual sales and replacement sales?"
+   ],
    "supporting": [
     {
      "agency": "usfs",
@@ -3317,6 +4117,8 @@
    }
   },
   "2223-2": {
+   "key_action": "Check geothermal permit applications for completeness",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usfs",
@@ -3325,6 +4127,8 @@
    ]
   },
   "2223-3": {
+   "key_action": "Issue or defer geothermal drilling permit",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "epa",
@@ -3333,6 +4137,8 @@
    ]
   },
   "2223-4": {
+   "key_action": "Decide deferred drilling permits within 10 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usfs",
@@ -3341,6 +4147,11 @@
    ]
   },
   "2224-1": {
+   "key_action": "Appoint Geothermal Ombudsman within 60 days",
+   "open_questions": [
+    "Is the ombudsman a full-time role, and which appropriation covers it?",
+    "Does the coordination duty extend to DOE's geothermal offices, given the text names only the Permitting Council?"
+   ],
    "supporting": [
     {
      "agency": "usfs",
@@ -3358,6 +4169,10 @@
    }
   },
   "2224-2": {
+   "key_action": "Establish Geothermal Permitting Task Force",
+   "open_questions": [
+    "Who besides Interior staff may serve on the task force, and may DOE staff be assigned?"
+   ],
    "supporting": [
     {
      "agency": "usfs",
@@ -3375,6 +4190,8 @@
    }
   },
   "2224-3": {
+   "key_action": "Liaise on geothermal permits and monitor timelines",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fws",
@@ -3387,6 +4204,8 @@
    ]
   },
   "2224-4": {
+   "key_action": "Detail staff to geothermal offices",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "opm",
@@ -3395,6 +4214,10 @@
    ]
   },
   "2224-5": {
+   "key_action": "Pay retention allowances up to 25 percent",
+   "open_questions": [
+    "Which appropriation covers the allowances?"
+   ],
    "supporting": [
     {
      "agency": "opm",
@@ -3403,10 +4226,16 @@
    ]
   },
   "2224-6": {
+   "key_action": "Report annually on Task Force",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Bureau of Land Management already leads this report and Congress is already named, and no other agency has separate work in this step."
   },
   "2225-1": {
+   "key_action": "Stop requiring geothermal drilling permits on non-Federal surface",
+   "open_questions": [
+    "How does BLM verify the under-50-percent federal subsurface share?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -3415,10 +4244,18 @@
    ]
   },
   "2225-2": {
+   "key_action": "Inspect non-Federal geothermal wells for royalty",
+   "open_questions": [
+    "How does BLM measure royalty production without a federal permit?"
+   ],
    "supporting": [],
    "none_why": "The Department of the Interior's own bureaus inspect and audit royalty reporting, and no other agency has separate work in this step."
   },
   "2226-1": {
+   "key_action": "Decide geothermal lease applications within 60 days",
+   "open_questions": [
+    "How does the 60-day clock treat an application when a court order affects only part of an authorization?"
+   ],
    "supporting": [
     {
      "agency": "doj",
@@ -3431,6 +4268,10 @@
    ]
   },
   "2227-1": {
+   "key_action": "Charge geothermal cost recovery fees",
+   "open_questions": [
+    "What are reasonable costs, and how is hardship defined for reducing the amount?"
+   ],
    "supporting": [
     {
      "agency": "omb",
@@ -3439,6 +4280,10 @@
    ]
   },
   "2227-2": {
+   "key_action": "Report on geothermal cost recovery results",
+   "open_questions": [
+    "Is DOE among the stakeholders Interior must consult for the report?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -3452,6 +4297,10 @@
    }
   },
   "2228-1": {
+   "key_action": "Identify geothermal gaps in the Gold Book",
+   "open_questions": [
+    "Which agencies count as relevant for consultation, and does DOE contribute geothermal technical practice?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -3465,10 +4314,14 @@
    }
   },
   "2228-2": {
+   "key_action": "Publish updated Gold Book",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Department of the Interior publishes its own guidance, and no other agency has separate work in this step."
   },
   "2228-3": {
+   "key_action": "Consult agencies before Gold Book update",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usfs",
@@ -3477,10 +4330,16 @@
    ]
   },
   "2228-4": {
+   "key_action": "Review Gold Book every 5 years",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Department of the Interior reviews its own guidance, and no other agency has separate work in this step."
   },
   "2229-1": {
+   "key_action": "Exempt listed activities from NEPA",
+   "open_questions": [
+    "How are the listed categories applied to a geothermal well not previously covered?"
+   ],
    "supporting": [
     {
      "agency": "ceq",
@@ -3493,6 +4352,11 @@
    ]
   },
   "2231-1": {
+   "key_action": "Report on hydropower market barriers",
+   "open_questions": [
+    "Which DOE office represents the Secretary in the consultation?",
+    "How does the report treat State laws and policies that FERC does not administer?"
+   ],
    "supporting": [
     {
      "agency": "rtos",
@@ -3514,6 +4378,10 @@
    }
   },
   "2231-2": {
+   "key_action": "Convene hydropower technical conference",
+   "open_questions": [
+    "Does DOE participate in the conference or only comment?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -3537,6 +4405,8 @@
    }
   },
   "2232-1": {
+   "key_action": "Limit reservation license conditions",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doi",
@@ -3553,6 +4423,8 @@
    ]
   },
   "2233-1": {
+   "key_action": "Stop approval of non-substantial alterations",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fws",
@@ -3569,10 +4441,14 @@
    ]
   },
   "2233-2": {
+   "key_action": "Stop approval for routine maintenance",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Commission decides its own license and amendment requirements, and no other agency has separate work in this step."
   },
   "2233-3": {
+   "key_action": "Propose alteration categories rule",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "fws",
@@ -3581,6 +4457,8 @@
    ]
   },
   "2233-4": {
+   "key_action": "Issue final alteration standards rule",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "nmfs",
@@ -3593,6 +4471,10 @@
    ]
   },
   "2234-1": {
+   "key_action": "License micro hydrokinetic projects 10 to 20 years",
+   "open_questions": [
+    "What fixes the term within the 10 to 20 year range?"
+   ],
    "supporting": [
     {
      "agency": "boem",
@@ -3605,6 +4487,10 @@
    ]
   },
   "2234-2": {
+   "key_action": "Decide micro hydrokinetic applications within 1 year",
+   "open_questions": [
+    "Can the 1-year clock stop for missing information or agency conditions?"
+   ],
    "supporting": [
     {
      "agency": "fws",
@@ -3617,6 +4503,8 @@
    ]
   },
   "2234-3": {
+   "key_action": "Set joint schedule with conditioning agencies",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "usace",
@@ -3629,6 +4517,8 @@
    ]
   },
   "2234-4": {
+   "key_action": "Issue micro hydrokinetic licensing regulations",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ceq",
@@ -3637,6 +4527,10 @@
    ]
   },
   "2234-5": {
+   "key_action": "Report on micro hydrokinetic project effects",
+   "open_questions": [
+    "Does DOE's water power office contribute operating data, though the text does not name it?"
+   ],
    "supporting": [
     {
      "agency": "doe",
@@ -3654,6 +4548,11 @@
    }
   },
   "2241-1": {
+   "key_action": "Set up FERC pay plan within 1 year",
+   "open_questions": [
+    "Does OPM review the plan, given that it sets pay outside the title 5 classification and pay chapters?",
+    "If appropriations fall short of the survey's market rates, which requirement governs: market pay or the approved budget?"
+   ],
    "supporting": [
     {
      "agency": "opm",
@@ -3662,6 +4561,8 @@
    ]
   },
   "2241-2": {
+   "key_action": "Review and update FERC pay plan yearly",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "opm",
@@ -3674,6 +4575,10 @@
    ]
   },
   "2242-1": {
+   "key_action": "Authorize FERC staff to protect Commissioners",
+   "open_questions": [
+    "Which employees would carry law enforcement duties, and who trains and arms them?"
+   ],
    "supporting": [
     {
      "agency": "doj",
@@ -3686,6 +4591,10 @@
    ]
   },
   "2251-1": {
+   "key_action": "Grant transmission rights-of-way in marine sanctuaries",
+   "open_questions": [
+    "What does the savings clause preserving section 50265(b)(2) of Public Law 117-169 require for these rights-of-way?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -3694,6 +4603,8 @@
    ]
   },
   "2251-2": {
+   "key_action": "Apply new interference test to renewable authorizations",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "noaa",
@@ -3710,6 +4621,8 @@
    ]
   },
   "2251-3": {
+   "key_action": "Issue sanctuary permits matching right-of-way term",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "boem",
@@ -3718,6 +4631,11 @@
    ]
   },
   "2252-1": {
+   "key_action": "Identify preferred offshore transmission routes",
+   "open_questions": [
+    "How do Interior and DOE split the route work, and how does DOE's Office of Electricity contribute?",
+    "Who pays for the route studies?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -3739,6 +4657,10 @@
    }
   },
   "2252-2": {
+   "key_action": "Review preferred routes every 3 years",
+   "open_questions": [
+    "What triggers adding a preferred route, and how are earlier-identified routes treated?"
+   ],
    "supporting": [
     {
      "agency": "noaa",
@@ -3756,6 +4678,10 @@
    }
   },
   "2252-3": {
+   "key_action": "Lead offshore transmission authorizations",
+   "open_questions": [
+    "How does lead agency status relate to Permitting Council coordination?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -3776,6 +4702,10 @@
    ]
   },
   "2252-4": {
+   "key_action": "Issue offshore transmission final rule",
+   "open_questions": [
+    "How does the rule address overlap with FERC jurisdiction over transmission rates and interconnection?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -3784,6 +4714,10 @@
    ]
   },
   "2252-5": {
+   "key_action": "Issue offshore transmission rights-of-way and leases",
+   "open_questions": [
+    "Which existing OCS lease and easement rules continue to apply to offshore transmission facilities?"
+   ],
    "supporting": [
     {
      "agency": "ferc",
@@ -3792,6 +4726,11 @@
    ]
   },
   "2261-1": {
+   "key_action": "Post DOE nuclear directive changes within 72 hours",
+   "open_questions": [
+    "Which directives and safety standards count as relating to covered facilities, and who decides?",
+    "Which DOE office is responsible for posting and for removing sensitive content?"
+   ],
    "supporting": [],
    "none_why": "The Department of Energy posts these notices itself, and no other agency has separate work in this step.",
    "doe": {
@@ -3801,6 +4740,11 @@
    }
   },
   "2261-2": {
+   "key_action": "Post documented safety analyses within 72 hours",
+   "open_questions": [
+    "Does the Office of Nuclear Energy or the Office of Environment, Health, Safety and Security post the analysis?",
+    "Who decides what is commercially sensitive, classified or controlled before posting?"
+   ],
    "supporting": [],
    "none_why": "The Department of Energy posts these notices itself, and no other agency has separate work in this step.",
    "doe": {
@@ -3810,6 +4754,10 @@
    }
   },
   "2261-3": {
+   "key_action": "Post nuclear authorization agreements within 72 hours",
+   "open_questions": [
+    "Does an agreement to authorize a privately built reactor at a DOE site count as an authorization agreement under this subsection?"
+   ],
    "supporting": [
     {
      "agency": "nrc",
@@ -3823,6 +4771,10 @@
    }
   },
   "2261-4": {
+   "key_action": "Report DOE nuclear authorizations each January 31",
+   "open_questions": [
+    "What level of detail does the report need beyond the 72-hour postings?"
+   ],
    "supporting": [],
    "none_why": "The Department of Energy reports from its own authorization records and Congress is already named, so no other agency has separate work in this step.",
    "doe": {
@@ -3832,6 +4784,10 @@
    }
   },
   "2301-1": {
+   "key_action": "Evaluate State preservation programs every 2 years",
+   "open_questions": [
+    "What resources does Interior have to double the evaluation frequency?"
+   ],
    "supporting": [
     {
      "agency": "achp",
@@ -3840,6 +4796,10 @@
    ]
   },
   "2301-2": {
+   "key_action": "Disapprove inconsistent State preservation programs",
+   "open_questions": [
+    "What metrics define regularly meeting timelines, and who sets them?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -3848,6 +4808,10 @@
    ]
   },
   "2301-3": {
+   "key_action": "Take over State preservation officer functions",
+   "open_questions": [
+    "Which functions can Interior take over, and who pays for doing so?"
+   ],
    "supporting": [
     {
      "agency": "states",
@@ -3860,6 +4824,8 @@
    ]
   },
   "2301-4": {
+   "key_action": "Audit State preservation programs every 4 years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "states",
@@ -3872,10 +4838,16 @@
    ]
   },
   "2301-5": {
+   "key_action": "Evaluate Tribal preservation programs every 2 years",
+   "open_questions": [],
    "supporting": [],
    "none_why": "The Advisory Council on Historic Preservation and Tribes are already named, and the Bureau of Indian Affairs is already part of the Department of the Interior."
   },
   "2301-6": {
+   "key_action": "Disapprove inconsistent Tribal preservation programs",
+   "open_questions": [
+    "Who sets the metrics used to judge Tribal programs?"
+   ],
    "supporting": [
     {
      "agency": "tribes",
@@ -3884,6 +4856,8 @@
    ]
   },
   "2301-7": {
+   "key_action": "Give Tribes notice and time to correct",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -3892,6 +4866,8 @@
    ]
   },
   "2301-8": {
+   "key_action": "Set process to reinstate Tribal programs",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "achp",
@@ -3900,6 +4876,10 @@
    ]
   },
   "2301-9": {
+   "key_action": "Establish Tribal program oversight methods",
+   "open_questions": [
+    "What counts as undue burden on a Tribal Historic Preservation Officer?"
+   ],
    "supporting": [
     {
      "agency": "achp",
@@ -3908,6 +4888,8 @@
    ]
   },
   "2301-10": {
+   "key_action": "Provide Tribal oversight technical assistance",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "achp",
@@ -3916,6 +4898,8 @@
    ]
   },
   "2301-11": {
+   "key_action": "Audit Tribal programs every 4 years",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "tribes",
@@ -3924,6 +4908,10 @@
    ]
   },
   "2301-12": {
+   "key_action": "Decide whether a project is an undertaking",
+   "open_questions": [
+    "Does the 30-day clock run from the request or from a complete request?"
+   ],
    "supporting": [
     {
      "agency": "achp",
@@ -3936,6 +4924,10 @@
    ]
   },
   "2301-13": {
+   "key_action": "Prepare area of potential effects report",
+   "open_questions": [
+    "What level of identification effort is required to name historic properties?"
+   ],
    "supporting": [
     {
      "agency": "achp",
@@ -3944,6 +4936,10 @@
    ]
   },
   "2301-14": {
+   "key_action": "Seek input from preservation officers and Tribes",
+   "open_questions": [
+    "Is information sent after 30 days ignored or only optional to use?"
+   ],
    "supporting": [
     {
      "agency": "achp",
@@ -3952,6 +4948,8 @@
    ]
   },
   "2301-15": {
+   "key_action": "Finish report and begin consultation within 60 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "achp",
@@ -3960,6 +4958,8 @@
    ]
   },
   "2301-16": {
+   "key_action": "Reach consultation determination within 90 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "achp",
@@ -3968,6 +4968,8 @@
    ]
   },
   "2301-17": {
+   "key_action": "Request Advisory Council comments",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doi",
@@ -3976,6 +4978,8 @@
    ]
   },
   "2301-18": {
+   "key_action": "Submit Advisory Council comments within 45 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doi",
@@ -3984,6 +4988,8 @@
    ]
   },
   "2301-19": {
+   "key_action": "Issue final determination after Council comments",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doi",
@@ -3992,6 +4998,8 @@
    ]
   },
   "2301-20": {
+   "key_action": "Designate lead agency for Section 106",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ceq",
@@ -4000,6 +5008,8 @@
    ]
   },
   "2301-21": {
+   "key_action": "Designate lead Federal agency within 15 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "achp",
@@ -4008,6 +5018,8 @@
    ]
   },
   "2301-22": {
+   "key_action": "Start Section 106 with environmental review",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "achp",
@@ -4020,6 +5032,10 @@
    ]
   },
   "2301-23": {
+   "key_action": "Decide extensions of consultation deadline",
+   "open_questions": [
+    "How does an agency request an extension, and what record shows circumstances were beyond the consulting parties' control?"
+   ],
    "supporting": [
     {
      "agency": "achp",
@@ -4032,6 +5048,10 @@
    ]
   },
   "2301-24": {
+   "key_action": "Require supervisors to fix late consultations",
+   "open_questions": [
+    "How is a substantive role in a late consultation determined, and how is half the workweek tracked?"
+   ],
    "supporting": [
     {
      "agency": "opm",
@@ -4040,6 +5060,8 @@
    ]
   },
   "2301-25": {
+   "key_action": "Respond to consulting party objections within 30 days",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "achp",
@@ -4048,6 +5070,10 @@
    ]
   },
   "2301-26": {
+   "key_action": "Proceed when consulting parties do not respond",
+   "open_questions": [
+    "How does proceeding after a Tribe's silence fit the Tribal consultation duty preserved by section 302706(b)?"
+   ],
    "supporting": [
     {
      "agency": "achp",
@@ -4056,6 +5082,8 @@
    ]
   },
   "2301-27": {
+   "key_action": "Enter agreement with Advisory Council when officer silent",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doi",
@@ -4064,6 +5092,8 @@
    ]
   },
   "2301-28": {
+   "key_action": "Notify consulting parties of final action",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doj",
@@ -4072,6 +5102,8 @@
    ]
   },
   "2301-29": {
+   "key_action": "Substitute NEPA document for Section 106 report",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "ceq",
@@ -4080,6 +5112,8 @@
    ]
   },
   "2301-30": {
+   "key_action": "Develop programmatic alternatives for routine undertakings",
+   "open_questions": [],
    "supporting": [
     {
      "agency": "doi",
@@ -4088,6 +5122,10 @@
    ]
   },
   "2301-31": {
+   "key_action": "Develop Tribal preservation officer standards",
+   "open_questions": [
+    "Who has final say if Tribes and Interior disagree on the standards?"
+   ],
    "supporting": [
     {
      "agency": "achp",
@@ -4096,10 +5134,18 @@
    ]
   },
   "2302-1": {
+   "key_action": "Authorize $200 million yearly for preservation fund",
+   "open_questions": [
+    "Is the $200,000,000 drawn from the fund's unappropriated balance or the general fund, and who decides?"
+   ],
    "supporting": [],
    "none_why": "This sets an authorization amount, which is Congress's step, and no agency has separate work in it."
   },
   "2302-2": {
+   "key_action": "Establish Tribal preservation records grant program",
+   "open_questions": [
+    "Who sets selection criteria for the competitive grants, and by when?"
+   ],
    "supporting": [
     {
      "agency": "achp",
@@ -4108,6 +5154,11 @@
    ]
   },
   "3001-1": {
+   "key_action": "Run tax exclusion awareness program",
+   "open_questions": [
+    "Is any funding provided for the awareness program?",
+    "By what date must the program begin?"
+   ],
    "supporting": [],
    "none_why": "The Department of the Treasury and the Department of Justice are already named, and the Internal Revenue Service is part of Treasury."
   }

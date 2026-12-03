@@ -3,7 +3,7 @@
 write(path, sheets) where sheets is a list of dicts:
   {"name": str, "columns": [(header, width, group)], "rows": [[str|int, ...]], "freeze": bool}
 group 0 is a plain header, 1 a shaded one (used to set off a block of columns). Every cell wraps and sits at the
-top; the first row is bold, frozen and filtered. The same input gives the same bytes, so the file can be
+top; the first row and first four columns are frozen; the first row is bold and filtered. The same input gives the same bytes, so the file can be
 committed and checked in CI.
 """
 from __future__ import annotations
@@ -60,7 +60,7 @@ def sheet_xml(s: dict) -> str:
     for r, vals in enumerate(s["rows"], start=2):
         rows.append(f'<row r="{r}">' + "".join(cell(f"{col(i)}{r}", v, body_style[i]) for i, v in enumerate(vals)) + "</row>")
     last = f"{col(len(cols) - 1)}{len(s['rows']) + 1}"
-    pane = ('<sheetViews><sheetView workbookViewId="0"><pane xSplit="3" ySplit="1" topLeftCell="D2" activePane="bottomRight" state="frozen"/>'
+    pane = ('<sheetViews><sheetView workbookViewId="0"><pane xSplit="4" ySplit="1" topLeftCell="E2" activePane="bottomRight" state="frozen"/>'
             '</sheetView></sheetViews>') if s.get("freeze") else '<sheetViews><sheetView workbookViewId="0"/></sheetViews>'
     flt = f'<autoFilter ref="A1:{last}"/>' if s.get("freeze") else ""
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'

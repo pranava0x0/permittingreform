@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Recommended supporting agencies and DOE offices for each action, for the Implementation CSV only.
+"""Key action, open questions, recommended supporting agencies and DOE offices for each action (CSV and Excel only).
 
   python3 tools/recommend.py merge    # research -> data/recommendations.json
   python3 tools/recommend.py check
 
-These are judgment calls, not what the text says. For each action: agencies the text does not name that an
+These are judgment calls, not what the text says. For each action: the action in a few words, questions the
+text leaves open, agencies the text does not name that an
 implementer should bring in (each with a reason), and, where DOE has a part, the DOE office that would most
 likely take point and the offices that would support it.
 
 Research input: the agencies with a stake in data/agencies.json, the 2026-12-01 closer reading
-(data/research/agencies-2026-12-01/deep*.json) and data/research/recommend-2026-12-03/ (recommend.json, manual.json).
+(data/research/agencies-2026-12-01/deep*.json) and data/research/recommend-2026-12-03/ (recommend.json, manual.json, questions-*.json).
 """
 from __future__ import annotations
 
@@ -55,6 +56,9 @@ def merge() -> int:
             deep.setdefault(aid, []).extend(xs)
     rec = load(REC / "recommend.json")["actions"] if (REC / "recommend.json").exists() else {}
     manual = load(REC / "manual.json")["doe"]
+    qs: dict[str, dict] = {}
+    for f in sorted(REC.glob("questions-*.json")):
+        qs.update(load(f)["actions"])
     out = {}
     for s in load(AGENCIES)["sections"]:
         for a in s["actions"]:
@@ -72,7 +76,8 @@ def merge() -> int:
                 offer(o["agency"], o["why"])
             for x in rec.get(aid, {}).get("supporting", []):
                 offer(x["agency"], x["why"])
-            row = {"supporting": [{"agency": k, "why": v} for k, v in sup.items()]}
+            row = {"key_action": qs.get(aid, {}).get("key_action", ""), "open_questions": qs.get(aid, {}).get("open_questions", []),
+                   "supporting": [{"agency": k, "why": v} for k, v in sup.items()]}
             if not sup and rec.get(aid, {}).get("none_why"):
                 row["none_why"] = rec[aid]["none_why"]
             offices = [n for o in deep.get(aid, []) if o["agency"] in doe for n in RENAME.get(o["office"], [o["office"]])]
@@ -110,6 +115,13 @@ def check(errors: list[str]) -> dict:
         a = acts.get(aid)
         if not a:
             continue
+        if not 3 <= len(r.get("key_action", "").split()) <= 8 or r["key_action"].endswith("."):
+            errors.append(f"recommendations {aid}: key_action is 3 to 8 words with no period: {r.get('key_action')!r}")
+        if len(r.get("open_questions", [])) > 3:
+            errors.append(f"recommendations {aid}: at most 3 open questions")
+        for q in r.get("open_questions", []):
+            if not q.endswith("?") or len(q.split()) > 25:
+                errors.append(f"recommendations {aid}: an open question is one question of 25 words or fewer: {q[:60]!r}")
         named = {x["agency"] for k in ("lead", "support") for x in a.get(k, [])}
         for x in r["supporting"]:
             if x["agency"] not in reg or x["agency"] in PLACEHOLDERS:
