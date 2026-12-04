@@ -95,6 +95,26 @@ class Routes(unittest.TestCase):
         self.assertIn("at%3A%2F%2Fexample.bsky.social%2Fapp.bsky.feed.post%2F3abc", target)
         self.assertEqual(webfetch.route("https://www.youtube.com/watch?v=abc")[0], "youtube")
 
+    def test_a_script_closed_with_a_space_does_not_swallow_the_page(self):
+        raw = '<script>var a = 1;</script >\n<p>The release text.</p>\n<script>var b = 2;</script>'
+        self.assertIn("The release text.", webfetch.html_to_text(raw))
+
+    def test_a_gzip_body_without_a_content_encoding_header_is_decoded(self):
+        import gzip as _gz
+        body = _gz.compress(b"<html><body><p>This is a huge step forward.</p></body></html>")
+
+        class Resp:
+            status = 200
+            headers = {"Content-Type": "text/html"}
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, n=-1): return body
+            def geturl(self): return "https://example.test/gz"
+        with patch.object(webfetch.urllib.request, "urlopen", return_value=Resp()), \
+                patch.object(webfetch, "_cache_put"), patch.object(webfetch, "_save_status", create=True):
+            page = webfetch.read("https://example.test/gz", refresh=True)
+        self.assertIn("This is a huge step forward.", page.text)
+
     def test_an_x_photo_link_is_checked_through_its_post(self):
         post = webfetch.route("https://x.com/hausfath/status/2105398276681785416")
         self.assertEqual(webfetch.route("https://x.com/hausfath/status/2105398276681785416/photo/1"), post)

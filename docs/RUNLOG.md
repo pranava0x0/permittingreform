@@ -171,3 +171,12 @@ Mapped SA 7022's 14 edit instructions to sections of the substitute, with all th
 - Gate repair: Yahoo's copy of The Hill's November 30 story now prints "Jan. 2nd" where it read "January 2nd"; the Jeffries quote follows the page.
 - Not done: no X sweep in the logged-in Chrome tab. Pages from The Hill, Energy-Storage.News, Renewable Energy World, PV Tech and US News answered 403 or timed out, and Sheppard Mullin answered 429.
 - Agents: Claude Sonnet 5.5 (article sweep, 271K tokens). Claude Opus 5.5 (main session: integration, claim passages, gates).
+
+## December 3, 2026 (afternoon): signed into law, S. 5848, DOE and the environmental laws
+
+- Floor: no roll call touched the bill (Senate 288 to 290, House 339 were other measures). The White House says the President signed H.R. 2347 into law on December 3; a timeline milestone and the Overview's first status line cite its "Signed into Law" notice. The stale "Signing expected" line is gone. Congress.gov's newest action is still December 1.
+- The Senate passed S. 5848 by unanimous consent on December 3, a separate bill with the managers' amendment Sen. Merkley blocked on November 19; it is a timeline event, not a milestone, citing @SenatePress and Sen. Whitehouse. Its text is not published; the backlog says what to check against SA 7030.
+- Coverage: 29 articles and 39 X posts dated December 2 and 3 (the first X sweep in the logged-in Chrome tab since November 30). Claims: 31 tied to passages of the passed text, 10 skipped, 3 of those because they describe S. 5848 rather than the signed text.
+- DOE research: 27 provisions of the NEPA, Clean Water Act, Clean Air Act and Section 106 sections, each with what DOE must do and where existing DOE programs could help (`data/research/doe-envlaws-2026-12-03/`). EPA's new 401 rule went on Federal Register public inspection the same day.
+- Fixes: the page reader now decodes a gzip body sent without a Content-Encoding header (atr.org), and a `</script >` close tag no longer swallows the rest of the page (capito.senate.gov). Each has a test that fails without the fix.
+- Agents: Claude Sonnet 5.5 (article sweep, 198K tokens; X sweep in Chrome, 190K tokens), Claude Opus 5.5 (DOE research, 288K tokens; main session: integration, claim passages, gates).
