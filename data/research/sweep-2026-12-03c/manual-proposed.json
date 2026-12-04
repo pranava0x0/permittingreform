@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "date": "2026-12-03",
+   "type": "gov_press_release",
+   "outlet": "The White House",
+   "title": "President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again",
+   "url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+   "summary": "The White House announces the signing and collects statements from Trump, Vance, Wright, Burgum, FERC Chairman Swett, senators, House members and industry groups, and repeats its forecast of lower electric bills.",
+   "stance": "supports",
+   "quote": {
+    "text": "Today, President Donald J. Trump officially signed the Bipartisan American Affordability and Jobs Act of 2026 into law, delivering the most consequential permitting reform in generations.",
+    "speaker": "The White House"
+   },
+   "topics": [
+    "white-house",
+    "congress",
+    "courts",
+    "data-centers"
+   ],
+   "sector": "white_house",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "2107",
+     "quote": "I’m proud that this law includes language I negotiated to protect consumers from data center energy and infrastructure costs."
+    },
+    {
+     "n": "1401",
+     "quote": "It also makes it harder for future administrations to revoke permits issued by their predecessors"
+    }
+   ],
+   "claims": [
+    {
+     "text": "The law is projected to cut electric bills by up to $366 per year, lower other household expenses by up to $257 per year, raise real wages by up to $922 per year, boost GDP by up to $243 billion annually, and unlock up to $1.5 trillion in new investment and energy projects.",
+     "speaker": "The White House",
+     "about": "projected household savings"
+    },
+    {
+     "text": "I’m proud that this law includes language I negotiated to protect consumers from data center energy and infrastructure costs.",
+     "speaker": "Sen. Jon Husted",
+     "about": "data center costs",
+     "sections_hint": [
+      "2107"
+     ]
+    },
+    {
+     "text": "You have permit certainty — you know that if a project is getting off the ground, if it doesn’t have some pushback within the first several months, then you can continue forward with the project",
+     "speaker": "Jarrod Agen, National Energy Dominance Council",
+     "about": "window to challenge projects",
+     "sections_hint": [
+      "1110"
+     ]
+    },
+    {
+     "text": "It also makes it harder for future administrations to revoke permits issued by their predecessors, a practice that has become a feature of energy politics under both Republican and Democratic presidents.",
+     "speaker": "Tom Pyle, American Energy Alliance",
+     "about": "revoking issued permits",
+     "sections_hint": [
+      "1401"
+     ]
+    },
+    {
+     "text": "The legislation delivers important wins by narrowing the scope of environmental reviews under the National Environmental Policy Act and Section 401 of the Clean Water Act, and imposes enforceable deadlines for government decisions.",
+     "speaker": "Tom Pyle, American Energy Alliance",
+     "about": "scope of 401 certification",
+     "sections_hint": [
+      "1202",
+      "1403"
+     ]
+    },
+    {
+     "text": "deadlines on federal reviews, limits on drawn-out lawsuits, and more federal authority to site interstate power lines.",
+     "speaker": "Rob Allen, Jr., IBEW Local 46",
+     "about": "Federal transmission siting",
+     "sections_hint": [
+      "2101"
+     ]
+    },
+    {
+     "text": "BAAJA also will accelerate the ability of building owners to deploy technologies such as rooftop solar, batteries, and smart thermostats to stabilize the grid during peak demand.",
+     "speaker": "Jeffrey D. DeBoer, The Real Estate Roundtable",
+     "about": "distributed energy in markets",
+     "sections_hint": [
+      "2108"
+     ]
+    },
+    {
+     "text": "BAAJA sets clear review timelines, makes permits durable once they’re issued, and puts an end to the endless litigation that has stalled critical projects for years while preserving key environmental protections.",
+     "speaker": "Todd Snitchler, Electric Power Supply Association",
+     "about": "durable permits",
+     "sections_hint": [
+      "1401",
+      "1110"
+     ]
+    }
+   ]
+  }
+ ]
+}

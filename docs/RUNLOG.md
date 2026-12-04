@@ -180,3 +180,11 @@ Mapped SA 7022's 14 edit instructions to sections of the substitute, with all th
 - DOE research: 27 provisions of the NEPA, Clean Water Act, Clean Air Act and Section 106 sections, each with what DOE must do and where existing DOE programs could help (`data/research/doe-envlaws-2026-12-03/`). EPA's new 401 rule went on Federal Register public inspection the same day.
 - Fixes: the page reader now decodes a gzip body sent without a Content-Encoding header (atr.org), and a `</script >` close tag no longer swallows the rest of the page (capito.senate.gov). Each has a test that fails without the fix.
 - Agents: Claude Sonnet 5.5 (article sweep, 198K tokens; X sweep in Chrome, 190K tokens), Claude Opus 5.5 (DOE research, 288K tokens; main session: integration, claim passages, gates).
+
+## December 3, 2026 (evening): the White House signing release and reactions
+
+- Floor: no roll call touched the bill (Senate 292 and 293 were other measures). The status check flagged a Senate floor log line about "H.R. 2347, Northern Nevada Economic Development and Conservation Act", which is a different bill under a misprinted number.
+- The White House release "President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again" is a coverage item and a second source on the signing milestone. It collects statements from the administration, 57 members of Congress and industry groups. Seven of its claims are tied to passages of the signed text; its household-savings forecast is skipped.
+- Coverage: 25 articles and 17 X posts dated December 2 to 4, plus the release. Two articles the agent proposed were already held under other URLs (Deseret News, SEIA) and were dropped. Claims: 37 tied to passages, 5 skipped (forecasts, a count of FERC rules, effective dates, S. 5848).
+- KOSU, Jenner & Block and Axios refuse scripts; all 11 quotes from them were confirmed in Chrome and recorded in `data/checks/browser.json`. Jenner & Block and Axios keep most of their text out of `innerText`, so the check read `textContent`.
+- Agents: Claude Sonnet 5.5 (article sweep, 319K tokens), Claude Opus 5.5 (main session: X collection in Chrome, the White House release, integration, claim passages, gates).
