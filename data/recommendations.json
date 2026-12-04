@@ -53,7 +53,7 @@
     },
     {
      "agency": "doe",
-     "why": "DOE loan and grant programs fund non-Federal projects whose NEPA status turns on this definition."
+     "why": "DOE grant and cost-share programs fund non-Federal projects whose NEPA status turns on this definition; loan-only involvement is excluded outright."
     },
     {
      "agency": "usda",
@@ -65,11 +65,12 @@
     }
    ],
    "doe": {
-    "lead": "Office of Energy Dominance Financing",
+    "lead": "Office of NEPA Policy and Compliance",
     "support": [
-     "Office of NEPA Policy and Compliance"
+     "Office of Electricity",
+     "Office of Critical Minerals and Energy Innovation"
     ],
-    "why": "It runs DOE's loan programs (the former Loan Programs Office), whose borrowers' projects are the non-Federal projects whose NEPA coverage turns on the substantial Federal control test; the Office of NEPA Policy and Compliance would likely write the department's reading of it."
+    "why": "It would write DOE's reading of the test. Loan-only involvement is now excluded outright, so the test matters most for DOE grants, which the Office of Electricity and the Office of Critical Minerals and Energy Innovation run."
    }
   },
   "1102-5": {
@@ -304,13 +305,13 @@
     },
     {
      "agency": "doe",
-     "why": "DOE loan and grant applicants could use the request."
+     "why": "DOE grant recipients and permit applicants could use the request."
     }
    ],
    "doe": {
-    "lead": "Office of Energy Dominance Financing",
+    "lead": "Office of NEPA Policy and Compliance",
     "support": [],
-    "why": "Loan applicants are the DOE project sponsors most likely to ask to skip from an environmental assessment to an environmental impact statement, and this office manages those applications."
+    "why": "It oversees DOE's environmental assessments and impact statements; requests would come from grant recipients and permit applicants, since loan-only projects are no longer major Federal actions."
    }
   },
   "1105-5": {
@@ -932,15 +933,16 @@
     },
     {
      "agency": "doe",
-     "why": "DOE loan and grant applications would be subject to the clock."
+     "why": "DOE authorizations, such as Presidential permits for cross-border lines and LNG export approvals, would be subject to the clock."
     }
    ],
    "doe": {
-    "lead": "Office of Energy Dominance Financing",
+    "lead": "Office of Electricity",
     "support": [
+     "Office of Nuclear Energy",
      "Office of NEPA Policy and Compliance"
     ],
-    "why": "Loan and loan guarantee applications are where DOE most often receives applications from project sponsors, so this office would run the 60-day completeness clock, with the Office of NEPA Policy and Compliance supporting."
+    "why": "It takes Presidential permit applications for cross-border transmission lines, a DOE authorization the clock covers; loans and grants are not authorizations. The Office of Nuclear Energy takes Reactor Pilot Program applications."
    }
   },
   "1109-2": {
@@ -1067,15 +1069,15 @@
    "supporting": [
     {
      "agency": "doe",
-     "why": "Its national laboratories already build AI and data tools for NEPA documents, which can serve as prototypes."
+     "why": "PNNL's PermitAI tools for NEPA documents, which DOE funds, could serve as prototypes."
     }
    ],
    "doe": {
-    "lead": "Office of NEPA Policy and Compliance",
+    "lead": "Office of Critical Minerals and Energy Innovation",
     "support": [
-     "Office of the Under Secretary of Energy"
+     "Office of NEPA Policy and Compliance"
     ],
-    "why": "Its national laboratories already build AI and data tools for NEPA documents, which can serve as prototypes."
+    "why": "PNNL says this office and DOE's Office of Policy fund its PermitAI tools, which could serve as prototypes; the Office of NEPA Policy and Compliance would bring DOE's own NEPA records and needs."
    }
   },
   "1121-7": {
@@ -1108,15 +1110,15 @@
     },
     {
      "agency": "doe",
-     "why": "Its national laboratories have built permitting data and AI tools that could feed the system."
+     "why": "PNNL's PermitAI project, which DOE funds, built permitting data and AI tools that could feed the system."
     }
    ],
    "doe": {
-    "lead": "Office of NEPA Policy and Compliance",
+    "lead": "Office of Critical Minerals and Energy Innovation",
     "support": [
-     "Office of the Under Secretary of Energy"
+     "Office of NEPA Policy and Compliance"
     ],
-    "why": "Its national laboratories have built permitting data and AI tools that could feed the system."
+    "why": "PNNL's PermitAI project, which this office helps fund, built the NEPATEC corpus of NEPA documents that could seed the ePermit data model; the Office of NEPA Policy and Compliance would supply DOE's records."
    }
   },
   "1121-9": {
@@ -3511,7 +3513,7 @@
      "Southwestern Power Administration",
      "Southeastern Power Administration"
     ],
-    "why": "Each Administrator would develop and run its own plan; Bonneville already sets pay outside the General Schedule under its own statutes, so the others would likely follow its survey method."
+    "why": "Each Administrator would develop and run its own plan; Bonneville, the largest, would likely set the survey method the others follow."
    }
   },
   "2112-2": {
@@ -4667,7 +4669,9 @@
    ],
    "doe": {
     "lead": "Office of Electricity",
-    "support": [],
+    "support": [
+     "Office of Critical Minerals and Energy Innovation"
+    ],
     "why": "It holds the offshore transmission planning work the Grid Deployment Office ran, and would co-identify routes with BOEM, with the wind program in the Office of Critical Minerals and Energy Innovation supporting."
    }
   },

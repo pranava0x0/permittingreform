@@ -136,6 +136,9 @@ def check(errors: list[str]) -> dict:
             for o in [r["doe"]["lead"], *r["doe"]["support"]]:
                 if o not in DOE_OFFICES:
                     errors.append(f"recommendations {aid}: {o!r} is not a DOE office on the list")
+            for o in DOE_OFFICES:
+                if o in r["doe"]["why"] and o not in [r["doe"]["lead"], *r["doe"]["support"]]:
+                    errors.append(f"recommendations {aid}: the reason names {o} but the row leaves it out")
             involved = named | {x["agency"] for x in r["supporting"]}
             if not involved & doe:
                 errors.append(f"recommendations {aid}: DOE offices given but DOE has no part")

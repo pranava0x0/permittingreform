@@ -15,6 +15,7 @@ bytes; pass refresh=True to fetch again. Built on tools/govfetch.py.
 """
 from __future__ import annotations
 
+import gzip
 import html
 import io
 import json
@@ -97,7 +98,7 @@ INLINE_TAGS = "a|abbr|b|bdi|bdo|cite|code|data|del|dfn|em|font|i|ins|kbd|mark|q|
 
 
 def html_to_text(raw: str) -> str:
-    raw = re.sub(r"(?is)<(script|style|noscript|svg|template)\b.*?</\1>", " ", raw)
+    raw = re.sub(r"(?is)<(script|style|noscript|svg|template)\b.*?</\1\s*>", " ", raw)  # "</script >" closes a script too (capito.senate.gov)
     raw = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h\d|tr|blockquote|section|article)>", "\n", raw)
     raw = re.sub(rf"(?is)</?(?:{INLINE_TAGS})\b[^>]*>", "", raw)
     raw = re.sub(r"(?s)<[^>]+>", " ", raw)
@@ -240,6 +241,8 @@ def read(url: str, *, refresh: bool = False) -> Page:
             try:
                 with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
                     content = resp.read(MAX_BYTES)
+                    if content[:2] == b"\x1f\x8b":  # some servers gzip the body without a Content-Encoding header (atr.org)
+                        content = gzip.decompress(content)
                     ctype = resp.headers.get("Content-Type")
                     page.status = resp.status
                     page.final_url = resp.geturl()
