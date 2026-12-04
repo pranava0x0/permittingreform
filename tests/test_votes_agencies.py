@@ -1,6 +1,7 @@
 """House roll calls checked against the Clerk's XML, statements after a vote, and the agency map's spans."""
 import copy
 import unittest.mock
+import hashlib
 import json
 import re
 import sys
@@ -193,8 +194,16 @@ class AgencyMap(unittest.TestCase):
             for f in build.WEB_WORKBOOK_FIELDS:
                 self.assertEqual(str(payload["workbook"][aid][f]), r[f], f"{aid} {f}")
         app = (ROOT / "site/app.js").read_text(encoding="utf-8")
-        for _, (header, _, _) in build.AGENCY_XLSX_COLUMNS.items():
+        # The download links change with the rows, so a cached file can't stand in for a newer one.
+        csv_text = (ROOT / "site/data/implementation.csv").read_text(encoding="utf-8")
+        self.assertEqual(payload["downloads_version"], hashlib.sha256(csv_text.encode("utf-8")).hexdigest()[:10])
+        self.assertIn('"data/implementation.xlsx" + v', app)
+        self.assertNotIn('"data/implementation.xlsx",', app)
+        for header in ("Bill section", "Action Summary", "Statute Description", "Lead agency"):
             self.assertIn(f'"{header}"]', app)
+        # The rest of the workbook's columns are for the downloads only.
+        for header in ("Required Statute Output", "DOE Role", "Likely DOE lead", "OP Priority"):
+            self.assertNotIn(f'"{header}"]', app)
 
     def test_rows_match_does_workbook(self):
         # Rows DOE's own statutory-requirements workbook carries (photos shared 2026-12-04): bill section, agency
