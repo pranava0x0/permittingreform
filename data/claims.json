@@ -3324,8 +3324,8 @@
    "id": "c-2026-11-24-rigzone-1",
    "media_url": "https://www.rigzone.com/news/baaja_permitting_bill_passes_senate-24-nov-2026-185155-article/",
    "speaker": "Rigzone, quoting the Congress.gov summary",
-   "quote": "“The bill limits the scope of the National Environmental Policy Act and expedites environmental reviews,” the summary states.",
-   "about": "NEPA scope and review deadlines",
+   "quote": "“The bill limits the scope of the National Environmental Policy Act, including by further limiting the types of federal actions that trigger environmental review, and exempting additional types of projects from environmental review,” the summary states.",
+   "about": "NEPA scope",
    "review": [
     {
      "section": "1102",
@@ -3336,11 +3336,6 @@
      "section": "1102",
      "text": "grants (including capitalization grants), cost-share awards, or other forms of financial assistance where a Federal agency does not exercise predominant control and responsibility over the subsequent use of such financial assistance or the environmental effect of the action;",
      "look": "the control standard"
-    },
-    {
-     "section": "1106",
-     "text": "the lead agency shall publish an environmental impact statement, if applicable, not later than the date that is 2 years after the earlier of",
-     "look": "the deadline and when it starts"
     }
    ]
   },
@@ -4187,7 +4182,7 @@
    "id": "c-2026-12-03-foxnews-1",
    "media_url": "https://www.foxnews.com/politics/trumps-sweeping-energy-victory-could-save-american-families-hundreds-year-experts-flag-major-caveat",
    "speaker": "Fox News",
-   "quote": "BAAJA would also codify Trump’s Ratepayer Protection Pledge into law, requiring changes to federal electricity transmission policies aimed at preventing the infrastructure costs associated with qualifying data centers from being passed on to American families.",
+   "quote": "BAAJA also codifies Trump’s Ratepayer Protection Pledge into law, requiring changes to federal electricity transmission policies aimed at preventing the infrastructure costs associated with qualifying data centers from being passed on to American families.",
    "about": "data center cost protection",
    "review": [
     {
@@ -5630,6 +5625,91 @@
      "section": "1110",
      "text": "is filed not later than 150 days after the date on which, unless a shorter deadline is specified under Federal law— “(A) in the case of a claim in which an environmental impact statement was prepared, the applicable authorization was published in the Federal Register; and “(B) in the case of any other claim, the authorization was made public;",
      "look": "the number of days and when the clock starts"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-04-commondreams-1",
+   "media_url": "https://www.commondreams.org/news/keystone-xl-pipeline",
+   "speaker": "President Donald Trump, as quoted by Common Dreams",
+   "quote": "With this bill, once a project is approved, the approval cannot be revoked",
+   "about": "Permits once issued",
+   "review": [
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which actions are barred and from what date"
+    },
+    {
+     "section": "1401",
+     "text": "(B) the holder of the Federal authorization or permit has materially breached the terms of the Federal authorization or permit or otherwise materially violated applicable law; (C) the Federal authorization or permit was obtained through fraud, intentional concealment, or material misrepresentation;",
+     "look": "the exceptions to the bar"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-04-covington-1",
+   "media_url": "https://www.insideenergyandenvironment.com/2026/12/baaja-now-enacted-key-changes-implementation-challenges/",
+   "speaker": "Covington & Burling attorneys",
+   "quote": "agencies generally may not cancel, suspend, or significantly change an approval in effect on or after November 6, 2026",
+   "about": "Permits once issued",
+   "review": [
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which actions are barred and from what date"
+    },
+    {
+     "section": "1401",
+     "text": "(B) the holder of the Federal authorization or permit has materially breached the terms of the Federal authorization or permit or otherwise materially violated applicable law; (C) the Federal authorization or permit was obtained through fraud, intentional concealment, or material misrepresentation;",
+     "look": "the exceptions to the bar"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-04-covington-2",
+   "media_url": "https://www.insideenergyandenvironment.com/2026/12/baaja-now-enacted-key-changes-implementation-challenges/",
+   "speaker": "Covington & Burling attorneys",
+   "quote": "revise how it prices transmission service for data centers within 90 days",
+   "about": "Data center transmission pricing deadline",
+   "review": [
+    {
+     "section": "2107",
+     "text": "Not later than 90 days after the date of enactment of this Act, the Commission shall— (i) revise the 1994 transmission pricing policy statement",
+     "look": "the deadline and what FERC must revise"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-04-covington-3",
+   "media_url": "https://www.insideenergyandenvironment.com/2026/12/baaja-now-enacted-key-changes-implementation-challenges/",
+   "speaker": "Covington & Burling attorneys",
+   "quote": "decide within 60 days whether an application is complete",
+   "about": "Application completeness",
+   "review": [
+    {
+     "section": "1109",
+     "text": "not later than 60 days after the date on which the project sponsor submits the application, the Federal agency shall—",
+     "look": "the deadline and when it starts"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-04-hoeven-1",
+   "media_url": "https://www.hoeven.senate.gov/newsroom/press-releases/hoeven-joins-president-trump-as-bipartisan-permitting-reform-bill-is-signed-into-law",
+   "speaker": "Office of Sen. John Hoeven",
+   "quote": "requiring data centers to pay infrastructure, transmission and other costs",
+   "about": "Data center costs",
+   "review": [
+    {
+     "section": "2107",
+     "text": "it is the policy of the United States that computational load owners and computational load operators bear the full cost of any electric service that they require and the full cost of any infrastructure built to serve them, regardless of whether they take the electric service that they request, so that such costs are not borne by other customers, including residential customers;",
+     "look": "who pays the cost"
+    },
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "who pays the cost"
     }
    ]
   }
