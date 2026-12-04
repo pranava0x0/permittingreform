@@ -1,0 +1,268 @@
+{
+ "items": [
+  {
+   "date": "2026-12-04",
+   "type": "news",
+   "outlet": "Common Dreams",
+   "title": "'We'll Get It Done,' Trump Says of Keystone XL Pipeline While Signing BAAJA",
+   "url": "https://www.commondreams.org/news/keystone-xl-pipeline",
+   "summary": "Common Dreams reports that Sierra Club's Loren Blackford called the law deeply flawed and that Trump said approved projects cannot be revoked.",
+   "stance": "reporting",
+   "quote": {
+    "text": "BAAJA remains a deeply flawed piece of legislation",
+    "speaker": "Loren Blackford, Sierra Club"
+   },
+   "topics": [
+    "congress",
+    "pipelines"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "author": "Jessica Corbett",
+   "claims": [
+    {
+     "text": "With this bill, once a project is approved, the approval cannot be revoked",
+     "speaker": "President Trump, as quoted by Common Dreams",
+     "about": "permit revocation limits",
+     "sections_hint": [
+      "1401"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Heatmap News",
+   "title": "13 Thoughts About the Permitting Reform Law",
+   "url": "https://heatmap.news/daily/13-thoughts-baaja-permitting-reform",
+   "summary": "Robinson Meyer writes that the law weakens NEPA and makes historic transmission changes.",
+   "stance": "mixed",
+   "quote": {
+    "text": "The law’s transmission changes are historic",
+    "speaker": "Robinson Meyer, Heatmap"
+   },
+   "topics": [
+    "congress",
+    "transmission"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "author": "Robinson Meyer"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Latitude Media",
+   "title": "What does BAAJA mean for FERC?",
+   "url": "https://www.latitudemedia.com/news/what-does-baaja-mean-for-ferc/",
+   "summary": "Latitude Media reports FERC Commissioner David Rosner's reaction and former chairman Mark Christie's view of Section 2116.",
+   "stance": "reporting",
+   "quote": {
+    "text": "effectively double-clicks on the backbone of energy regulation change that we’ve already been driving at FERC",
+    "speaker": "Commissioner David Rosner, FERC"
+   },
+   "topics": [
+    "congress",
+    "ferc"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "author": "Rebecca Egan McCarthy",
+   "sections": [
+    {
+     "n": "2116",
+     "quote": "Section 2116 of the bill also gives FERC the authority to oversee and restructure the corporate boards that govern RTOs and ISOs"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Scientific American",
+   "title": "Nuclear power, clean energy and endangered species are all affected by the BAAJA bill—here’s what to know",
+   "url": "https://www.scientificamerican.com/article/nuclear-power-clean-energy-and-endangered-species-are-all-affected-by-the-baaja-bill-heres-what-to-know/",
+   "summary": "Scientific American quotes Resources for the Future, the Native American Rights Fund and Defenders of Wildlife on grid, tribal consultation and endangered species effects.",
+   "stance": "mixed",
+   "quote": {
+    "text": "But this is obviously a generational setback.",
+    "speaker": "Chris Westfall, Defenders of Wildlife"
+   },
+   "topics": [
+    "congress",
+    "endangered-species"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "author": "Stephanie Pappas"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "analysis",
+   "outlet": "Covington Inside Energy & Environment",
+   "title": "BAAJA Now Enacted: Key Changes & Implementation Challenges",
+   "url": "https://www.insideenergyandenvironment.com/2026/12/baaja-now-enacted-key-changes-implementation-challenges/",
+   "summary": "Covington & Burling attorneys summarize the enacted law's FERC data-center pricing deadline, NEPA clocks and permit-protection rule.",
+   "stance": "neutral",
+   "quote": {
+    "text": "agencies generally may not cancel, suspend, or significantly change an approval in effect on or after November 6, 2026",
+    "speaker": "Covington & Burling LLP"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "industry",
+   "route": "direct",
+   "author": "W. Andrew Jack, Gary S. Guzy, Jayni Hein, Carol Browner, Kevin Poloncarz, Daniel Feldman, Gabe Neville, Gabriela Nalvio Melillo",
+   "sections": [
+    {
+     "n": "2107",
+     "quote": "revise how it prices transmission service for data centers within 90 days"
+    },
+    {
+     "n": "1109",
+     "quote": "decide within 60 days whether an application is complete"
+    },
+    {
+     "n": "1106",
+     "quote": "starts the clock on NEPA’s deadlines for finishing environmental reviews"
+    },
+    {
+     "n": "1401",
+     "quote": "agencies generally may not cancel, suspend, or significantly change an approval in effect on or after November 6, 2026"
+    }
+   ],
+   "claims": [
+    {
+     "text": "agencies generally may not cancel, suspend, or significantly change an approval in effect on or after November 6, 2026",
+     "speaker": "Covington & Burling LLP",
+     "about": "permit revocation limits",
+     "sections_hint": [
+      "1401"
+     ]
+    },
+    {
+     "text": "revise how it prices transmission service for data centers within 90 days",
+     "speaker": "Covington & Burling LLP",
+     "about": "data center transmission pricing",
+     "sections_hint": [
+      "2107"
+     ]
+    },
+    {
+     "text": "decide within 60 days whether an application is complete",
+     "speaker": "Covington & Burling LLP",
+     "about": "completeness review deadline",
+     "sections_hint": [
+      "1109"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "gov_press_release",
+   "outlet": "Sen. John Hoeven",
+   "title": "Hoeven Joins President Trump as Bipartisan Permitting Reform Bill is Signed Into Law",
+   "url": "https://www.hoeven.senate.gov/newsroom/press-releases/hoeven-joins-president-trump-as-bipartisan-permitting-reform-bill-is-signed-into-law",
+   "summary": "Sen. Hoeven says he joined the signing and that the law requires data centers to cover infrastructure and transmission costs.",
+   "stance": "supports",
+   "quote": {
+    "text": "requiring data centers to pay infrastructure, transmission and other costs",
+    "speaker": "Sen. John Hoeven"
+   },
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "requiring data centers to pay infrastructure, transmission and other costs",
+     "speaker": "Office of Sen. John Hoeven",
+     "about": "data center cost allocation",
+     "sections_hint": [
+      "2107"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "gov_press_release",
+   "outlet": "Sen. John Barrasso",
+   "title": "President Trump Signs Historic Permitting Reform Legislation into Law",
+   "url": "https://www.barrasso.senate.gov/president-trump-signs-historic-permitting-reform-legislation-into-law/",
+   "summary": "Sen. Barrasso says he attended the signing and that the law limits rescinding issued permits and reduces frivolous lawsuits.",
+   "stance": "supports",
+   "quote": {
+    "text": "It was an honor to join President Trump today as he signed historic permitting reform legislation into law.",
+    "speaker": "Sen. John Barrasso"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "congress",
+   "route": "direct"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "org_statement",
+   "outlet": "TC Energy",
+   "title": "From Bottleneck to Breakthrough: TC Energy Applauds Historic U.S. Permitting Reform",
+   "url": "https://www.tcenergy.com/newsroom/statements/2026/from-bottleneck-to-breakthrough-tc-energy-applauds-historic-u-s-permitting-reform/",
+   "summary": "TC Energy CEO François Poirier applauds the law and points to Canada's Bill C-39.",
+   "stance": "supports",
+   "quote": {
+    "text": "The United States has taken a generational step forward on permitting reform.",
+    "speaker": "François Poirier, TC Energy"
+   },
+   "topics": [
+    "congress",
+    "pipelines"
+   ],
+   "sector": "industry",
+   "route": "direct"
+  }
+ ],
+ "not_found": [
+  {
+   "what": "Public law number",
+   "why": "No fetched page states it; govinfo enrolled-bill page appeared in search but gave none."
+  },
+  {
+   "what": "House step on S. 5848 or the Harder/Cole companion",
+   "why": "Search found no confirmed House action."
+  },
+  {
+   "what": "FERC, CEQ, DOE, Interior implementation statements",
+   "why": "Nothing dated found beyond statutory deadlines; TC Energy page has no Swett quote."
+  },
+  {
+   "what": "Washington Post, Akin Gump, Barlekha Today and RTO Insider pieces",
+   "why": "403 or paywalled/teaser only; not quoted."
+  },
+  {
+   "what": "Verbatim page text",
+   "why": "WebFetch returns model summaries; quotes are short excerpts as returned and the Heatmap/Latitude/SciAm/Covington ones should be re-verified against the pages."
+  }
+ ],
+ "status": {
+  "public_law": null,
+  "public_law_why": "not stated on any fetched page",
+  "s5848_house": null,
+  "implementation": []
+ },
+ "dropped": [
+  {
+   "url": "https://finance.yahoo.com/economy/policy/articles/trucking-rail-intermodal-groups-back-153147868.html",
+   "why": "Same story already held under another URL (FreightWaves, Dec 3)."
+  },
+  {
+   "url": "https://granitestatereport.com/2026/12/04/permitting-law-hr-2347-signed-pappas-yes-goodlander-no-clean-water-data-centers/",
+   "why": "A small site with no named author or editor; not among the outlets the playbook takes."
+  }
+ ]
+}

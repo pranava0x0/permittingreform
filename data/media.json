@@ -1,6 +1,26 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "items": [
+  {
+   "date": "2026-12-04",
+   "type": "news",
+   "outlet": "Common Dreams",
+   "title": "'We'll Get It Done,' Trump Says of Keystone XL Pipeline While Signing BAAJA",
+   "url": "https://www.commondreams.org/news/keystone-xl-pipeline",
+   "summary": "Common Dreams reports that Sierra Club's Loren Blackford called the law deeply flawed and that Trump said approved projects cannot be revoked.",
+   "stance": "reporting",
+   "quote": {
+    "text": "BAAJA remains a deeply flawed piece of legislation",
+    "speaker": "Loren Blackford, Sierra Club"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "author": "Jessica Corbett",
+   "id": "2026-12-04-common-dreams-we-ll-get-it-done-trump-says-of-keystone-xl-pipeline-wh",
+   "verified": true
+  },
   {
    "date": "2026-12-03",
    "type": "news",
@@ -1436,6 +1456,25 @@
   {
    "date": "2026-12-03",
    "type": "org_statement",
+   "outlet": "TC Energy",
+   "title": "From Bottleneck to Breakthrough: TC Energy Applauds Historic U.S. Permitting Reform",
+   "url": "https://www.tcenergy.com/newsroom/statements/2026/from-bottleneck-to-breakthrough-tc-energy-applauds-historic-u-s-permitting-reform/",
+   "summary": "TC Energy CEO François Poirier applauds the law and points to Canada's Bill C-39.",
+   "stance": "supports",
+   "quote": {
+    "text": "The United States has taken a generational step forward on permitting reform.",
+    "speaker": "François Poirier, TC Energy"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "industry",
+   "id": "2026-12-03-tc-energy-from-bottleneck-to-breakthrough-tc-energy-applauds-historic",
+   "verified": true
+  },
+  {
+   "date": "2026-12-03",
+   "type": "org_statement",
    "outlet": "Small Business & Entrepreneurship Council",
    "author": "SBE Council",
    "title": "America Can Build Again: SBE Council Celebrates Signing of Historic Bipartisan Permitting Reform",
@@ -1535,6 +1574,65 @@
    "sector": "congress",
    "id": "2026-12-03-sen-kevin-cramer-president-trump-signs-landmark-permitting",
    "verified": false
+  },
+  {
+   "date": "2026-12-03",
+   "type": "gov_press_release",
+   "outlet": "Sen. John Hoeven",
+   "title": "Hoeven Joins President Trump as Bipartisan Permitting Reform Bill is Signed Into Law",
+   "url": "https://www.hoeven.senate.gov/newsroom/press-releases/hoeven-joins-president-trump-as-bipartisan-permitting-reform-bill-is-signed-into-law",
+   "summary": "Sen. Hoeven says he joined the signing and that the law requires data centers to cover infrastructure and transmission costs.",
+   "stance": "supports",
+   "quote": {
+    "text": "requiring data centers to pay infrastructure, transmission and other costs",
+    "speaker": "Sen. John Hoeven"
+   },
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "sector": "congress",
+   "id": "2026-12-03-sen-john-hoeven-hoeven-joins-president-trump-as-bipartisan-permitting",
+   "verified": true
+  },
+  {
+   "date": "2026-12-03",
+   "type": "gov_press_release",
+   "outlet": "Sen. John Barrasso",
+   "title": "President Trump Signs Historic Permitting Reform Legislation into Law",
+   "url": "https://www.barrasso.senate.gov/president-trump-signs-historic-permitting-reform-legislation-into-law/",
+   "summary": "Sen. Barrasso says he attended the signing and that the law limits rescinding issued permits and reduces frivolous lawsuits.",
+   "stance": "supports",
+   "quote": {
+    "text": "It was an honor to join President Trump today as he signed historic permitting reform legislation into law.",
+    "speaker": "Sen. John Barrasso"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "congress",
+   "id": "2026-12-03-sen-john-barrasso-president-trump-signs-historic-permitting-reform-le",
+   "verified": true
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Scientific American",
+   "title": "Nuclear power, clean energy and endangered species are all affected by the BAAJA bill—here’s what to know",
+   "url": "https://www.scientificamerican.com/article/nuclear-power-clean-energy-and-endangered-species-are-all-affected-by-the-baaja-bill-heres-what-to-know/",
+   "summary": "Scientific American quotes Resources for the Future, the Native American Rights Fund and Defenders of Wildlife on grid, tribal consultation and endangered species effects.",
+   "stance": "mixed",
+   "quote": {
+    "text": "But this is obviously a generational setback.",
+    "speaker": "Chris Westfall, Defenders of Wildlife"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "author": "Stephanie Pappas",
+   "id": "2026-12-03-scientific-american-nuclear-power-clean-energy-and-endangered-species",
+   "verified": true
   },
   {
    "date": "2026-12-03",
@@ -1707,6 +1805,26 @@
   {
    "date": "2026-12-03",
    "type": "news",
+   "outlet": "Latitude Media",
+   "title": "What does BAAJA mean for FERC?",
+   "url": "https://www.latitudemedia.com/news/what-does-baaja-mean-for-ferc/",
+   "summary": "Latitude Media reports FERC Commissioner David Rosner's reaction and former chairman Mark Christie's view of Section 2116.",
+   "stance": "reporting",
+   "quote": {
+    "text": "effectively double-clicks on the backbone of energy regulation change that we’ve already been driving at FERC",
+    "speaker": "Commissioner David Rosner, FERC"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "author": "Rebecca Egan McCarthy",
+   "id": "2026-12-03-latitude-media-what-does-baaja-mean-for-ferc",
+   "verified": true
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
    "outlet": "KOSU (Oklahoma public radio)",
    "title": "Oklahoma officials praise, while tribal leaders pan consultation provisions of new permit bill",
    "url": "https://www.kosu.org/local-news/2026-12-03/oklahoma-officials-praise-while-tribal-leaders-pan-consultation-provisions-of-new-permit-bill",
@@ -1809,6 +1927,27 @@
    "sector": "media",
    "id": "2026-12-03-inquisitr-trump-permitting-law-cuts-window-to-sue-over-ener",
    "verified": false
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Heatmap News",
+   "title": "13 Thoughts About the Permitting Reform Law",
+   "url": "https://heatmap.news/daily/13-thoughts-baaja-permitting-reform",
+   "summary": "Robinson Meyer writes that the law weakens NEPA and makes historic transmission changes.",
+   "stance": "mixed",
+   "quote": {
+    "text": "The law’s transmission changes are historic",
+    "speaker": "Robinson Meyer, Heatmap"
+   },
+   "topics": [
+    "congress",
+    "transmission"
+   ],
+   "sector": "media",
+   "author": "Robinson Meyer",
+   "id": "2026-12-03-heatmap-news-13-thoughts-about-the-permitting-reform-law",
+   "verified": true
   },
   {
    "date": "2026-12-03",
@@ -2016,6 +2155,27 @@
    "sector": "media",
    "id": "2026-12-03-deseret-news-trump-signs-lee-s-energy-permitting-bill",
    "verified": false
+  },
+  {
+   "date": "2026-12-03",
+   "type": "analysis",
+   "outlet": "Covington Inside Energy & Environment",
+   "title": "BAAJA Now Enacted: Key Changes & Implementation Challenges",
+   "url": "https://www.insideenergyandenvironment.com/2026/12/baaja-now-enacted-key-changes-implementation-challenges/",
+   "summary": "Covington & Burling attorneys summarize the enacted law's FERC data-center pricing deadline, NEPA clocks and permit-protection rule.",
+   "stance": "neutral",
+   "quote": {
+    "text": "agencies generally may not cancel, suspend, or significantly change an approval in effect on or after November 6, 2026",
+    "speaker": "Covington & Burling LLP"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "industry",
+   "author": "W. Andrew Jack, Gary S. Guzy, Jayni Hein, Carol Browner, Kevin Poloncarz, Daniel Feldman, Gabe Neville, Gabriela Nalvio Melillo",
+   "id": "2026-12-03-covington-inside-energy-environment-baaja-now-enacted-key-changes-imp",
+   "verified": true
   },
   {
    "date": "2026-12-03",
@@ -7732,10 +7892,10 @@
    "outlet": "Revolving Door Project",
    "title": "How BAAJA Would Benefit AI Data Centers, According to the AI Industry And Its Friends",
    "url": "https://therevolvingdoorproject.org/how-baaja-would-benefit-ai-data-centers-according-to-the-ai-industry-and-its-friends/",
-   "summary": "The Revolving Door Project collects statements from AI companies, their trade groups and investors in support of the bill, and argues it would speed data center construction and power hookups. Last updated November 19.",
+   "summary": "The Revolving Door Project collects statements from AI companies, their trade groups and investors in support of the bill, and argues it would speed data center construction and power hookups. Last updated December 3.",
    "stance": "opposes",
    "quote": {
-    "text": "At least four industry associations that include AI accelerationist firm Nvidia have endorsed BAAJA.",
+    "text": "This page will continue to be a repository of sources on how BAAJA will benefit the data center buildout from within the world of the AI industry and those that finance and fuel it",
     "speaker": "Revolving Door Project"
    },
    "topics": [
@@ -14720,27 +14880,6 @@
    "author": "Aidan Mackenzie"
   },
   {
-   "id": "2026-10-19-hochman-x-nhpa-thread",
-   "date": "2026-10-19",
-   "type": "social_x",
-   "outlet": "X",
-   "title": "Thread answering the Cultural Heritage Partners fact check on Section 106",
-   "url": "https://x.com/ThomasHochman/status/2112264100994527699",
-   "verified": true,
-   "summary": "Hochman answers the fact check: the Section 101 duty to consult stays, the bill adds Tribal consultation steps to Section 106, and the $20 million THPO program adds to existing grants.",
-   "stance": "supports",
-   "quote": {
-    "text": "much of the opposition has stemmed from misreads and/or mischaracterization of the BAAJA’s contents",
-    "speaker": "Thomas Hochman, Green Tape"
-   },
-   "topics": [
-    "tribal",
-    "historic-preservation"
-   ],
-   "sector": "think_tank",
-   "author": "Thomas Hochman"
-  },
-  {
    "id": "2026-10-18-bisnow-data-centers-faster-path",
    "date": "2026-10-18",
    "type": "news",
@@ -15695,7 +15834,7 @@
    "outlet": "Greenberg Traurig",
    "author": "Greenberg Traurig LLP",
    "title": "Senate Negotiators Reach Agreement on Permitting Reform Text",
-   "url": "https://www.gtlaw.com/en/insights/2026/10/senate-negotiators-reach-agreement-on-permitting-reform-text",
+   "url": "https://web.archive.org/web/20261021041702id_/https://www.gtlaw.com/en/insights/2026/10/senate-negotiators-reach-agreement-on-permitting-reform-text",
    "verified": true,
    "summary": "Law-firm alert summarizing the September 30 text, its mandatory agency deadlines and its streamlined permitting for energy, transmission, pipeline and mining projects.",
    "stance": "neutral",
@@ -15741,11 +15880,11 @@
    "title": "Bipartisan American Affordability and Jobs Act of 2026: Permitting Reform County Advocacy Hub",
    "url": "https://www.naco.org/resource/bipartisan-american-affordability-and-jobs-act-2026-permitting-reform-county-advocacy-hub",
    "verified": true,
-   "summary": "NACo's advocacy hub summarizes the bill's county provisions, including cooperating-agency status for counties in NEPA reviews. It first gave counties a template letter to senators; since Senate passage it asks them to contact their House member.",
+   "summary": "NACo's advocacy hub summarizes the bill's county provisions, including cooperating-agency status for counties in NEPA reviews. It asked counties to write to senators and then to House members; since House passage on December 1 it lists what it calls wins for counties.",
    "stance": "supports",
    "quote": {
-    "text": "Contact your representative and urge them to support the Bipartisan American Affordability and Jobs Act of 2026.",
-    "speaker": "National Association of Counties (advocacy hub)"
+    "text": "After continued NACo and county advocacy, the bill contains multiple wins for counties, including codified cooperating agency status during National Environmental Policy Act (NEPA) reviews",
+    "speaker": "NACo"
    },
    "topics": [
     "nepa",
