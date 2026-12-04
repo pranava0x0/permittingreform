@@ -2152,17 +2152,35 @@
       if (preset === "deadlines") { impState.band = "has"; impState.sort = "due"; impState.dir = 1; }
       else { impState.band = "all"; impState.sort = "sec"; impState.dir = 1; }
     }
+    /* One row per provision in the columns of DOE's statutory-requirements workbook, from the same rows the CSV
+       is built from (A.workbook). The four OP columns are left for that team to fill in. */
     const rows = [];
-    A.sections.forEach((sec) => sec.actions.forEach((x) => rows.push({
-      sec: sec.section, heading: sec.heading, x: x,
-      lead: uniq((x.lead || []).map((p) => short(p.agency))),
-      other: uniq((x.support || []).filter((p) => reg[p.agency].kind !== "other").map((p) => short(p.agency))),
-      due: dueDays(x),
-      text: (sec.section + " " + sec.heading + " " + x.action).toLowerCase()})));
+    A.sections.forEach((sec) => sec.actions.forEach((x) => {
+      const w = A.workbook[x.id];
+      rows.push({
+        sec: sec.section, heading: sec.heading, x: x, w: w,
+        lead: uniq((x.lead || []).map((p) => short(p.agency))),
+        other: uniq((x.support || []).filter((p) => reg[p.agency].kind !== "other").map((p) => short(p.agency))),
+        due: dueDays(x),
+        text: (w.bill_section + " " + sec.heading + " " + x.action + " " + w.statute_description).toLowerCase()});
+    }));
     const agencies = uniq(rows.flatMap((r) => r.lead.concat(r.other))).sort((a, b) => a.localeCompare(b));
-    const cols = [["sec", "Sec."], ["action", "Provision"], ["lead", "Lead"], ["other", "Also named"], ["due", "Deadline"]];
-    const key = { sec: (r) => +r.sec + r.x.id.split("-")[1] / 1000, action: (r) => r.x.action, lead: (r) => r.lead.join(", ") || "~",
-      other: (r) => r.other.join(", ") || "~", due: (r) => r.due === null ? 1e9 : r.due };
+    const cols = [["sec", "Bill section"], ["action", "Action Summary"], ["statute", "Statute Description"],
+      ["agency", "Agency (Statute)"], ["output", "Required Statute Output"], ["due", "Deadline"], ["days", "Days after enactment"],
+      ["role", "DOE Role"], ["doelead", "Likely DOE lead"], ["support", "Potential supporting"],
+      ["opw", "OP Team Workstream"], ["opc", "OP Contribution"], ["opp", "OP Priority"], ["lab", "Potential lab partner"]];
+    const text = (f) => (r) => r.w[f] || "~";
+    const key = { sec: (r) => +r.sec + r.x.id.split("-")[1] / 1000, action: (r) => r.x.action, statute: text("statute_description"),
+      agency: text("agency_statute"), output: text("required_statute_output"), due: (r) => r.due === null ? 1e9 : r.due,
+      days: (r) => r.w.days_after_enactment === "" ? 1e9 : r.w.days_after_enactment, role: text("doe_role"),
+      doelead: text("likely_doe_lead"), support: text("potential_supporting"),
+      opw: () => "", opc: () => "", opp: () => "", lab: () => "" };
+    const statute = (t) => {
+      if (!t) return "";
+      const first = t.split("\n")[0];
+      if (t.length <= 160) return el("span", { class: "imp-statute" }, t);
+      return el("details", { class: "imp-statute" }, el("summary", null, first.length > 140 ? first.slice(0, 140).replace(/\s+\S*$/, "") + "…" : first + " …"), el("p", null, t));
+    };
     const body = el("tbody");
     const count = el("p", { class: "facts", role: "status" });
     const draw = () => {
@@ -2173,11 +2191,17 @@
       list.sort((a, b) => { const va = k(a), vb = k(b); return (va < vb ? -1 : va > vb ? 1 : 0) * impState.dir || key.sec(a) - key.sec(b); });
       fill(count, list.length + " of " + rows.length + " provisions");
       fill(body, list.map((r) => el("tr", { "data-action": r.x.id, id: "imp-row-" + r.x.id },
-        el("td", { class: "imp-sec" }, el("a", { href: "#/amendments/sec/" + r.sec, title: r.heading }, r.sec)),
+        el("td", { class: "imp-sec" }, el("a", { href: "#/amendments/sec/" + r.sec, title: r.heading }, r.w.bill_section)),
         el("td", null, r.x.action),
-        el("td", null, r.lead.join(", ")),
-        el("td", null, r.other.join(", ")),
-        el("td", { class: "imp-due" }, shortClock(r.x)))));
+        el("td", null, statute(r.w.statute_description)),
+        el("td", null, r.w.agency_statute),
+        el("td", null, r.w.required_statute_output),
+        el("td", { class: "imp-due", title: shortClock(r.x) || null }, r.w.deadline),
+        el("td", { class: "n" }, String(r.w.days_after_enactment)),
+        el("td", null, r.w.doe_role),
+        el("td", null, r.w.likely_doe_lead),
+        el("td", null, r.w.potential_supporting),
+        el("td", null), el("td", null), el("td", null), el("td", null))));
       head.querySelectorAll("th button").forEach((b) => {
         const on = b.dataset.col === impState.sort;
         b.parentNode.setAttribute("aria-sort", on ? (impState.dir > 0 ? "ascending" : "descending") : "none");

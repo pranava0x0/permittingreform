@@ -2,6 +2,7 @@
 import copy
 import unittest.mock
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -123,7 +124,8 @@ class AgencyMap(unittest.TestCase):
             self.assertEqual(r["action_summary"], a["action"])
             if a.get("lead"):
                 # The Statute Description is the passed text itself and holds the lead clause.
-                self.assertIn(billtext.norm(a["lead"][0]["span"]), r["statute_description"].replace("\n", " "), a["id"])
+                bare = lambda t: re.sub(r"[“”]", "", t)
+                self.assertIn(bare(billtext.norm(a["lead"][0]["span"])), bare(r["statute_description"].replace("\n", " ")), a["id"])
                 self.assertTrue(r["agency_statute"], a["id"])
             rec = recs[a["id"]]
             self.assertEqual(bool(r["doe_role"]), bool(rec.get("doe")), a["id"])
@@ -156,6 +158,47 @@ class AgencyMap(unittest.TestCase):
         usc = [[1, 1, "(1) STATE PROGRAMS.—Section 302302 of title 54, United States Code, is amended by adding at the end the following:"],
                [1, 2, "“(3) DISAPPROVAL.—The Secretary shall notify the State."]]
         self.assertEqual(billtext.cite(usc, "2301", 1), "§2301 54 U.S.C. §302302(3)")
+        # A sentence that only refers to an act is the bill's own text, not part of that act (review of #54).
+        ref = [[1, 1, "(a) IN GENERAL.—The Secretary shall—"], [1, 2, "(1) to carry out section 7 of the Endangered Species Act of 1973 (16 U.S.C. 1536); and"]]
+        self.assertEqual(billtext.cite(ref, "1307", 1), "§1307(a)(1)")
+
+    def test_no_row_cites_an_act_it_only_refers_to(self):
+        import csv
+        rows = {r["action_summary"]: r for r in csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8"))}
+        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
+        acts = {a["id"]: a for s in doc["sections"] for a in s["actions"]}
+        for aid in ("1307-1", "1602-14", "2111-7", "2252-4"):
+            cite = rows[acts[aid]["action"]]["bill_section"]
+            self.assertNotIn(" ", cite, f"{aid}: {cite}")
+
+    def test_statute_description_drops_the_bills_quotation_marks(self):
+        import csv
+        rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
+        self.assertEqual([r["bill_section"] for r in rows if any(l.startswith("“") for l in r["statute_description"].split("\n"))], [])
+        self.assertEqual(build.statute_line("“(a) IN GENERAL.—The Secretary shall study.”."), "(a) IN GENERAL.—The Secretary shall study.")
+        # An amending instruction keeps the closing mark of the phrase it quotes.
+        self.assertEqual(build.statute_line("(A) by striking “responsible official” and inserting “lead agency”;"),
+                         "(A) by striking “responsible official” and inserting “lead agency”;")
+
+    def test_website_table_reads_the_workbook_rows(self):
+        import csv
+        text = (ROOT / "site/data/agencies.js").read_text(encoding="utf-8")
+        payload = json.loads(text[text.index("{"):text.rindex("}") + 1])
+        rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
+        ids = [a["id"] for s in payload["sections"] for a in s["actions"]]
+        self.assertEqual(list(payload["workbook"]), ids)
+        for aid, r in zip(ids, rows):
+            for f in build.WEB_WORKBOOK_FIELDS:
+                self.assertEqual(str(payload["workbook"][aid][f]), r[f], f"{aid} {f}")
+        app = (ROOT / "site/app.js").read_text(encoding="utf-8")
+        for _, (header, _, _) in build.AGENCY_XLSX_COLUMNS.items():
+            self.assertIn(f'"{header}"]', app)
+
+    def test_quote_search_matches_whole_words_only(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import billtext
+        lines = [[1, 1, "(a) The Secretaryship shall end."], [1, 2, "(b) The Secretary shall study."]]
+        self.assertEqual(billtext.enclosing_text(lines, "Secretary shall"), "(b) The Secretary shall study.")
 
     def test_statute_description_is_whole_paragraphs(self):
         sys.path.insert(0, str(ROOT / "tools"))
