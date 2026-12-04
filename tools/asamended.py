@@ -7,7 +7,9 @@ new text in whole, that text. This module applies the edits and checks every one
 
 - each current passage is in its govinfo file;
 - each edit's old phrase occurs exactly once in the passage as edited so far;
-- the words each edit inserts, and each whole new text, are in the passed text of the bill section.
+- the words each edit inserts, and each whole new text, are in the passed text of the bill section;
+- each 'context' line (the law's lead-in to a list item, shown unchanged) is in its govinfo file.
+A passage that ends by introducing a list says where the list is, rather than stopping at a dash.
 """
 from __future__ import annotations
 
@@ -72,13 +74,20 @@ def build(errors: list[str]) -> dict[str, str]:
     out = {}
     for aid, e in doc["actions"].items():
         bill = norm(passed.get(aid.split("-")[0], ""))
+        law = norm(law_text(e["file"])) if e.get("file") else ""
+        # The law's own lead-in to a list item, shown unchanged before it.
+        for c in e.get("context", []):
+            if norm(c) not in law:
+                errors.append(f"statute_as_amended {aid}: context line not in {e.get('file')}: {c[:60]}")
+        lead = "\n".join(e.get("context", []))
+        if "amended" not in e and "current" not in e:
+            continue  # a lead-in only; see lead_ins()
         if "amended" in e:
             for line in e["amended"]:
                 if norm(line) not in bill:
                     errors.append(f"statute_as_amended {aid}: text not in the passed text: {line[:60]}")
-            out[aid] = "\n".join(e["amended"])
+            out[aid] = "\n".join(filter(None, [lead, "\n".join(e["amended"])]))
             continue
-        law = norm(law_text(e["file"]))
         for p in e["current"]:
             if norm(p) not in law:
                 errors.append(f"statute_as_amended {aid}: current passage not in {e['file']}: {p[:60]}")
@@ -91,14 +100,33 @@ def build(errors: list[str]) -> dict[str, str]:
             if add and not in_bill(add, bill):
                 errors.append(f"statute_as_amended {aid}: inserted words not in the passed text: {add[:60]}")
             t = t.replace(old, new)
-        if t == "\n".join(e["current"]):
+        if t == "\n".join(e["current"]) and not e.get("unchanged_words"):
             errors.append(f"statute_as_amended {aid}: the edits change nothing")
-        out[aid] = t
+        if t.rstrip().endswith("—"):
+            t += f"\n[The list that follows is in {e['law']}.]"
+        out[aid] = "\n".join(filter(None, [lead, t]))
+    return out
+
+
+def lead_ins(errors: list[str]) -> dict[str, str]:
+    """For actions whose text the bill writes itself but whose lead-in is in the law it amends ("(2) all agencies
+    of the Federal Government shall—" before a new item (B)): the lead-in, checked like any context line."""
+    doc = json.loads((DATA / "statute_as_amended.json").read_text(encoding="utf-8"))
+    out = {}
+    for aid, e in doc["actions"].items():
+        if "amended" in e or "current" in e:
+            continue
+        law = norm(law_text(e["file"]))
+        for c in e["context"]:
+            if norm(c) not in law:
+                errors.append(f"statute_as_amended {aid}: context line not in {e['file']}: {c[:60]}")
+        out[aid] = "\n".join(e["context"])
     return out
 
 
 if __name__ == "__main__":
     errs: list[str] = []
     rows = build(errs)
+    lead_ins(errs)
     print("\n".join(errs) or f"statute_as_amended: {len(rows)} actions, 0 errors")
     raise SystemExit(1 if errs else 0)

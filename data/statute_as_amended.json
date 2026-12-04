@@ -1,10 +1,17 @@
 {
  "meta": {
-  "what": "For each action whose passed text is an amending instruction (strike these words, insert those), the statute as it reads after the amendment. 'current' is the passage of the United States Code as govinfo serves it (file in data/current_law, footnote markers removed); 'edits' are the bill's changes applied in order, each old phrase occurring exactly once. 'amended' alone is new text the bill writes in whole.",
+  "what": "For each action whose passed text is an amending instruction (strike these words, insert those), the statute as it reads after the amendment. 'current' is the passage of the United States Code as govinfo serves it (file in data/current_law, footnote markers removed); 'edits' are the bill's changes applied in order, each old phrase occurring exactly once. 'amended' alone is new text the bill writes in whole. 'context' lines are the law's own lead-in to a list item, shown before it unchanged; where the passage ends by introducing a list, the row says where the list is. An entry with only 'context' leads the bill's own text with the law's lead-in.",
   "checked": "tools/asamended.py: each current passage is in its file; each edit's old phrase occurs once; each inserted phrase, and each 'amended' text, is in the passed text of the bill section.",
   "fetched": "2026-12-04"
  },
  "actions": {
+  "1104-1": {
+   "law": "42 U.S.C. 4332(2)",
+   "file": "usc42-4332.htm",
+   "context": [
+    "(2) all agencies of the Federal Government shall—"
+   ]
+  },
   "1104-2": {
    "law": "42 U.S.C. 4332(2)(C)",
    "source": "https://www.govinfo.gov/link/uscode/42/4332?type=usc&year=mostrecent&link-type=html",
@@ -17,6 +24,9 @@
      "detailed statement by the responsible official on",
      "detailed statement by the lead agency on"
     ]
+   ],
+   "context": [
+    "(2) all agencies of the Federal Government shall—"
    ]
   },
   "1105-1": {
@@ -35,17 +45,28 @@
      "consistent with section 4336c of this title,",
      "consistent with section 4336c of this title, a categorical exclusion established by Congress,"
     ]
+   ],
+   "context": [
+    "An agency is not required to prepare an environmental document with respect to a proposed agency action if—"
    ]
   },
   "1105-2": {
    "amended": [
     "(5) the proposed agency action relates to a project or action that has been reviewed pursuant to a State environmental review statute or a Tribal environmental review statute, ordinance, resolution, regulation, or formally adopted policy and the lead agency determines that the review serves a similar function as Federal agency compliance with this Act; or"
-   ]
+   ],
+   "context": [
+    "An agency is not required to prepare an environmental document with respect to a proposed agency action if—"
+   ],
+   "file": "usc42-4336.htm"
   },
   "1105-3": {
    "amended": [
     "(6) the agency determines the proposed agency action is an action for which compliance by the agency with the requirements of another Federal law serves a similar function as compliance by the agency with this Act with respect to the action."
-   ]
+   ],
+   "context": [
+    "An agency is not required to prepare an environmental document with respect to a proposed agency action if—"
+   ],
+   "file": "usc42-4336.htm"
   },
   "1106-32": {
    "law": "42 U.S.C. 4336a(g)(2)",
@@ -106,6 +127,9 @@
      "not exceeding five years",
      "not exceeding 10 years"
     ]
+   ],
+   "context": [
+    "(1) To issue permits which—"
    ]
   },
   "1204-2": {
@@ -161,6 +185,9 @@
      "$500,000 for each site to be remediated, which limit may be waived by the Administrator, but not to exceed a total of $650,000 for each site, based on the anticipated level of contamination, size, or ownership status of the site.",
      "$1,000,000 for each site to be remediated."
     ]
+   ],
+   "context": [
+    "Subject to paragraphs (5) and (6), the President shall establish a program to provide grants to—"
    ]
   },
   "1602-2": {
@@ -198,6 +225,10 @@
      "undue hardship on the eligible entity; and",
      "undue hardship on the eligible entity, in which case the Administrator shall waive the matching share requirement under this clause; and"
     ]
+   ],
+   "context": [
+    "Each grant or loan made under this subsection shall—",
+    "(B) be subject to an agreement that—"
    ]
   },
   "2101-1": {
@@ -227,6 +258,17 @@
      "facilities in a geographic area identified under section 224 of the Federal Power Act."
     ]
    ]
+  },
+  "2212-7": {
+   "law": "25 U.S.C. 415(a)",
+   "source": "https://www.govinfo.gov/link/uscode/25/415?type=usc&year=mostrecent&link-type=html",
+   "file": "usc25-415.htm",
+   "current": [
+    "(a) Authorized purposes; term; approval by Secretary",
+    "Any restricted Indian lands, whether tribally, or individually owned, may be leased by the Indian owners, with the approval of the Secretary of the Interior, for public, religious, educational, recreational, residential, or business purposes, including the development or utilization of natural resources in connection with operations under such leases, for grazing purposes, and for those farming purposes which require the making of a substantial investment in the improvement of the land for the production of specialized crops as determined by said Secretary."
+   ],
+   "edits": [],
+   "unchanged_words": "The bill only sets the subsection's existing words under a heading (striking 'That (a) any' and inserting the heading and 'Any'); the codified text already reads this way."
   },
   "2215-1": {
    "law": "30 U.S.C. 28f(a)(1)",
@@ -289,6 +331,10 @@
      "after such 10-year period",
      "after the 10-year period described in subparagraph (A)"
     ]
+   ],
+   "context": [
+    "Geothermal leases shall provide for—",
+    "(1) a royalty on electricity produced using geothermal resources, other than direct use of geothermal resources, that shall be—"
    ]
   },
   "2232-1": {
@@ -327,12 +373,19 @@
      "prevention of interference with reasonable uses",
      "prevention of unreasonable interference with other uses"
     ]
+   ],
+   "context": [
+    "The Secretary shall ensure that any activity under this subsection is carried out in a manner that provides for—"
    ]
   },
   "2252-5": {
    "amended": [
     "(B) may issue a right-of-way on a competitive or noncompetitive basis, as the Secretary determines to be appropriate."
-   ]
+   ],
+   "context": [
+    "(3) Competitive or noncompetitive basis"
+   ],
+   "file": "usc43-1337.htm"
   },
   "2301-1": {
    "law": "54 U.S.C. 302302(a)",
