@@ -1636,7 +1636,7 @@ def agencies_xlsx(a: dict, path: Path) -> None:
     abbr = "; ".join(f"{v} = {k}" for k, v in recommend.DOE_OFFICES.items())
     outputs = "; ".join(f"{k} -> {v}" for k, v in OUTPUT_BY_KIND.items())
     about = [
-        ["What this is", "Each action the passed text of H.R. 2347 gives a federal agency. An action whose text names DOE, or that DOE leads or carries out, has its own row; the other actions in a bill section are combined into one row per lead agency, listed with bullets, with the earliest of their deadlines."],
+        ["What this is", "Each action the passed text of H.R. 2347 gives a federal agency. An action whose text names DOE, or that DOE has a part in (DOE lead, Compliance/Implementation or Technical support), has its own row; the actions DOE has no part in are combined, within a bill section, into one row per lead agency, listed with bullets, with the earliest of their deadlines."],
         ["Bill section", "The section of H.R. 2347, then where the text lands: the act it amends and the section and paragraph it writes (FPA = Federal Power Act), or the bill's own subsection where it amends nothing. A range such as (f)(1)-(2) covers consecutive paragraphs, and a combined row lists each cite."],
         ["Action Summary", "What the text asks, in a sentence."],
         ["Statute Description", "The passed text itself: the paragraph that asks for the action without its own number and heading, led by the sentence that introduces it when it is one item of a list, with any subparagraphs it introduces. Quotation marks the bill puts around text it writes into an act are left out."],
@@ -1781,15 +1781,17 @@ def cite_list(cites: list[str]) -> str:
 
 
 def workbook_rows(a: dict) -> list[dict]:
-    """The workbook's rows: an action the text names DOE in, or that DOE leads or carries out, keeps its own row;
-    the rest are combined within a bill section by the agency that leads them, as the actions where DOE may
-    want to consult. A combined row lists each action and its text, carries the earliest deadline and keeps
+    """The workbook's rows: an action the text names DOE in, or that DOE has a part in (lead, carry out, or
+    technical support it would consult on), keeps its own row; the rest are combined within a bill section by
+    the agency that leads them. A combined row lists each action and its text, carries the earliest deadline and keeps
     the ids of the actions it holds."""
     acts = {x["id"]: x for s in a["sections"] for x in s["actions"]}
     sec_of = {x["id"]: s["section"] for s in a["sections"] for x in s["actions"]}
     groups: dict = {}
     for r in agency_rows(a):
-        own = names_doe(a, acts[r["id"]]) or r["doe_role"] in ("DOE lead", "Compliance/Implementation")
+        # DOE's part in an action (leading it, carrying it out, or the technical support it would consult on)
+        # is its own, so only the actions DOE has no part in are combined.
+        own = names_doe(a, acts[r["id"]]) or bool(r["doe_role"])
         key = ("own", r["id"]) if own else ("group", sec_of[r["id"]], r["agency_statute"])
         groups.setdefault(key, []).append(r)
     out = []
@@ -1809,7 +1811,7 @@ def workbook_rows(a: dict) -> list[dict]:
             "agency_statute": rs[0]["agency_statute"],
             "required_statute_output": uniq((r["required_statute_output"] for r in rs), "; "),
             "deadline": first["deadline"], "days_after_enactment": first["days_after_enactment"],
-            "doe_role": "Technical support" if any(r["doe_role"] for r in rs) else "",
+            "doe_role": "",
             "likely_doe_lead": uniq((r["likely_doe_lead"] for r in rs), "; "),
             "potential_supporting": "; ".join(dict.fromkeys(o for r in rs for o in r["potential_supporting"].split("; ") if o)),
             "section_heading": rs[0]["section_heading"], "passed_text_page": rs[0]["passed_text_page"],

@@ -257,14 +257,17 @@ class AgencyMap(unittest.TestCase):
         acts = {x["id"]: x for s in a["sections"] for x in s["actions"]}
         rows = build.workbook_rows(a)
         self.assertEqual(sorted(i for r in rows for i in r["ids"]), sorted(acts))
-        self.assertLess(len(rows), len(acts) / 2)
+        self.assertLess(len(rows), len(acts) * 0.6)
         for r in rows:
             if len(r["ids"]) > 1:
                 self.assertFalse(any(build.names_doe(a, acts[i]) for i in r["ids"]), r["ids"])
-                self.assertNotIn(r["doe_role"], ("DOE lead", "Compliance/Implementation"), r["ids"])
+                # Asked 2026-12-04: where DOE would consult, its substance differs action to action, so no
+                # action with a DOE role is combined.
+                self.assertEqual(r["doe_role"], "", r["ids"])
+                self.assertEqual(r["likely_doe_lead"], "", r["ids"])
                 self.assertEqual(len({i.split("-")[0] for i in r["ids"]}), 1, r["ids"])
                 self.assertEqual(r["action_summary"].count("• "), len(r["ids"]))
-        own = [r for r in rows if any(build.names_doe(a, acts[i]) for i in r["ids"])]
+        own = [r for r in rows if any(build.names_doe(a, acts[i]) for i in r["ids"]) or r["doe_role"]]
         self.assertTrue(own and all(len(r["ids"]) == 1 for r in own))
         csv_rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
         self.assertEqual([r["bill_section"] for r in csv_rows], [r["bill_section"] for r in rows])
