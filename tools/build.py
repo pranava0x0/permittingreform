@@ -1496,6 +1496,8 @@ OUTPUT_RULES = (
     (None, "all", r"progress report|report[s]? on (?:the )?progress|implementation progress|progress twice", "Progress Report"),
     ({"report", "study"}, "key", r"", "Study / Report"),
     (None, "key", r"\bguidance\b|gold book$", "Guidance"),
+    # Posting or publishing something, or keeping a record of it, is carrying the law out, not building a system.
+    ({"data"}, "all", r"\bpost\b|\bpublish|\bpublic record|\breceive a copy", "Implementation"),
     ({"program", "funding"}, "key", r"\bgrants?\b|\bfund\b|prizes?", "Funding"),
     (None, "key", r"\bbegin (?:using|implementing)|\bimplement", "Implementation"),
     (None, "key", r"data system|database|\btracker\b|dashboard|data standards", "Data System"),
@@ -1508,8 +1510,8 @@ OUTPUT_RULES = (
 ROLE_LEAD_IMPLEMENTS = ({"decision", "deadline", "other"}, "Implementation")
 OUTPUT_BY_KIND = {
     "rule": "Rule / Order", "decision": "Decision / Order", "deadline": "Decision / Order",
-    "report": "Study / Report", "study": "Study / Report", "data": "Data / Form", "program": "Program",
-    "funding": "Funding", "consultation": "Consultation", "staffing": "Staffing", "other": "Other",
+    "report": "Study / Report", "study": "Study / Report", "data": "Data System", "program": "Program",
+    "funding": "Funding", "consultation": "Consultation", "staffing": "Staffing", "other": "Implementation",
 }
 assert set(OUTPUT_BY_KIND) == set(agencymap.KINDS), "every action kind needs a Required Statute Output"
 
@@ -1534,7 +1536,7 @@ def required_output(x: dict, rec: dict) -> str:
 
 HEADING_RE = re.compile(r"^“*\([0-9A-Za-z]+\)\s+[A-Z0-9][A-Z0-9 ,;:’'()\-–/&]*\.—\s*")
 # What the workbook calls the agencies a role stands for.
-ROLE_NAMES = {"all_agencies": "Federal agencies", "no_agency": "No agency named"}
+ROLE_NAMES = {"all_agencies": "Federal agencies", "no_agency": "Federal agencies"}  # a rule every agency applies
 
 
 def agency_name(reg: dict, n: dict, opening: str = "") -> str:
@@ -1542,6 +1544,8 @@ def agency_name(reg: dict, n: dict, opening: str = "") -> str:
     (its own words or the opening line of the text that holds them)."""
     if reg[n["agency"]]["kind"] == "role" and re.search(r"key permitting agenc", n.get("span", "") + " " + opening, re.I):
         return "Key permitting agencies"
+    if n["agency"] == "no_agency" and "authorized to be appropriated" in n.get("span", ""):
+        return "Appropriations"  # money Congress authorizes; no agency is told to act
     if n["agency"] in ROLE_NAMES:
         return ROLE_NAMES[n["agency"]]
     return reg[n["agency"]]["short"]
@@ -1556,14 +1560,41 @@ def statute_description(paras: list[list], i: int, j: int) -> str:
     if HEADING_RE.match(first) and len(re.sub(r"[”.;,]+(?: and| or)?$", "", HEADING_RE.sub("", first)).split()) >= 2:
         out[0] = statute_line(HEADING_RE.sub("", first))
     elif billtext.ENUM_RE.match(first.lstrip("“")):
-        k = i - 1
-        while k >= 0 and paras[k][2] >= paras[i][2]:
+        # The nearest ancestor that introduces a list, passing over the bill's own instructions ("(ii) in
+        # subparagraph (B)—") and ancestors that are only a heading or a list item themselves.
+        # Only within the same text: text the bill writes into an act (each paragraph opens with “) is introduced
+        # by that act's words, never by the bill's own.
+        inserted = first.startswith("“")
+        k, level = i - 1, paras[i][2]
+        while k >= 0:
+            if paras[k][2] < level and paras[k][3].startswith("“") != inserted:
+                break
+            if paras[k][2] < level:
+                level = paras[k][2]
+                intro = statute_line(HEADING_RE.sub("", paras[k][3]))
+                if INSTRUCTION_RE.search(intro):
+                    k -= 1
+                    continue
+                if intro.endswith(("—", ":")) and len(intro.split()) >= 2:
+                    out.insert(0, intro)
+                    break
             k -= 1
-        if k >= 0 and paras[k][3].endswith(("—", ":")):
-            intro = statute_line(HEADING_RE.sub("", paras[k][3]))
-            if intro and not billtext.ENUM_RE.match(intro):
-                out.insert(0, intro)
-    return "\n".join(out)
+    return "\n".join(close_quotes(out))
+
+
+# A line of the bill that tells how to change a law rather than being the law's text.
+INSTRUCTION_RE = re.compile(r"\bis (?:further )?amended\b|\bby (?:striking|inserting|adding|redesignating)\b|^\([0-9A-Za-z]+\) in (?:the matter|subparagraph|paragraph|clause|subclause|subsection|section)\b")
+
+
+def close_quotes(lines: list[str]) -> list[str]:
+    """Drop the closing quotation mark the bill puts after text it writes into an act ("…subsection (b).”."),
+    where that text opened on an earlier line, so the mark has no opening partner on its own line."""
+    out = []
+    for t in lines:
+        if t.count("”") > t.count("“"):
+            t = re.sub(r"”[.;,]?(?: and| or)?$", "", t)
+        out.append(t)
+    return out
 
 
 def bill_section_cite(lines: list[list], section: str, hit: tuple) -> str:
@@ -1638,12 +1669,12 @@ def agencies_xlsx(a: dict, path: Path) -> None:
     abbr = "; ".join(f"{v} = {k}" for k, v in recommend.DOE_OFFICES.items())
     outputs = "; ".join(f"{k} -> {v}" for k, v in OUTPUT_BY_KIND.items())
     about = [
-        ["What this is", "Each action the passed text of H.R. 2347 gives a federal agency. An action whose text names DOE, or that DOE has a part in (DOE lead, Compliance/Implementation or Technical support), has its own row; the actions DOE has no part in are combined, within a bill section, into one row per lead agency, listed with bullets, with the earliest of their deadlines."],
+        ["What this is", "Each action the passed text of H.R. 2347 gives a federal agency. An action whose text names DOE, or that DOE has a part in (DOE lead, Compliance/Implementation or Technical support), has its own row; the actions DOE has no part in are combined, within a bill section, into one row per lead agency (at most 6 actions a row), listed with bullets, with the earliest of their deadlines."],
         ["Bill section", "The section of H.R. 2347, then where the text lands: the act it amends and the section and paragraph it writes (FPA = Federal Power Act), or the bill's own subsection where it amends nothing. A range such as (f)(1)-(2) covers consecutive paragraphs, and a combined row lists each cite."],
         ["Action Summary", "What the text asks, in a sentence."],
         ["Statute Description", "The law as it reads under the passed text. Where the bill writes text, the paragraph that asks for the action without its own number and heading, led by the sentence that introduces it when it is one item of a list, with any subparagraphs it introduces, and without the quotation marks the bill puts around it. Where the bill changes words in an existing law (striking some and inserting others), the passage of the United States Code as it reads after the change; the instruction itself is on the Research sheet. The current passages come from govinfo (data/current_law) and the edits are checked against the passed text (tools/asamended.py)."],
-        ["Agency (Statute)", "The agency the text names to act, joined with + where it names more than one. Federal agencies, Key permitting agencies, Acting agency or Lead agency where the duty falls on whichever agency acts."],
-        ["Required Statute Output", "What the action produces, in DOE's workbook terms: Proposed Rule, Final Rule, Rule / Order, Progress Report, Study / Report, Guidance, Funding, Implementation, Data System, Digital Tool, Tariff / Rate, Permit Decision, NEPA Document, Decision / Order, and by kind Program, Consultation, Staffing, Data / Form or Other. Assigned by rules over each action's key action and kind (OUTPUT_RULES in tools/build.py); an action that binds whichever agency acts is Implementation."],
+        ["Agency (Statute)", "The agency the text names to act, joined with + where it names more than one. Federal agencies, Key permitting agencies, Acting agency or Lead agency where the duty falls on whichever agency acts; Appropriations where the text authorizes money and names no agency."],
+        ["Required Statute Output", "What the action produces, in DOE's workbook terms: Proposed Rule, Final Rule, Rule / Order, Progress Report, Study / Report, Guidance, Funding, Implementation, Data System, Digital Tool, Tariff / Rate, Permit Decision, NEPA Document, Decision / Order, and by kind Program, Consultation or Staffing. Assigned by rules over each action's key action and kind (OUTPUT_RULES in tools/build.py); an action that binds whichever agency acts is Implementation."],
         ["Deadline", "The date a clock counted from enactment runs out, or a date the text sets. Blank where the clock starts with a later step or repeats; the Statute Description has the wording."],
         ["Days after enactment", "Days from signing to the deadline."],
         ["DOE Role (shaded)", "Recommendation, not the text. DOE lead where the text names DOE or a DOE bureau to lead, alone or with another agency; Compliance/Implementation where the duty falls on whichever agency acts, DOE among them; Technical support where another named agency leads. Blank where DOE has no part."],
@@ -1671,6 +1702,7 @@ def agency_rows(a: dict) -> list[dict]:
     errors: list[str] = []
     recs = recommend.check(errors)
     amended = asamended.build(errors)
+    leads = asamended.lead_ins(errors)
     if errors:
         raise SystemExit("\n".join(errors))
     passed = {x["number"]: x for x in load(DATA / "bill/passed_sections.json")["sections"]}
@@ -1695,6 +1727,8 @@ def agency_rows(a: dict) -> list[dict]:
             doe = rec.get("doe", {})
             # Where the passed text is an instruction that changes a law's words, the law as it reads after.
             statute = amended.get(x["id"]) or (statute_description(*hit) if hit else "")
+            if x["id"] in leads:  # the law's own lead-in to an item the bill writes
+                statute = leads[x["id"]] + "\n" + statute
             out.append({
                 "id": x["id"],
                 "bill_section": bill_section_cite(lines, sec["section"], hit) if hit else f"§{sec['section']}",
@@ -1785,6 +1819,9 @@ def cite_list(cites: list[str]) -> str:
     return "; ".join(head + "§" + ", §".join(show(p) for p in parts) for head, parts in groups)
 
 
+COMBINE_MAX = 6
+
+
 def workbook_rows(a: dict) -> list[dict]:
     """The workbook's rows: an action the text names DOE in, or that DOE has a part in (lead, carry out, or
     technical support it would consult on), keeps its own row; the rest are combined within a bill section by
@@ -1800,7 +1837,9 @@ def workbook_rows(a: dict) -> list[dict]:
         key = ("own", r["id"]) if own else ("group", sec_of[r["id"]], r["agency_statute"])
         groups.setdefault(key, []).append(r)
     out = []
-    for rs in groups.values():
+    # A row holds at most COMBINE_MAX actions, so its text stays readable.
+    chunks = [rs[k:k + COMBINE_MAX] for rs in groups.values() for k in range(0, len(rs), COMBINE_MAX)]
+    for rs in chunks:
         if len(rs) == 1:
             out.append({**rs[0], "ids": [rs[0]["id"]]})
             continue
@@ -1812,7 +1851,8 @@ def workbook_rows(a: dict) -> list[dict]:
             "id": rs[0]["id"], "ids": [r["id"] for r in rs],
             "bill_section": cite_list([r["bill_section"] for r in rs]),
             "action_summary": "\n".join("• " + r["action_summary"] for r in rs),
-            "statute_description": uniq((r["statute_description"] for r in rs), "\n\n"),
+            "statute_description": "\n\n".join(f"§{r['bill_section'].rpartition('§')[2]}: {r['statute_description']}"
+                                                 for r in rs if r["statute_description"]),
             "agency_statute": rs[0]["agency_statute"],
             "required_statute_output": uniq((r["required_statute_output"] for r in rs), "; "),
             "deadline": first["deadline"], "days_after_enactment": first["days_after_enactment"],

@@ -259,6 +259,7 @@ class AgencyMap(unittest.TestCase):
         rows = build.workbook_rows(a)
         self.assertEqual(sorted(i for r in rows for i in r["ids"]), sorted(acts))
         self.assertLess(len(rows), len(acts) * 0.6)
+        self.assertLessEqual(max(len(r["ids"]) for r in rows), build.COMBINE_MAX)
         for r in rows:
             if len(r["ids"]) > 1:
                 self.assertFalse(any(build.names_doe(a, acts[i]) for i in r["ids"]), r["ids"])
@@ -268,6 +269,9 @@ class AgencyMap(unittest.TestCase):
                 self.assertEqual(r["likely_doe_lead"], "", r["ids"])
                 self.assertEqual(len({i.split("-")[0] for i in r["ids"]}), 1, r["ids"])
                 self.assertEqual(r["action_summary"].count("• "), len(r["ids"]))
+                # Each passage says which cite it is.
+                for part in r["statute_description"].split("\n\n"):
+                    self.assertRegex(part, r"^§[^:]+: ", r["ids"])
         own = [r for r in rows if any(build.names_doe(a, acts[i]) for i in r["ids"]) or r["doe_role"]]
         self.assertTrue(own and all(len(r["ids"]) == 1 for r in own))
         csv_rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
@@ -291,7 +295,7 @@ class AgencyMap(unittest.TestCase):
         amended = asamended.build(errors)
         self.assertEqual(errors, [])
         rows = {r["id"]: r for r in action_rows()}
-        self.assertEqual(rows["1203-1"]["statute_description"], "(B) are for fixed terms not exceeding 10 years; and")
+        self.assertEqual(rows["1203-1"]["statute_description"], "(1) To issue permits which—\n(B) are for fixed terms not exceeding 10 years; and")
         self.assertIn("a detailed statement by the lead agency on—", rows["1104-2"]["statute_description"])
         self.assertIn("within the 60-day period", rows["1302-1"]["statute_description"])
         self.assertIn("not exceed $2,000,000.", rows["1602-2"]["statute_description"])
@@ -308,6 +312,27 @@ class AgencyMap(unittest.TestCase):
         bill = asamended.norm("by striking “$1,000,000” and inserting “$2,000,000”")
         self.assertFalse(asamended.in_bill("$3,000,000", bill))
         self.assertTrue(asamended.in_bill("$2,000,000", bill))
+
+    def test_statute_description_is_readable_on_its_own(self):
+        # Review 2026-12-04: no leftover bill quotation marks, no list item without its lead-in where the text
+        # has one, no passage that stops at a dash, and no row without text or an agency.
+        import csv
+        rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
+        for r in rows:
+            for line in r["statute_description"].split("\n"):
+                self.assertFalse(line.count("”") > line.count("“") and re.search(r"”[.;,]?$", line), (r["bill_section"], line[-60:]))
+            self.assertFalse(r["statute_description"].rstrip().endswith("—"), r["bill_section"])
+            self.assertTrue(r["statute_description"] and r["agency_statute"], r["bill_section"])
+            self.assertNotIn(r["required_statute_output"], ("Data / Form", "Other"))
+        by = {r["id"]: r for r in action_rows()}
+        self.assertTrue(by["1203-1"]["statute_description"].startswith("(1) To issue permits which—\n(B) are for fixed terms"))
+        self.assertTrue(by["1105-2"]["statute_description"].startswith("An agency is not required to prepare an environmental document"))
+        self.assertTrue(by["2101-2"]["statute_description"].startswith("(5) the electric transmission facilities—\n(B)"))
+        self.assertIn("[The list that follows is in 16 U.S.C. 824p(b).]", by["2101-1"]["statute_description"])
+        self.assertTrue(by["2212-7"]["statute_description"].startswith("(a) Authorized purposes; term; approval by Secretary\nAny restricted Indian lands"))
+        self.assertEqual((by["1121-15"]["agency_statute"], by["1133-3"]["agency_statute"]), ("Appropriations", "Appropriations"))
+        self.assertEqual(build.close_quotes(["(d) At the request … subsection (b).”."]), ["(d) At the request … subsection (b)."])
+        self.assertEqual(build.close_quotes(["the term “lead agency” means"]), ["the term “lead agency” means"])
 
     def test_quote_search_matches_whole_words_only(self):
         sys.path.insert(0, str(ROOT / "tools"))

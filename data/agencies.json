@@ -1722,6 +1722,12 @@
      "id": "1121-15",
      "action": "Fund NEPA work with $5,000,000 a year in authorized appropriations.",
      "kind": "funding",
+     "lead": [
+      {
+       "agency": "no_agency",
+       "span": "There is authorized to be appropriated to carry out this Act $5,000,000 for each fiscal year"
+      }
+     ],
      "equities": [
       {
        "agency": "ceq",
@@ -1904,6 +1910,12 @@
      "id": "1133-3",
      "action": "Fund the Permitting Improvement Fund with $20,000,000 a year in authorized appropriations for fiscal years 2027 through 2033.",
      "kind": "funding",
+     "lead": [
+      {
+       "agency": "no_agency",
+       "span": "There is authorized to be appropriated to the Fund $20,000,000 for each of fiscal years 2027 through 2033"
+      }
+     ],
      "equities": [
       {
        "agency": "omb",
