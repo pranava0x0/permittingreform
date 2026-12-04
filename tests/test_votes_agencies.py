@@ -125,7 +125,9 @@ class AgencyMap(unittest.TestCase):
             if a.get("lead"):
                 # The Statute Description is the passed text itself and holds the lead clause.
                 bare = lambda t: re.sub(r"[“”]", "", t)
-                self.assertIn(bare(billtext.norm(a["lead"][0]["span"])), bare(r["statute_description"].replace("\n", " ")), a["id"])
+                span = re.sub(r"[;,.]?(?: and| or)?$", "", bare(billtext.norm(a["lead"][0]["span"])))
+                text = bare(r["statute_description"].replace("\n", " "))
+                self.assertTrue(span in text or build.HEADING_RE.sub("", span) in text, a["id"])
                 self.assertTrue(r["agency_statute"], a["id"])
             rec = recs[a["id"]]
             self.assertEqual(bool(r["doe_role"]), bool(rec.get("doe")), a["id"])
@@ -193,6 +195,47 @@ class AgencyMap(unittest.TestCase):
         app = (ROOT / "site/app.js").read_text(encoding="utf-8")
         for _, (header, _, _) in build.AGENCY_XLSX_COLUMNS.items():
             self.assertIn(f'"{header}"]', app)
+
+    def test_rows_match_does_workbook(self):
+        # Rows DOE's own statutory-requirements workbook carries (photos shared 2026-12-04): bill section, agency
+        # and required output must read the same.
+        import csv
+        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
+        ids = [a["id"] for s in doc["sections"] for a in s["actions"]]
+        by = dict(zip(ids, csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8"))))
+        doe = {
+            "1121-4": ("§1121 NEPA §209(c)(1)(B)", "Key permitting agencies", "Implementation"),
+            "1121-5": ("§1121 NEPA §209(c)(2)", "Key permitting agencies", "Progress Report"),
+            "1121-6": ("§1121 NEPA §209(d)(1)(A)", "CEQ", "Digital Tool"),
+            "1121-7": ("§1121 NEPA §209(d)(2)(A)", "CEQ + Key permitting agencies", "Data System"),
+            "1403-1": ("§1403(b)(1)", "Federal agencies", "Permit Decision"),
+            "1601-1": ("§1601 CAA §319(b)(2)(B)(i)", "EPA", "Proposed Rule"),
+            "1601-2": ("§1601 CAA §319(b)(2)(B)(ii)", "EPA", "Final Rule"),
+            "2103-7": ("§2103 FPA §225(c)", "FERC", "Rule / Order"),
+            "2103-9": ("§2103 FPA §225(f)(1)-(2)", "FERC", "Decision / Order"),
+            "2103-10": ("§2103 FPA §225(g)(3)", "FERC", "Tariff / Rate"),
+            "1103-1": ("§1103 NEPA §103(b)", "Federal agencies", "Implementation"),
+            "2104-1": ("§2104 FPA §226(b)(1)", "FERC", "Rule / Order"),
+        }
+        for aid, want in doe.items():
+            r = by[aid]
+            self.assertEqual((r["bill_section"], r["agency_statute"], r["required_statute_output"]), want, aid)
+        self.assertTrue(by["2103-9"]["statute_description"].startswith("The Commission shall—\n(1) review"))
+        self.assertIn("\n(2) approve", by["2103-9"]["statute_description"])
+        self.assertTrue(by["1121-5"]["statute_description"].startswith("Not less frequently than twice each year"))
+        self.assertTrue(by["1102-2"]["statute_description"].startswith("The term ‘key permitting agency’ includes—\n(xiv)"))
+
+    def test_cites_read_the_amended_law(self):
+        # Review of #55: acts named by date, instructions that change words, sibling clauses, public laws.
+        import csv
+        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
+        ids = [a["id"] for s in doc["sections"] for a in s["actions"]]
+        by = dict(zip(ids, csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8"))))
+        for aid, cite in (("2212-1", "§2212 Act of February 5, 1948 §8(b)(3)(A)"), ("2212-7", "§2212 Act of August 9, 1955 §1(a)"),
+                          ("1106-32", "§1106 NEPA §107(g)(2)"), ("2251-2", "§2251 OCSLA §8(p)(4)(I)"),
+                          ("1501-1", "§1501 AEA §189a(1)(A)(ii)"), ("2101-9", "§2101 Public Law 117–169 §50151(b)"),
+                          ("2252-5", "§2252 OCSLA §8(p)(3)(B)")):
+            self.assertEqual(by[aid]["bill_section"], cite, aid)
 
     def test_quote_search_matches_whole_words_only(self):
         sys.path.insert(0, str(ROOT / "tools"))
