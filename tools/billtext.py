@@ -189,7 +189,8 @@ def paragraphs(lines: list[list]) -> list[list]:
 
 def enclosing(lines: list[list], quote: str) -> tuple[list[list], int, int] | None:
     """The paragraphs of a section and the first and last index of the run that holds a verbatim quote: every
-    paragraph the quote touches, plus the subparagraphs under the last one when it ends in a lead-in (':' or '—').
+    paragraph the quote touches, plus every subparagraph under the first or last one when it ends in a lead-in
+    (':' or '—'), so a list comes whole.
     None when the quote is not in the section."""
     paras = paragraphs(lines)
     flat, starts = "", []
@@ -203,7 +204,7 @@ def enclosing(lines: list[list], quote: str) -> tuple[list[list], int, int] | No
     at = hits[0]
     i = max(k for k, s in enumerate(starts) if s <= at)
     j = max(k for k, s in enumerate(starts) if s <= at + len(q) - 1)
-    if paras[j][3].endswith((":", "—")):
+    if paras[j][3].endswith((":", "—")) or paras[i][3].endswith((":", "—")):
         while j + 1 < len(paras) and paras[j + 1][2] > paras[i][2]:
             j += 1
     return paras, i, j
@@ -225,15 +226,17 @@ ACT_ABBR = {
     "Federal Land Policy and Management Act of 1976": "FLPMA", "Coastal Zone Management Act of 1972": "CZMA",
     "Mineral Leasing Act": "MLA", "Nuclear Energy Innovation and Modernization Act": "NEIMA",
 }
-AMENDS_RE = re.compile(r"(?:([Ss]ection) ([0-9][0-9A-Za-z-]*)((?:\([0-9A-Za-z]+\))*)|(?:[Pp]art|[Tt]itle|[Ss]ubtitle|[Cc]hapter) [0-9A-Z][^ ]*) "
-                       r"of (?:the )?((?:[A-Z][\w’'-]*|of|and|the|for|on|\d{4}|,| )+?)\s*\(")
-WHOLE_ACT_RE = re.compile(r"\b[Tt]he ((?:[A-Z][\w’'-]*|of|and|the|for|on|\d{4}|,| )+? Act(?: of \d{4})?) (?:\([^)]*\) )?is amended")
+AMENDS_RE = re.compile(r"(?:([Ss]ection) ([0-9][0-9A-Za-z-]*(?: [a-z]\.)?)((?:\([0-9A-Za-z]+\))*)|(?:[Pp]art|[Tt]itle|[Ss]ubtitle|[Cc]hapter) [0-9A-Z][^ ]*) "
+                       r"of (?:the )?(Public Law \d+[–-]\d+|(?:[A-Z][\w’'-]*|of|and|the|for|on|\d{1,4}|,| )+?)\s*\(")
+# "The Federal Power Act is amended", "The Act of February 5, 1948 (62 Stat. 17), is amended", "The first section of ...".
+WHOLE_ACT_RE = re.compile(r"\b[Tt]he (first section of the )?((?:(?:[A-Z][\w’'-]*|of|and|the|for|on|\d{4}|,) )*?Act"
+                          r"(?: of (?:[A-Z][a-z]+ \d{1,2}, )?\d{4})?)(?: \([^)]*(?:\([^)]*\)[^)]*)*\))*,? is amended")
 USC_RE = re.compile(r"[Ss]ection ([0-9][0-9A-Za-z-]*)((?:\([0-9A-Za-z]+\))*) of title (\d+), United States Code")
 QSEC_RE = re.compile(r"^“+(?:SEC\.|§)\s*([0-9][0-9A-Za-z-]*)\.")
 # A sentence that changes an act. A sentence that only refers to one ("to carry out section 7 of the Endangered
 # Species Act") does not make the text after it part of that act.
 AMENDING_RE = re.compile(r"\bis (?:further )?amended\b|\bby (?:striking|inserting|adding|redesignating)\b")
-INTO_RE = re.compile(r"^\([0-9A-Za-z]+\) in (?:subsection|paragraph|subparagraph|clause|subclause) \(([0-9A-Za-z]+)\)")
+INTO_RE = re.compile(r"^\([0-9A-Za-z]+\) in (?:subsection|paragraph|subparagraph|clause|subclause) ((?:\([0-9A-Za-z]+\))+)")
 
 
 def cite(lines: list[list], bill_section: str, index: int) -> str:
@@ -260,28 +263,36 @@ def cite(lines: list[list], bill_section: str, index: int) -> str:
                 bpath[level] = m.group("tok")
                 into = {lv: tok for lv, tok in into.items() if lv < level}
             amending = bool(AMENDING_RE.search(t))
-            u, a, w = (USC_RE.search(t), AMENDS_RE.search(t), WHOLE_ACT_RE.search(t)) if amending else (None, None, None)
+            # Words the instruction inserts or strikes ("“... under section 104(a) of the ... Act”") name no target.
+            bare = re.sub(r"“[^”]*”", "“”", t)
+            u, a, w = (USC_RE.search(bare), AMENDS_RE.search(bare), WHOLE_ACT_RE.search(bare)) if amending else (None, None, None)
             i = INTO_RE.match(t)
             if u:
                 act, sec, base, into, here = f"{u.group(3)} U.S.C.", u.group(1), u.group(2), {}, True
             elif a:
                 act, into = a.group(4).strip(" ,"), {}
-                sec, base = (a.group(2), a.group(3)) if a.group(1) else (None, "")
+                sec, base = (a.group(2).replace(" ", "").rstrip("."), a.group(3)) if a.group(1) else (None, "")
                 here = bool(sec)
             elif w:
-                act, sec, base, into = w.group(1).strip(" ,"), None, "", {}
+                act, sec, base, into = w.group(2).strip(" ,"), ("1" if w.group(1) else None), "", {}
             elif i:
                 into[level] = i.group(1)
+            if amending and not (u or a or w) and re.search(r"\b(?:[Ss]ection|[Tt]itle|[Pp]art) \S+ of\b", bare):
+                act = sec = None  # it amends a law this parser cannot name: cite the bill's own numbering
+            # An instruction that itself changes words ("(1) in subparagraph (A), by striking ...") sits in the act.
+            here = here or bool(amending and act and sec and not (u or a or w))
         if k == index:
             if (quoted or here) and act:
                 name = ACT_ABBR.get(act, act)
                 if not sec:
                     return f"§{bill_section} {name}"
-                into_ = into if quoted else {}
-                toks = [x for x in re.findall(r"\(([0-9A-Za-z]+)\)", base)] + [into_[lv] for lv in sorted(into_)]
+                into_ = into
+                toks = re.findall(r"\(([0-9A-Za-z]+)\)", base + "".join(into_[lv] for lv in sorted(into_)))
                 rest = [qpath[lv] for lv in sorted(qpath)]
                 if toks and rest and toks[-1] == rest[0]:
                     rest = rest[1:]
+                elif toks and rest and enum_level(toks[-1], {}) == enum_level(rest[0], {}):
+                    toks = toks[:-1]  # "in clause (i)" then a new "(ii)": a sibling of the clause, not inside it
                 return f"§{bill_section} {name} §{sec}" + "".join(f"({x})" for x in toks + rest)
             return f"§{bill_section}" + "".join(f"({bpath[lv]})" for lv in sorted(bpath))
     return f"§{bill_section}"
