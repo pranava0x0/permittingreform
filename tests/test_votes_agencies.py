@@ -138,7 +138,8 @@ class AgencyMap(unittest.TestCase):
                 # The Statute Description is the passed text itself and holds the lead clause.
                 bare = lambda t: re.sub(r"[“”]", "", t)
                 span = re.sub(r"[;,.]?(?: and| or)?$", "", bare(billtext.norm(a["lead"][0]["span"])))
-                text = bare(r["statute_description"].replace("\n", " "))
+                # A row shown as the law after an amending instruction holds the clause in the instruction.
+                text = bare((r["passed_text_instruction"] or r["statute_description"]).replace("\n", " "))
                 self.assertTrue(span in text or build.HEADING_RE.sub("", span) in text, a["id"])
                 self.assertTrue(r["agency_statute"], a["id"])
             rec = recs[a["id"]]
@@ -282,6 +283,31 @@ class AgencyMap(unittest.TestCase):
         self.assertEqual(build.cite_list(["§1106 NEPA §107(g)(1)(A)(ii)(II)", "§1106 NEPA §107(g)(1)(A)(ii)(I)"]),
                          "§1106 NEPA §107(g)(1)(A)(ii)(I)-(II)")
         self.assertEqual(build.cite_list(["§1402(c)(2)", "§1402(c)(1)", "§1402(d)"]), "§1402(c)(1)-(2), §1402(d)")
+
+    def test_statute_description_reads_the_law_as_amended(self):
+        # Asked 2026-12-04: an instruction that changes a law's words shows the law as it then reads.
+        import asamended
+        errors = []
+        amended = asamended.build(errors)
+        self.assertEqual(errors, [])
+        rows = {r["id"]: r for r in action_rows()}
+        self.assertEqual(rows["1203-1"]["statute_description"], "(B) are for fixed terms not exceeding 10 years; and")
+        self.assertIn("a detailed statement by the lead agency on—", rows["1104-2"]["statute_description"])
+        self.assertIn("within the 60-day period", rows["1302-1"]["statute_description"])
+        self.assertIn("not exceed $2,000,000.", rows["1602-2"]["statute_description"])
+        self.assertTrue(rows["2302-1"]["statute_description"].startswith("§ 303102. Funding"))
+        for aid in amended:
+            self.assertNotRegex(rows[aid]["statute_description"], r"\bby (?:striking|inserting)\b|\bis amended\b", aid)
+        # No row still shows an instruction in place of the law.
+        left = [r["id"] for r in action_rows() if re.search(r"\bby (?:striking|inserting) “", r["statute_description"])]
+        self.assertEqual(left, [])
+
+    def test_as_amended_gate_catches_a_changed_figure(self):
+        import asamended
+        self.assertEqual(asamended.inserted("shall not exceed $1,000,000.", "shall not exceed $3,000,000."), "$3,000,000")
+        bill = asamended.norm("by striking “$1,000,000” and inserting “$2,000,000”")
+        self.assertFalse(asamended.in_bill("$3,000,000", bill))
+        self.assertTrue(asamended.in_bill("$2,000,000", bill))
 
     def test_quote_search_matches_whole_words_only(self):
         sys.path.insert(0, str(ROOT / "tools"))
