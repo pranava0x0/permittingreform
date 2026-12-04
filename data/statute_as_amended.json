@@ -1,0 +1,390 @@
+{
+ "meta": {
+  "what": "For each action whose passed text is an amending instruction (strike these words, insert those), the statute as it reads after the amendment. 'current' is the passage of the United States Code as govinfo serves it (file in data/current_law, footnote markers removed); 'edits' are the bill's changes applied in order, each old phrase occurring exactly once. 'amended' alone is new text the bill writes in whole.",
+  "checked": "tools/asamended.py: each current passage is in its file; each edit's old phrase occurs once; each inserted phrase, and each 'amended' text, is in the passed text of the bill section.",
+  "fetched": "2026-12-04"
+ },
+ "actions": {
+  "1104-2": {
+   "law": "42 U.S.C. 4332(2)(C)",
+   "source": "https://www.govinfo.gov/link/uscode/42/4332?type=usc&year=mostrecent&link-type=html",
+   "file": "usc42-4332.htm",
+   "current": [
+    "(C) consistent with the provisions of this chapter and except where compliance would be inconsistent with other statutory requirements, include in every recommendation or report on proposals for legislation and other major Federal actions significantly affecting the quality of the human environment, a detailed statement by the responsible official on—"
+   ],
+   "edits": [
+    [
+     "detailed statement by the responsible official on",
+     "detailed statement by the lead agency on"
+    ]
+   ]
+  },
+  "1105-1": {
+   "law": "42 U.S.C. 4336(a)(2)",
+   "source": "https://www.govinfo.gov/link/uscode/42/4336?type=usc&year=mostrecent&link-type=html",
+   "file": "usc42-4336.htm",
+   "current": [
+    "(2) the proposed agency action is excluded pursuant to one of the agency's categorical exclusions, another agency's categorical exclusions consistent with section 4336c of this title, or another provision of law;"
+   ],
+   "edits": [
+    [
+     "pursuant to one of the agency's categorical exclusions,",
+     "pursuant to 1 or a combination of multiple categorical exclusions (excluding multiple applications of the same or similar categorical exclusions that are based on size, acreage, or dollar amount thresholds) of the agency,"
+    ],
+    [
+     "consistent with section 4336c of this title,",
+     "consistent with section 4336c of this title, a categorical exclusion established by Congress,"
+    ]
+   ]
+  },
+  "1105-2": {
+   "amended": [
+    "(5) the proposed agency action relates to a project or action that has been reviewed pursuant to a State environmental review statute or a Tribal environmental review statute, ordinance, resolution, regulation, or formally adopted policy and the lead agency determines that the review serves a similar function as Federal agency compliance with this Act; or"
+   ]
+  },
+  "1105-3": {
+   "amended": [
+    "(6) the agency determines the proposed agency action is an action for which compliance by the agency with the requirements of another Federal law serves a similar function as compliance by the agency with this Act with respect to the action."
+   ]
+  },
+  "1106-32": {
+   "law": "42 U.S.C. 4336a(g)(2)",
+   "source": "https://www.govinfo.gov/link/uscode/42/4336a?type=usc&year=mostrecent&link-type=html",
+   "file": "usc42-4336a.htm",
+   "current": [
+    "A lead agency that determines it is not able to meet the deadline described in paragraph (1) may extend such deadline, in consultation with the applicant, to establish a new deadline that provides only so much additional time as is necessary to complete such environmental impact statement or environmental assessment."
+   ],
+   "edits": [
+    [
+     "in consultation with the applicant",
+     "with the approval of the project sponsor"
+    ]
+   ]
+  },
+  "1106-35": {
+   "law": "42 U.S.C. 4336a(h)(1)",
+   "source": "https://www.govinfo.gov/link/uscode/42/4336a?type=usc&year=mostrecent&link-type=html",
+   "file": "usc42-4336a.htm",
+   "current": [
+    "The head of each lead agency shall annually submit to the Committee on Natural Resources of the House of Representatives and the Committee on Environment and Public Works of the Senate a report that—"
+   ],
+   "edits": [
+    [
+     "submit to the Committee on Natural Resources of the House of Representatives and the Committee on Environment and Public Works of the Senate a report",
+     "submit to the Chairman, not later than April 15 of each year, a report"
+    ]
+   ]
+  },
+  "1107-1": {
+   "law": "42 U.S.C. 4336b",
+   "source": "https://www.govinfo.gov/link/uscode/42/4336b?type=usc&year=mostrecent&link-type=html",
+   "file": "usc42-4336b.htm",
+   "current": [
+    "(1) Within 5 years and without additional review of the analysis in the programmatic environmental document, unless there are substantial new circumstances or information about the significance of adverse effects that bear on the analysis.",
+    "(2) After 5 years, so long as the agency reevaluates the analysis in the programmatic environmental document and any underlying assumption to ensure reliance on the analysis remains valid."
+   ],
+   "edits": [
+    [
+     "(1) Within 5 years",
+     "(1) Within 10 years"
+    ],
+    [
+     "(2) After 5 years",
+     "(2) After 10 years"
+    ]
+   ]
+  },
+  "1203-1": {
+   "law": "33 U.S.C. 1342(b)(1)(B)",
+   "source": "https://www.govinfo.gov/link/uscode/33/1342?type=usc&year=mostrecent&link-type=html",
+   "file": "usc33-1342.htm",
+   "current": [
+    "(B) are for fixed terms not exceeding five years; and"
+   ],
+   "edits": [
+    [
+     "not exceeding five years",
+     "not exceeding 10 years"
+    ]
+   ]
+  },
+  "1204-2": {
+   "law": "33 U.S.C. 1344(e)(2)",
+   "source": "https://www.govinfo.gov/link/uscode/33/1344?type=usc&year=mostrecent&link-type=html",
+   "file": "usc33-1344.htm",
+   "current": [
+    "(2) No general permit issued under this subsection shall be for a period of more than five years after the date of its issuance and such general permit may be revoked or modified by the Secretary if, after opportunity for public hearing, the Secretary determines that the activities authorized by such general permit have an adverse impact on the environment or such activities are more appropriately authorized by individual permits."
+   ],
+   "edits": [
+    [
+     "(2) No general",
+     "(2) Term.—\n(A) In general.—No general"
+    ],
+    [
+     "more than five years",
+     "more than 10 years"
+    ]
+   ]
+  },
+  "1302-1": {
+   "law": "16 U.S.C. 1536(b)(1)",
+   "source": "https://www.govinfo.gov/link/uscode/16/1536?type=usc&year=mostrecent&link-type=html",
+   "file": "usc16-1536.htm",
+   "current": [
+    "(1)(A) Consultation under subsection (a)(2) with respect to any agency action shall be concluded within the 90-day period beginning on the date on which initiated or, subject to subparagraph (B), within such other period of time as is mutually agreeable to the Secretary and the Federal agency.",
+    "(B) In the case of an agency action involving a permit or license applicant, the Secretary and the Federal agency may not mutually agree to conclude consultation within a period exceeding 90 days unless the Secretary, before the close of the 90th day referred to in subparagraph (A)—"
+   ],
+   "edits": [
+    [
+     "within the 90-day period",
+     "within the 60-day period"
+    ],
+    [
+     "a period exceeding 90 days",
+     "a period exceeding 60 days"
+    ],
+    [
+     "the 90th day referred to",
+     "the 60th day referred to"
+    ]
+   ]
+  },
+  "1602-1": {
+   "law": "42 U.S.C. 9604(k)(3)(A)(ii)",
+   "source": "https://www.govinfo.gov/link/uscode/42/9604?type=usc&year=mostrecent&link-type=html",
+   "file": "usc42-9604.htm",
+   "current": [
+    "(ii) eligible entities or nonprofit organizations, where warranted, as determined by the President based on considerations under subparagraph (C), to be used directly for remediation of one or more brownfield sites owned by the entity or organization that receives the grant and in amounts not to exceed $500,000 for each site to be remediated, which limit may be waived by the Administrator, but not to exceed a total of $650,000 for each site, based on the anticipated level of contamination, size, or ownership status of the site."
+   ],
+   "edits": [
+    [
+     "$500,000 for each site to be remediated, which limit may be waived by the Administrator, but not to exceed a total of $650,000 for each site, based on the anticipated level of contamination, size, or ownership status of the site.",
+     "$1,000,000 for each site to be remediated."
+    ]
+   ]
+  },
+  "1602-2": {
+   "law": "42 U.S.C. 9604(k)(4)(B)(i)",
+   "source": "https://www.govinfo.gov/link/uscode/42/9604?type=usc&year=mostrecent&link-type=html",
+   "file": "usc42-9604.htm",
+   "current": [
+    "Each grant awarded under this paragraph shall not exceed $1,000,000."
+   ],
+   "edits": [
+    [
+     "shall not exceed $1,000,000.",
+     "shall not exceed $2,000,000."
+    ]
+   ]
+  },
+  "1602-4": {
+   "amended": [
+    "(xiii) The extent to which a grant would facilitate the redevelopment and reuse of a brownfield site located in whole or in part on a former military installation."
+   ]
+  },
+  "1602-6": {
+   "law": "42 U.S.C. 9604(k)(10)(B)(iii)",
+   "source": "https://www.govinfo.gov/link/uscode/42/9604?type=usc&year=mostrecent&link-type=html",
+   "file": "usc42-9604.htm",
+   "current": [
+    "(iii) in the case of an application by an eligible entity under paragraph (3)(A), requires the eligible entity to pay a matching share (which may be in the form of a contribution of labor, material, or services) of at least 20 percent, from non-Federal sources of funding, unless the Administrator determines that the matching share would place an undue hardship on the eligible entity; and"
+   ],
+   "edits": [
+    [
+     "unless the Administrator determines",
+     "unless the eligible entity is located in a small community or disadvantaged area (as those terms are defined in section 128(a)(1)(B)(iv)) or the Administrator determines"
+    ],
+    [
+     "undue hardship on the eligible entity; and",
+     "undue hardship on the eligible entity, in which case the Administrator shall waive the matching share requirement under this clause; and"
+    ]
+   ]
+  },
+  "2101-1": {
+   "law": "16 U.S.C. 824p(b)",
+   "source": "https://www.govinfo.gov/link/uscode/16/824p?type=usc&year=mostrecent&link-type=html",
+   "file": "usc16-824p.htm",
+   "current": [
+    "Except as provided in subsection (i), the Commission may, after notice and an opportunity for hearing, issue one or more permits for the construction or modification of electric transmission facilities in a national interest electric transmission corridor designated by the Secretary under subsection (a) if the Commission finds that—"
+   ],
+   "edits": [
+    [
+     "Except as provided in subsection (i), the Commission may, after notice and an opportunity for hearing, issue one or more permits for the construction or modification of electric transmission facilities in a national interest electric transmission corridor designated by the Secretary under subsection (a) if the Commission finds that",
+     "Except as provided in subsections (d)(1) and (i), the Commission shall, after notice and an opportunity for hearing, including a public comment period of at least 45 days, issue one or more permits to individual or joint applicants for the construction or modification of electric transmission facilities necessary in the national interest if the Commission finds that"
+    ]
+   ]
+  },
+  "2101-9": {
+   "law": "42 U.S.C. 18715(b)",
+   "source": "https://www.govinfo.gov/link/uscode/42/18715?type=usc&year=mostrecent&link-type=html",
+   "file": "usc42-18715.htm",
+   "current": [
+    "The Secretary shall use the amounts made available by subsection (a) to carry out a program to pay the costs of direct loans to non-Federal borrowers, subject to the limitations that apply to loan guarantees under section 50141(d) and under such terms and conditions as the Secretary determines to be appropriate, for the construction or modification of electric transmission facilities designated by the Secretary to be necessary in the national interest under section 824p(a) of title 16."
+   ],
+   "edits": [
+    [
+     "facilities designated by the Secretary to be necessary in the national interest under section 824p(a) of title 16.",
+     "facilities in a geographic area identified under section 224 of the Federal Power Act."
+    ]
+   ]
+  },
+  "2215-1": {
+   "law": "30 U.S.C. 28f(a)(1)",
+   "source": "https://www.govinfo.gov/link/uscode/30/28f?type=usc&year=mostrecent&link-type=html",
+   "file": "usc30-28f.htm",
+   "current": [
+    "The holder of each unpatented lode mining claim, mill site, or tunnel site, located pursuant to the mining laws of the United States before, on, or after August 10, 1993, shall pay to the Secretary of the Interior, on or before September 1 of each year, to the extent provided in advance in appropriations Acts, a claim maintenance fee of $100 per claim or site, respectively."
+   ],
+   "edits": [
+    [
+     "per claim or site, respectively.",
+     "per claim or site, respectively, except the holders of each mill site located under subsection (c) of section 2337 of the Revised Statutes (30 U.S.C. 42) shall pay to the Secretary of the Interior, on or before September 1 of each year, to the extent provided in advance in appropriations Acts, a claim maintenance fee of $400 per site."
+    ]
+   ]
+  },
+  "2215-2": {
+   "law": "30 U.S.C. 352",
+   "source": "https://www.govinfo.gov/link/uscode/30/352?type=usc&year=mostrecent&link-type=html",
+   "file": "usc30-352.htm",
+   "current": [
+    "Except where lands have been acquired by the United States for the development of the mineral deposits, by foreclosure or otherwise for resale, or reported as surplus pursuant to the provisions of the Surplus Property Act of October 3, 1944 (50 U.S.C., sec. 1611 and the following), all deposits of coal, phosphate, oil, oil shale, gilsonite (including all vein-type solid hydrocarbons), gas, sodium, potassium, and sulfur which are owned or may hereafter be acquired by the United States and which are within the lands acquired by the United States (exclusive of such deposits in such acquired lands as are (a) situated within incorporated cities, towns and villages, national parks or monuments, or (b) tidelands or submerged lands) may be leased by the Secretary under the same conditions as contained in the leasing provisions of the mineral leasing laws, subject to the provisions hereof."
+   ],
+   "edits": [
+    [
+     "potassium, and sulfur which",
+     "potassium, sulfur, and hardrock minerals which"
+    ]
+   ]
+  },
+  "2222-1": {
+   "law": "30 U.S.C. 1004(a)(1)",
+   "source": "https://www.govinfo.gov/link/uscode/30/1004?type=usc&year=mostrecent&link-type=html",
+   "file": "usc30-1004.htm",
+   "current": [
+    "(A) not less than 1 percent and not more than 2.5 percent of the gross proceeds from the sale of electricity produced from such resources during the first 10 years of production under the lease; and",
+    "(B) not less than 2 and not more than 5 percent of the gross proceeds from the sale of electricity produced from such resources during each year after such 10-year period;"
+   ],
+   "edits": [
+    [
+     "(A) not less than",
+     "(A) with respect to a geothermal electric generating facility producing electricity from geothermal resources, not less than"
+    ],
+    [
+     "produced from such resources during the first",
+     "produced by such facility from such resources during the first"
+    ],
+    [
+     "during the first 10 years of production under the lease",
+     "during each year of the 10-year period following the in-service date of the geothermal electric generating facility"
+    ],
+    [
+     "(B) not less than",
+     "(B) with respect to a geothermal electric generating facility producing electricity from geothermal resources, not less than"
+    ],
+    [
+     "produced from such resources during each year after",
+     "produced by such facility from such resources during each year after"
+    ],
+    [
+     "after such 10-year period",
+     "after the 10-year period described in subparagraph (A)"
+    ]
+   ]
+  },
+  "2232-1": {
+   "law": "16 U.S.C. 797(e)",
+   "source": "https://www.govinfo.gov/link/uscode/16/797?type=usc&year=mostrecent&link-type=html",
+   "file": "usc16-797.htm",
+   "current": [
+    "Provided, That licenses shall be issued within any reservation only after a finding by the Commission that the license will not interfere or be inconsistent with the purpose for which such reservation was created or acquired, and shall be subject to and contain such conditions as the Secretary of the department under whose supervision such reservation falls shall deem necessary for the adequate protection and utilization of such reservation:"
+   ],
+   "edits": [
+    [
+     "utilization of such reservation:",
+     "utilization of such reservation and are reasonably related to the effects of the project:"
+    ]
+   ]
+  },
+  "2233-1": {
+   "amended": [
+    "Except as previously provided in this subsection, the Commission shall require prior approval of a ‘substantial alteration or addition’ to project works or to project operations consisting of any significant modification of the project works or operation of the project that is not in conformity with the project plans previously approved by the Commission. The Commission shall not require approval of any alteration or addition as determined pursuant to regulations promulgated under section 2233(c) of the Bipartisan American Affordability and Jobs Act of 2026 or any temporary variance to the project operations necessitated by circumstances beyond the reasonable control of the licensee, including extreme weather, natural disasters, equipment failures, or other unforeseen circumstances."
+   ]
+  },
+  "2233-2": {
+   "amended": [
+    "The Commission shall not require approval or an amendment to a project license for any routine maintenance, repair, or replacement of any portion of a project works necessary to maintain the project works in accordance with this subsection."
+   ]
+  },
+  "2251-2": {
+   "law": "43 U.S.C. 1337(p)(4)(I)",
+   "source": "https://www.govinfo.gov/link/uscode/43/1337?type=usc&year=mostrecent&link-type=html",
+   "file": "usc43-1337.htm",
+   "current": [
+    "(I) prevention of interference with reasonable uses (as determined by the Secretary) of the exclusive economic zone, the high seas, and the territorial seas;"
+   ],
+   "edits": [
+    [
+     "prevention of interference with reasonable uses",
+     "prevention of unreasonable interference with other uses"
+    ]
+   ]
+  },
+  "2252-5": {
+   "amended": [
+    "(B) may issue a right-of-way on a competitive or noncompetitive basis, as the Secretary determines to be appropriate."
+   ]
+  },
+  "2301-1": {
+   "law": "54 U.S.C. 302302(a)",
+   "source": "https://www.govinfo.gov/link/uscode/54/302302?type=usc&year=mostrecent&link-type=html",
+   "file": "usc54-302302.htm",
+   "current": [
+    "(a) When Evaluation Should Occcur.—Periodically, but not less than every 4 years after the approval of any State program under section 302301 of this title, the Secretary, in consultation with the Council on the appropriate provisions of this division, and in cooperation with the State Historic Preservation Officer, shall evaluate the program to determine whether it is consistent with this division."
+   ],
+   "edits": [
+    [
+     "When Evaluation Should Occcur.",
+     "When Evaluation Should Occur."
+    ],
+    [
+     "not less than every 4 years",
+     "not less than every 2 years"
+    ]
+   ]
+  },
+  "2301-4": {
+   "law": "54 U.S.C. 302302(d)(2)",
+   "source": "https://www.govinfo.gov/link/uscode/54/302302?type=usc&year=mostrecent&link-type=html",
+   "file": "usc54-302302.htm",
+   "current": [
+    "(2) Fiscal audits and review by secretary.—The Secretary—",
+    "(A) may conduct periodic fiscal audits of State programs approved under this subdivision as needed; and",
+    "(B) shall ensure that the programs meet applicable accountability standards."
+   ],
+   "edits": [
+    [
+     "The Secretary—",
+     "The Secretary shall—"
+    ],
+    [
+     "may conduct periodic fiscal audits",
+     "not less frequently than every 4 years, conduct fiscal audits"
+    ],
+    [
+     " as needed;",
+     ";"
+    ],
+    [
+     "(B) shall ensure",
+     "(B) ensure"
+    ]
+   ]
+  },
+  "2302-1": {
+   "amended": [
+    "§ 303102. Funding",
+    "For each of fiscal years 2027 through 2036, there is authorized to be appropriated, from the unappropriated balance of the Historic Preservation Fund on September 30, 2026, or the general fund of the Treasury, $200,000,000 for deposit in the Historic Preservation Fund."
+   ]
+  }
+ }
+}
