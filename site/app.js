@@ -2140,6 +2140,13 @@
     return x.deadline || "";
   }
 
+  /* The CSV and Excel links carry a hash of the rows, so a browser that cached an earlier file fetches the new one. */
+  function downloads(A) {
+    const v = "?v=" + A.downloads_version;
+    return [el("a", { href: "data/implementation.csv" + v, download: "baaja-implementation.csv" }, "CSV"), " · ",
+      el("a", { href: "data/implementation.xlsx" + v, download: "baaja-implementation.xlsx" }, "Excel")];
+  }
+
   function renderImplTable(A, preset) {
     const reg = A.registry;
     const top = (k) => reg[k].parent || k;
@@ -2152,8 +2159,9 @@
       if (preset === "deadlines") { impState.band = "has"; impState.sort = "due"; impState.dir = 1; }
       else { impState.band = "all"; impState.sort = "sec"; impState.dir = 1; }
     }
-    /* One row per provision in the columns of DOE's statutory-requirements workbook, from the same rows the CSV
-       is built from (A.workbook). The four OP columns are left for that team to fill in. */
+    /* One row per provision, from the same rows the CSV is built from (A.workbook). The page shows the four
+       columns a reader scans; the rest of DOE's workbook columns are in the CSV and Excel downloads. The
+       Deadlines page adds the deadline, since that is what it sorts by. */
     const rows = [];
     A.sections.forEach((sec) => sec.actions.forEach((x) => {
       const w = A.workbook[x.id];
@@ -2165,16 +2173,12 @@
         text: (w.bill_section + " " + sec.heading + " " + x.action + " " + w.statute_description).toLowerCase()});
     }));
     const agencies = uniq(rows.flatMap((r) => r.lead.concat(r.other))).sort((a, b) => a.localeCompare(b));
+    const withDue = impState.preset === "deadlines";
     const cols = [["sec", "Bill section"], ["action", "Action Summary"], ["statute", "Statute Description"],
-      ["agency", "Agency (Statute)"], ["output", "Required Statute Output"], ["due", "Deadline"], ["days", "Days after enactment"],
-      ["role", "DOE Role"], ["doelead", "Likely DOE lead"], ["support", "Potential supporting"],
-      ["opw", "OP Team Workstream"], ["opc", "OP Contribution"], ["opp", "OP Priority"], ["lab", "Potential lab partner"]];
+      ["agency", "Lead agency"]].concat(withDue ? [["due", "Deadline"]] : []);
     const text = (f) => (r) => r.w[f] || "~";
     const key = { sec: (r) => +r.sec + r.x.id.split("-")[1] / 1000, action: (r) => r.x.action, statute: text("statute_description"),
-      agency: text("agency_statute"), output: text("required_statute_output"), due: (r) => r.due === null ? 1e9 : r.due,
-      days: (r) => r.w.days_after_enactment === "" ? 1e9 : r.w.days_after_enactment, role: text("doe_role"),
-      doelead: text("likely_doe_lead"), support: text("potential_supporting"),
-      opw: () => "", opc: () => "", opp: () => "", lab: () => "" };
+      agency: text("agency_statute"), due: (r) => r.due === null ? 1e9 : r.due };
     const statute = (t) => {
       if (!t) return "";
       const first = t.split("\n")[0];
@@ -2195,13 +2199,7 @@
         el("td", null, r.x.action),
         el("td", null, statute(r.w.statute_description)),
         el("td", null, r.w.agency_statute),
-        el("td", null, r.w.required_statute_output),
-        el("td", { class: "imp-due", title: shortClock(r.x) || null }, r.w.deadline),
-        el("td", { class: "n" }, String(r.w.days_after_enactment)),
-        el("td", null, r.w.doe_role),
-        el("td", null, r.w.likely_doe_lead),
-        el("td", null, r.w.potential_supporting),
-        el("td", null), el("td", null), el("td", null), el("td", null))));
+        withDue ? el("td", { class: "imp-due", title: shortClock(r.x) || null }, r.w.deadline) : null)));
       head.querySelectorAll("th button").forEach((b) => {
         const on = b.dataset.col === impState.sort;
         b.parentNode.setAttribute("aria-sort", on ? (impState.dir > 0 ? "ascending" : "descending") : "none");
@@ -2218,7 +2216,7 @@
       select("Agency", impState.agency, [["all", "All agencies"]].concat(agencies.map((a) => [a, a])), (v) => { impState.agency = v; }),
       select("Deadline", impState.band, BANDS, (v) => { impState.band = v; }),
       el("label", { class: "imp-filter" }, "Search ", el("input", { type: "search", value: impState.q, placeholder: "Section or words", oninput: (ev) => { impState.q = ev.target.value; draw(); } })),
-      el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"), " · ", el("a", { href: "data/implementation.xlsx", download: "baaja-implementation.xlsx" }, "Excel"));
+      ...downloads(A));
     const table = el("div", { class: "table-wrap imp-wrap" }, el("table", { class: "imp-table" }, head, body));
     draw();
     const enacted = A.implementation.enacted;
@@ -2240,7 +2238,7 @@
     const n = A.sections.reduce((t, s) => t + s.actions.length, 0);
     return [
       el("div", { class: "lede" }, el("h1", null, "By agency"),
-        el("p", null, n + " agency actions in the passed text. ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"), " · ", el("a", { href: "data/implementation.xlsx", download: "baaja-implementation.xlsx" }, "Excel")),),
+        el("p", null, n + " agency actions in the passed text. ", ...downloads(A)),),
       el("section", { class: "block", "aria-labelledby": "h-ag-list" },
         el("div", { class: "table-wrap" }, el("table", { class: "tally agency-table" },
           el("thead", null, el("tr", null, el("th", { scope: "col" }, "Agency"), el("th", { scope: "col", class: "n" }, "Leads"),
@@ -2293,7 +2291,7 @@
       el("div", { class: "lede" }, el("h1", null, reg[ag].name),
         el("p", null, "Leads " + ix.lead.length + " · supports " + ix.support.length + " · stake in " + ix.equity.length),
         el("p", { class: "facts" }, el("a", { href: "#/agencies" }, "All agencies"), kids.length ? " · Includes " + kids.map((k) => reg[k].short).join(", ") : null,
-          " · ", el("a", { href: "data/implementation.csv", download: "baaja-implementation.csv" }, "CSV"), " · ", el("a", { href: "data/implementation.xlsx", download: "baaja-implementation.xlsx" }, "Excel"))),
+          " · ", ...downloads(A))),
       el("section", { class: "block", "aria-labelledby": "h-ag-acts" },
         el("h2", { id: "h-ag-acts" }, "Actions"),
         el("div", { class: "pos-list" }, group("lead", "Named to lead", true), group("support", "Named in support"), group("equity", "Has a stake")))];

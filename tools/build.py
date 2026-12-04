@@ -1464,8 +1464,9 @@ AGENCY_XLSX_COLUMNS = {
     "op_priority": ("OP Priority", 10, 0), "potential_lab_partner": ("Potential lab partner", 16, 0),
 }
 # The workbook columns the website's table needs beyond what each action already carries (the OP columns are blank).
-WEB_WORKBOOK_FIELDS = ("bill_section", "statute_description", "agency_statute", "required_statute_output", "deadline",
-                       "days_after_enactment", "doe_role", "likely_doe_lead", "potential_supporting")
+# The website shows four of the workbook's columns (and the deadline on the Deadlines page); the rest are in the
+# CSV and Excel downloads.
+WEB_WORKBOOK_FIELDS = ("bill_section", "statute_description", "agency_statute", "deadline")
 # The research behind each row that the workbook's columns leave out, on its own sheet in the same row order.
 RESEARCH_XLSX_COLUMNS = {
     "bill_section": ("Bill section", 24, 0), "action_summary": ("Action Summary", 40, 0),
@@ -2073,8 +2074,11 @@ def main() -> int:
     (SITE / "data/amend.js").write_text(dump_js("PR_AMEND", core["amend"]), encoding="utf-8")
     # The website's implementation table shows the workbook's columns, so it reads the same rows as the CSV.
     core["agencies"]["workbook"] = {r["id"]: {f: r[f] for f in WEB_WORKBOOK_FIELDS} for r in agency_rows(core["agencies"])}
+    csv_text = agencies_csv(core["agencies"])
+    # The download links carry a hash of the rows, so a browser that cached an earlier file fetches the new one.
+    core["agencies"]["downloads_version"] = hashlib.sha256(csv_text.encode("utf-8")).hexdigest()[:10]
     (SITE / "data/agencies.js").write_text(dump_js("PR_AGENCIES", core["agencies"]), encoding="utf-8")
-    (SITE / "data/implementation.csv").write_text(agencies_csv(core["agencies"]), encoding="utf-8")
+    (SITE / "data/implementation.csv").write_text(csv_text, encoding="utf-8")
     agencies_xlsx(core["agencies"], SITE / "data/implementation.xlsx")
     (SITE / "amendments.html").write_text(amendments_html(core), encoding="utf-8")
     (SITE / "llms.txt").write_text(llms_txt(core), encoding="utf-8")

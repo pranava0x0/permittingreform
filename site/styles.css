@@ -839,15 +839,11 @@ ins { background: var(--ins-bg); color: var(--ins-text); text-decoration: underl
 .imp-table th[aria-sort="ascending"] button.sort::after { content: " \2191"; }
 .imp-table th[aria-sort="descending"] button.sort::after { content: " \2193"; }
 /* The workbook's 14 columns: wider than any screen, so the table scrolls sideways inside .table-wrap. */
-.imp-table { table-layout: fixed; min-width: 1500px; }
-.imp-table th:nth-child(1) { width: 140px; }
-.imp-table th:nth-child(2) { width: 200px; }
-.imp-table th:nth-child(3) { width: 320px; }
-.imp-table th:nth-child(4), .imp-table th:nth-child(5), .imp-table th:nth-child(8) { width: 100px; }
-.imp-table th:nth-child(6), .imp-table th:nth-child(9), .imp-table th:nth-child(10) { width: 90px; }
-.imp-table th:nth-child(7) { width: 100px; }
-.imp-table th:nth-child(13) { width: 70px; }
-.imp-table th:nth-child(11), .imp-table th:nth-child(12), .imp-table th:nth-child(14) { width: 100px; }
+.imp-table { table-layout: fixed; min-width: 720px; }
+.imp-table th:nth-child(1) { width: 14%; }
+.imp-table th:nth-child(2) { width: 28%; }
+.imp-table th:nth-child(4) { width: 14%; }
+.imp-table th:nth-child(5) { width: 11%; }
 .imp-table td { padding-right: 12px; }
 .imp-table .imp-sec { overflow-wrap: anywhere; }
 .imp-table .imp-statute p { margin: 4px 0 0; white-space: pre-line; }
