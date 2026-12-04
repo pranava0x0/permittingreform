@@ -1,0 +1,957 @@
+{
+ "items": [
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "WVVA",
+   "author": "Matthew Christian",
+   "title": "Trump signs Capito-backed federal permitting reform",
+   "url": "https://www.wvva.com/2026/12/04/trump-signs-capito-backed-federal-permitting-reform/",
+   "summary": "WVVA reports that President Trump signed BAAJA on Thursday and quotes Sen. Capito on stalled projects and Trump's Truth Social post calling it a big deal.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Now, because of BAAJA, my state and our country no longer have to accept red tape and bureaucracy as the status quo and can finally get back to building again.",
+    "speaker": "Sen. Shelley Moore Capito"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Reuters (via Lufkin Daily News)",
+   "author": "Timothy Gardner",
+   "title": "Trump signs energy and infrastructure permitting bill into law",
+   "url": "https://lufkindailynews.com/news_reuters/national/trump-signs-energy-and-infrastructure-permitting-bill-into-law/article_67ba118c-5b2c-5762-88be-ac61639e7c62.html",
+   "summary": "Reuters reports Trump signed the permitting law at the Interior Department, saying red tape and litigation end with his pen, while Democrats split between labor backers and environmental and tribal critics.",
+   "stance": "reporting",
+   "quote": {
+    "text": "All of that ends with the stroke of my pen,",
+    "speaker": "President Trump"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The legislation would also expand transmission planning and development, require large data centers to pay more of the costs associated with the grid upgrades needed to serve them, and establish new \"permit certainty\" provisions that limit circumstances under which approvals can be revoked or challenged in court.",
+     "speaker": "Reuters (Timothy Gardner)",
+     "about": "transmission, data centers, permit certainty",
+     "sections_hint": [
+      "2103",
+      "2107",
+      "1401"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Breitbart",
+   "author": "Nick Gilbertson",
+   "title": "Trump Signs Permitting Reform Bill Estimated to Unlock Trillions of Dollars Worth of Projects, Lower Consumers' Energy Costs",
+   "url": "https://www.breitbart.com/politics/2026/12/03/trump-signs-permitting-reform-bill-estimated-to-unlock-trillions-of-dollars-worth-of-projects-lower-consumers-energy-costs/",
+   "summary": "Breitbart reports Trump's signing remarks claiming a 60-day agency review limit, a 150-day lawsuit window and approvals that cannot be revoked.",
+   "stance": "supports",
+   "quote": {
+    "text": "With this bill, once a project is approved, the approval cannot be revoked.",
+    "speaker": "President Trump"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The law also codifies Trump’s ratepayer protection pledge for data center developers, ensuring developers foot their cost of electricity so it doesn’t get passed on to everyday Americans in communities where data centers are built.",
+     "speaker": "Breitbart (Nick Gilbertson)",
+     "about": "data center ratepayer pledge",
+     "sections_hint": [
+      "2107"
+     ]
+    },
+    {
+     "text": "Environmental review period will likewise be radically reduced, and the statute of limitations on lawsuits will be slashed to a maximum of 150 days very soon,",
+     "speaker": "President Trump",
+     "about": "150-day lawsuit window",
+     "sections_hint": [
+      "1110"
+     ]
+    },
+    {
+     "text": "With this bill, once a project is approved, the approval cannot be revoked.",
+     "speaker": "President Trump",
+     "about": "approval revocation limit",
+     "sections_hint": [
+      "1401"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Inquisitr",
+   "author": "Inquisitr Politics Desk",
+   "title": "Trump permitting law cuts window to sue over energy projects to 150 days",
+   "url": "https://www.inquisitr.com/trump-signs-energy-permitting-law-baaja/",
+   "summary": "Inquisitr compiles wire and outlet reports on the signing, with quotes from Trump, API's Mike Sommers, ACP's Jason Grumet and critics Huffman and Sierra Club's Loren Blackford.",
+   "stance": "reporting",
+   "quote": {
+    "text": "the most important energy bill that we've passed in over a decade.",
+    "speaker": "Mike Sommers, American Petroleum Institute"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "Instead of a major project taking six to eight years to permit, it could now take two to three years,",
+     "speaker": "Jason Grumet, American Clean Power Association",
+     "about": "permit time savings",
+     "sections_hint": [
+      "1106"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Yahoo News",
+   "author": "Francisco \"A.J.\" Camacho and Kelsey Tamborrino",
+   "title": "Congress notched the permitting reform win. This agency has to figure out how to make it work.",
+   "url": "https://www.yahoo.com/news/politics/articles/congress-notched-permitting-reform-win-094500754.html",
+   "summary": "The article reports that FERC must write at least eight rules under BAAJA, quoting Commissioner Lindsay See, Chair Laura Swett and former FERC counsel Matthew Christiansen on workload and staffing.",
+   "stance": "reporting",
+   "quote": {
+    "text": "BAAJA implementation is our 2027 agenda,",
+    "speaker": "FERC Commissioner Lindsay See"
+   },
+   "topics": [
+    "transmission",
+    "transmission"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The commission will have three months to propose a rulemaking on the allocation of data center energy costs and one year after that to finalize the rule.",
+     "speaker": "Yahoo News (Camacho and Tamborrino)",
+     "about": "FERC data center cost rule",
+     "sections_hint": [
+      "2107"
+     ]
+    },
+    {
+     "text": "BAAJA, which Trump is expected to sign Thursday, directs the commission to create at least eight rules aimed at keeping energy services affordable and reliable.",
+     "speaker": "Yahoo News (Camacho and Tamborrino)",
+     "about": "FERC eight required rules",
+     "sections_hint": [
+      "2103"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "WSBT (The National News Desk)",
+   "author": "Jessica A. Botelho",
+   "title": "'Faster permits': Trump signs bipartisan bill to speed up energy & infrastructure projects",
+   "url": "https://wsbt.com/news/nation-world/trump-signs-bipartisan-bill-to-speed-energy-and-infrastructure-projects-bipartisan-american-affordability-and-jobs-act-president-donald-trump-politics-democrats-republicans-lower-energy-costs-create-jobs-15-trillion-investment-sentate-house",
+   "summary": "The National News Desk reports Trump signed BAAJA at Interior, with Secretary Burgum calling it one of the biggest domestic policy achievements in decades.",
+   "stance": "reporting",
+   "quote": {
+    "text": "This is one of the biggest domestic policy achievements in decades,",
+    "speaker": "Interior Secretary Doug Burgum"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The law requires data center developers to plan for their facilities’ electricity demand, including paying for power and transmission costs instead of shifting them to other ratepayers.",
+     "speaker": "WSBT (Jessica A. Botelho)",
+     "about": "data center power planning",
+     "sections_hint": [
+      "2107"
+     ]
+    },
+    {
+     "text": "The legislation sets deadlines for environmental reviews and limits the time and circumstances for legal challenges to projects, changes intended to accelerate construction of power plants, pipelines, mines, and transmission lines.",
+     "speaker": "WSBT (Jessica A. Botelho)",
+     "about": "review deadlines, legal challenges",
+     "sections_hint": [
+      "1106",
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "analysis",
+   "outlet": "Environment + Energy Leader",
+   "title": "BAAJA Explained: What the 2026 Permitting Law Changes for Energy Projects and Data Centers",
+   "url": "https://www.environmentenergyleader.com/articles/45628-baaja-explained",
+   "summary": "Environment + Energy Leader's explainer lays out who the law affects, its deadlines running from enactment, and what agencies, FERC and courts still have to decide.",
+   "stance": "neutral",
+   "quote": {
+    "text": "Much depends on rules not yet written.",
+    "speaker": "Environment + Energy Leader"
+   },
+   "topics": [
+    "nepa",
+    "transmission"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "1401",
+     "quote": "With six listed exceptions, agencies can't revoke or suspend approvals for projects with non-federal sponsors that hold every federal approval they need."
+    },
+    {
+     "n": "2107",
+     "quote": "For data centers that connect on or after enactment, utilities can't shift the added retail cost of serving them to other customers."
+    }
+   ],
+   "claims": [
+    {
+     "text": "Lawsuits over covered environmental reviews must be filed within 150 days, and a court that finds a flaw generally sends the approval back to the agency to fix while it stays in effect.",
+     "speaker": "Environment + Energy Leader",
+     "about": "150-day suit deadline, remand",
+     "sections_hint": [
+      "1110"
+     ]
+    },
+    {
+     "text": "State water quality certifications limited to water quality and capped at one year; state-issued discharge permits may run up to 10 years, up from five",
+     "speaker": "Environment + Energy Leader",
+     "about": "state certification, permit term",
+     "sections_hint": [
+      "1202",
+      "1203"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "FreightWaves",
+   "title": "Trump signs permitting reform bill backed by rail and intermodal groups",
+   "url": "https://www.freightwaves.com/news/trucking-rail-and-intermodal-groups-back-permitting-reform-bill-awaiting-trump-signature",
+   "summary": "FreightWaves reports trucking, rail, intermodal, manufacturing and labor groups welcomed the signing while the Union of Concerned Scientists, NRDC and the Sierra Club objected and Sen. Merkley plans hearings.",
+   "stance": "reporting",
+   "quote": {
+    "text": "This once-in-a-generation bipartisan law delivers comprehensive permitting reform, addressing a broken system that for years has cost manufacturers $12 billion annually,",
+    "speaker": "Jay Timmons, National Association of Manufacturers"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "ATA said it backed the bill because it shortens the timeline to build and rehabilitate roads and bridges while keeping key environmental protections.",
+     "speaker": "FreightWaves",
+     "about": "road and bridge build timelines",
+     "sections_hint": [
+      "1106"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Washington Examiner",
+   "author": "Callie Patteson",
+   "title": "Here's how much permitting reform is expected to lower electricity bills",
+   "url": "https://www.washingtonexaminer.com/policy/energy-and-environment/4821216/how-much-permitting-reform-expected-lower-electricity-bills/",
+   "summary": "The Washington Examiner reports the White House Council of Economic Advisers estimates faster reviews would cut household electric bills by $178 to $251 a year, while Rhodium Group's estimate is smaller.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Industry estimates suggest fairly smaller savings.",
+    "speaker": "Washington Examiner (Callie Patteson)"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "By requiring the reviews to be completed within two years, the legislation will reduce electric bills by $178 to $251 annually for the average household, the White House’s Council of Economic Advisers estimates.",
+     "speaker": "White House Council of Economic Advisers, as reported by Washington Examiner",
+     "about": "household electric bill savings",
+     "sections_hint": [
+      "1106"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Yahoo News",
+   "author": "Lauren Irwin",
+   "title": "Trump signs Lee’s energy permitting bill",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-signs-lee-energy-permitting-215000346.html",
+   "summary": "The report says Trump signed Sen. Mike Lee's bill at Interior, that Sen. Whitehouse says he received assurances on renewables, and that Lee called the president \"kind of a big deal\".",
+   "stance": "reporting",
+   "quote": {
+    "text": "Today, we celebrate one of the most monumental acts of economic legislation in American history,",
+    "speaker": "President Trump"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "It puts new limits on how long reviews can take as well as limits on lawsuits.",
+     "speaker": "Yahoo News (Lauren Irwin)",
+     "about": "review time and lawsuit limits",
+     "sections_hint": [
+      "1106",
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "gov_press_release",
+   "outlet": "Sen. Kevin Cramer",
+   "author": "Office of Sen. Kevin Cramer",
+   "title": "President Trump Signs Landmark Permitting Reform Bill into Law",
+   "url": "https://www.cramer.senate.gov/news/press-releases/president-trump-signs-landmark-permitting-reform-bill-into-law",
+   "summary": "Sen. Cramer says he attended the signing and describes the law's 150-day lawsuit deadline, comment-period requirement and remand-without-vacatur remedy, citing $24 billion of North Dakota projects awaiting federal permits.",
+   "stance": "supports",
+   "quote": {
+    "text": "President Trump signed historic permitting reform into law today, a meaningful step toward making it easier to get projects built, reduce costs, grow our economy, and strengthen our national security while maintaining strong environmental protections,",
+    "speaker": "Sen. Kevin Cramer"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The bill allows agencies to fix deficiencies related to NEPA without starting the process over again by limiting the remedy of successful claims related to NEPA to remand without vacatur.",
+     "speaker": "Sen. Kevin Cramer",
+     "about": "remand without vacatur remedy",
+     "sections_hint": [
+      "1110"
+     ]
+    },
+    {
+     "text": "The reforms also require challenging parties to have raised their concerns during the comment period and no longer allow speculative arguments regarding harm.",
+     "speaker": "Sen. Kevin Cramer",
+     "about": "comment-period standing requirement",
+     "sections_hint": [
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Yahoo News",
+   "author": "Rachel Frazin",
+   "title": "Trump signs major permitting reform bill into law",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-signs-major-permitting-reform-200837260.html",
+   "summary": "The report says Trump signed BAAJA at Interior, that Interior Secretary Burgum said wind is not reliable while promising to follow the law, and that Sen. Whitehouse cites assurances on renewables.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Wind is not reliable,",
+    "speaker": "Interior Secretary Doug Burgum"
+   },
+   "topics": [
+    "congress",
+    "wind-solar"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The bill, called the Bipartisan American Affordability and Jobs Act (BAAJA), seeks to ease construction of various projects through new restrictions on lawsuits against them, including mandating that they be filed within 150 days of a project's approval.",
+     "speaker": "Yahoo News (Rachel Frazin)",
+     "about": "150-day lawsuit filing mandate",
+     "sections_hint": [
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "AFP (via Yahoo News)",
+   "author": "Issam Ahmed",
+   "title": "Trump signs law to speed up energy projects that could boost renewables he opposes",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-signs-law-speed-energy-222713521.html",
+   "summary": "AFP reports Trump signed BAAJA and notes Sen. Whitehouse told AFP the administration acknowledged the law's certainty provisions cover around 200 wind farms awaiting Defense Department clearance.",
+   "stance": "reporting",
+   "quote": {
+    "text": "They failed, but we got it done,",
+    "speaker": "President Trump"
+   },
+   "topics": [
+    "congress",
+    "wind-solar"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "It also speeds up project reviews, and makes it harder for a president to yank existing approvals, which potentially benefits both fossil fuels and green energy.",
+     "speaker": "AFP (Issam Ahmed)",
+     "about": "limits on revoking approvals",
+     "sections_hint": [
+      "1401"
+     ]
+    },
+    {
+     "text": "The law also makes data centers pay for their own grid upgrades, a major demand as residential electricity rates have surged.",
+     "speaker": "AFP (Issam Ahmed)",
+     "about": "data centers pay grid upgrades",
+     "sections_hint": [
+      "2107"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "KATV",
+   "author": "Andrew Mobley",
+   "title": "Westerman hails permitting reform bill signed into law Thursday",
+   "url": "https://katv.com/news/local/westerman-hails-permitting-reform-bill-signed-into-law-thursday-bruce-representative-congressman-oil-gas-national-security-american-security-speed-act-bipartisan-american-affordability-jobs-act",
+   "summary": "KATV reports Rep. Bruce Westerman, a House author of the SPEED Act, praised the signing and said the law makes data centers bear the cost of added energy use.",
+   "stance": "supports",
+   "quote": {
+    "text": "The Ratepayer Protection Act is part of this permitting bill, which explicitly says that a data center has to bear all the cost of added energy usage and that can't be pushed back out to the general public,",
+    "speaker": "Rep. Bruce Westerman"
+   },
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The Ratepayer Protection Act is part of this permitting bill, which explicitly says that a data center has to bear all the cost of added energy usage and that can't be pushed back out to the general public,",
+     "speaker": "Rep. Bruce Westerman",
+     "about": "data center bears energy cost",
+     "sections_hint": [
+      "2107"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "New York Times (via The Philadelphia Inquirer)",
+   "author": "Brad Plumer and Evan Halper",
+   "title": "Trump to sign bill that could curb his attacks on wind and solar",
+   "url": "https://www.inquirer.com/politics/nation/trump-permitting-overhaul-renewable-energy-baaja-20261203.html",
+   "summary": "The New York Times reports the law's permit-certainty provisions and new right to sue over unreasonable delays could constrain Trump's slow-walking of wind and solar, quoting ACP's Jason Grumet and NRDC's Christy Goldfuss on whether the administration will comply.",
+   "stance": "reporting",
+   "quote": {
+    "text": "This gamble only plays out in clean energy’s favor if the administration does a U-turn and operates lawfully in approving wind and solar projects, but the president has said clearly he will not approve wind permits,",
+    "speaker": "Christy Goldfuss, Natural Resources Defense Council"
+   },
+   "topics": [
+    "permit-certainty",
+    "wind-solar"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "1403",
+     "quote": "It also lets developers sue federal agencies that delay projects for an “unreasonable” length of time — and seek billions of dollars in damages."
+    }
+   ],
+   "claims": [
+    {
+     "text": "The bill sharply limits the president’s ability to rescind permits for projects that have already been approved.",
+     "speaker": "New York Times (Plumer and Halper)",
+     "about": "limit on rescinding permits",
+     "sections_hint": [
+      "1401"
+     ]
+    },
+    {
+     "text": "If the freeze on wind power continues, the legislation gives developers new options to sue agencies for systematic discrimination.",
+     "speaker": "New York Times (Plumer and Halper)",
+     "about": "suits over wind freeze",
+     "sections_hint": [
+      "1402",
+      "1403"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Axios",
+   "title": "Trump signs landmark energy permitting bill into law",
+   "url": "https://www.axios.com/2026/12/03/trump-signs-energy-bill-fossil-fuels-renewables-climate",
+   "summary": "Axios reports Trump signed the permitting law at Interior, that agencies now face lobbying fights over transmission planning, data center payments and renewables review, and that Sen. Whitehouse and other Democrats vow oversight.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The focus now shifts to the federal agencies charged with putting the law into effect.",
+    "speaker": "Axios"
+   },
+   "topics": [
+    "congress",
+    "transmission"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "The law creates new limits on permitting-related litigation and on the scope and length of reviews under the Clean Water Act and National Environmental Policy Act.",
+     "speaker": "Axios",
+     "about": "litigation and review limits",
+     "sections_hint": [
+      "1110",
+      "1106"
+     ]
+    },
+    {
+     "text": "The new law expands federal authority to site and approve certain large transmission projects and oversee utility planning.",
+     "speaker": "Axios",
+     "about": "federal transmission siting authority",
+     "sections_hint": [
+      "2101",
+      "2103"
+     ]
+    },
+    {
+     "text": "It also provides protections for previously issued permits, a priority for renewables groups and Democrats upset with Trump administration barriers.",
+     "speaker": "Axios",
+     "about": "protections for issued permits",
+     "sections_hint": [
+      "1401"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "analysis",
+   "outlet": "Jenner & Block",
+   "author": "Steven Siros, Amanda Shafer Berman, Stephanie B. Sebor",
+   "title": "Permitting Reform Passes: What Regulated Industry Needs to Know About How BAAJA Changes Environmental Review of Infrastructure Projects",
+   "url": "https://www.jenner.com/en/news-insights/client-alerts/permitting-reform-passes-what-regulated-industry-needs-to-know-about-how-baaja-changes-environmental-review-of-infrastructure-projects",
+   "summary": "A Jenner & Block client alert, written before the signing, walks through BAAJA's NEPA, Clean Water Act and Endangered Species Act changes, including the 150-day claims window and remand-without-vacatur remedy.",
+   "stance": "neutral",
+   "quote": {
+    "text": "In other words, a NEPA violation alone can no longer support an injunction.",
+    "speaker": "Jenner & Block client alert"
+   },
+   "topics": [
+    "nepa",
+    "judicial-review",
+    "clean-water-act",
+    "esa"
+   ],
+   "sector": "industry",
+   "route": "r.jina.ai",
+   "sections": [
+    {
+     "n": "1110",
+     "quote": "Claims must be filed within 150 days after the action is published in the Federal Register or otherwise made public; they must be brought by a party alleging actual or imminent, direct harm;"
+    },
+    {
+     "n": "1302",
+     "quote": "First, BAAJA will shorten the formal Section 7 consultation period—the time the federal action agency and the consulting wildlife agency (the US Fish and Wildlife Service or the National Marine Fisheries Service) have to determine whether a project is likely to jeopardize endangered species or adversely modify their critical habitat—from 90 to 60 days."
+    }
+   ],
+   "claims": [
+    {
+     "text": "Even if a challenger to a NEPA analysis nonetheless successfully demonstrates noncompliance with NEPA, under BAAJA, the court generally may only remand the permit action to the agency, without vacatur or an injunction, and the agency must act on the remand within 180 days.",
+     "speaker": "Jenner & Block",
+     "about": "remand without vacatur, 180 days",
+     "sections_hint": [
+      "1110"
+     ]
+    },
+    {
+     "text": "With respect to Section 404, which requires that the Corps approve discharges of dredged or fill material into waters of the United States, the maximum term of general permits will be extended from five to 10 years.",
+     "speaker": "Jenner & Block",
+     "about": "Section 404 general permit term",
+     "sections_hint": [
+      "1204"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "FOX 5 DC (via Yahoo News)",
+   "author": "Tom Fitzgerald",
+   "title": "Trump signs energy permitting overhaul into law, sparking concern over Virginia data center boom",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-signs-energy-permitting-overhaul-212602812.html",
+   "summary": "The report says Sen. Tim Kaine, who voted against the law, and Loudoun County residents worry it could raise utility bills and speed data center growth.",
+   "stance": "reporting",
+   "quote": {
+    "text": "There is concern – and I think a very legitimate concern – about what this might mean for fossil fuel generation, additional transmission lines and data center proliferation,",
+    "speaker": "Sen. Tim Kaine"
+   },
+   "topics": [
+    "data-centers",
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": []
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "KOSU (Oklahoma public radio)",
+   "title": "Oklahoma officials praise, while tribal leaders pan consultation provisions of new permit bill",
+   "url": "https://www.kosu.org/local-news/2026-12-03/oklahoma-officials-praise-while-tribal-leaders-pan-consultation-provisions-of-new-permit-bill",
+   "summary": "KOSU reports Cherokee, Muscogee and other tribal leaders condemned the law's consultation limits after the signing, that Gov. Kevin Stitt attended the ceremony, and that Sen. Schatz's tribal tweaks passed the Senate but still need House approval.",
+   "stance": "reporting",
+   "quote": {
+    "text": "We cannot support legislation that was developed without meaningful tribal input, disregards tribal concerns and undermines our ability to protect our cultural resources,",
+    "speaker": "Chuck Hoskin Jr., Principal Chief, Cherokee Nation"
+   },
+   "topics": [
+    "tribal",
+    "historic-preservation"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "Sen. Brian Schatz, D-Hawaii, introduced technical tweaks to BAAJA to assuage some tribal concerns through a new bill that passed the Senate Thursday, but it still needs House approval.",
+     "speaker": "KOSU",
+     "about": "Schatz tribal tweaks bill status"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "org_statement",
+   "outlet": "American Petroleum Institute",
+   "author": "Mike Sommers",
+   "title": "API Celebrates Signing of Historic Bipartisan Permitting Reform Legislation",
+   "url": "https://www.api.org/news-policy-and-issues/news/2026/12/03/api-celebrates-signing-of-historic-bipartisan-permitting-reform-legislation",
+   "summary": "API President Mike Sommers calls the signed law the most consequential energy legislation of the decade and says API will work with the administration on implementation.",
+   "stance": "supports",
+   "quote": {
+    "text": "This is the most consequential energy legislation of the decade, clearing the way to build critical infrastructure and make life more affordable.",
+    "speaker": "Mike Sommers, American Petroleum Institute"
+   },
+   "topics": [
+    "fossil",
+    "nepa"
+   ],
+   "sector": "trade_association",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "The landmark law establishes enforceable permitting timelines, reduces costly litigation delays and provides greater certainty for approved projects while upholding environmental protections.",
+     "speaker": "American Petroleum Institute",
+     "about": "timelines, litigation, certainty",
+     "sections_hint": [
+      "1106",
+      "1110",
+      "1401"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "org_statement",
+   "outlet": "Solar Energy Industries Association",
+   "author": "Tim Pawlenty",
+   "title": "Solar and Storage Industry Statement on President Trump’s Signing of Bipartisan Permitting Reform Legislation",
+   "url": "https://seia.org/news/statement-on-president-trumps-signing-of-baaja/",
+   "summary": "SEIA CEO Tim Pawlenty applauds the signing and cites SEIA analysis that BAAJA could unlock 167 gigawatts of additional solar capacity between 2028 and 2035.",
+   "stance": "supports",
+   "quote": {
+    "text": "We applaud President Trump for signing this landmark legislation and for his leadership during the negotiations leading up to its passage by Congress.",
+    "speaker": "Tim Pawlenty, Solar Energy Industries Association"
+   },
+   "topics": [
+    "wind-solar",
+    "permit-certainty"
+   ],
+   "sector": "trade_association",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "BAAJA could unlock 167 gigawatts of additional solar capacity between 2028 and 2035, bringing solar to over 18% of U.S. electricity generation by 2035.",
+     "speaker": "Solar Energy Industries Association",
+     "about": "solar capacity unlocked",
+     "sections_hint": [
+      "2101"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "gov_press_release",
+   "outlet": "Senate Energy and Natural Resources Committee (Chairman Mike Lee)",
+   "author": "Sen. Mike Lee",
+   "title": "Trump Signs Lee’s Landmark Bipartisan Affordability and Jobs Act into Law",
+   "url": "https://www.energy.senate.gov/press/rep/trump-signs-lees-landmark-bipartisan-affordability-and-jobs-act-into-law/",
+   "summary": "Sen. Lee, the Energy Committee chairman, celebrates the signing and lists what the law does, including enforceable permitting timelines, judicial review reform and protection of families from large-load grid costs.",
+   "stance": "supports",
+   "quote": {
+    "text": "With President Trump’s signature, we are turning the page on an era of government-imposed scarcity and ushering in a new era of American abundance.",
+    "speaker": "Sen. Mike Lee"
+   },
+   "topics": [
+    "congress",
+    "nepa"
+   ],
+   "sector": "congress",
+   "route": "r.jina.ai",
+   "claims": [
+    {
+     "text": "Reforms judicial review to prevent protracted litigation from indefinitely delaying projects.",
+     "speaker": "Sen. Mike Lee",
+     "about": "judicial review reform",
+     "sections_hint": [
+      "1110"
+     ]
+    },
+    {
+     "text": "Protects American families and small businesses from bearing the costs of grid upgrades necessitated by new large electricity consumers.",
+     "speaker": "Sen. Mike Lee",
+     "about": "large-load grid upgrade costs",
+     "sections_hint": [
+      "2107"
+     ]
+    },
+    {
+     "text": "Preserves meaningful Tribal participation while streamlining historic preservation reviews.",
+     "speaker": "Sen. Mike Lee",
+     "about": "tribal participation, historic review",
+     "sections_hint": [
+      "2301"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "theGrio (via Yahoo News)",
+   "title": "Trump signs sweeping energy law that critics warn threatens historic Black cemeteries",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-signs-sweeping-energy-law-231348635.html",
+   "summary": "theGrio reports Congressional Black Caucus Chair Yvette Clarke and Rep. Troy Carter, who voted against the law, say its historic preservation changes endanger Black cemeteries and unmarked burial grounds.",
+   "stance": "reporting",
+   "quote": {
+    "text": "These places tell the story of who we are. Once destroyed, they cannot be restored,",
+    "speaker": "Rep. Yvette Clarke"
+   },
+   "topics": [
+    "historic-preservation",
+    "congress"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai",
+   "claims": []
+  },
+  {
+   "date": "2026-12-03",
+   "type": "gov_press_release",
+   "outlet": "Senate Environment and Public Works Committee (Chairman Capito)",
+   "author": "Sen. Shelley Moore Capito",
+   "title": "Capito Op-Ed: Get Ready to Build Again, America",
+   "url": "https://www.epw.senate.gov/press/rep/capito-op-ed-get-ready-to-build-again-america/",
+   "summary": "The EPW chairman reposts her Washington Examiner op-ed of December 3 describing how she, Lee, Heinrich and Whitehouse built BAAJA and arguing it gives projects a timely answer and permit certainty.",
+   "stance": "supports",
+   "quote": {
+    "text": "projects should have the certainty that permits and investments won’t be lost simply because the political winds change.",
+    "speaker": "Sen. Shelley Moore Capito"
+   },
+   "topics": [
+    "congress",
+    "permit-certainty"
+   ],
+   "sector": "congress",
+   "route": "r.jina.ai"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "KOAT",
+   "author": "Aliyah Chavez",
+   "title": "Trump signs BAAJA permitting overhaul backed by Heinrich, opposed by rest of New Mexico delegation",
+   "url": "https://www.koat.com/article/trump-signs-baaja-permitting-overhaul-backed-by-heinrich-opposed-by-rest-of-new-mexico-delegation/74606069",
+   "summary": "KOAT reports Sen. Martin Heinrich, the only member of New Mexico's delegation to back the law, said it will help get to yes faster on good projects, while the rest of the delegation opposed it.",
+   "stance": "reporting",
+   "quote": {
+    "text": "We have done what many said was impossible: Reforming the way we build energy and infrastructure projects, helping us get to ‘yes’ faster on good projects and ‘no’ faster on bad projects.",
+    "speaker": "Sen. Martin Heinrich"
+   },
+   "topics": [
+    "congress",
+    "wind-solar"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "Most provisions took effect when Trump signed the law.",
+     "speaker": "KOAT (Aliyah Chavez)",
+     "about": "effective date of provisions"
+    },
+    {
+     "text": "It sets a 150-day deadline to file some lawsuits, limits who can sue in certain cases and reduces courts’ ability to block construction.",
+     "speaker": "KOAT (Aliyah Chavez)",
+     "about": "150-day lawsuit deadline",
+     "sections_hint": [
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "WBNG",
+   "title": "Trump signs BAAJA permitting bill; environmental group says it could ease Constitution Pipeline approval",
+   "url": "https://www.wbng.com/2026/12/04/trump-signs-baaja-permitting-bill-environmental-group-says-it-could-ease-constitution-pipeline-approval/",
+   "summary": "WBNG reports Catskill Mountainkeeper's Ramsay Adams says the law speeds pipelines and weakens New York's ability to protect its water, urging Gov. Hochul to reject Constitution Pipeline permits.",
+   "stance": "reporting",
+   "quote": {
+    "text": "It speeds up the process for things like pipelines, and it weakens New York’s ability to protect our water,",
+    "speaker": "Ramsay Adams, Catskill Mountainkeeper"
+   },
+   "topics": [
+    "fossil",
+    "clean-water-act"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": []
+  },
+  {
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "Grist",
+   "author": "Austin Corona",
+   "title": "Trump signed a bill that speeds up clean energy. Environmentalists hate it.",
+   "url": "https://grist.org/energy/congress-passed-a-bill-that-speeds-up-clean-energy-environmentalists-hate-it/",
+   "summary": "Grist reports the law splits the climate movement, speeding long-distance power lines and some clean energy while easing fossil fuel permitting and making permits harder to revoke; first published December 1, updated December 3.",
+   "stance": "mixed",
+   "quote": {
+    "text": "deal with the devil,",
+    "speaker": "Rep. Teresa Leger Fernandez"
+   },
+   "topics": [
+    "transmission",
+    "permit-certainty"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "BAAJA will speed up the construction of some clean energy projects and the long-distance power lines that serve them, including any project that uses federal land or crosses state lines.",
+     "speaker": "Grist (Austin Corona)",
+     "about": "clean energy and transmission speedup",
+     "sections_hint": [
+      "2101",
+      "2213"
+     ]
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "what": "Public Law number for H.R. 2347",
+   "why": "Not stated on any fetched page; congress.gov returns a JavaScript shell."
+  },
+  {
+   "what": "Any House step on S. 5848 or its companion",
+   "why": "Only reports that it passed the Senate Dec 3 and awaits the House; no House date or vote found."
+  },
+  {
+   "what": "FERC, CEQ, EPA or DOE statement on implementation",
+   "why": "No agency page found; only quotes in news (Swett statement via Yahoo, Wright via Washington Sun)."
+  },
+  {
+   "what": "The Hill signing article (thehill.com/policy/energy-environment/6256492-...)",
+   "why": "HTTP 403 on direct fetch and r.jina.ai returned a stub."
+  },
+  {
+   "what": "Solar Builder, QNC News signing articles",
+   "why": "Blocked or empty on both fetch routes."
+  },
+  {
+   "what": "White & Case alert 'Permitting bill signed into law with provisions for nuclear energy licensing'",
+   "why": "Fetched via r.jina.ai but the page shows no publication date, so not added."
+  },
+  {
+   "what": "ACP statement on signing (cleanpower.org)",
+   "why": "Page returned empty; only secondary reports quote Jason Grumet."
+  },
+  {
+   "what": "Earthjustice, Sierra Club, EDF, LCV, UCS statements on the signing day",
+   "why": "Newest releases found were dated Dec 1-2 (House passage); no signing-day text found."
+  },
+  {
+   "what": "EEI, NRECA, APPA, Chamber, Data Center Coalition signing statements",
+   "why": "Not found on their sites or in search."
+  },
+  {
+   "what": "White House pool report and Heinrich 'NOW LAW' release on forth.news",
+   "why": "Vercel security checkpoint; not bypassed."
+  }
+ ],
+ "status": {
+  "public_law": null,
+  "public_law_why": "No page fetched states a Public Law number. congress.gov is a JavaScript shell via both routes, and govinfo's enrolled-bill page lists only older laws.",
+  "s5848_house": {
+   "quote": "Sen. Brian Schatz, D-Hawaii, introduced technical tweaks to BAAJA to assuage some tribal concerns through a new bill that passed the Senate Thursday, but it still needs House approval.",
+   "url": "https://www.kosu.org/local-news/2026-12-03/oklahoma-officials-praise-while-tribal-leaders-pan-consultation-provisions-of-new-permit-bill",
+   "note": "Senate step only; the page does not name S. 5848 and reports no House step."
+  },
+  "implementation": []
+ }
+}
