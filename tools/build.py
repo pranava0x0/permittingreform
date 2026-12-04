@@ -1203,7 +1203,7 @@ def llms_txt(core: dict) -> str:
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             *([f"- [House passage]({m['site_url']}votes.html#hvote-{rc['number']}): {rc['date']}, {rc['yeas']} to {rc['nays']} (roll call {rc['number']}); every member's vote, with members' own words where held."
                for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
-            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv) (also [as Excel]({m['site_url']}data/implementation.xlsx)): one row per provision in the columns of DOE's statutory-requirements workbook: bill section and the act section it writes, action summary, the full statutory text (Statute Description), the agency the text names, the required output, the deadline and days after enactment, DOE's role (DOE lead, Technical support or Compliance/Implementation), the likely DOE lead office and supporting offices, and blank Office of Policy columns; the Excel workbook adds a Research sheet with every agency named or with a stake, recommended supporting agencies and open questions(recommendations, not the text)."]
+            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv) (also [as Excel]({m['site_url']}data/implementation.xlsx)): one row per provision in the columns of DOE's statutory-requirements workbook: bill section and the act section it writes, action summary, the full statutory text (Statute Description), the agency the text names, the required output, the deadline and days after enactment, DOE's role (DOE lead, Technical support or Compliance/Implementation), the likely DOE lead office and supporting offices, and blank Office of Policy columns; the Excel workbook adds a Research sheet with every agency named or with a stake, recommended supporting agencies and open questions (recommendations, not the text)."]
               if core.get("agencies") else []),
             *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support and agencies with a stake."]
               if core.get("agencies") else []),
@@ -1463,6 +1463,9 @@ AGENCY_XLSX_COLUMNS = {
     "op_team_workstream": ("OP Team Workstream", 20, 0), "op_contribution": ("OP Contribution", 40, 0),
     "op_priority": ("OP Priority", 10, 0), "potential_lab_partner": ("Potential lab partner", 16, 0),
 }
+# The workbook columns the website's table needs beyond what each action already carries (the OP columns are blank).
+WEB_WORKBOOK_FIELDS = ("bill_section", "statute_description", "agency_statute", "required_statute_output", "deadline",
+                       "days_after_enactment", "doe_role", "likely_doe_lead", "potential_supporting")
 # The research behind each row that the workbook's columns leave out, on its own sheet in the same row order.
 RESEARCH_XLSX_COLUMNS = {
     "bill_section": ("Bill section", 24, 0), "action_summary": ("Action Summary", 40, 0),
@@ -1478,22 +1481,21 @@ RESEARCH_XLSX_COLUMNS = {
 DOE_FAMILY = ("doe", "pmas", "eia")
 # Lead agencies that are a role rather than a named agency: DOE carries the duty out as one of the agencies it binds.
 ROLE_LEADS = ("acting_agency", "lead_agency", "all_agencies", "no_agency")
-# Short forms for DOE offices, as the workbook writes them ("OE").
-DOE_OFFICE_ABBR = {
-    "Office of Electricity": "OE", "Office of Critical Minerals and Energy Innovation": "CMEI",
-    "Office of NEPA Policy and Compliance": "ONPC", "Western Area Power Administration": "WAPA",
-    "Energy Information Administration": "EIA", "Bonneville Power Administration": "BPA",
-    "Office of Nuclear Energy": "NE", "Southwestern Power Administration": "SWPA",
-    "Southeastern Power Administration": "SEPA", "Office of Energy Dominance Financing": "EDF",
-    "Office of Environmental Management": "EM", "Office of the Under Secretary of Energy": "S3",
-    "Office of Environment, Health, Safety and Security": "EHSS",
-}
 # What the action produces, in the workbook's terms, from the kind each action carries.
 OUTPUT_BY_KIND = {
     "rule": "Rule / Order", "decision": "Decision / Order", "deadline": "Decision / Order",
     "report": "Study / Report", "study": "Study / Report", "data": "Data / Form", "program": "Program",
     "funding": "Funding", "consultation": "Consultation", "staffing": "Staffing", "other": "Other",
 }
+assert set(OUTPUT_BY_KIND) == set(agencymap.KINDS), "every action kind needs a Required Statute Output"
+
+
+def statute_line(t: str) -> str:
+    """A paragraph of the passed text as the statute will read: without the quotation marks the bill puts around
+    text it writes into an act (an opening “ on each paragraph, a closing ” and the instruction's period after it)."""
+    if not t.startswith("“"):
+        return t  # the bill's own words, where a closing ” ends a phrase it quotes
+    return re.sub(r"”[.;,]?$", "", t.lstrip("“"))
 
 
 def doe_role(x: dict, rec: dict) -> str:
@@ -1541,7 +1543,7 @@ def agencies_xlsx(a: dict, path: Path) -> None:
                 v = int(v)
             vals.append(v)
         return vals
-    abbr = "; ".join(f"{v} = {k}" for k, v in DOE_OFFICE_ABBR.items())
+    abbr = "; ".join(f"{v} = {k}" for k, v in recommend.DOE_OFFICES.items())
     outputs = "; ".join(f"{k} -> {v}" for k, v in OUTPUT_BY_KIND.items())
     about = [
         ["What this is", "Each action the passed text of H.R. 2347 gives a federal agency, one row per action."],
@@ -1599,16 +1601,17 @@ def agency_rows(a: dict) -> list[dict]:
                 deadline_text = clock_text(x) if c.get("type") in ("enactment", "date", "sunset") else (x.get("deadline") or "")
             doe = rec.get("doe", {})
             out.append({
+                "id": x["id"],
                 "bill_section": billtext.cite(lines, sec["section"], hit[1]) if hit else f"§{sec['section']}",
                 "action_summary": x["action"],
-                "statute_description": "\n".join(p[3] for p in hit[0][hit[1]:hit[2] + 1]) if hit else "",
+                "statute_description": "\n".join(statute_line(p[3]) for p in hit[0][hit[1]:hit[2] + 1]) if hit else "",
                 "agency_statute": " / ".join(uniq(reg[n["agency"]]["short"] for n in lead)),
                 "required_statute_output": OUTPUT_BY_KIND[x["kind"]],
                 "deadline": dt.date.fromisoformat(due).strftime("%b %-d, %Y") if due else "",
                 "days_after_enactment": (dt.date.fromisoformat(due) - dt.date.fromisoformat(enacted)).days if due and enacted else "",
                 "doe_role": doe_role(x, rec),
-                "likely_doe_lead": DOE_OFFICE_ABBR[doe["lead"]] if doe else "",
-                "potential_supporting": "; ".join(DOE_OFFICE_ABBR[o] for o in doe.get("support", [])),
+                "likely_doe_lead": recommend.DOE_OFFICES[doe["lead"]] if doe else "",
+                "potential_supporting": "; ".join(recommend.DOE_OFFICES[o] for o in doe.get("support", [])),
                 "op_team_workstream": "", "op_contribution": "", "op_priority": "", "potential_lab_partner": "",
                 "section_heading": sec["heading"], "key_action": rec["key_action"],
                 "passed_text_page": (loc or {}).get("p1", ""),
@@ -1978,6 +1981,8 @@ def main() -> int:
     (SITE / "data/takes.js").write_text(dump_js("PR_TAKES", core["takes"]), encoding="utf-8")
     (SITE / "data/news.js").write_text(dump_js("PR_NEWS", browser_news(core)), encoding="utf-8")
     (SITE / "data/amend.js").write_text(dump_js("PR_AMEND", core["amend"]), encoding="utf-8")
+    # The website's implementation table shows the workbook's columns, so it reads the same rows as the CSV.
+    core["agencies"]["workbook"] = {r["id"]: {f: r[f] for f in WEB_WORKBOOK_FIELDS} for r in agency_rows(core["agencies"])}
     (SITE / "data/agencies.js").write_text(dump_js("PR_AGENCIES", core["agencies"]), encoding="utf-8")
     (SITE / "data/implementation.csv").write_text(agencies_csv(core["agencies"]), encoding="utf-8")
     agencies_xlsx(core["agencies"], SITE / "data/implementation.xlsx")

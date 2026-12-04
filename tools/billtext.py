@@ -81,17 +81,22 @@ def flat_index(lines: list[list]) -> tuple[str, list[int]]:
     return " ".join(parts), starts
 
 
+def quote_hits(flat: str, q: str) -> list[int]:
+    """Where a normalized quote starts in normalized text, as whole words: not inside a word or a number."""
+    return [m.start() for m in re.finditer(re.escape(q), flat)
+            if not (m.start() and (flat[m.start()-1].isalnum() or
+                    re.search(r"[0-9][,.]$", flat[:m.start()])))
+            and not (m.end() < len(flat) and (flat[m.end()].isalnum() or
+                     re.match(r"[,.][0-9]", flat[m.end():])))]
+
+
 def locate(lines: list[list], quote: str) -> dict | None:
     """Find a verbatim quote in a section. Returns its page and line span, or None."""
     flat, starts = flat_index(lines)
     q = norm(quote)
     if not q:
         return None
-    hits = [m.start() for m in re.finditer(re.escape(q), flat)
-            if not (m.start() and (flat[m.start()-1].isalnum() or
-                    re.search(r"[0-9][,.]$", flat[:m.start()])))
-            and not (m.end() < len(flat) and (flat[m.end()].isalnum() or
-                     re.match(r"[,.][0-9]", flat[m.end():])))]
+    hits = quote_hits(flat, q)
     if not hits:
         return None
     at = hits[0]
@@ -192,9 +197,10 @@ def enclosing(lines: list[list], quote: str) -> tuple[list[list], int, int] | No
         starts.append(len(flat))
         flat += p[3] + " "
     q = norm(quote)
-    at = flat.find(q) if q else -1
-    if at < 0:
+    hits = quote_hits(flat, q) if q else []
+    if not hits:
         return None
+    at = hits[0]
     i = max(k for k, s in enumerate(starts) if s <= at)
     j = max(k for k, s in enumerate(starts) if s <= at + len(q) - 1)
     if paras[j][3].endswith((":", "—")):
@@ -224,6 +230,9 @@ AMENDS_RE = re.compile(r"(?:([Ss]ection) ([0-9][0-9A-Za-z-]*)((?:\([0-9A-Za-z]+\
 WHOLE_ACT_RE = re.compile(r"\b[Tt]he ((?:[A-Z][\w’'-]*|of|and|the|for|on|\d{4}|,| )+? Act(?: of \d{4})?) (?:\([^)]*\) )?is amended")
 USC_RE = re.compile(r"[Ss]ection ([0-9][0-9A-Za-z-]*)((?:\([0-9A-Za-z]+\))*) of title (\d+), United States Code")
 QSEC_RE = re.compile(r"^“+(?:SEC\.|§)\s*([0-9][0-9A-Za-z-]*)\.")
+# A sentence that changes an act. A sentence that only refers to one ("to carry out section 7 of the Endangered
+# Species Act") does not make the text after it part of that act.
+AMENDING_RE = re.compile(r"\bis (?:further )?amended\b|\bby (?:striking|inserting|adding|redesignating)\b")
 INTO_RE = re.compile(r"^\([0-9A-Za-z]+\) in (?:subsection|paragraph|subparagraph|clause|subclause) \(([0-9A-Za-z]+)\)")
 
 
@@ -250,7 +259,9 @@ def cite(lines: list[list], bill_section: str, index: int) -> str:
                 bpath = {lv: tok for lv, tok in bpath.items() if lv < level}
                 bpath[level] = m.group("tok")
                 into = {lv: tok for lv, tok in into.items() if lv < level}
-            u, a, w, i = USC_RE.search(t), AMENDS_RE.search(t), WHOLE_ACT_RE.search(t), INTO_RE.match(t)
+            amending = bool(AMENDING_RE.search(t))
+            u, a, w = (USC_RE.search(t), AMENDS_RE.search(t), WHOLE_ACT_RE.search(t)) if amending else (None, None, None)
+            i = INTO_RE.match(t)
             if u:
                 act, sec, base, into, here = f"{u.group(3)} U.S.C.", u.group(1), u.group(2), {}, True
             elif a:

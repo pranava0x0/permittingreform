@@ -26,12 +26,16 @@ DEEP = ROOT / "data/research/agencies-2026-12-01"
 REC = ROOT / "data/research/recommend-2026-12-03"
 PLACEHOLDERS = {"acting_agency", "lead_agency", "all_agencies"}
 # DOE offices on the November 20, 2025 organization chart or energy.gov, plus DOE's bureaus.
-DOE_OFFICES = ("Office of Electricity", "Office of NEPA Policy and Compliance", "Office of Energy Dominance Financing",
-               "Office of Nuclear Energy", "Office of Environment, Health, Safety and Security",
-               "Office of Critical Minerals and Energy Innovation", "Office of Environmental Management",
-               "Office of the Under Secretary of Energy", "Energy Information Administration",
-               "Bonneville Power Administration", "Western Area Power Administration",
-               "Southwestern Power Administration", "Southeastern Power Administration")
+# The DOE offices a row may name, with the short form the implementation workbook writes ("OE").
+DOE_OFFICES = {
+    "Office of Electricity": "OE", "Office of NEPA Policy and Compliance": "ONPC",
+    "Office of Energy Dominance Financing": "EDF", "Office of Nuclear Energy": "NE",
+    "Office of Environment, Health, Safety and Security": "EHSS",
+    "Office of Critical Minerals and Energy Innovation": "CMEI", "Office of Environmental Management": "EM",
+    "Office of the Under Secretary of Energy": "S3", "Energy Information Administration": "EIA",
+    "Bonneville Power Administration": "BPA", "Western Area Power Administration": "WAPA",
+    "Southwestern Power Administration": "SWPA", "Southeastern Power Administration": "SEPA",
+}
 # Names in the closer reading that are not offices on the chart.
 RENAME = {"Administrators of the four power marketing administrations": ["Bonneville Power Administration",
           "Western Area Power Administration", "Southwestern Power Administration", "Southeastern Power Administration"],
