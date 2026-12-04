@@ -1,5 +1,13 @@
 {
  "_about": "Where implementation stands. enacted is the day the President signs H.R. 2347 (null until then), with its source; clocks the text counts from enactment start that day. status holds one entry per action id that has moved, each with the date, a source and the sentence it rests on. An action with no entry has no public record of progress here: before enactment it is awaiting enactment, after it is not started, and past its due date it is overdue.",
- "enacted": null,
+ "enacted": {
+  "date": "2026-12-03",
+  "source": {
+   "title": "Congressional Bill H.R. 2347 Signed into Law",
+   "publisher": "The White House",
+   "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law/",
+   "quote": "On Thursday, December 3, 2026, the President signed into law:"
+  }
+ },
  "status": {}
 }
