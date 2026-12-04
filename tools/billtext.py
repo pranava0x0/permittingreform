@@ -182,6 +182,100 @@ def paragraphs(lines: list[list]) -> list[list]:
     return out
 
 
+def enclosing(lines: list[list], quote: str) -> tuple[list[list], int, int] | None:
+    """The paragraphs of a section and the first and last index of the run that holds a verbatim quote: every
+    paragraph the quote touches, plus the subparagraphs under the last one when it ends in a lead-in (':' or '—').
+    None when the quote is not in the section."""
+    paras = paragraphs(lines)
+    flat, starts = "", []
+    for p in paras:
+        starts.append(len(flat))
+        flat += p[3] + " "
+    q = norm(quote)
+    at = flat.find(q) if q else -1
+    if at < 0:
+        return None
+    i = max(k for k, s in enumerate(starts) if s <= at)
+    j = max(k for k, s in enumerate(starts) if s <= at + len(q) - 1)
+    if paras[j][3].endswith((":", "—")):
+        while j + 1 < len(paras) and paras[j + 1][2] > paras[i][2]:
+            j += 1
+    return paras, i, j
+
+
+def enclosing_text(lines: list[list], quote: str) -> str | None:
+    """The full statutory text around a verbatim quote (see enclosing), one paragraph per line."""
+    hit = enclosing(lines, quote)
+    return "\n".join(p[3] for p in hit[0][hit[1]:hit[2] + 1]) if hit else None
+
+
+# Short names for the acts the bill amends most; any other act keeps its full name.
+ACT_ABBR = {
+    "Federal Power Act": "FPA", "National Environmental Policy Act of 1969": "NEPA", "NEPA": "NEPA",
+    "Comprehensive Environmental Response, Compensation, and Liability Act of 1980": "CERCLA",
+    "Federal Water Pollution Control Act": "CWA", "Endangered Species Act of 1973": "ESA",
+    "Outer Continental Shelf Lands Act": "OCSLA", "Clean Air Act": "CAA", "Energy Policy Act of 2005": "EPAct 2005",
+    "Infrastructure Investment and Jobs Act": "IIJA", "Atomic Energy Act of 1954": "AEA", "Natural Gas Act": "NGA",
+    "Federal Land Policy and Management Act of 1976": "FLPMA", "Coastal Zone Management Act of 1972": "CZMA",
+    "Mineral Leasing Act": "MLA", "Nuclear Energy Innovation and Modernization Act": "NEIMA",
+}
+AMENDS_RE = re.compile(r"(?:([Ss]ection) ([0-9][0-9A-Za-z-]*)((?:\([0-9A-Za-z]+\))*)|(?:[Pp]art|[Tt]itle|[Ss]ubtitle|[Cc]hapter) [0-9A-Z][^ ]*) "
+                       r"of (?:the )?((?:[A-Z][\w’'-]*|of|and|the|for|on|\d{4}|,| )+?)\s*\(")
+WHOLE_ACT_RE = re.compile(r"\b[Tt]he ((?:[A-Z][\w’'-]*|of|and|the|for|on|\d{4}|,| )+? Act(?: of \d{4})?) (?:\([^)]*\) )?is amended")
+USC_RE = re.compile(r"[Ss]ection ([0-9][0-9A-Za-z-]*)((?:\([0-9A-Za-z]+\))*) of title (\d+), United States Code")
+QSEC_RE = re.compile(r"^“+(?:SEC\.|§)\s*([0-9][0-9A-Za-z-]*)\.")
+INTO_RE = re.compile(r"^\([0-9A-Za-z]+\) in (?:subsection|paragraph|subparagraph|clause|subclause) \(([0-9A-Za-z]+)\)")
+
+
+def cite(lines: list[list], bill_section: str, index: int) -> str:
+    """Where paragraph `index` of a bill section sits: '§2103 FPA §224(a)' for text the section writes into an
+    act, '§2108(b)(1)' for the bill's own text. Built from the amending instruction ('Section 104(k) of ...',
+    'in paragraph (2)') and the enumerators above the paragraph."""
+    act = sec = None
+    base, into, qpath, bpath = "", {}, {}, {}
+    for k, (_, _, level, t) in enumerate(paragraphs(lines)[:index + 1]):
+        quoted = t.startswith("“")
+        m = ENUM_RE.match(t)
+        here = False
+        if quoted:
+            h = QSEC_RE.match(t)
+            if h:
+                sec, base, into, qpath = h.group(1), "", {}, {}
+            elif m:
+                qpath = {lv: tok for lv, tok in qpath.items() if lv < level}
+                qpath[level] = m.group("tok")
+        else:
+            qpath = {}
+            if m:
+                bpath = {lv: tok for lv, tok in bpath.items() if lv < level}
+                bpath[level] = m.group("tok")
+                into = {lv: tok for lv, tok in into.items() if lv < level}
+            u, a, w, i = USC_RE.search(t), AMENDS_RE.search(t), WHOLE_ACT_RE.search(t), INTO_RE.match(t)
+            if u:
+                act, sec, base, into, here = f"{u.group(3)} U.S.C.", u.group(1), u.group(2), {}, True
+            elif a:
+                act, into = a.group(4).strip(" ,"), {}
+                sec, base = (a.group(2), a.group(3)) if a.group(1) else (None, "")
+                here = bool(sec)
+            elif w:
+                act, sec, base, into = w.group(1).strip(" ,"), None, "", {}
+            elif i:
+                into[level] = i.group(1)
+        if k == index:
+            if (quoted or here) and act:
+                name = ACT_ABBR.get(act, act)
+                if not sec:
+                    return f"§{bill_section} {name}"
+                into_ = into if quoted else {}
+                toks = [x for x in re.findall(r"\(([0-9A-Za-z]+)\)", base)] + [into_[lv] for lv in sorted(into_)]
+                rest = [qpath[lv] for lv in sorted(qpath)]
+                if toks and rest and toks[-1] == rest[0]:
+                    rest = rest[1:]
+                return f"§{bill_section} {name} §{sec}" + "".join(f"({x})" for x in toks + rest)
+            return f"§{bill_section}" + "".join(f"({bpath[lv]})" for lv in sorted(bpath))
+    return f"§{bill_section}"
+
+
 def review_fingerprint() -> str:
     """Bind summary-check coverage to its complete set of input documents."""
     paths = ["bill/sections.json", "bill/analysis.json", "compare.json", "overview.json", "communities.json", "datacenters.json",

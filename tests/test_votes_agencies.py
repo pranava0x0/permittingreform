@@ -103,36 +103,78 @@ class AgencyMap(unittest.TestCase):
         self.assertEqual(sorted(i for i in ids if f"({i})" not in full), [])
         self.assertIn('id="agency-all_agencies"', (ROOT / "site/implementation.html").read_text(encoding="utf-8"))
 
-    def test_csv_is_one_row_per_provision_with_its_clause_and_agencies(self):
+    def test_csv_matches_the_doe_workbook_columns(self):
         import csv
+        sys.path.insert(0, str(ROOT / "tools"))
+        import billtext
         doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
         rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
-        acts = {a["id"]: a for s in doc["sections"] for a in s["actions"]}
-        self.assertEqual([r["provision_id"] for r in rows], list(acts))
-        self.assertNotIn("status", rows[0])
-        self.assertNotIn("basis", rows[0])
-        for r in rows:
-            a = acts[r["provision_id"]]
-            if a.get("lead"):
-                self.assertEqual(r["clause"], a["lead"][0]["span"])
-                self.assertTrue(r["lead_agency"], r["provision_id"])
-                self.assertTrue(r["passed_text_page"], r["provision_id"])
-        self.assertNotIn("likely_office", rows[0])
+        acts = [a for s in doc["sections"] for a in s["actions"]]
+        self.assertEqual(len(rows), len(acts))
+        self.assertEqual(list(rows[0]), list(build.AGENCY_CSV_FIELDS))
+        self.assertEqual([h for h, _, _ in build.AGENCY_XLSX_COLUMNS.values()], [
+            "Bill section", "Action Summary", "Statute Description", "Agency (Statute)", "Required Statute Output",
+            "Deadline", "Days after enactment", "DOE Role", "Likely DOE lead", "Potential supporting",
+            "OP Team Workstream", "OP Contribution", "OP Priority", "Potential lab partner"])
         recs = json.loads((ROOT / "data/recommendations.json").read_text(encoding="utf-8"))["actions"]
-        for r in rows:
-            rec = recs[r["provision_id"]]
-            self.assertTrue(r["recommended_supporting_agencies"], r["provision_id"])
-            self.assertEqual(r["doe_recommended_lead_office"], rec.get("doe", {}).get("lead", ""))
-            if not rec.get("doe"):
-                self.assertEqual(r["doe_recommended_supporting_offices"], "")
+        roles = set()
+        for r, (sec, a) in zip(rows, [(s["section"], a) for s in doc["sections"] for a in s["actions"]]):
+            self.assertTrue(r["bill_section"].startswith(f"§{sec}"), a["id"])
+            self.assertEqual(r["action_summary"], a["action"])
+            if a.get("lead"):
+                # The Statute Description is the passed text itself and holds the lead clause.
+                self.assertIn(billtext.norm(a["lead"][0]["span"]), r["statute_description"].replace("\n", " "), a["id"])
+                self.assertTrue(r["agency_statute"], a["id"])
+            rec = recs[a["id"]]
+            self.assertEqual(bool(r["doe_role"]), bool(rec.get("doe")), a["id"])
+            self.assertEqual(bool(r["likely_doe_lead"]), bool(rec.get("doe")), a["id"])
+            self.assertEqual(bool(r["deadline"]), bool(r["days_after_enactment"]), a["id"])
+            roles.add(r["doe_role"])
+            if any(n["agency"] == "doe" for n in a.get("lead", [])):
+                self.assertEqual(r["doe_role"], "DOE lead", a["id"])
+            for f in ("op_team_workstream", "op_contribution", "op_priority", "potential_lab_partner"):
+                self.assertEqual(r[f], "")
+        self.assertEqual(roles, {"", "DOE lead", "Technical support", "Compliance/Implementation"})
+        by = {r["bill_section"]: r for r in rows}
+        # The rows the DOE workbook already carries, read the same way.
+        self.assertEqual({k: by["§2103 FPA §224(a)"][k] for k in ("agency_statute", "required_statute_output", "deadline", "days_after_enactment", "doe_role", "likely_doe_lead")},
+                         {"agency_statute": "DOE", "required_statute_output": "Study / Report", "deadline": "Dec 3, 2027",
+                          "days_after_enactment": "365", "doe_role": "DOE lead", "likely_doe_lead": "OE"})
+        self.assertEqual((by["§2103 FPA §225(c)"]["deadline"], by["§2103 FPA §225(c)"]["days_after_enactment"]), ("Jun 1, 2027", "180"))
+        self.assertEqual(by["§2104 FPA §226(c)(3)(A)"]["required_statute_output"], "Study / Report")
+
+    def test_bill_section_cites_the_act_it_writes(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import billtext
+        lines = [[1, 1, "Part II of the Federal Power Act (16 U.S.C. 824 et seq.) is amended by adding at the end the following:"],
+                 [1, 2, "“SEC. 224. TRANSMISSION STUDY."], [1, 3, "“(a) IN GENERAL.—The Secretary shall study."],
+                 [1, 4, "“(b) REPORT.—"], [1, 5, "“(1) IN GENERAL.—The Secretary shall report."]]
+        self.assertEqual(billtext.cite(lines, "2103", 2), "§2103 FPA §224(a)")
+        self.assertEqual(billtext.cite(lines, "2103", 4), "§2103 FPA §224(b)(1)")
+        own = [[1, 1, "(a) IN GENERAL.—The Secretary shall—"], [1, 2, "(1) issue a rule; and"]]
+        self.assertEqual(billtext.cite(own, "2117", 1), "§2117(a)(1)")
+        usc = [[1, 1, "(1) STATE PROGRAMS.—Section 302302 of title 54, United States Code, is amended by adding at the end the following:"],
+               [1, 2, "“(3) DISAPPROVAL.—The Secretary shall notify the State."]]
+        self.assertEqual(billtext.cite(usc, "2301", 1), "§2301 54 U.S.C. §302302(3)")
+
+    def test_statute_description_is_whole_paragraphs(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import billtext
+        lines = [[1, 1, "(a) IN GENERAL.—The Secretary shall—"], [1, 2, "(1) issue a rule; and"], [1, 3, "(2) report to Congress."],
+                 [1, 4, "(b) OTHER.—Nothing in this section applies."]]
+        self.assertEqual(billtext.enclosing_text(lines, "The Secretary shall"),
+                         "(a) IN GENERAL.—The Secretary shall—\n(1) issue a rule; and\n(2) report to Congress.")
+        self.assertEqual(billtext.enclosing_text(lines, "issue a rule"), "(1) issue a rule; and")
+        self.assertIsNone(billtext.enclosing_text(lines, "not in the text"))
 
     def test_xlsx_has_the_csv_rows(self):
-        import csv, re, zipfile
-        path = ROOT / "site/data/implementation.xlsx"
-        sheet = zipfile.ZipFile(path).read("xl/worksheets/sheet1.xml").decode("utf-8")
-        ids = re.findall(r'<c r="C\d+" s="\d+" t="inlineStr"><is><t xml:space="preserve">([^<]+)</t>', sheet)
+        import csv, html, re, zipfile
+        z = zipfile.ZipFile(ROOT / "site/data/implementation.xlsx")
+        self.assertIn("Statutory Requirements", z.read("xl/workbook.xml").decode("utf-8"))
+        sheet = z.read("xl/worksheets/sheet1.xml").decode("utf-8")
+        keys = re.findall(r'<c r="B\d+" s="\d+" t="inlineStr"><is><t xml:space="preserve">([^<]+)</t>', sheet)
         rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
-        self.assertEqual(ids, ["ID"] + [r["provision_id"] for r in rows])
+        self.assertEqual(keys, ["Action Summary"] + [html.escape(r["action_summary"], quote=False) for r in rows])
         self.assertIn('state="frozen"', sheet)
         self.assertIn("<autoFilter", sheet)
 

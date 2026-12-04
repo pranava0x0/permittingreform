@@ -1203,7 +1203,7 @@ def llms_txt(core: dict) -> str:
             + "; ".join(f"{g[1].lower()}: {g[3]}" for g in core["house"]["summary"] if g[3]) + ". Each row quotes the sentence it rests on.",
             *([f"- [House passage]({m['site_url']}votes.html#hvote-{rc['number']}): {rc['date']}, {rc['yeas']} to {rc['nays']} (roll call {rc['number']}); every member's vote, with members' own words where held."
                for rc in core["votes"].get("house_roll_calls", []) if rc.get("measure") == "H.R. 2347"]),
-            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv) (also [as Excel]({m['site_url']}data/implementation.xlsx)): one row per provision, with the clause that asks it and its page in the passed text, the lead agency, other named agencies, agencies with a stake and the deadline, plus a short key action, recommended supporting agencies, the DOE offices recommended to lead and support it where DOE has a part, and open questions (recommendations, not the text)."]
+            *([f"- [Implementation table as CSV]({m['site_url']}data/implementation.csv) (also [as Excel]({m['site_url']}data/implementation.xlsx)): one row per provision in the columns of DOE's statutory-requirements workbook: bill section and the act section it writes, action summary, the full statutory text (Statute Description), the agency the text names, the required output, the deadline and days after enactment, DOE's role (DOE lead, Technical support or Compliance/Implementation), the likely DOE lead office and supporting offices, and blank Office of Policy columns; the Excel workbook adds a Research sheet with every agency named or with a stake, recommended supporting agencies and open questions(recommendations, not the text)."]
               if core.get("agencies") else []),
             *([f"- [Implementation]({m['site_url']}implementation.html): {sum(len(s['actions']) for s in core['agencies']['sections'])} actions the passed text gives federal agencies, with the agency named to lead, those named in support and agencies with a stake."]
               if core.get("agencies") else []),
@@ -1446,10 +1446,70 @@ def static_head(core: dict, page: str, title: str, description: str) -> str:
 AGENCIES_NOTE = "Each action in the passed text, the agencies it names, and agencies with a stake."
 
 
-AGENCY_CSV_FIELDS = ("section", "section_heading", "provision_id", "key_action", "provision", "clause", "passed_text_page", "lead_agency",
-                     "other_named_agencies", "agencies_with_a_stake", "deadline", "kind",
-                     "recommended_supporting_agencies", "doe_recommended_lead_office", "doe_recommended_supporting_offices",
-                     "doe_office_reason", "open_questions")
+# The implementation table, column for column as the DOE statutory-requirements workbook lays it out. The first
+# seven come from the passed text; DOE role, lead office and supporting offices are recommendations; the four OP
+# columns are left blank for the team to fill in.
+AGENCY_CSV_FIELDS = ("bill_section", "action_summary", "statute_description", "agency_statute", "required_statute_output",
+                     "deadline", "days_after_enactment", "doe_role", "likely_doe_lead", "potential_supporting",
+                     "op_team_workstream", "op_contribution", "op_priority", "potential_lab_partner")
+# Header, width and group for each field in the spreadsheet; group 1 shades the recommendation columns.
+AGENCY_XLSX_COLUMNS = {
+    "bill_section": ("Bill section", 24, 0), "action_summary": ("Action Summary", 40, 0),
+    "statute_description": ("Statute Description", 80, 0), "agency_statute": ("Agency (Statute)", 18, 0),
+    "required_statute_output": ("Required Statute Output", 20, 0), "deadline": ("Deadline", 14, 0),
+    "days_after_enactment": ("Days after enactment", 12, 0),
+    "doe_role": ("DOE Role", 18, 1), "likely_doe_lead": ("Likely DOE lead", 14, 1),
+    "potential_supporting": ("Potential supporting", 20, 1),
+    "op_team_workstream": ("OP Team Workstream", 20, 0), "op_contribution": ("OP Contribution", 40, 0),
+    "op_priority": ("OP Priority", 10, 0), "potential_lab_partner": ("Potential lab partner", 16, 0),
+}
+# The research behind each row that the workbook's columns leave out, on its own sheet in the same row order.
+RESEARCH_XLSX_COLUMNS = {
+    "bill_section": ("Bill section", 24, 0), "action_summary": ("Action Summary", 40, 0),
+    "section_heading": ("Section heading", 24, 0), "key_action": ("Key action", 26, 0),
+    "passed_text_page": ("Page", 7, 0), "lead_agency": ("Lead agency", 24, 0),
+    "other_named_agencies": ("Other agencies the text names", 28, 0), "agencies_with_a_stake": ("Agencies with a stake", 28, 0),
+    "deadline_text": ("Deadline in the text", 30, 0),
+    "recommended_supporting_agencies": ("Recommended supporting agencies", 60, 1),
+    "doe_lead_office": ("DOE lead office (full name)", 26, 1),
+    "doe_supporting_offices": ("DOE supporting offices (full names)", 30, 1),
+    "doe_office_reason": ("DOE: why this office", 50, 1), "open_questions": ("Open questions", 60, 1),
+}
+DOE_FAMILY = ("doe", "pmas", "eia")
+# Lead agencies that are a role rather than a named agency: DOE carries the duty out as one of the agencies it binds.
+ROLE_LEADS = ("acting_agency", "lead_agency", "all_agencies", "no_agency")
+# Short forms for DOE offices, as the workbook writes them ("OE").
+DOE_OFFICE_ABBR = {
+    "Office of Electricity": "OE", "Office of Critical Minerals and Energy Innovation": "CMEI",
+    "Office of NEPA Policy and Compliance": "ONPC", "Western Area Power Administration": "WAPA",
+    "Energy Information Administration": "EIA", "Bonneville Power Administration": "BPA",
+    "Office of Nuclear Energy": "NE", "Southwestern Power Administration": "SWPA",
+    "Southeastern Power Administration": "SEPA", "Office of Energy Dominance Financing": "EDF",
+    "Office of Environmental Management": "EM", "Office of the Under Secretary of Energy": "S3",
+    "Office of Environment, Health, Safety and Security": "EHSS",
+}
+# What the action produces, in the workbook's terms, from the kind each action carries.
+OUTPUT_BY_KIND = {
+    "rule": "Rule / Order", "decision": "Decision / Order", "deadline": "Decision / Order",
+    "report": "Study / Report", "study": "Study / Report", "data": "Data / Form", "program": "Program",
+    "funding": "Funding", "consultation": "Consultation", "staffing": "Staffing", "other": "Other",
+}
+
+
+def doe_role(x: dict, rec: dict) -> str:
+    """DOE's part in an action: DOE lead when the text names DOE (or a DOE bureau) to lead it, alone or with
+    another agency; Compliance/Implementation when the duty falls on whichever agency is acting and DOE is one;
+    Technical support when another named agency leads. Blank where DOE has no part."""
+    if not rec.get("doe"):
+        return ""
+    leads = [n["agency"] for n in x.get("lead", [])]
+    if any(l in DOE_FAMILY for l in leads):
+        return "DOE lead"
+    if not leads or all(l in ROLE_LEADS for l in leads):
+        return "Compliance/Implementation"
+    return "Technical support"
+
+
 SUPPORT_ROLE = {"consulted": "consulted", "concurs": "concurs", "coordinates": "coordinates", "jointly": "jointly",
                 "receives": "receives", "provides": "provides", "reviews": "reviews", "other": "named"}
 
@@ -1458,93 +1518,111 @@ def agencies_csv(a: dict) -> str:
     import csv
     import io
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=AGENCY_CSV_FIELDS, lineterminator="\n")
+    w = csv.DictWriter(buf, fieldnames=AGENCY_CSV_FIELDS, lineterminator="\n", extrasaction="ignore")
     w.writeheader()
     w.writerows(agency_rows(a))
     return buf.getvalue()
 
 
-# Header, width and group for each CSV field in the spreadsheet; group 1 marks the recommendation columns.
-AGENCY_XLSX_COLUMNS = {
-    "section": ("Sec.", 7, 0), "section_heading": ("Section heading", 24, 0), "provision_id": ("ID", 9, 0),
-    "key_action": ("Key action", 26, 0),
-    "provision": ("Provision", 48, 0), "clause": ("Clause in the passed text", 40, 0), "passed_text_page": ("Page", 7, 0),
-    "lead_agency": ("Lead agency", 24, 0), "other_named_agencies": ("Other agencies the text names", 28, 0),
-    "agencies_with_a_stake": ("Agencies with a stake", 28, 0), "deadline": ("Deadline", 26, 0), "kind": ("Kind", 12, 0),
-    "recommended_supporting_agencies": ("Recommended supporting agencies", 60, 1),
-    "doe_recommended_lead_office": ("DOE: recommended lead office", 26, 1),
-    "doe_recommended_supporting_offices": ("DOE: recommended supporting offices", 30, 1),
-    "doe_office_reason": ("DOE: why this office", 50, 1),
-    "open_questions": ("Open questions", 60, 1),
-}
-
-
 def agencies_xlsx(a: dict, path: Path) -> None:
-    """The CSV as a formatted workbook: lists one per line, recommendation columns shaded, and a sheet that
-    says what each column is."""
+    """The CSV as a formatted workbook, plus the research behind each row and a sheet that defines the columns."""
     assert tuple(AGENCY_XLSX_COLUMNS) == AGENCY_CSV_FIELDS
-    rows = []
-    for r in agency_rows(a):
+    rows = agency_rows(a)
+
+    def cells(r: dict, cols: dict) -> list:
         vals = []
-        for f in AGENCY_CSV_FIELDS:
+        for f in cols:
             v = r[f]
-            if f in ("lead_agency", "other_named_agencies", "agencies_with_a_stake", "doe_recommended_supporting_offices"):
+            if f in ("lead_agency", "other_named_agencies", "agencies_with_a_stake", "doe_supporting_offices"):
                 v = v.replace("; ", "\n")
             elif f in ("recommended_supporting_agencies", "open_questions"):
                 v = v.replace(" | ", "\n")
-            elif f in ("section", "passed_text_page") and str(v).isdigit():
+            elif f in ("passed_text_page", "days_after_enactment") and str(v).isdigit():
                 v = int(v)
             vals.append(v)
-        rows.append(vals)
+        return vals
+    abbr = "; ".join(f"{v} = {k}" for k, v in DOE_OFFICE_ABBR.items())
+    outputs = "; ".join(f"{k} -> {v}" for k, v in OUTPUT_BY_KIND.items())
     about = [
-        ["What this is", "Each action the Senate-passed text of H.R. 2347 gives a federal agency, one row per action."],
-        ["Columns A-L", "From the passed text (the key action is a short label for the provision): the clause that asks for the action, its page, the agencies it names, agencies with a stake and the deadline."],
-        ["Columns M-Q (shaded)", "Recommendations, not the text: agencies to bring in; where DOE has a part, the DOE office to lead it and the offices to support it; and questions the text leaves open. DOE columns are blank where DOE has no part; open questions are blank where the text is clear."],
+        ["What this is", "Each action the passed text of H.R. 2347 gives a federal agency, one row per action."],
+        ["Bill section", "The section of H.R. 2347, then where the text lands: the act it amends and the section and paragraph it writes (FPA = Federal Power Act), or the bill's own subsection where it amends nothing."],
+        ["Action Summary", "What the text asks, in a sentence."],
+        ["Statute Description", "The passed text itself: the whole paragraph that asks for the action, with any subparagraphs it introduces."],
+        ["Agency (Statute)", "The agency the text names to act. 'Acting agency' or 'Every agency' where the duty falls on whichever agency acts."],
+        ["Required Statute Output", "What the action produces, from its kind: " + outputs + "."],
+        ["Deadline", "The date a clock counted from enactment runs out, or a date the text sets. Blank where the clock starts with a later step or repeats; the Statute Description has the wording."],
+        ["Days after enactment", "Days from signing to the deadline."],
+        ["DOE Role (shaded)", "Recommendation, not the text. DOE lead where the text names DOE or a DOE bureau to lead, alone or with another agency; Compliance/Implementation where the duty falls on whichever agency acts, DOE among them; Technical support where another named agency leads. Blank where DOE has no part."],
+        ["Likely DOE lead, Potential supporting (shaded)", "Recommendations: the DOE office to lead the work and the offices to support it. " + abbr + "."],
+        ["OP columns", "Left blank for the Office of Policy team: workstream, contribution, priority and lab partners."],
+        ["Research sheet", "The same rows in the same order with the rest of the research: section heading, key action, page in the passed print, every agency named or with a stake, the deadline wording, recommended supporting agencies, the reason for each DOE office and open questions."],
+        ["Enacted", (a["implementation"].get("enacted") or {}).get("date") or "not yet"],
         ["Data as of", DATA_AS_OF],
         ["Source", "https://pranava0x0.github.io/permittingreform/#/implementation"],
     ]
     xlsx.write(path, [
-        {"name": "Implementation", "columns": list(AGENCY_XLSX_COLUMNS.values()), "rows": rows, "freeze": True},
-        {"name": "About", "columns": [("Item", 22, 0), ("", 110, 0)], "rows": about},
+        {"name": "Statutory Requirements", "columns": list(AGENCY_XLSX_COLUMNS.values()),
+         "rows": [cells(r, AGENCY_XLSX_COLUMNS) for r in rows], "freeze": True},
+        {"name": "Research", "columns": list(RESEARCH_XLSX_COLUMNS.values()),
+         "rows": [cells(r, RESEARCH_XLSX_COLUMNS) for r in rows], "freeze": True},
+        {"name": "Definitions & Sources", "columns": [("Item", 30, 0), ("", 110, 0)], "rows": about},
     ])
 
 
 def agency_rows(a: dict) -> list[dict]:
-    """One row per provision: what the text asks, the clause that asks it (verbatim, with its page in the passed
-    print), the agencies the text names, the agencies with a stake and the deadline."""
-    import csv
-    import io
+    """One row per provision: where it sits, what the text asks and the passed text that asks it, the agency it
+    names, what it produces and when, DOE's part, and the research behind it."""
+    import datetime as dt
     reg = a["registry"]
     errors: list[str] = []
     recs = recommend.check(errors)
     if errors:
         raise SystemExit("\n".join(errors))
     passed = {x["number"]: x for x in load(DATA / "bill/passed_sections.json")["sections"]}
+    enacted = (a["implementation"].get("enacted") or {}).get("date")
     uniq = lambda xs: list(dict.fromkeys(xs))
     out = []
     for sec in a["sections"]:
         for x in sec["actions"]:
+            rec = recs[x["id"]]
             lead = x.get("lead", [])
             clause = lead[0]["span"] if lead else ""
-            loc = billtext.locate(passed[sec["section"]]["lines"], clause) if clause and sec["section"] in passed else None
-            deadline = ""
-            if x.get("clock") or x.get("deadline"):
-                deadline = clock_text(x) if x.get("clock", {}).get("type") in ("enactment", "date", "sunset") else (x.get("deadline") or "")
-                if x.get("due"):
-                    deadline += f" (due {x['due']})"
-            out.append({"section": sec["section"], "section_heading": sec["heading"], "provision_id": x["id"],
-                        "key_action": recs[x["id"]]["key_action"], "provision": x["action"],
-                        "clause": clause, "passed_text_page": (loc or {}).get("p1", ""),
-                        "lead_agency": "; ".join(uniq(reg[n["agency"]]["name"] for n in lead)),
-                        "other_named_agencies": "; ".join(uniq(f"{reg[n['agency']]['name']} ({SUPPORT_ROLE.get(n.get('role'), 'named')})" for n in x.get("support", []))),
-                        "agencies_with_a_stake": "; ".join(uniq(reg[e["agency"]]["name"] for e in x.get("equities", []))),
-                        "deadline": deadline, "kind": x["kind"],
-                        "recommended_supporting_agencies": " | ".join(f"{reg[e['agency']]['name']}: {e['why']}" for e in recs[x["id"]]["supporting"])
-                            or (f"None: {recs[x['id']]['none_why']}" if recs[x["id"]].get("none_why") else ""),
-                        "doe_recommended_lead_office": recs[x["id"]].get("doe", {}).get("lead", ""),
-                        "doe_recommended_supporting_offices": "; ".join(recs[x["id"]].get("doe", {}).get("support", [])),
-                        "doe_office_reason": recs[x["id"]].get("doe", {}).get("why", ""),
-                        "open_questions": " | ".join(recs[x["id"]]["open_questions"])})
+            lines = passed[sec["section"]]["lines"] if sec["section"] in passed else None
+            hit = billtext.enclosing(lines, clause) if clause and lines else None
+            if clause and hit is None:
+                raise SystemExit(f"{x['id']}: lead clause not found in the passed text of Sec. {sec['section']}")
+            loc = billtext.locate(lines, clause) if hit else None
+            c = x.get("clock") or {}
+            due = x.get("due") or (c["date"] if c.get("type") == "date" else "")
+            deadline_text = ""
+            if c or x.get("deadline"):
+                deadline_text = clock_text(x) if c.get("type") in ("enactment", "date", "sunset") else (x.get("deadline") or "")
+            doe = rec.get("doe", {})
+            out.append({
+                "bill_section": billtext.cite(lines, sec["section"], hit[1]) if hit else f"§{sec['section']}",
+                "action_summary": x["action"],
+                "statute_description": "\n".join(p[3] for p in hit[0][hit[1]:hit[2] + 1]) if hit else "",
+                "agency_statute": " / ".join(uniq(reg[n["agency"]]["short"] for n in lead)),
+                "required_statute_output": OUTPUT_BY_KIND[x["kind"]],
+                "deadline": dt.date.fromisoformat(due).strftime("%b %-d, %Y") if due else "",
+                "days_after_enactment": (dt.date.fromisoformat(due) - dt.date.fromisoformat(enacted)).days if due and enacted else "",
+                "doe_role": doe_role(x, rec),
+                "likely_doe_lead": DOE_OFFICE_ABBR[doe["lead"]] if doe else "",
+                "potential_supporting": "; ".join(DOE_OFFICE_ABBR[o] for o in doe.get("support", [])),
+                "op_team_workstream": "", "op_contribution": "", "op_priority": "", "potential_lab_partner": "",
+                "section_heading": sec["heading"], "key_action": rec["key_action"],
+                "passed_text_page": (loc or {}).get("p1", ""),
+                "lead_agency": "; ".join(uniq(reg[n["agency"]]["name"] for n in lead)),
+                "other_named_agencies": "; ".join(uniq(f"{reg[n['agency']]['name']} ({SUPPORT_ROLE.get(n.get('role'), 'named')})" for n in x.get("support", []))),
+                "agencies_with_a_stake": "; ".join(uniq(reg[e["agency"]]["name"] for e in x.get("equities", []))),
+                "deadline_text": deadline_text + (f" (due {x['due']})" if x.get("due") else ""),
+                "recommended_supporting_agencies": " | ".join(f"{reg[e['agency']]['name']}: {e['why']}" for e in rec["supporting"])
+                    or (f"None: {rec['none_why']}" if rec.get("none_why") else ""),
+                "doe_lead_office": doe.get("lead", ""),
+                "doe_supporting_offices": "; ".join(doe.get("support", [])),
+                "doe_office_reason": doe.get("why", ""),
+                "open_questions": " | ".join(rec["open_questions"]),
+            })
     return out
 
 
