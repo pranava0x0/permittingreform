@@ -14,6 +14,16 @@ import agencies  # noqa: E402
 import build  # noqa: E402
 import house_roll_call  # noqa: E402
 
+_ACTION_ROWS: list = []
+
+
+def action_rows() -> list[dict]:
+    """One built row per action, before the workbook combines the rows DOE does not appear in."""
+    if not _ACTION_ROWS:
+        _ACTION_ROWS.extend(build.agency_rows(agencies.build([])))
+    return _ACTION_ROWS
+
+
 VOTES = json.loads((ROOT / "data/votes.json").read_text(encoding="utf-8"))
 HOUSE = json.loads((ROOT / "data/house.json").read_text(encoding="utf-8"))
 
@@ -110,10 +120,11 @@ class AgencyMap(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "tools"))
         import billtext
         doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
-        rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
+        csv_rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
+        self.assertEqual(list(csv_rows[0]), list(build.AGENCY_CSV_FIELDS))
+        rows = action_rows()
         acts = [a for s in doc["sections"] for a in s["actions"]]
         self.assertEqual(len(rows), len(acts))
-        self.assertEqual(list(rows[0]), list(build.AGENCY_CSV_FIELDS))
         self.assertEqual([h for h, _, _ in build.AGENCY_XLSX_COLUMNS.values()], [
             "Bill section", "Action Summary", "Statute Description", "Agency (Statute)", "Required Statute Output",
             "Deadline", "Days after enactment", "DOE Role", "Likely DOE lead", "Potential supporting",
@@ -133,7 +144,7 @@ class AgencyMap(unittest.TestCase):
             rec = recs[a["id"]]
             self.assertEqual(bool(r["doe_role"]), bool(rec.get("doe")), a["id"])
             self.assertEqual(bool(r["likely_doe_lead"]), bool(rec.get("doe")), a["id"])
-            self.assertEqual(bool(r["deadline"]), bool(r["days_after_enactment"]), a["id"])
+            self.assertEqual(bool(r["deadline"]), r["days_after_enactment"] != "", a["id"])
             roles.add(r["doe_role"])
             if any(n["agency"] == "doe" for n in a.get("lead", [])):
                 self.assertEqual(r["doe_role"], "DOE lead", a["id"])
@@ -142,10 +153,10 @@ class AgencyMap(unittest.TestCase):
         self.assertEqual(roles, {"", "DOE lead", "Technical support", "Compliance/Implementation"})
         by = {r["bill_section"]: r for r in rows}
         # The rows the DOE workbook already carries, read the same way.
-        self.assertEqual({k: by["§2103 FPA §224(a)"][k] for k in ("agency_statute", "required_statute_output", "deadline", "days_after_enactment", "doe_role", "likely_doe_lead")},
+        self.assertEqual({k: str(by["§2103 FPA §224(a)"][k]) for k in ("agency_statute", "required_statute_output", "deadline", "days_after_enactment", "doe_role", "likely_doe_lead")},
                          {"agency_statute": "DOE", "required_statute_output": "Study / Report", "deadline": "Dec 3, 2027",
                           "days_after_enactment": "365", "doe_role": "DOE lead", "likely_doe_lead": "OE"})
-        self.assertEqual((by["§2103 FPA §225(c)"]["deadline"], by["§2103 FPA §225(c)"]["days_after_enactment"]), ("Jun 1, 2027", "180"))
+        self.assertEqual((by["§2103 FPA §225(c)"]["deadline"], by["§2103 FPA §225(c)"]["days_after_enactment"]), ("Jun 1, 2027", 180))
         self.assertEqual(by["§2104 FPA §226(c)(3)(A)"]["required_statute_output"], "Study / Report")
 
     def test_bill_section_cites_the_act_it_writes(self):
@@ -166,12 +177,9 @@ class AgencyMap(unittest.TestCase):
         self.assertEqual(billtext.cite(ref, "1307", 1), "§1307(a)(1)")
 
     def test_no_row_cites_an_act_it_only_refers_to(self):
-        import csv
-        rows = {r["action_summary"]: r for r in csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8"))}
-        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
-        acts = {a["id"]: a for s in doc["sections"] for a in s["actions"]}
+        rows = {r["id"]: r for r in action_rows()}
         for aid in ("1307-1", "1602-14", "2111-7", "2252-4"):
-            cite = rows[acts[aid]["action"]]["bill_section"]
+            cite = rows[aid]["bill_section"]
             self.assertNotIn(" ", cite, f"{aid}: {cite}")
 
     def test_statute_description_drops_the_bills_quotation_marks(self):
@@ -189,10 +197,11 @@ class AgencyMap(unittest.TestCase):
         payload = json.loads(text[text.index("{"):text.rindex("}") + 1])
         rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
         ids = [a["id"] for s in payload["sections"] for a in s["actions"]]
-        self.assertEqual(list(payload["workbook"]), ids)
-        for aid, r in zip(ids, rows):
+        self.assertEqual(sorted(i for w in payload["workbook"] for i in w["ids"]), sorted(ids))
+        self.assertEqual(len(payload["workbook"]), len(rows))
+        for w, r in zip(payload["workbook"], rows):
             for f in build.WEB_WORKBOOK_FIELDS:
-                self.assertEqual(str(payload["workbook"][aid][f]), r[f], f"{aid} {f}")
+                self.assertEqual(str(w[f]), r[f], f"{w['ids'][0]} {f}")
         app = (ROOT / "site/app.js").read_text(encoding="utf-8")
         # The download links change with the rows, so a cached file can't stand in for a newer one.
         csv_text = (ROOT / "site/data/implementation.csv").read_text(encoding="utf-8")
@@ -208,10 +217,7 @@ class AgencyMap(unittest.TestCase):
     def test_rows_match_does_workbook(self):
         # Rows DOE's own statutory-requirements workbook carries (photos shared 2026-12-04): bill section, agency
         # and required output must read the same.
-        import csv
-        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
-        ids = [a["id"] for s in doc["sections"] for a in s["actions"]]
-        by = dict(zip(ids, csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8"))))
+        by = {r["id"]: r for r in action_rows()}
         doe = {
             "1121-4": ("§1121 NEPA §209(c)(1)(B)", "Key permitting agencies", "Implementation"),
             "1121-5": ("§1121 NEPA §209(c)(2)", "Key permitting agencies", "Progress Report"),
@@ -236,15 +242,43 @@ class AgencyMap(unittest.TestCase):
 
     def test_cites_read_the_amended_law(self):
         # Review of #55: acts named by date, instructions that change words, sibling clauses, public laws.
-        import csv
-        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
-        ids = [a["id"] for s in doc["sections"] for a in s["actions"]]
-        by = dict(zip(ids, csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8"))))
+        by = {r["id"]: r for r in action_rows()}
         for aid, cite in (("2212-1", "§2212 Act of February 5, 1948 §8(b)(3)(A)"), ("2212-7", "§2212 Act of August 9, 1955 §1(a)"),
                           ("1106-32", "§1106 NEPA §107(g)(2)"), ("2251-2", "§2251 OCSLA §8(p)(4)(I)"),
                           ("1501-1", "§1501 AEA §189a(1)(A)(ii)"), ("2101-9", "§2101 Public Law 117–169 §50151(b)"),
                           ("2252-5", "§2252 OCSLA §8(p)(3)(B)")):
             self.assertEqual(by[aid]["bill_section"], cite, aid)
+
+    def test_workbook_combines_rows_doe_is_not_named_in(self):
+        # Asked 2026-12-04: an action whose text names DOE keeps its own row; the rest combine within a bill
+        # section by the agency that leads them, and every action lands in exactly one row.
+        import csv
+        a = agencies.build([])
+        acts = {x["id"]: x for s in a["sections"] for x in s["actions"]}
+        rows = build.workbook_rows(a)
+        self.assertEqual(sorted(i for r in rows for i in r["ids"]), sorted(acts))
+        self.assertLess(len(rows), len(acts) / 2)
+        for r in rows:
+            if len(r["ids"]) > 1:
+                self.assertFalse(any(build.names_doe(a, acts[i]) for i in r["ids"]), r["ids"])
+                self.assertNotIn(r["doe_role"], ("DOE lead", "Compliance/Implementation"), r["ids"])
+                self.assertEqual(len({i.split("-")[0] for i in r["ids"]}), 1, r["ids"])
+                self.assertEqual(r["action_summary"].count("• "), len(r["ids"]))
+        own = [r for r in rows if any(build.names_doe(a, acts[i]) for i in r["ids"])]
+        self.assertTrue(own and all(len(r["ids"]) == 1 for r in own))
+        csv_rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
+        self.assertEqual([r["bill_section"] for r in csv_rows], [r["bill_section"] for r in rows])
+
+    def test_cite_list_makes_ranges_of_consecutive_siblings(self):
+        self.assertEqual(build.cite_list(["§2104 FPA §226(b)(3)", "§2104 FPA §226(b)(1)", "§2104 FPA §226(b)(2)", "§2104 FPA §226(c)"]),
+                         "§2104 FPA §226(b)(1)-(3), §226(c)")
+        self.assertEqual(build.cite_list(["§2103 FPA §225(f)(1)-(2)", "§2103 FPA §225(f)(3)", "§2103 FPA §225(g)(3)"]),
+                         "§2103 FPA §225(f)(1)-(3), §225(g)(3)")
+        self.assertEqual(build.cite_list(["§1106 NEPA §107(a)(1)(C)(ix)", "§1106 NEPA §107(a)(1)(C)(viii)", "§1106 NEPA §107(a)(1)(C)(vi)"]),
+                         "§1106 NEPA §107(a)(1)(C)(vi), §107(a)(1)(C)(viii)-(ix)")
+        self.assertEqual(build.cite_list(["§1106 NEPA §107(g)(1)(A)(ii)(II)", "§1106 NEPA §107(g)(1)(A)(ii)(I)"]),
+                         "§1106 NEPA §107(g)(1)(A)(ii)(I)-(II)")
+        self.assertEqual(build.cite_list(["§1402(c)(2)", "§1402(c)(1)", "§1402(d)"]), "§1402(c)(1)-(2), §1402(d)")
 
     def test_quote_search_matches_whole_words_only(self):
         sys.path.insert(0, str(ROOT / "tools"))
@@ -269,7 +303,7 @@ class AgencyMap(unittest.TestCase):
         sheet = z.read("xl/worksheets/sheet1.xml").decode("utf-8")
         keys = re.findall(r'<c r="B\d+" s="\d+" t="inlineStr"><is><t xml:space="preserve">([^<]+)</t>', sheet)
         rows = list(csv.DictReader((ROOT / "site/data/implementation.csv").open(encoding="utf-8")))
-        self.assertEqual(keys, ["Action Summary"] + [html.escape(r["action_summary"], quote=False) for r in rows])
+        self.assertEqual([html.unescape(k) for k in keys], ["Action Summary"] + [r["action_summary"] for r in rows])
         self.assertIn('state="frozen"', sheet)
         self.assertIn("<autoFilter", sheet)
 

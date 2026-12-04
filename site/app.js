@@ -2159,25 +2159,31 @@
       if (preset === "deadlines") { impState.band = "has"; impState.sort = "due"; impState.dir = 1; }
       else { impState.band = "all"; impState.sort = "sec"; impState.dir = 1; }
     }
-    /* One row per provision, from the same rows the CSV is built from (A.workbook). The page shows the four
+    /* The workbook's rows, from the same rows the CSV is built from (A.workbook). The page shows the four
        columns a reader scans; the rest of DOE's workbook columns are in the CSV and Excel downloads. The
        Deadlines page adds the deadline, since that is what it sorts by. */
-    const rows = [];
-    A.sections.forEach((sec) => sec.actions.forEach((x) => {
-      const w = A.workbook[x.id];
-      rows.push({
-        sec: sec.section, heading: sec.heading, x: x, w: w,
-        lead: uniq((x.lead || []).map((p) => short(p.agency))),
-        other: uniq((x.support || []).filter((p) => reg[p.agency].kind !== "other").map((p) => short(p.agency))),
-        due: dueDays(x),
-        text: (w.bill_section + " " + sec.heading + " " + x.action + " " + w.statute_description).toLowerCase()});
-    }));
+    const byId = {};
+    A.sections.forEach((sec) => sec.actions.forEach((x) => { byId[x.id] = [sec, x]; }));
+    /* A workbook row holds one action, or several actions in one bill section led by the same agency. Its
+       deadline is the earliest of them; the agency filter matches any agency any of them names. */
+    const rows = A.workbook.map((w) => {
+      const xs = w.ids.map((id) => byId[id][1]);
+      const sec = byId[w.ids[0]][0];
+      const dues = xs.map(dueDays);
+      const soonest = xs.reduce((b, x, i) => dues[i] !== null && (dues[b] === null || dues[i] < dues[b]) ? i : b, 0);
+      return {
+        sec: sec.section, heading: sec.heading, x: xs[soonest], xs: xs, w: w,
+        lead: uniq(xs.flatMap((x) => (x.lead || []).map((p) => short(p.agency)))),
+        other: uniq(xs.flatMap((x) => (x.support || []).filter((p) => reg[p.agency].kind !== "other").map((p) => short(p.agency)))),
+        due: dues[soonest],
+        text: (w.bill_section + " " + sec.heading + " " + xs.map((x) => x.action).join(" ") + " " + w.statute_description).toLowerCase()};
+    });
     const agencies = uniq(rows.flatMap((r) => r.lead.concat(r.other))).sort((a, b) => a.localeCompare(b));
     const withDue = impState.preset === "deadlines";
     const cols = [["sec", "Bill section"], ["action", "Action Summary"], ["statute", "Statute Description"],
       ["agency", "Lead agency"]].concat(withDue ? [["due", "Deadline"]] : []);
     const text = (f) => (r) => r.w[f] || "~";
-    const key = { sec: (r) => +r.sec + r.x.id.split("-")[1] / 1000, action: (r) => r.x.action, statute: text("statute_description"),
+    const key = { sec: (r) => +r.sec + r.xs[0].id.split("-")[1] / 1000, action: (r) => r.xs[0].action, statute: text("statute_description"),
       agency: text("agency_statute"), due: (r) => r.due === null ? 1e9 : r.due };
     const statute = (t) => {
       if (!t) return "";
@@ -2193,10 +2199,10 @@
         && inBand(r.x, impState.band) && (!q || r.text.indexOf(q) >= 0));
       const k = key[impState.sort];
       list.sort((a, b) => { const va = k(a), vb = k(b); return (va < vb ? -1 : va > vb ? 1 : 0) * impState.dir || key.sec(a) - key.sec(b); });
-      fill(count, list.length + " of " + rows.length + " provisions");
-      fill(body, list.map((r) => el("tr", { "data-action": r.x.id, id: "imp-row-" + r.x.id },
+      fill(count, list.length + " of " + rows.length + " rows");
+      fill(body, list.map((r) => el("tr", { "data-action": r.w.ids.join(" "), id: "imp-row-" + r.w.ids[0] },
         el("td", { class: "imp-sec" }, el("a", { href: "#/amendments/sec/" + r.sec, title: r.heading }, r.w.bill_section)),
-        el("td", null, r.x.action),
+        el("td", null, r.xs.length === 1 ? r.xs[0].action : el("ul", { class: "imp-acts" }, r.xs.map((x) => el("li", null, x.action)))),
         el("td", null, statute(r.w.statute_description)),
         el("td", null, r.w.agency_statute),
         withDue ? el("td", { class: "imp-due", title: shortClock(r.x) || null }, r.w.deadline) : null)));

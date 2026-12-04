@@ -1612,14 +1612,14 @@ def agencies_csv(a: dict) -> str:
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=AGENCY_CSV_FIELDS, lineterminator="\n", extrasaction="ignore")
     w.writeheader()
-    w.writerows(agency_rows(a))
+    w.writerows(workbook_rows(a))
     return buf.getvalue()
 
 
 def agencies_xlsx(a: dict, path: Path) -> None:
     """The CSV as a formatted workbook, plus the research behind each row and a sheet that defines the columns."""
     assert tuple(AGENCY_XLSX_COLUMNS) == AGENCY_CSV_FIELDS
-    rows = agency_rows(a)
+    rows = workbook_rows(a)
 
     def cells(r: dict, cols: dict) -> list:
         vals = []
@@ -1636,8 +1636,8 @@ def agencies_xlsx(a: dict, path: Path) -> None:
     abbr = "; ".join(f"{v} = {k}" for k, v in recommend.DOE_OFFICES.items())
     outputs = "; ".join(f"{k} -> {v}" for k, v in OUTPUT_BY_KIND.items())
     about = [
-        ["What this is", "Each action the passed text of H.R. 2347 gives a federal agency, one row per action."],
-        ["Bill section", "The section of H.R. 2347, then where the text lands: the act it amends and the section and paragraph it writes (FPA = Federal Power Act), or the bill's own subsection where it amends nothing. A range such as (f)(1)-(2) covers the items a bare lead-in introduces."],
+        ["What this is", "Each action the passed text of H.R. 2347 gives a federal agency. An action whose text names DOE, or that DOE leads or carries out, has its own row; the other actions in a bill section are combined into one row per lead agency, listed with bullets, with the earliest of their deadlines."],
+        ["Bill section", "The section of H.R. 2347, then where the text lands: the act it amends and the section and paragraph it writes (FPA = Federal Power Act), or the bill's own subsection where it amends nothing. A range such as (f)(1)-(2) covers consecutive paragraphs, and a combined row lists each cite."],
         ["Action Summary", "What the text asks, in a sentence."],
         ["Statute Description", "The passed text itself: the paragraph that asks for the action without its own number and heading, led by the sentence that introduces it when it is one item of a list, with any subparagraphs it introduces. Quotation marks the bill puts around text it writes into an act are left out."],
         ["Agency (Statute)", "The agency the text names to act, joined with + where it names more than one. Federal agencies, Key permitting agencies, Acting agency or Lead agency where the duty falls on whichever agency acts."],
@@ -1717,6 +1717,106 @@ def agency_rows(a: dict) -> list[dict]:
                 "doe_office_reason": doe.get("why", ""),
                 "open_questions": " | ".join(rec["open_questions"]),
             })
+    return out
+
+
+def names_doe(a: dict, x: dict) -> bool:
+    """Whether the text names DOE (or a DOE bureau) as an agency in the action, to lead it or to take part."""
+    reg = a["registry"]
+    return any(p["agency"] in DOE_FAMILY or reg[p["agency"]].get("parent") in DOE_FAMILY
+               for p in x.get("lead", []) + x.get("support", []))
+
+
+ROMAN = ("i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii",
+         "xviii", "xix", "xx")
+TAIL_RE = re.compile(r"^(.*?)\((\w+)\)(?:-\((\w+)\))?$")
+
+
+def follows(a: str, b: str) -> bool:
+    """Whether enumerator b comes right after a: 1 then 2, a then b, A then B, ii then iii (i is a letter or a
+    numeral, so it is followed by j or ii)."""
+    if a.isdigit() and b.isdigit():
+        return int(b) == int(a) + 1
+    if a.lower() in ROMAN and b.lower() in ROMAN and ROMAN.index(b.lower()) == ROMAN.index(a.lower()) + 1 \
+            and (a.islower() == b.islower()):
+        return True
+    return len(a) == len(b) == 1 and a.isalpha() and b.isalpha() and ord(b) == ord(a) + 1
+
+
+def enum_keys(c: str) -> list[tuple]:
+    """A sort key for a cite: numbers as numbers, and a token at a numeral level as a roman numeral, so (i), (ii)
+    ... (ix) and (I), (II), (III) sort in order. A lowercase token is a numeral below a capital letter ("(C)(ix)")
+    or when longer than one letter; a capital one is a numeral below a lowercase numeral ("(ii)(III)")."""
+    out, prev = [], None
+    for t in re.findall(r"\d+|[A-Za-z]+", c):
+        roman = t.lower() in ROMAN and (len(t) > 1 or (t.islower() and prev == "upper") or (t.isupper() and prev == "roman"))
+        if t.isdigit():
+            out.append((0, int(t), "")); prev = "num"
+        elif roman:
+            out.append((1, ROMAN.index(t.lower()), t)); prev = "roman" if t.islower() else "upper-roman"
+        else:
+            out.append((2, 0, t)); prev = "upper" if t.isupper() else "lower"
+    return out
+
+
+def cite_list(cites: list[str]) -> str:
+    """Bill-section cites for one combined row. Cites that share an act and bill section are listed after the
+    first ("§1105 NEPA §106(a)(2), §106(a)(5)"), and a run of consecutive siblings becomes a range
+    ("§226(b)(1)-(3)"). Cites to different acts are separated by semicolons."""
+    groups: list[list] = []  # [head, [(parent, first, last) ...]]
+    for c in sorted(dict.fromkeys(cites), key=enum_keys):
+        head, _, tail = c.rpartition("§")
+        m = TAIL_RE.match(tail)
+        part = (m.group(1), m.group(2), m.group(3) or m.group(2)) if m else (tail, None, None)
+        if groups and groups[-1][0] == head:
+            prev = groups[-1][1][-1]
+            if m and prev[1] is not None and prev[0] == part[0] and follows(prev[2], part[1]):
+                groups[-1][1][-1] = (prev[0], prev[1], part[2])
+            else:
+                groups[-1][1].append(part)
+        else:
+            groups.append([head, [part]])
+    show = lambda p: p[0] if p[1] is None else f"{p[0]}({p[1]})" + (f"-({p[2]})" if p[2] != p[1] else "")
+    return "; ".join(head + "§" + ", §".join(show(p) for p in parts) for head, parts in groups)
+
+
+def workbook_rows(a: dict) -> list[dict]:
+    """The workbook's rows: an action the text names DOE in, or that DOE leads or carries out, keeps its own row;
+    the rest are combined within a bill section by the agency that leads them, as the actions where DOE may
+    want to consult. A combined row lists each action and its text, carries the earliest deadline and keeps
+    the ids of the actions it holds."""
+    acts = {x["id"]: x for s in a["sections"] for x in s["actions"]}
+    sec_of = {x["id"]: s["section"] for s in a["sections"] for x in s["actions"]}
+    groups: dict = {}
+    for r in agency_rows(a):
+        own = names_doe(a, acts[r["id"]]) or r["doe_role"] in ("DOE lead", "Compliance/Implementation")
+        key = ("own", r["id"]) if own else ("group", sec_of[r["id"]], r["agency_statute"])
+        groups.setdefault(key, []).append(r)
+    out = []
+    for rs in groups.values():
+        if len(rs) == 1:
+            out.append({**rs[0], "ids": [rs[0]["id"]]})
+            continue
+        uniq = lambda xs, sep: sep.join(dict.fromkeys(v for v in xs if v != ""))
+        dated = [r for r in rs if r["days_after_enactment"] != ""]
+        first = min(dated, key=lambda r: r["days_after_enactment"]) if dated else rs[0]
+        row = {f: uniq((str(r[f]) for r in rs), "\n") for f in rs[0] if f not in ("id",)}
+        row.update({
+            "id": rs[0]["id"], "ids": [r["id"] for r in rs],
+            "bill_section": cite_list([r["bill_section"] for r in rs]),
+            "action_summary": "\n".join("• " + r["action_summary"] for r in rs),
+            "statute_description": uniq((r["statute_description"] for r in rs), "\n\n"),
+            "agency_statute": rs[0]["agency_statute"],
+            "required_statute_output": uniq((r["required_statute_output"] for r in rs), "; "),
+            "deadline": first["deadline"], "days_after_enactment": first["days_after_enactment"],
+            "doe_role": "Technical support" if any(r["doe_role"] for r in rs) else "",
+            "likely_doe_lead": uniq((r["likely_doe_lead"] for r in rs), "; "),
+            "potential_supporting": "; ".join(dict.fromkeys(o for r in rs for o in r["potential_supporting"].split("; ") if o)),
+            "section_heading": rs[0]["section_heading"], "passed_text_page": rs[0]["passed_text_page"],
+        })
+        for f in ("lead_agency", "other_named_agencies", "agencies_with_a_stake", "doe_supporting_offices", "doe_lead_office"):
+            row[f] = "; ".join(dict.fromkeys(o for r in rs for o in r[f].split("; ") if o))
+        out.append(row)
     return out
 
 
@@ -2073,7 +2173,7 @@ def main() -> int:
     (SITE / "data/news.js").write_text(dump_js("PR_NEWS", browser_news(core)), encoding="utf-8")
     (SITE / "data/amend.js").write_text(dump_js("PR_AMEND", core["amend"]), encoding="utf-8")
     # The website's implementation table shows the workbook's columns, so it reads the same rows as the CSV.
-    core["agencies"]["workbook"] = {r["id"]: {f: r[f] for f in WEB_WORKBOOK_FIELDS} for r in agency_rows(core["agencies"])}
+    core["agencies"]["workbook"] = [{"ids": r["ids"], **{f: r[f] for f in WEB_WORKBOOK_FIELDS}} for r in workbook_rows(core["agencies"])]
     csv_text = agencies_csv(core["agencies"])
     # The download links carry a hash of the rows, so a browser that cached an earlier file fetches the new one.
     core["agencies"]["downloads_version"] = hashlib.sha256(csv_text.encode("utf-8")).hexdigest()[:10]
