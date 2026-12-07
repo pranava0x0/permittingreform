@@ -19639,7 +19639,7 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
-{"date": "2026-12-03", "type": "org_statement", "outlet": "Grow America's Infrastructure Now", "author": "Craig Stevens", "title": "Grow America's Infrastructure Now Spokesman Craig Stevens on President Trump Signing the Bipartisan American Affordability and Jobs Act", "url": "https://signalnewsbinghamton.com/press-releases/154842/grow-americas-infrastructure-now-spokesman-craig-stevens-on-president-trump-signing-the-bipartisan-american-affordability-and-jobs-act/", "summary": "GAIN spokesman Craig Stevens thanks President Trump for signing and says the law does not come at the expense of clean air, clean water or public safety.", "stance": "supports", "quote": {"text": "It doesn't come at the expense of clean air, clean water, or public safety.", "speaker": "Craig Stevens, GAIN"}, "topics": ["congress"], "sector": "trade_association", "id": "2026-12-03-grow-america-s-infrastructur-grow-america-s-infrastructure-now-spokesman-c", "lk": "blocked"}
+{"date": "2026-12-03", "type": "org_statement", "outlet": "Grow America's Infrastructure Now", "author": "Craig Stevens", "title": "Grow America's Infrastructure Now Spokesman Craig Stevens on President Trump Signing the Bipartisan American Affordability and Jobs Act", "url": "https://signalnewsbinghamton.com/press-releases/154842/grow-americas-infrastructure-now-spokesman-craig-stevens-on-president-trump-signing-the-bipartisan-american-affordability-and-jobs-act/", "summary": "GAIN spokesman Craig Stevens thanks President Trump for signing and says the law does not come at the expense of clean air, clean water or public safety.", "stance": "supports", "quote": {"text": "It doesn't come at the expense of clean air, clean water, or public safety.", "speaker": "Craig Stevens, GAIN"}, "topics": ["congress"], "sector": "trade_association", "id": "2026-12-03-grow-america-s-infrastructur-grow-america-s-infrastructure-now-spokesman-c"}
 ```
 
 ```json
@@ -22739,6 +22739,10 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-09-29-daily-caller-news-foundation-senate-permitting-deal-could-giv", "date": "2026-09-29", "type": "news", "outlet": "Daily Caller News Foundation", "title": "Senate Permitting Deal Could Give Opponents Just 150 Days To Sue Over Energy Projects Instead Of Six Years", "url": "https://dailycallernewsfoundation.org/2026/09/29/senate-permitting-deal-150-day-lawsuit-deadline-nepa-capito-heinrich-whitehouse/", "summary": "The Daily Caller News Foundation, citing Politico, reports negotiators reached a deal on text that sets a 150-day deadline to sue under NEPA and the historic preservation law, with Whitehouse still seeking clarity on wind and solar approvals.", "stance": "reporting", "quote": {"text": "[We need] more clarity from the Trump administration on what their return to regular order means", "speaker": "Sen. Sheldon Whitehouse"}, "topics": ["nepa", "courts", "permit-certainty", "congress"], "sector": "media"}
+```
+
+```json
 {"id": "2026-09-28-bluesky-sammyroth-naive-trump-guarantee", "date": "2026-09-28", "type": "social_bluesky", "outlet": "Bluesky / @sammyroth.bsky.social", "author": "Sammy Roth", "title": "Big fan of Sheldon Whitehouse. But the idea that any guarantee the Trump White House", "url": "https://bsky.app/profile/sammyroth.bsky.social/post/3mwmaemdha22u", "summary": "Climate journalist Sammy Roth says any guarantee that the White House would stop blocking renewables in exchange for a permitting law seems naive, linking a Grist story on the bill's prospects.", "stance": "mixed", "quote": {"text": "the idea that any guarantee the Trump White House would stop blocking renewables in exchange for a permitting reform law feels incredibly naive to me", "speaker": "Sammy Roth"}, "topics": ["congress", "wind-solar", "white-house"], "sector": "press"}
 ```
 
@@ -22771,6 +22775,10 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-09-24-bloomberg-via-energy-connects-trump-hints-solar-wind-permitti", "date": "2026-09-24", "type": "news", "outlet": "Bloomberg (via Energy Connects)", "author": "Ari Natter, Jennifer A. Dlouhy, Erik Wasson", "title": "Trump Hints Solar, Wind Permitting Offer Could be Revoked", "url": "https://www.energyconnects.com/news/renewables/2026/september/white-house-says-democrats-must-decide-on-permitting-reform-deal/", "summary": "Bloomberg reports a White House official threatened to withdraw an offer to advance about 30 stalled wind projects unless Democrats accept the permitting deal as is, which Sen. Whitehouse and a Democratic aide disputed.", "stance": "reporting", "quote": {"text": "We don’t even have final bill text to share with colleagues", "speaker": "Sen. Sheldon Whitehouse"}, "topics": ["wind-solar", "permit-certainty", "white-house", "congress"], "sector": "media"}
+```
+
+```json
 {"id": "2026-09-23-latitude-media-exclusive-heinrich-30-percent-credit-long-haul-transmission", "date": "2026-09-23", "type": "news", "outlet": "Latitude Media", "author": "Lisa Martine Jenkins and Catherine Boudreau", "title": "Exclusive: Heinrich proposes 30% credit for long-haul transmission", "url": "https://www.latitudemedia.com/news/exclusive-heinrich-proposes-30-credit-for-long-haul-transmission/", "summary": "Reports Heinrich introducing a bill for a 30% investment tax credit on long-haul transmission lines, as President Trump suggests he is willing to remove some barriers to permitting reform.", "stance": "reporting", "topics": ["transmission", "congress", "white-house"], "sector": "press"}
 ```
 
@@ -22795,11 +22803,19 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-09-18-alabama-reporter-ratepayer-protection-act-stalls-in-us-senate", "date": "2026-09-18", "type": "news", "outlet": "Alabama Reporter", "title": "Ratepayer Protection Act stalls in US Senate", "url": "https://www.alreporter.com/2026/09/18/ratepayer-protection-act-stalls-in-senate-after-house-passage/", "summary": "The Alabama Reporter reports Sen. Jon Husted's unanimous-consent request to pass the Ratepayer Protection Act failed a day after the House passed it 417-3, with Sen. Heinrich objecting.", "stance": "reporting", "quote": {"text": "Senator Martin Heinrich, D-New Mexico, objected, saying the legislation does not go far enough because it asks states to consider requiring data centers to pay for new grid infrastructure rather than requiring them to do so.", "speaker": "Alabama Reporter"}, "topics": ["data-centers", "congress"], "sector": "media"}
+```
+
+```json
 {"id": "husted-2026-09-17-uc-blocked", "date": "2026-09-17", "type": "gov_press_release", "outlet": "Sen. Jon Husted", "title": "Husted bill to protect Americans from footing the bill for new data centers blocked from passage", "url": "https://www.husted.senate.gov/media/press-releases/husted-bill-to-protect-americans-from-footing-the-bill-for-new-data-centers-blocked-from-passage/", "summary": "Husted's account of the failed unanimous-consent request; says the bill would require state regulators to consider the standard.", "stance": "neutral", "quote": {"text": "In plain language, if you create the cost, you should pay the cost.", "speaker": "Sen. Jon Husted"}, "topics": ["data-centers"], "sector": "congress"}
 ```
 
 ```json
 {"id": "cbs-2026-09-17-heinrich-blocks-rpa", "date": "2026-09-17", "type": "news", "outlet": "CBS News", "author": "Caitlin Yilek", "title": "Senate Democrat blocks House-passed bill to shield Americans from data center energy costs, proposing alternate measure", "url": "https://www.cbsnews.com/news/senate-data-center-energy-bill-martin-heinrich/", "summary": "Report on the Sept 17 floor exchange: Heinrich objects, offers GRID Savings Act, Moreno objects.", "stance": "reporting", "quote": {"text": "Congress needs to pass real legislation with real teeth,", "speaker": "Sen. Martin Heinrich"}, "topics": ["data-centers"], "sector": "media"}
+```
+
+```json
+{"id": "2026-09-17-sen-martin-heinrich-heinrich-offers-his-grid-savings-act-to-f", "date": "2026-09-17", "type": "gov_press_release", "outlet": "Sen. Martin Heinrich", "title": "Heinrich Offers His GRID Savings Act to Force AI Data Centers to Pay for Grid Upgrades, Highlights How Husted-Backed Bill Falls Short", "url": "https://www.heinrich.senate.gov/newsroom/press-releases/heinrich-offers-his-grid-savings-act-to-force-ai-data-centers-to-pay-for-grid-upgrades-highlights-how-husted-backed-bill-falls-short", "summary": "Sen. Heinrich objects on the Senate floor to passing the House-passed Ratepayer Protection Act, calling it voluntary, and asks to pass his GRID Savings Act instead; Sen. Bernie Moreno objects to that request.", "stance": "mixed", "quote": {"text": "Rather than voluntary pledges or suggestions to states, Congress needs to pass real legislation with real teeth.", "speaker": "Sen. Martin Heinrich"}, "topics": ["data-centers", "congress"], "sector": "congress"}
 ```
 
 ```json
@@ -22815,7 +22831,23 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-09-10-rep-gabe-evans-evans-bipartisan-ratepayer-protection-act-set", "date": "2026-09-10", "type": "gov_press_release", "outlet": "Rep. Gabe Evans", "title": "Evans’ Bipartisan Ratepayer Protection Act Set for House Vote", "url": "https://gabeevans.house.gov/media/press-releases/evans-bipartisan-ratepayer-protection-act-set-house-vote", "summary": "Rep. Gabe Evans announces the House will vote the next week on the Ratepayer Protection Act, which directs state regulators to consider making large data centers cover grid upgrade costs.", "stance": "supports", "quote": {"text": "I’m proud to lead the bipartisan Ratepayer Protection Act to keep energy affordable and ensure American innovation can move forward without leaving families and small businesses to foot the bill.", "speaker": "Rep. Gabe Evans"}, "topics": ["data-centers", "congress"], "sector": "congress"}
+```
+
+```json
+{"id": "2026-09-02-rep-jefferson-shreve-shreve-bill-to-strengthen-american-miner", "date": "2026-09-02", "type": "gov_press_release", "outlet": "Rep. Jefferson Shreve", "title": "Shreve Bill to Strengthen American Mineral Supply Chains Passes House", "url": "https://shreve.house.gov/media/press-releases/shreve-bill-strengthen-american-mineral-supply-chains-passes-house", "summary": "Rep. Shreve announces House passage of the Protecting Domestic Mining Act (H.R. 1501), which makes mining and mineral processing eligible for FAST-41 coordination.", "stance": "supports", "quote": {"text": "The Protecting Domestic Mining Act will speed up permitting for mining and processing, allowing America to unleash its domestic mineral abundance, support good-paying jobs and decrease reliance on foreign sources.", "speaker": "Rep. Bruce Westerman"}, "topics": ["mining", "congress"], "sector": "congress"}
+```
+
+```json
+{"id": "2026-08-18-national-congress-of-american-indians-joint-statement-on-prot", "date": "2026-08-18", "type": "org_statement", "outlet": "National Congress of American Indians", "title": "Joint Statement on Protecting Section 106 Process of NHPA", "url": "https://www.ncai.org/news/joint-statement-on-protecting-section-106-process-of-nhpa", "summary": "NCAI, the Association on American Indian Affairs, NATHPO and the USET Sovereignty Protection Fund oppose the ACHP's July 24 vote to advance revisions to the Section 106 regulations.", "stance": "opposes", "quote": {"text": "Our organizations strongly oppose this rulemaking and believe it should not move forward in its current form.", "speaker": "NCAI, AAIA, NATHPO and USET-SPF joint statement"}, "topics": ["historic-preservation", "tribal"], "sector": "state_local"}
+```
+
+```json
 {"id": "2026-08-18-daily-caller-permitting-bill-tied-up-in-senate", "date": "2026-08-18", "type": "news", "outlet": "Daily Caller", "author": "Nicole Silverio", "title": "Major Permitting Bill Has Been Tied-Up In Senate For Months. What’s The Holdup?", "url": "https://dailycaller.com/2026/08/18/environmental-groups-speed-act-senate/", "summary": "Reports the House-passed SPEED Act remains stalled in the Senate while environmental groups lobby against it and Republicans and business groups press for passage.", "stance": "reporting", "topics": ["congress"], "sector": "press"}
+```
+
+```json
+{"id": "2026-08-17-the-quad-report-federal-court-overturns-defense-department-wi", "date": "2026-08-17", "type": "news", "outlet": "The Quad Report", "author": "Kennedy Maize", "title": "Federal court overturns Defense Department wind stall", "url": "https://thequadreport.com/federal-court-overturns-defense-department-wind-stall/", "summary": "Kennedy Maize reports Judge Karin Immergut's August 6 preliminary injunction ordering the Pentagon to resume reviewing wind projects it had stopped processing.", "stance": "reporting", "quote": {"text": "beginning in August 2025, DoD incrementally stopped processing proposed wind energy projects, and on May 7, 2026, DoD’s review of wind energy projects ground to a halt.", "speaker": "Judge Karin Immergut, as quoted by The Quad Report"}, "topics": ["wind-solar", "courts", "permit-certainty"], "sector": "media"}
 ```
 
 ```json
@@ -22824,6 +22856,10 @@ No Congressional Budget Office estimate of the bill was found through November 1
 
 ```json
 {"id": "latitude-2026-08-04-grid-savings-vs-pledge", "date": "2026-08-04", "type": "analysis", "outlet": "Latitude Media", "author": "Lisa Martine Jenkins", "title": "One Senate Democrat's answer to Trump's 'ratepayer protection pledge'", "url": "https://www.latitudemedia.com/news/one-senate-democrats-answer-to-trumps-ratepayer-protection-pledge/", "summary": "Compares the GRID Savings Act with H.R. 9340: the Senate bill is binding and FERC-run but covers transmission only and effectively skips ERCOT; the House bill covers generation, transmission and distribution and uses state commissions.", "stance": "reporting", "quote": {"text": "The GRID Savings Act, should it become law, would reopen those sticky jurisdictional questions.", "speaker": "Lisa Martine Jenkins, Latitude Media"}, "topics": ["data-centers"], "sector": "media"}
+```
+
+```json
+{"id": "2026-08-04-albuquerque-journal-new-heinrich-bill-would-shift-grid-upgrad", "date": "2026-08-04", "type": "news", "outlet": "Albuquerque Journal", "author": "Justin Horwath", "title": "New Heinrich bill would shift grid upgrade costs to big electricity users", "url": "https://www.abqjournal.com/business/new-heinrich-bill-would-shift-grid-upgrade-costs-to-big-electricity-users/3096327", "summary": "The Albuquerque Journal reports Sen. Martin Heinrich introduced the GRID Savings Act to make data centers and other large electricity users pay for the grid upgrades they require.", "stance": "reporting", "quote": {"text": "U.S. Sen. Martin Heinrich on Monday introduced a bill in Congress that he says will require large electricity users such as data centers to pay for upgrades to the electric grid.", "speaker": "Albuquerque Journal (Justin Horwath)"}, "topics": ["data-centers", "transmission", "congress"], "sector": "media"}
 ```
 
 ```json
@@ -22856,6 +22892,14 @@ No Congressional Budget Office estimate of the bill was found through November 1
 
 ```json
 {"id": "climatesolutionslaw-2026-07-27-rto-reports", "date": "2026-07-27", "type": "analysis", "outlet": "Climate Solutions Legal Digest", "author": "Ryan McKeever, Emily Starobin, Sylvia Bartell, Michael Blackwell and Linda Walsh", "title": "RTOs and ISOs Answer: A National Preview of How All Six Grid Operators Plan to Respond to the Large Load Surge", "url": "https://www.climatesolutionslaw.com/2026/07/rtos-and-isos-answer-a-national-preview-of-how-all-six-grid-operators-plan-to-respond-to-the-large-load-surge/", "summary": "Law-firm summary of the six July 20 informational reports and what to expect in the August 17 show cause responses.", "stance": "reporting", "quote": {"text": "The nation’s six regional grid operators recently told FERC how they plan to keep the lights on as large loads reshape the grid.", "speaker": "Climate Solutions Legal Digest"}, "topics": ["data-centers"], "sector": "media"}
+```
+
+```json
+{"id": "2026-07-27-u-s-chamber-of-commerce-coalition-letter-coalition-comments-o", "date": "2026-07-27", "type": "org_statement", "outlet": "U.S. Chamber of Commerce (coalition letter)", "title": "Coalition comments on EPA's proposed NEPA procedures (PDF)", "url": "https://www.uschamber.com/assets/documents/USChamber_Coalition_EPA_Comments_7_27_2026.pdf", "summary": "A coalition of agriculture, energy, construction, manufacturing and mining groups supports EPA's proposed NEPA update, including its adoption of Seven County.", "stance": "supports", "quote": {"text": "We support the administration's comprehensive effort to modernize the permitting process.", "speaker": "Industry coalition led by the U.S. Chamber of Commerce"}, "topics": ["nepa", "courts"], "sector": "trade_association"}
+```
+
+```json
+{"id": "2026-07-24-advisory-council-on-historic-preservation-achp-votes-to-move", "date": "2026-07-24", "type": "gov_document", "outlet": "Advisory Council on Historic Preservation", "title": "ACHP Votes to Move Forward with Notice of Proposed Rulemaking", "url": "https://www.achp.gov/news/achp-votes-move-forward-notice-proposed-rulemaking", "summary": "The ACHP announces its members voted to advance an NPRM revising the Section 106 regulations at 36 CFR Part 800, which now goes to OIRA review.", "stance": "reporting", "quote": {"text": "voted on Friday, July 24, to move forward with a Notice of Proposed Rulemaking (NPRM) regarding revisions to the regulations implementing Section 106 of the National Historic Preservation Act", "speaker": "Advisory Council on Historic Preservation"}, "topics": ["historic-preservation", "tribal"], "sector": "agency"}
 ```
 
 ```json
@@ -22895,6 +22939,10 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-07-21-e-e-news-by-politico-house-committee-approves-data-center-ene", "date": "2026-07-21", "type": "news", "outlet": "E&E News by POLITICO", "author": "Amelia Davidson", "title": "House committee approves data center energy bill", "url": "https://www.eenews.net/articles/house-committee-approves-data-center-energy-bill/", "summary": "E&E reports the House Energy and Commerce Committee approved the Ratepayer Protection Act 52-0, with Reps. Gabe Evans and Kathy Castor as sponsors.", "stance": "reporting", "quote": {"text": "It sailed through committee, passing in a 52-0 vote.", "speaker": "E&E News (Amelia Davidson)"}, "topics": ["data-centers", "congress"], "sector": "media"}
+```
+
+```json
 {"id": "husted-2026-07-20-introduction", "date": "2026-07-20", "type": "gov_press_release", "outlet": "Sen. Jon Husted", "title": "Husted leads bill to protect Americans from footing the bill for new data centers", "url": "https://www.husted.senate.gov/media/press-releases/husted-leads-bill-to-protect-americans-from-footing-the-bill-for-new-data-centers/", "summary": "Sponsor release: the bill would codify key elements of the White House Ratepayer Protection Pledge and sets a 100 MW threshold.", "stance": "neutral", "quote": {"text": "The Ratepayer Protection Act would codify key elements of that pledge.", "speaker": "Sen. Jon Husted"}, "topics": ["data-centers"], "sector": "congress"}
 ```
 
@@ -22911,6 +22959,10 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-07-15-e-e-news-by-politico-democrats-block-ndaa-with-wind-permittin", "date": "2026-07-15", "type": "news", "outlet": "E&E News by POLITICO", "author": "Andres Picon", "title": "Democrats block NDAA with wind permitting language", "url": "https://www.eenews.net/articles/democrats-block-ndaa-with-wind-permitting-language/", "summary": "E&E reports Senate Democrats stopped the fiscal 2027 NDAA 50-46 on a procedural vote over the Iran war, leaving Sen. King's wind permitting amendment on uncertain ground.", "stance": "reporting", "quote": {"text": "There’s plenty of time to move it forward later.", "speaker": "Sen. Angus King"}, "topics": ["wind-solar", "congress"], "sector": "media"}
+```
+
+```json
 {"id": "2026-07-13-x-janeaflegal-nhpa-transmission-deal", "date": "2026-07-13", "type": "social_x", "outlet": "X / @JaneAFlegal", "author": "Jane Flegal", "title": "Let me just say, if Democrats reject a permitting deal with a robust transmission provision", "url": "https://x.com/JaneAFlegal/status/2076669679045681322", "summary": "Responding to a Siegel report that NHPA is the main sticking point between negotiators, Flegal says she would be disappointed if Democrats reject a deal with strong transmission provisions over NHPA concerns.", "stance": "supports", "quote": {"text": "if Democrats reject a permitting deal with a robust transmission provision because of NHPA angst, I will be very, very disappointed.", "speaker": "Jane Flegal"}, "topics": ["congress", "transmission"], "sector": "think_tank"}
 ```
 
@@ -22924,6 +22976,14 @@ No Congressional Budget Office estimate of the bill was found through November 1
 
 ```json
 {"id": "2026-07-02-ee-news-groups-urge-lawmakers-to-protect-state-water-reviews", "date": "2026-07-02", "type": "news", "outlet": "E&E News by POLITICO", "author": "Miranda Willson", "title": "Groups urge lawmakers to protect state water reviews in permitting talks", "url": "https://www.eenews.net/articles/groups-urge-lawmakers-to-protect-state-water-reviews-in-permitting-talks/", "summary": "Nearly 60 national and regional groups wrote to the Senate EPW Committee against limiting state and tribal Section 401 water reviews. Republicans and the administration say blue states have used Section 401 to slow or block energy projects.", "stance": "reporting", "quote": {"text": "Environmental advocates are pushing back on a top Republican priority in ongoing energy permitting reform negotiations.", "speaker": "E&E News (Miranda Willson)"}, "topics": ["clean-water-act", "tribal", "congress"], "sector": "media"}
+```
+
+```json
+{"id": "2026-07-01-environmental-law-policy-center-groups-urge-senate-committee", "date": "2026-07-01", "type": "org_statement", "outlet": "Environmental Law & Policy Center", "title": "Groups Urge Senate Committee to Protect States’, Tribes’ Clean Water Authority", "url": "https://elpc.org/news/groups-urge-senate-committee-to-protect-states-tribes-clean-water-authority/", "summary": "ELPC announces a letter from 58 groups to Sens. Capito and Whitehouse asking the Senate EPW Committee to keep state and Tribal Section 401 authority intact in permitting legislation.", "stance": "opposes", "quote": {"text": "Section 401 is a critical tool for supporting clean water across America", "speaker": "Environmental Law & Policy Center"}, "topics": ["clean-water-act", "tribal"], "sector": "environmental_group"}
+```
+
+```json
+{"id": "2026-06-25-federal-register-epa-update-of-procedures-for-implementing-th", "date": "2026-06-25", "type": "gov_document", "outlet": "Federal Register (EPA)", "title": "Update of Procedures for Implementing the National Environmental Policy Act and Assessing the Environmental Effects Abroad of EPA Actions", "url": "https://www.federalregister.gov/documents/2026/06/25/2026-12862/update-of-procedures-for-implementing-the-national-environmental-policy-act-and-assessing-the", "summary": "EPA proposes to rewrite its NEPA procedures at 40 CFR Part 6 to add page and time limits and to limit analysis to the proposed action and reasonably foreseeable effects, citing Seven County.", "stance": "reporting", "quote": {"text": "to harmonize EPA's NEPA Implementing Procedures with other federal agencies' procedures, where possible", "speaker": "EPA"}, "topics": ["nepa", "courts"], "sector": "agency"}
 ```
 
 ```json
@@ -22951,11 +23011,19 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-06-18-akin-gump-strauss-hauer-feld-llp-ferc-issues-landmark-show-ca", "date": "2026-06-18", "type": "analysis", "outlet": "Akin Gump Strauss Hauer & Feld LLP", "title": "FERC Issues Landmark Show Cause Orders on Large Load Interconnection", "url": "https://www.akingump.com/en/insights/blogs/speaking-energy/ferc-issues-landmark-show-cause-orders-on-large-load-interconnection", "summary": "Akin Gump summarizes FERC's June 18 section 206 show cause orders to PJM, MISO, SPP, CAISO, ISO-NE and NYISO on connecting data centers and other large loads.", "stance": "reporting", "quote": {"text": "FERC directs each RTO/ISO and its transmission owners to make a filing within 60 days that either (i) explains why their current tariff remains just and reasonable without additional large load-specific provisions or (ii) proposes tariff revisions to address the issues identified by the Commission.", "speaker": "Akin Gump"}, "topics": ["data-centers", "transmission"], "sector": "industry"}
+```
+
+```json
 {"id": "2026-06-17-ee-news-senate-releases-ndaa-with-permitting-amendment", "date": "2026-06-17", "type": "news", "outlet": "E&E News by POLITICO", "author": "Josh Siegel", "title": "Senate releases NDAA with permitting amendment", "url": "https://www.eenews.net/articles/senate-releases-ndaa-with-permitting-amendment/", "summary": "The Senate Armed Services Committee released its fiscal 2027 defense bill with an amendment by Sen. Angus King to curb the Pentagon's delay in processing wind project permits. Chair Roger Wicker said the dispute needed to be resolved.", "stance": "reporting", "quote": {"text": "It needs to be resolved and there’s bipartisan support for that", "speaker": "Sen. Roger Wicker (R-Miss.)"}, "topics": ["wind-solar", "congress", "white-house"], "sector": "media"}
 ```
 
 ```json
 {"id": "2026-06-16-heatmap-daily-freedom-senate-permit-certainty-bill", "date": "2026-06-16", "type": "news", "outlet": "Heatmap News", "author": "Robinson Meyer", "title": "Freedom (It Won't Slow You Down)", "url": "https://heatmap.news/daily/senate-bipartisan-permitting-reform", "summary": "Cortez Masto and Cotton released a Senate version of the FREEDOM Act that keeps future presidents from interfering with permitted projects. It dropped the House bill's de-risking compensation program and lets a court appoint a contractor to finish a stalled permit. Heatmap calls such a provision essential to any deal.", "stance": "reporting", "quote": {"text": "Most importantly, it jettisons a de-risking compensation program.", "speaker": "Heatmap (Robinson Meyer)"}, "topics": ["permit-certainty", "congress", "courts"], "sector": "media"}
+```
+
+```json
+{"id": "2026-06-11-e-e-news-by-politico-lawmakers-eye-ndaa-fix-for-wind-permitti", "date": "2026-06-11", "type": "news", "outlet": "E&E News by POLITICO", "author": "Nico Portuondo", "title": "Lawmakers eye NDAA fix for wind permitting bottleneck", "url": "https://www.eenews.net/articles/lawmakers-eye-ndaa-fix-for-wind-permitting-bottleneck/", "summary": "E&E reports Sen. Angus King added an amendment to the Senate Armed Services defense bill that would revise the Pentagon Siting Clearinghouse process that has stalled more than 100 wind projects.", "stance": "reporting", "quote": {"text": "King’s amendment would revise the Department of Defense’s Siting Clearinghouse review process, responsible for evaluating proposed energy projects to ensure they do not interfere with military radars, training routes and national security.", "speaker": "E&E News (Nico Portuondo)"}, "topics": ["wind-solar", "congress"], "sector": "media"}
 ```
 
 ```json
@@ -22983,7 +23051,31 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-05-13-heatmap-news-burgum-doubles-down-on-renewables-permitting-fre", "date": "2026-05-13", "type": "news", "outlet": "Heatmap News", "title": "Burgum Doubles Down on Renewables Permitting Freeze", "url": "https://heatmap.news/sparks/burgum-permitting-freeze-appeal", "summary": "Heatmap reports Interior Secretary Doug Burgum told a House Natural Resources hearing the department would appeal the April injunction against its wind and solar review policies.", "stance": "reporting", "quote": {"text": "We reject the whole premise", "speaker": "Interior Secretary Doug Burgum"}, "topics": ["wind-solar", "courts", "permit-certainty"], "sector": "media"}
+```
+
+```json
+{"id": "2026-05-07-associated-press-via-wtop-wind-projects-are-stalled-because-t", "date": "2026-05-07", "type": "news", "outlet": "Associated Press (via WTOP)", "title": "Wind projects are stalled because the Pentagon isn’t completing its reviews, industry group says", "url": "https://wtop.com/news/2026/05/wind-projects-are-stalled-because-the-pentagon-isnt-completing-its-reviews-industry-group-says/", "summary": "AP reports that the American Clean Power Association says the Pentagon is holding up more than 250 onshore wind projects, while the Pentagon says its Siting Clearinghouse is still evaluating them.", "stance": "reporting", "quote": {"text": "The Pentagon is holding up the development of more than 250 new onshore wind farms on private lands by failing to complete its national security reviews, according to an industry group.", "speaker": "Associated Press, citing American Clean Power"}, "topics": ["wind-solar", "permit-certainty"], "sector": "media"}
+```
+
+```json
+{"id": "2026-05-05-e-e-news-by-politico-pentagon-blocking-160-wind-farms-industr", "date": "2026-05-05", "type": "news", "outlet": "E&E News by POLITICO", "author": "Ian M. Stevenson", "title": "Pentagon blocking 160 wind farms, industry group says", "url": "https://www.eenews.net/articles/pentagon-blocking-160-wind-farms-industry-group-says-2/", "summary": "American Clean Power CEO Jason Grumet says the Defense Department has stalled about 160 onshore wind projects by not finishing its Siting Clearinghouse reviews.", "stance": "reporting", "quote": {"text": "It appears that they’re just kind of shutting down the office that does these evaluations", "speaker": "Jason Grumet, American Clean Power Association"}, "topics": ["wind-solar", "permit-certainty"], "sector": "media"}
+```
+
+```json
+{"id": "2026-04-28-holland-hart-llp-federal-court-halts-wind-and-solar-permittin", "date": "2026-04-28", "type": "analysis", "outlet": "Holland & Hart LLP", "title": "Federal Court Halts Wind and Solar Permitting Freeze", "url": "https://www.hollandhart.com/federal-court-halts-wind-and-solar-permitting-freeze", "summary": "Holland & Hart explains that the April 21 injunction in the District of Massachusetts blocks five Interior and Army Corps directives, but only for members of the named trade associations.", "stance": "reporting", "quote": {"text": "A federal court has temporarily blocked five Trump Administration directives that had effectively frozen federal permitting for wind and solar projects since mid-2025.", "speaker": "Holland & Hart LLP"}, "topics": ["wind-solar", "courts", "permit-certainty"], "sector": "industry"}
+```
+
+```json
+{"id": "2026-04-21-heatmap-news-federal-judge-breaks-trumps-permitting-blockade", "date": "2026-04-21", "type": "news", "outlet": "Heatmap News", "title": "Federal Judge Breaks Trump’s Permitting Blockade", "url": "https://heatmap.news/sparks/interior-department-renewables-block", "summary": "Heatmap reports Judge Denise Casper enjoined five Trump administration actions that delayed federal wind and solar permits, including the Interior memo requiring Secretary-level sign-off.", "stance": "reporting", "quote": {"text": "The ruling is a potentially fatal blow to five key methods the Trump administration has used to stymie federal renewable energy permitting.", "speaker": "Heatmap News"}, "topics": ["wind-solar", "courts", "permit-certainty"], "sector": "media"}
+```
+
+```json
 {"id": "2026-04-16-welc-73-western-groups-no-deal-with-devil-on-permit-reform", "date": "2026-04-16", "type": "org_statement", "outlet": "Western Environmental Law Center", "title": "73 western groups to Senate leadership: No deal with devil on permit reform", "url": "https://westernlaw.org/73-western-groups-to-senate-leadership-no-deal-with-devil-on-permit-reform/", "summary": "Seventy-three western community, conservation, faith and Indigenous groups send a joint letter to Schumer, Heinrich, Whitehouse and Jeffries urging them to reconsider pursuing permitting legislation under the current Congress and administration.", "stance": "opposes", "quote": {"text": "The first rule of negotiation is that it’s impossible to reach workable solutions with bad-faith actors", "speaker": "Erik Schlenker-Goodrich, Western Environmental Law Center"}, "topics": ["congress", "tribal"], "sector": "environmental_group", "letter": {"to": "Schumer, Heinrich, Whitehouse and Jeffries", "signer_count": 73, "signers_sample": ["Western Environmental Law Center"], "ask": "Reconsider pursuing permitting legislation under the current Congress and administration."}}
+```
+
+```json
+{"id": "2026-04-15-rep-scott-peters-peters-leads-sweeping-bipartisan-federal-per", "date": "2026-04-15", "type": "gov_press_release", "outlet": "Rep. Scott Peters", "title": "Peters Leads Sweeping, Bipartisan Federal Permitting Overhaul", "url": "https://scottpeters.house.gov/press-releases/peters-leads-sweeping-bipartisan-federal-permitting-overhaul", "summary": "Reps. Scott Peters, Gabe Evans and six bipartisan colleagues introduce the CERTAIN Act, which sets firm decision timelines and protects lawfully issued permits from arbitrary revocation.", "stance": "supports", "quote": {"text": "Once a project has undergone a fair and thorough review and obtained its permits, it should be able to move forward.", "speaker": "Rep. Scott Peters"}, "topics": ["congress", "permit-certainty"], "sector": "congress"}
 ```
 
 ```json
@@ -22999,7 +23091,19 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-03-09-e-e-news-by-politico-the-white-house-gets-more-involved-in-pe", "date": "2026-03-09", "type": "news", "outlet": "E&E News by POLITICO", "author": "Kelsey Brugger", "title": "The White House gets more involved in permitting talks", "url": "https://www.eenews.net/articles/the-white-house-gets-more-involved-in-permitting-talks/", "summary": "Brugger reports Sen. Shelley Moore Capito says the White House is more engaged in Senate permitting talks that Democrats agreed to restart.", "stance": "reporting", "quote": {"text": "We’ve been engaged with them the whole time, but I would say they are more advanced and more engaged", "speaker": "Sen. Shelley Moore Capito (R-W.Va.)"}, "topics": ["congress", "white-house"], "sector": "media"}
+```
+
+```json
+{"id": "2026-03-06-e-e-news-by-politico-lawmakers-groups-express-relief-about-pe", "date": "2026-03-06", "type": "news", "outlet": "E&E News by POLITICO", "author": "Manuel Quiñones, Pavan Acharya, Timothy Cama, Nico Portuondo", "title": "Lawmakers, groups express relief about permitting talks restarting", "url": "https://www.eenews.net/articles/lawmakers-groups-express-relief-about-permitting-talks-restarting/", "summary": "E&E reports Whitehouse and Heinrich restarted formal Senate permitting talks after Interior said it was processing solar and onshore wind applications, while warning that further mischief would end them.", "stance": "reporting", "quote": {"text": "Further mischief will undo our willingness to resume negotiations", "speaker": "Sens. Sheldon Whitehouse and Martin Heinrich"}, "topics": ["congress", "wind-solar", "permit-certainty"], "sector": "media"}
+```
+
+```json
 {"id": "2026-03-05-x-kelseytam-permitting-talks-back-on", "date": "2026-03-05", "type": "social_x", "outlet": "X / @kelseytam", "author": "Kelsey Tamborrino", "title": "Key Dems @SenatorHeinrich and @SenWhitehouse make it official: Permitting reform talks are back on", "url": "https://x.com/kelseytam/status/2029698808179785935", "summary": "Reporter Kelsey Tamborrino relays that Sens. Heinrich and Whitehouse formally announced permitting reform talks had resumed.", "stance": "reporting", "topics": ["congress"], "sector": "press"}
+```
+
+```json
+{"id": "2026-03-05-the-white-house-president-trump-secures-historic-commitment-t", "date": "2026-03-05", "type": "gov_press_release", "outlet": "The White House", "title": "President Trump Secures Historic Commitment to Keep Electricity Costs Down Amid Data Center Boom", "url": "https://www.whitehouse.gov/articles/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/", "summary": "The White House announces tech companies pledged to cover the cost of new electricity generation for AI data centers, with OSTP Director Michael Kratsios framing it as protecting household bills.", "stance": "supports", "quote": {"text": "American AI leadership should never come at the cost of hardworking Americans' ability to pay their electricity bills", "speaker": "Michael Kratsios, White House Office of Science and Technology Policy"}, "topics": ["data-centers", "white-house"], "sector": "white_house"}
 ```
 
 ```json
@@ -23008,6 +23112,10 @@ No Congressional Budget Office estimate of the bill was found through November 1
 
 ```json
 {"id": "whitehouse-2026-03-04-ratepayer-protection-pledge", "date": "2026-03-04", "type": "gov_document", "outlet": "White House", "title": "Ratepayer Protection Pledge", "url": "https://www.whitehouse.gov/releases/2026/03/ratepayer-protection-pledge/", "summary": "Five voluntary commitments by signers: new power supply, paying for delivery upgrades, paying whether or not they use the power, local workforce, and grid resilience.", "stance": "neutral", "quote": {"text": "Companies will voluntarily negotiate new, separate rate structures with their utilities and relevant State governments wherever they build data centers.", "speaker": "White House"}, "topics": ["data-centers"], "sector": "gov"}
+```
+
+```json
+{"id": "2026-03-04-e-e-news-by-politico-interior-move-on-solar-projects-could-th", "date": "2026-03-04", "type": "news", "outlet": "E&E News by POLITICO", "author": "Nico Portuondo", "title": "Interior move on solar projects could thaw Hill permitting talks", "url": "https://www.eenews.net/articles/interior-move-on-solar-projects-could-thaw-hill-permitting-talks", "summary": "E&E reports Senate Democrats who froze permitting talks called Interior's move on solar and onshore wind a step in the right direction.", "stance": "reporting", "quote": {"text": "actively reviewing permitting", "speaker": "Interior Department"}, "topics": ["congress", "wind-solar", "permit-certainty"], "sector": "media"}
 ```
 
 ```json
@@ -23023,7 +23131,15 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-02-13-legal-planet-the-freedom-act-and-permit-certainty", "date": "2026-02-13", "type": "analysis", "outlet": "Legal Planet", "author": "Eric Biber", "title": "The FREEDOM Act and Permit Certainty", "url": "https://legal-planet.org/2026/02/13/the-freedom-act-and-permit-certainty/", "summary": "Berkeley law professor Eric Biber describes how the FREEDOM Act would let permit holders sue easily over delays or revocations and win compensation.", "stance": "neutral", "quote": {"text": "make it really easy for permit applicants or permit holders to go to court", "speaker": "Eric Biber"}, "topics": ["permit-certainty", "courts", "congress"], "sector": "academic"}
+```
+
+```json
 {"id": "hawley-2026-02-11-grid-act", "date": "2026-02-11", "type": "gov_press_release", "outlet": "Sen. Josh Hawley", "title": "Hawley, Blumenthal Introduce Bill to Prevent Data Centers from Increasing Electricity Costs for Americans", "url": "https://www.hawley.senate.gov/hawley-blumenthal-introduce-bill-to-prevent-data-centers-from-increasing-electricity-costs-for-americans", "summary": "Sponsor release with a bullet summary of the GRID Act.", "stance": "neutral", "quote": {"text": "Senator Hawley’s new bill would require data centers to have their own power sources, ensuring that the costs of their business are not passed on to American consumers.", "speaker": "Sen. Josh Hawley release"}, "topics": ["data-centers"], "sector": "congress"}
+```
+
+```json
+{"id": "2026-02-11-nbc-news-senators-introduce-first-bipartisan-effort-to-curb-u", "date": "2026-02-11", "type": "news", "outlet": "NBC News", "author": "Allan Smith", "title": "Senators introduce first bipartisan effort to curb utility bill hikes related to data centers", "url": "https://www.nbcnews.com/politics/congress/senators-introduce-first-bipartisan-effort-curb-utility-bill-hikes-rel-rcna258577", "summary": "NBC reports Sens. Hawley and Blumenthal introduced the GRID Act, which would require new data centers to use off-grid power, with Blumenthal saying families should not bankroll Big Tech's electricity costs.", "stance": "reporting", "quote": {"text": "Families should not be forced to bankroll Big Tech's electricity and infrastructure costs", "speaker": "Sen. Richard Blumenthal"}, "topics": ["data-centers", "congress"], "sector": "media"}
 ```
 
 ```json
@@ -23031,11 +23147,23 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-02-03-rep-josh-harder-permitting-reform-harder-announces-bipartisan", "date": "2026-02-03", "type": "gov_press_release", "outlet": "Rep. Josh Harder", "title": "PERMITTING REFORM: Harder Announces Bipartisan Introduction of Tech-Neutral Permitting Certainty Legislation", "url": "https://harder.house.gov/media/press-releases/permitting-reform-harder-announces-bipartisan-introduction-of-tech-neutral-permitting-certainty-legislation", "summary": "Rep. Josh Harder announces bipartisan introduction of the FREEDOM Act, with Rep. Mike Lawler saying it cuts through delays that stalled energy projects.", "stance": "supports", "quote": {"text": "The FREEDOM Act cuts through regulatory delays that have stalled vital energy projects across the country.", "speaker": "Rep. Mike Lawler"}, "topics": ["permit-certainty", "congress"], "sector": "congress"}
+```
+
+```json
 {"id": "2026-02-03-heatmap-scoop-house-freedom-act-would-keep-president-from-yanking-permits", "date": "2026-02-03", "type": "news", "outlet": "Heatmap News", "author": "Alexander C. Kaufman", "title": "Scoop: New Bipartisan House Bill Would Keep President From Yanking Permits", "url": "https://heatmap.news/politics/freedom-act", "summary": "Reps. Harder, Gray, Lawler, Bacon and Edwards introduced the FREEDOM Act, a 77-page bill barring agencies from halting fully permitted projects and creating a compensation fund. Heatmap notes the SPEED Act passed the House with only 11 Democratic votes after an offshore wind carve-out.", "stance": "reporting", "quote": {"text": "The FREEDOM Act delivers the smart, pro-growth certainty that critical energy projects desperately need by cutting delays, fast-tracking approvals, and holding federal agencies accountable", "speaker": "Rep. Josh Harder (D-Calif.)"}, "topics": ["permit-certainty", "congress", "offshore"], "sector": "media"}
 ```
 
 ```json
+{"id": "2026-02-02-environmental-defense-fund-courts-strike-down-all-five-stop-w", "date": "2026-02-02", "type": "org_statement", "outlet": "Environmental Defense Fund", "author": "Ted Kelly", "title": "Courts Strike Down All Five Stop-Work Orders for Offshore Wind Projects", "url": "https://www.edf.org/media/courts-strike-down-all-five-stop-work-orders-offshore-wind-projects", "summary": "EDF's Ted Kelly says courts have struck down all five December stop-work orders on East Coast offshore wind projects and criticizes the administration for continuing to target them.", "stance": "opposes", "quote": {"text": "That's why it makes no sense for this administration to keep kneecapping America's largest source of renewable power.", "speaker": "Ted Kelly, Environmental Defense Fund"}, "topics": ["offshore", "courts", "permit-certainty", "wind-solar"], "sector": "environmental_group"}
+```
+
+```json
 {"id": "2026-01-29-utility-dive-senators-call-for-project-certainty-at-hearing", "date": "2026-01-29", "type": "news", "outlet": "Utility Dive", "author": "Ethan Howland", "title": "Republican, Democratic senators call for project certainty at permitting reform hearing", "url": "https://www.utilitydive.com/news/senate-permitting-reform-project-certainty/810827/", "summary": "Reports on the Jan. 28 EPW hearing, where senators of both parties backed reform but Whitehouse said progress depends on the administration ending its moves against wind and solar projects.", "stance": "reporting", "quote": {"text": "It makes no sense to pass a bipartisan permitting reform that gets illegally butchered by a lawless executive branch", "speaker": "Sen. Sheldon Whitehouse"}, "topics": ["congress", "wind-solar", "white-house"], "sector": "press"}
+```
+
+```json
+{"id": "2026-01-29-e-e-news-by-politico-the-permitting-hearing-was-upbeat-what-h", "date": "2026-01-29", "type": "news", "outlet": "E&E News by POLITICO", "author": "Kelsey Brugger", "title": "The permitting hearing was upbeat. What happens now?", "url": "https://www.eenews.net/articles/the-permitting-hearing-was-upbeat-what-happens-now/", "summary": "Brugger reports the Jan. 28 Senate EPW permitting hearing was upbeat, with Whitehouse wanting to hear from Trump officials before formal talks resume and LIUNA's Brent Booker warning about projects shut down by the stroke of a pen.", "stance": "reporting", "quote": {"text": "What good is permitting reform if any project no matter how far along can be shut down with the stroke of a pen?", "speaker": "Brent Booker, LIUNA"}, "topics": ["congress", "permit-certainty", "offshore"], "sector": "media"}
 ```
 
 ```json
@@ -23056,6 +23184,14 @@ No Congressional Budget Office estimate of the bill was found through November 1
 
 ```json
 {"id": "2026-01-28-epw-capito-opening-statement-permitting-hearing", "date": "2026-01-28", "type": "gov_press_release", "outlet": "Senate EPW Committee (Majority)", "author": "Shelley Moore Capito", "title": "Chairman Capito Opening Statement at Hearing to Examine Federal Permitting Processes", "url": "https://www.epw.senate.gov/public/index.cfm/press-releases-republican?ID=BFE522D6-6A58-4EF5-80A1-4DAD5BA6AE75", "summary": "Capito's opening statement for the Jan. 28 EPW hearing on federal environmental review and permitting, calling for bipartisan reforms that make permitting more predictable.", "stance": "supports", "quote": {"text": "remove the politics from permitting once and for all.", "speaker": "Sen. Shelley Moore Capito"}, "topics": ["congress", "nepa"], "sector": "government"}
+```
+
+```json
+{"id": "2026-01-28-american-petroleum-institute-api-testifies-on-urgency-for-per", "date": "2026-01-28", "type": "org_statement", "outlet": "American Petroleum Institute", "title": "API Testifies on Urgency for Permitting Reform as Energy Demand Rises", "url": "https://www.api.org/news-policy-and-issues/news/2026/01/28/api-testifies-on-urgency-for-permitting-reform-as-energy-demand-rises", "summary": "API says its Dustin Meyer told Senate EPW that reform needs NEPA changes, judicial review limits and a check on state use of Clean Water Act 401.", "stance": "supports", "quote": {"text": "Bolstering U.S. energy leadership requires investment, and investment requires certainty.", "speaker": "Dustin Meyer, American Petroleum Institute"}, "topics": ["congress", "nepa", "courts", "clean-water-act", "fossil"], "sector": "trade_association"}
+```
+
+```json
+{"id": "2026-01-27-bipartisan-policy-center-action-bipartisan-stakeholders-urge", "date": "2026-01-27", "type": "org_statement", "outlet": "Bipartisan Policy Center Action", "title": "Bipartisan Stakeholders Urge Comprehensive Energy Permitting Reform", "url": "https://bpcaction.org/bipartisan-stakeholders-urge-comprehensive-energy-permitting-reform/", "summary": "A bipartisan group of industry and nonprofit signers writes the Senate asking for bipartisan, technology-neutral permitting reform before the Jan. 28 EPW hearing.", "stance": "supports", "quote": {"text": "bipartisan, technology-neutral permitting reform", "speaker": "Bipartisan Policy Center Action and co-signers"}, "topics": ["congress"], "sector": "think_tank"}
 ```
 
 ```json
@@ -23083,7 +23219,23 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2026-01-07-e-e-news-by-politico-senate-dems-demands-on-permitting-go-bey", "date": "2026-01-07", "type": "news", "outlet": "E&E News by POLITICO", "author": "Nico Portuondo and Kelsey Brugger", "title": "Senate Dems’ demands on permitting go beyond offshore wind", "url": "https://www.eenews.net/articles/senate-dems-demands-on-permitting-go-beyond-offshore-wind/", "summary": "E&E reports Sen. Martin Heinrich also wants the administration to ease up on stalled solar projects as a condition of resuming permitting talks.", "stance": "reporting", "quote": {"text": "All these electrons that we potentially could add to the grid and bring down prices are tied up on the secretary’s desk", "speaker": "Sen. Martin Heinrich"}, "topics": ["congress", "wind-solar", "permit-certainty"], "sector": "media"}
+```
+
+```json
 {"id": "2025-12-23-utility-dive-senate-democrats-end-permitting-talks-offshore-wind", "date": "2025-12-23", "type": "news", "outlet": "Utility Dive", "author": "Ethan Howland", "title": "Senate Democrats end permitting reform talks over offshore wind freeze", "url": "https://www.utilitydive.com/news/senate-democrats-permitting-reform-offshore-wind/808580/", "summary": "Reports that Sens. Whitehouse and Heinrich ended permitting negotiations after the Trump administration halted work on five offshore wind projects totaling about 7 GW.", "stance": "reporting", "quote": {"text": "The illegal attacks on fully permitted renewable energy projects must be reversed if there is to be any chance that permitting talks resume", "speaker": "Sens. Sheldon Whitehouse and Martin Heinrich"}, "topics": ["offshore", "congress", "white-house"], "sector": "press"}
+```
+
+```json
+{"id": "2025-12-22-utility-dive-why-the-speed-act-may-slow-down-after-passing-th", "date": "2025-12-22", "type": "news", "outlet": "Utility Dive", "author": "Ethan Howland", "title": "Why the SPEED Act may slow down after passing the House", "url": "https://www.utilitydive.com/news/senate-permitting-reform-speed-act/808471/", "summary": "Utility Dive reports Sen. Schatz says the SPEED Act leaves out transmission, and Bipartisan Policy Center's Xan Fishman expects a broader Senate deal.", "stance": "reporting", "quote": {"text": "There will be a broader deal than just what's in the SPEED Act.", "speaker": "Xan Fishman, Bipartisan Policy Center"}, "topics": ["nepa", "transmission", "congress"], "sector": "media"}
+```
+
+```json
+{"id": "2025-12-22-senate-energy-and-natural-resources-committee-democrats-trump", "date": "2025-12-22", "type": "gov_press_release", "outlet": "Senate Energy and Natural Resources Committee (Democrats)", "author": "Sen. Martin Heinrich and Sen. Sheldon Whitehouse", "title": "Trump's Assault on Wind Energy Leaves Permitting Reform Dead in the Water", "url": "https://www.energy.senate.gov/2025/12/trump-s-assault-on-wind-energy-leaves-permitting-reform-dead-in-the-water", "summary": "Heinrich and Whitehouse say bipartisan permitting talks cannot continue while the administration halts fully permitted offshore wind projects.", "stance": "opposes", "quote": {"text": "There is no path to permitting reform if this administration refuses to follow the law.", "speaker": "Sens. Martin Heinrich and Sheldon Whitehouse"}, "topics": ["congress", "permit-certainty", "offshore", "wind-solar"], "sector": "congress"}
+```
+
+```json
+{"id": "2025-12-22-axios-democrats-permitting-talks-dead-with-trump-wind-freeze", "date": "2025-12-22", "type": "news", "outlet": "Axios", "author": "Chuck McCutcheon", "title": "Democrats: Permitting talks dead with Trump wind freeze", "url": "https://www.axios.com/2025/12/22/permitting-talks-dead-offshore-wind-halt", "summary": "Axios reports Whitehouse and Heinrich said bipartisan permitting talks are dead unless the administration reverses its halt on five offshore wind projects.", "stance": "reporting", "quote": {"text": "no path to permitting reform if this administration refuses to follow the law", "speaker": "Sens. Sheldon Whitehouse and Martin Heinrich, as reported by Axios"}, "topics": ["congress", "offshore", "permit-certainty"], "sector": "media"}
 ```
 
 ```json
@@ -23096,6 +23248,14 @@ No Congressional Budget Office estimate of the bill was found through November 1
 
 ```json
 {"id": "2025-12-18-x-siegelscribe-house-passes-speed-act", "date": "2025-12-18", "type": "social_x", "outlet": "X / @SiegelScribe", "author": "Joshua Siegel", "title": "SPEED story: House passes major GOP-led permitting overhaul after late drama.", "url": "https://x.com/SiegelScribe/status/2001744497361981836", "summary": "Siegel posts his report on the House passing the SPEED Act and sending permitting legislation to the Senate.", "stance": "reporting", "topics": ["congress"], "sector": "press"}
+```
+
+```json
+{"id": "2025-12-18-natural-resources-defense-council-house-passes-the-speed-act", "date": "2025-12-18", "type": "org_statement", "outlet": "Natural Resources Defense Council", "author": "Manish Bapna", "title": "House Passes the SPEED Act", "url": "https://www.nrdc.org/press-releases/house-passes-speed-act", "summary": "NRDC President Manish Bapna says the House-passed SPEED Act creates confusion, risk and higher costs and should be a nonstarter in the Senate.", "stance": "opposes", "quote": {"text": "The bill was never a serious solution to real permitting challenges.", "speaker": "Manish Bapna, NRDC"}, "topics": ["nepa", "congress", "courts"], "sector": "environmental_group"}
+```
+
+```json
+{"id": "2025-12-18-inside-climate-news-speed-act-passes-in-house-despite-changes", "date": "2025-12-18", "type": "news", "outlet": "Inside Climate News", "author": "Aidan Hughes and Carl David Goette-Luciak", "title": "SPEED Act Passes in House Despite Changes That Threaten Clean Power Projects", "url": "https://insideclimatenews.org/news/18122025/speed-act-passes-in-house-threatens-clean-power-projects/", "summary": "Inside Climate News reports the House passed the SPEED Act with a late amendment letting the administration exclude flagged projects from its reforms, while League of Conservation Voters' Matthew Davis calls the amended bill a fossil fuel giveaway.", "stance": "reporting", "quote": {"text": "a fossil fuel giveaway that cuts out community input and puts our health and safety at risk to help big polluters.", "speaker": "Matthew Davis, League of Conservation Voters"}, "topics": ["congress", "courts", "permit-certainty", "nepa"], "sector": "media"}
 ```
 
 ```json
@@ -23123,6 +23283,18 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2025-12-17-e-e-news-by-politico-house-committee-approves-republican-esa", "date": "2025-12-17", "type": "news", "outlet": "E&E News by POLITICO", "author": "Michael Doyle", "title": "House committee approves Republican ESA bill", "url": "https://www.eenews.net/articles/house-committee-approves-republican-esa-bill/", "summary": "Doyle reports the House Natural Resources Committee advanced Chair Bruce Westerman's Endangered Species Act overhaul, which Westerman says is needed because the law has failed.", "stance": "reporting", "quote": {"text": "The ESA has failed,", "speaker": "Rep. Bruce Westerman (R-Ark.)"}, "topics": ["esa", "congress"], "sector": "media"}
+```
+
+```json
+{"id": "2025-12-17-beveridge-diamond-house-approves-sweeping-clean-water-act-ref", "date": "2025-12-17", "type": "analysis", "outlet": "Beveridge & Diamond", "author": "Drew Silton, Erika Spanton, Andrew Womack", "title": "House Approves Sweeping Clean Water Act Reforms", "url": "https://www.bdlaw.com/publications/house-approves-sweeping-clean-water-act-reforms/", "summary": "Beveridge & Diamond lawyers summarize the House-passed PERMIT Act's Section 401, Section 404 and NPDES changes.", "stance": "neutral", "quote": {"text": "Specifying that CWA citizen suits cannot enforce the conditions of a certification.", "speaker": "Beveridge & Diamond"}, "topics": ["clean-water-act", "congress"], "sector": "industry"}
+```
+
+```json
+{"id": "2025-12-16-e-e-news-by-politico-offshore-wind-foes-vow-to-block-permitti", "date": "2025-12-16", "type": "news", "outlet": "E&E News by POLITICO", "author": "Kelsey Brugger", "title": "Offshore wind foes vow to block permitting bill", "url": "https://www.eenews.net/articles/offshore-wind-foes-vow-to-block-permitting-bill/", "summary": "Brugger reports Rep. Andy Harris and other offshore wind opponents threatened to sink the SPEED Act unless amendments exempting offshore wind from its NEPA and judicial review changes are attached.", "stance": "reporting", "quote": {"text": "If it comes down with the … amendment still attached, it’s going to have a bad day tomorrow,", "speaker": "Rep. Andy Harris (R-Md.)"}, "topics": ["congress", "offshore", "courts", "nepa"], "sector": "media"}
+```
+
+```json
 {"id": "2025-12-09-heatmap-exclusive-key-senate-democrats-oppose-permitting-bill", "date": "2025-12-09", "type": "news", "outlet": "Heatmap News", "author": "Jael Holzman", "title": "Exclusive: Key Senate Democrats Oppose Permitting Bill", "url": "https://heatmap.news/politics/schatz-whitehouse-heinrich-speed-act", "summary": "Reports that Sens. Heinrich, Whitehouse and Schatz came out against passing the House SPEED Act, citing how it would apply to renewable energy and transmission.", "stance": "reporting", "quote": {"text": "We are committed to streamlining the permitting process — but only if it ensures we can build out transmission and cheap, clean energy.", "speaker": "Sens. Heinrich, Whitehouse and Schatz, joint statement"}, "topics": ["congress", "transmission", "wind-solar"], "sector": "press"}
 ```
 
@@ -23136,6 +23308,18 @@ No Congressional Budget Office estimate of the bill was found through November 1
 
 ```json
 {"id": "2025-11-25-heatmap-trump-is-the-biggest-wild-card-in-permitting-reform", "date": "2025-11-25", "type": "analysis", "outlet": "Heatmap News", "author": "Jael Holzman", "title": "Trump Is the Biggest Wild Card in Permitting Reform", "url": "https://heatmap.news/politics/permitting-reform-trump-speed-act", "summary": "After the House Natural Resources Committee voted 25-18 to advance the SPEED Act, Holzman reports that Democrats in both chambers would not back a deal without limits on the president's power over wind and solar permits. Reps. Levin and Casten proposed a parity rule between fossil and non-fossil projects; Golden's no-rescission language was added in committee.", "stance": "mixed", "quote": {"text": "Any deal hinges on the Trump administration providing assurances they’re not going to kill every single clean energy project in existence", "speaker": "Rep. Mike Levin (D-Calif.)"}, "topics": ["permit-certainty", "wind-solar", "congress", "white-house"], "sector": "media"}
+```
+
+```json
+{"id": "2025-11-24-utility-dive-doe-large-load-interconnection-proposal-sparks-f", "date": "2025-11-24", "type": "news", "outlet": "Utility Dive", "author": "Ethan Howland", "title": "DOE large load interconnection proposal sparks federal-state jurisdiction concerns", "url": "https://www.utilitydive.com/news/doe-large-load-interconnection-ferc-naruc/806278/", "summary": "Utility Dive reports NARUC warns that FERC asserting jurisdiction over DOE's proposed large-load interconnection rules would interfere with state retail rate cases.", "stance": "reporting", "quote": {"text": "it would interfere with the balancing performed by state regulators in retail rate cases", "speaker": "NARUC"}, "topics": ["data-centers", "transmission", "white-house"], "sector": "media"}
+```
+
+```json
+{"id": "2025-11-21-national-conference-of-state-legislatures-ncsl-comments-on-fe", "date": "2025-11-21", "type": "org_statement", "outlet": "National Conference of State Legislatures", "author": "Katie Fry Hester, Brian Feldman, Larry Luick, Sue Rezin", "title": "NCSL Comments on FERC Docket RM26-4-000", "url": "https://www.ncsl.org/state-legislatures-news/details/ncsl-comments-on-ferc-docket-rm26-4-000", "summary": "Four state senators writing for NCSL tell FERC that managing large-load connections is left to the states and that its rule should not remove state decision-making powers.", "stance": "mixed", "quote": {"text": "Such actions should also not remove decision-making powers that have historically been left to the states.", "speaker": "NCSL (state senators Hester, Feldman, Luick and Rezin)"}, "topics": ["data-centers", "transmission"], "sector": "state_local"}
+```
+
+```json
+{"id": "2025-11-21-e-e-news-by-politico-nepa-bill-includes-amendment-to-protect", "date": "2025-11-21", "type": "news", "outlet": "E&E News by POLITICO", "author": "Kelsey Brugger", "title": "NEPA bill includes amendment to protect project permits", "url": "https://www.eenews.net/articles/nepa-bill-includes-amendment-to-protect-project-permits/", "summary": "Brugger reports the Natural Resources Committee adopted a bipartisan Golden-Stauber amendment to keep an administration from revoking a legitimate project permit, the only Democratic amendment to succeed.", "stance": "reporting", "quote": {"text": "prevent an administration from pulling a legitimate permit for a project of any kind", "speaker": "E&E News, describing the amendment"}, "topics": ["nepa", "congress", "permit-certainty"], "sector": "media"}
 ```
 
 ```json
@@ -23159,7 +23343,27 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2025-10-23-department-of-energy-secretary-wright-acts-to-unleash-america", "date": "2025-10-23", "type": "gov_press_release", "outlet": "Department of Energy", "title": "Secretary Wright Acts to Unleash American Industry and Innovation with Newly Proposed Rules", "url": "https://www.energy.gov/node/4853513", "summary": "DOE announces Secretary Wright directed FERC to start a rulemaking on large-load interconnection, including joint co-located load and generation requests.", "stance": "supports", "quote": {"text": "Secretary Wright's proposed rule allows customers to file joint, co-located load and generation interconnection requests.", "speaker": "Department of Energy"}, "topics": ["data-centers", "transmission", "white-house"], "sector": "agency"}
+```
+
+```json
 {"id": "2025-10-14-niskanen-permitting-reform-is-back-how-congress-can-get-it-done", "date": "2025-10-14", "type": "analysis", "outlet": "Niskanen Center", "author": "Rachel Levine", "title": "Permitting reform is back, and here’s how Congress can get it done this time", "url": "https://www.niskanencenter.org/permitting-reform-is-back-and-heres-how-congress-can-get-it-done-this-time/", "summary": "Niskanen argues Congress could pass a package combining support for clean-firm generation, common-sense NEPA updates and faster approval of major transmission lines, citing demand growth from AI.", "stance": "supports", "topics": ["nepa", "transmission", "congress"], "sector": "think_tank"}
+```
+
+```json
+{"id": "2025-09-23-canary-media-revolution-winds-stop-work-order-has-been-lifted", "date": "2025-09-23", "type": "news", "outlet": "Canary Media", "author": "Clare Fieseler", "title": "Revolution Wind’s stop-work order has been lifted. What happens next?", "url": "https://www.canarymedia.com/articles/offshore-wind/trump-revolution-halt-judge-ruling-lawsuits", "summary": "Canary Media reports a federal judge ruled for Ørsted, letting Revolution Wind resume work after the administration's August stop-work order.", "stance": "reporting", "quote": {"text": "Revolution Wind can officially resume.", "speaker": "Clare Fieseler, Canary Media"}, "topics": ["offshore", "wind-solar", "courts", "permit-certainty"], "sector": "media"}
+```
+
+```json
+{"id": "2025-09-11-american-public-power-association-house-committee-holds-heari", "date": "2025-09-11", "type": "news", "outlet": "American Public Power Association", "author": "Paul Ciampoli", "title": "House Committee Holds Hearing on NEPA Reform Proposals", "url": "https://www.publicpower.org/periodical/article/house-committee-holds-hearing-nepa-reform-proposals", "summary": "APPA reports House Natural Resources held its first hearing on the SPEED Act and two other NEPA bills, with Chairman Bruce Westerman calling permitting delays a national security threat.", "stance": "reporting", "quote": {"text": "is not just holding back our economy, it is a national security threat.", "speaker": "Rep. Bruce Westerman (R-Ark.)"}, "topics": ["nepa", "congress"], "sector": "trade_association"}
+```
+
+```json
+{"id": "2025-09-10-house-natural-resources-committee-democrats-natural-resources", "date": "2025-09-10", "type": "gov_press_release", "outlet": "House Natural Resources Committee Democrats", "author": "Rep. Jared Huffman", "title": "Natural Resources Democrats Slam GOP Attempts to Gut Environmental Protections and Silence Communities Under Guise of Permitting Reform", "url": "https://democrats-naturalresources.house.gov/media/press-releases/natural-resources-democrats-slam-gop-attempts-to-gut-environmental-protections-and-silence-communities-under-guise-of-permitting-reform", "summary": "Ranking Member Jared Huffman and committee Democrats criticize the SPEED Act at its first legislative hearing for limiting courts and public input.", "stance": "opposes", "quote": {"text": "The SPEED Act treats public input like a hurdle rather than a resource that can guide better decisions.", "speaker": "Rep. Jared Huffman (D-Calif.)"}, "topics": ["nepa", "courts", "congress"], "sector": "congress"}
+```
+
+```json
+{"id": "2025-08-25-inside-climate-news-trump-administration-issues-stop-work-ord", "date": "2025-08-25", "type": "news", "outlet": "Inside Climate News", "author": "Aidan Hughes", "title": "Trump Administration Issues Stop Work Order for Offshore Wind Project, Citing National Security Concerns", "url": "https://insideclimatenews.org/news/25082025/trump-administration-halts-rhode-island-offshore-wind-project/", "summary": "Inside Climate News reports the administration ordered work stopped on the nearly complete Revolution Wind project, and NRDC's Pasha Feinberg says the move looks like a search for a reason to discredit offshore wind.", "stance": "reporting", "quote": {"text": "This is, I think, more looking for a reason to discredit offshore wind.", "speaker": "Pasha Feinberg, Natural Resources Defense Council"}, "topics": ["offshore", "wind-solar", "permit-certainty", "white-house"], "sector": "media"}
 ```
 
 ```json
@@ -23183,7 +23387,39 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2025-07-25-washington-examiner-new-bipartisan-bill-aimed-at-red-tape-cri", "date": "2025-07-25", "type": "news", "outlet": "Washington Examiner", "author": "Callie Patteson", "title": "New bipartisan bill aimed at red tape crimping energy and infrastructure projects", "url": "https://www.washingtonexaminer.com/policy/energy-and-environment/3481491/bipartisan-bill-aimed-red-tape-crimping-energy-infrastructure-projects/", "summary": "Reports Chairman Westerman and Rep. Golden introduced the SPEED Act, which narrows NEPA review to proximately caused effects and sets a 150-day deadline to file claims.", "stance": "reporting", "quote": {"text": "With commonsense upgrades, we can cut red tape and enable the United States to build once again while setting the standard for environmental stewardship,", "speaker": "Rep. Bruce Westerman"}, "topics": ["nepa", "courts", "congress"], "sector": "media"}
+```
+
+```json
+{"id": "2025-07-25-nrdc-westerman-bill-would-gut-environmental-review-silence-co", "date": "2025-07-25", "type": "org_statement", "outlet": "NRDC", "author": "Kabir Green", "title": "Westerman Bill Would Gut Environmental Review, Silence Communities, and Empower Polluters", "url": "https://www.nrdc.org/reaction/westerman-bill-would-gut-environmental-review-silence-communities-and-empower-polluters", "summary": "NRDC's Kabir Green reacts to the day-of introduction of Westerman's SPEED Act, saying it would limit science in NEPA reviews, public notice and court remedies.", "stance": "opposes", "quote": {"text": "The SPEED Act isn’t about building smarter or faster—it’s about rigging the system to hand fossil fuel companies a blank check at the expense of the public and the environment.", "speaker": "Kabir Green, NRDC"}, "topics": ["nepa", "courts", "congress"], "sector": "environmental_group"}
+```
+
+```json
+{"id": "2025-07-23-senate-energy-and-natural-resources-committee-democrats-heinr", "date": "2025-07-23", "type": "gov_press_release", "outlet": "Senate Energy and Natural Resources Committee (Democrats)", "author": "Sen. Martin Heinrich", "title": "Heinrich Blasts Trump Administration for Raising Electricity Costs on American Families Amidst Growing Energy Demand", "url": "https://www.energy.senate.gov/press/dem/heinrich-blasts-trump-administration-for-raising-electricity-costs-on-american-families-amidst-growing-energy-demand/", "summary": "Ranking Member Heinrich says at the Senate Energy hearing on rising demand that meeting load growth requires changes to how the country permits and builds energy infrastructure, and criticizes Interior's secretary-level review of wind and solar projects.", "stance": "mixed", "quote": {"text": "It’s not just that electricity demand is reaching record highs, it’s that we’re entering a new era of a sustained load growth.", "speaker": "Sen. Martin Heinrich"}, "topics": ["transmission", "data-centers", "wind-solar", "congress"], "sector": "congress"}
+```
+
+```json
+{"id": "2025-07-22-house-committee-on-natural-resources-nepa-hearing-highlights", "date": "2025-07-22", "type": "gov_press_release", "outlet": "House Committee on Natural Resources", "author": "Committee Press Office", "title": "NEPA Hearing Highlights Permitting Quagmire, Explores Reforms", "url": "https://naturalresources.house.gov/news/documentsingle.aspx?DocumentID=418287", "summary": "Chairman Westerman says the full-committee NEPA oversight hearing is a step toward permitting reform, citing NEPA litigation averaging 4.2 years for environmental impact statements.", "stance": "supports", "quote": {"text": "America's permitting process is broken.", "speaker": "Rep. Bruce Westerman"}, "topics": ["nepa", "courts", "congress"], "sector": "congress"}
+```
+
+```json
+{"id": "2025-07-21-e-e-news-by-politico-after-reconciliation-lawmakers-return-to", "date": "2025-07-21", "type": "news", "outlet": "E&E News by POLITICO", "author": "Kelsey Brugger", "title": "After reconciliation, lawmakers return to permitting", "url": "https://www.eenews.net/articles/after-reconciliation-lawmakers-return-to-permitting/", "summary": "Reports that after Republican permitting proposals failed in the One Big Beautiful Bill Act, Senate Majority Leader Thune sees Democratic interest in a deal and House Natural Resources and Senate Energy open hearings the same week.", "stance": "reporting", "quote": {"text": "I am hearing, believe it or not, some interest among Democrats in doing something on permitting reform.", "speaker": "Sen. John Thune"}, "topics": ["congress", "nepa", "transmission"], "sector": "media"}
+```
+
+```json
 {"id": "2025-06-30-doe-updated-nepa-procedures-end-permitting-paralysis", "date": "2025-06-30", "type": "gov_press_release", "outlet": "U.S. Department of Energy", "author": "Chris Wright", "title": "Energy Secretary Announces Updated NEPA Procedures to End Permitting Paralysis and Unleash American Energy", "url": "https://www.energy.gov/articles/energy-secretary-announces-updated-nepa-procedures-end-permitting-paralysis-and-unleash", "summary": "DOE announces updated NEPA procedures that it says cut red tape, with firm review deadlines and page limits for environmental reviews.", "stance": "supports", "quote": {"text": "America can and will build big things again, but we must cut the red tape that has brought American energy innovation to a standstill", "speaker": "Chris Wright, Energy Secretary"}, "topics": ["nepa"], "sector": "government"}
+```
+
+```json
+{"id": "2025-06-23-clean-air-task-force-the-recent-supreme-court-decision-is-the", "date": "2025-06-23", "type": "analysis", "outlet": "Clean Air Task Force", "author": "Kelsey Landau and Frank Sturges", "title": "The recent Supreme Court decision is the latest unjustified attack on NEPA. Here’s how to actually improve permitting.", "url": "https://www.catf.us/2025/06/recent-supreme-court-decision-latest-unjustified-attack-nepa-heres-how-actually-improve-permitting/", "summary": "CATF argues the Seven County ruling, CEQ's rescission of its NEPA rules, Interior's emergency procedures and the reconciliation bill's pay-for-speed NEPA fee will not improve project outcomes, and urges more agency staff and Permitting Council coordination instead.", "stance": "opposes", "quote": {"text": "The Seven County Infrastructure Coalition v. Eagle County ruling, along with legislative proposals and executive actions aimed at weakening NEPA, will not improve project outcomes and fail to address the fundamental challenges of infrastructure deployment.", "speaker": "Kelsey Landau and Frank Sturges, Clean Air Task Force"}, "topics": ["nepa", "courts", "ceq"], "sector": "environmental_group"}
+```
+
+```json
+{"id": "2025-06-22-legal-planet-major-permitting-reform-will-likely-be-bipartisa", "date": "2025-06-22", "type": "analysis", "outlet": "Legal Planet", "author": "Eric Biber", "title": "Major permitting reform will (likely) be bipartisan", "url": "https://legal-planet.org/2025/06/22/major-permitting-reform-will-likely-be-bipartisan/", "summary": "Law professor Eric Biber says the Senate parliamentarian's ruling against the reconciliation bill's NEPA pay-to-play provision means major permitting changes must go through ordinary, filibuster-bound legislation.", "stance": "neutral", "quote": {"text": "The takeaway is that any major changes to NEPA, and indeed to any of the other major issues in the broad bucket of “permitting reform”, will have to be addressed through ordinary legislation subject to the filibuster, and thus bipartisan agreement.", "speaker": "Eric Biber, Legal Planet"}, "topics": ["nepa", "courts", "congress"], "sector": "academic"}
+```
+
+```json
+{"id": "2025-06-09-wilmerhale-supreme-court-decision-in-seven-county-advances-pe", "date": "2025-06-09", "type": "analysis", "outlet": "WilmerHale", "author": "Tommy P. Beaudreau and Caroline McHugh", "title": "Supreme Court Decision in Seven County Advances Permitting Reform", "url": "https://www.wilmerhale.com/en/insights/client-alerts/20250609-supreme-court-decision-in-seven-county-advances-permitting-reform", "summary": "A law-firm alert says Seven County focuses NEPA reviews on the proposed action's direct effects and tells courts to defer to agencies, while leaving the indirect-effects requirement and other statutes such as the ESA and NHPA in place.", "stance": "mixed", "quote": {"text": "The Court emphasized judicial deference to agency decisions, allowing agencies broad latitude to define \"manageable lines\" for NEPA reviews and improving defensibility of agency approval and permitting decisions.", "speaker": "WilmerHale attorneys"}, "topics": ["courts", "nepa"], "sector": "industry"}
 ```
 
 ```json
@@ -23191,11 +23427,31 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2025-05-30-akin-gump-supreme-court-clarifies-nepa-scope-in-seven-county", "date": "2025-05-30", "type": "analysis", "outlet": "Akin Gump", "author": "Akin Gump", "title": "Supreme Court Clarifies NEPA Scope in Seven County Decision, Distinguishes Sabal Trail", "url": "https://www.akingump.com/en/insights/alerts/supreme-court-clarifies-nepa-scope-in-seven-county-decision-distinguishes-sabal-trail", "summary": "A law-firm alert says Seven County defers to agency scoping of NEPA reviews, calls it the latest restriction on opponents' use of NEPA, and expects CEQ guidance and congressional NEPA reform to follow.", "stance": "mixed", "quote": {"text": "is the latest action to restrict project opponents’ use of the NEPA process to defeat infrastructure projects.", "speaker": "Akin Gump attorneys"}, "topics": ["courts", "nepa", "ceq"], "sector": "industry"}
+```
+
+```json
 {"id": "2025-05-29-supreme-court-seven-county-infrastructure-coalition-v-eagle-county", "date": "2025-05-29", "type": "court_filing", "outlet": "Supreme Court of the United States (via Cornell LII)", "title": "SEVEN COUNTY INFRASTRUCTURE COALITION v. EAGLE COUNTY", "url": "https://www.law.cornell.edu/supremecourt/text/23-975", "summary": "The Court's 8-0 opinion by Justice Kavanaugh reversing the D.C. Circuit, holding that courts must give agencies substantial deference in NEPA cases and that NEPA review need not cover effects of separate upstream or downstream projects.", "stance": "neutral", "quote": {"text": "The D. C. Circuit failed to afford the Board the substantial judicial deference required in NEPA cases", "speaker": "Supreme Court syllabus"}, "topics": ["nepa", "courts"], "sector": "government"}
 ```
 
 ```json
+{"id": "2025-04-25-arnold-porter-brave-new-world-understanding-the-department-of", "date": "2025-04-25", "type": "analysis", "outlet": "Arnold & Porter", "author": "Travis Annatoyn, Ethan G. Shenkman, Allison B. Rumsey, Jeffrey D. Talbert and Sarah Grey", "title": "Brave New World: Understanding the Department of the Interior’s New Approach to Emergency Permitting Procedures for Energy Projects", "url": "https://www.arnoldporter.com/en/perspectives/blogs/environmental-edge/2025/04/doi-new-approach-to-emergency-permitting-procedures-for-energy-projects", "summary": "A law-firm analysis of Interior's April 23 emergency procedures, which set a 14-day environmental assessment and 28-day environmental impact statement and waive ordinary ESA and NHPA consultation, and the legal risks of calling a policy failure an emergency.", "stance": "mixed", "quote": {"text": "The NEPA procedures contemplate publication of an Environmental Assessment within 14 days of a completed project application", "speaker": "Arnold & Porter attorneys"}, "topics": ["nepa", "esa", "historic-preservation"], "sector": "industry"}
+```
+
+```json
+{"id": "2025-04-18-troutman-pepper-locke-empire-wind-1-stop-work-order-targets-o", "date": "2025-04-18", "type": "analysis", "outlet": "Troutman Pepper Locke", "author": "Josh Kaplowitz, M. Benjamin Cowan, Emily Huggins Jones and Toyja E. Kelley", "title": "Empire Wind 1 Stop-Work Order Targets Offshore Wind but Raises Questions for Other Industries", "url": "https://www.troutman.com/insights/empire-wind-1-stop-work-order-targets-offshore-wind-but-raises-questions-for-other-industries/", "summary": "A law-firm alert says Interior's April 16 stop-work order on the fully permitted Empire Wind 1 project undermines federal permit certainty across all industries and may lack a legal basis.", "stance": "mixed", "quote": {"text": "the administration’s action undermines the certainty of the federal permitting process — not just in offshore wind but across all industries.", "speaker": "Troutman Pepper Locke attorneys"}, "topics": ["permit-certainty", "offshore", "wind-solar"], "sector": "industry"}
+```
+
+```json
 {"id": "2025-04-18-doi-adds-key-mining-projects-to-fast-41", "date": "2025-04-18", "type": "gov_press_release", "outlet": "U.S. Department of the Interior", "author": "Adam Suess", "title": "Trump Administration Adds Key Mining Projects to FAST-41", "url": "https://www.doi.gov/pressreleases/trump-administration-adds-key-mining-projects-fast-41", "summary": "Interior announces five critical minerals mining projects added to the FAST-41 transparency program to speed federal reviews.", "stance": "supports", "topics": ["mining", "white-house"], "sector": "government"}
+```
+
+```json
+{"id": "2025-04-17-utility-dive-trump-administration-orders-a-stop-to-empire-win", "date": "2025-04-17", "type": "news", "outlet": "Utility Dive", "author": "Diana DiGangi", "title": "Trump administration orders a stop to Empire Wind construction", "url": "https://www.utilitydive.com/news/trump-administration-stops-construction-empire-wind-offshore-new-york/745643/", "summary": "Reports Interior Secretary Burgum ordered Empire Wind 1 construction halted, Equinor weighing legal remedies and $1.5 billion in project financing, and NY Gov. Hochul vowing to fight; an industry group warned regulatory certainty is at stake.", "stance": "reporting", "quote": {"text": "With all reviews, we encourage timely completion as regulatory certainty is one of the underpinnings of successful energy markets,", "speaker": "Heather Reams, Citizens for Responsible Energy Solutions"}, "topics": ["permit-certainty", "offshore", "wind-solar"], "sector": "media"}
+```
+
+```json
+{"id": "2025-03-28-earthjustice-earthjustice-statement-on-end-of-nepa-ifr-commen", "date": "2025-03-28", "type": "org_statement", "outlet": "Earthjustice", "author": "Stephen Schima", "title": "Earthjustice Statement on End of NEPA IFR Comment Period", "url": "https://earthjustice.org/press/2025/earthjustice-statement-on-end-of-nepa-ifr-comment-period", "summary": "Earthjustice says it joined over 250 groups urging CEQ to reverse its interim final rule removing its NEPA regulations, with Senior Legislative Counsel Stephen Schima warning the rescission leaves no clear rules for developers or communities.", "stance": "opposes", "quote": {"text": "The only certainty provided by the Interim Final Rule is less government transparency, more project delay, more litigation, less resilient infrastructure, and poor environmental and health outcomes for communities.", "speaker": "Letter from over 250 groups, quoted by Earthjustice"}, "topics": ["ceq", "nepa"], "sector": "environmental_group"}
 ```
 
 ```json
@@ -23215,6 +23471,70 @@ No Congressional Budget Office estimate of the bill was found through November 1
 ```
 
 ```json
+{"id": "2025-02-18-e-e-news-by-politico-senate-hearing-looks-to-kick-start-permi", "date": "2025-02-18", "type": "news", "outlet": "E&E News by POLITICO", "author": "Kelsey Brugger and Garrett Downs", "title": "Senate hearing looks to kick-start permitting negotiations", "url": "https://www.eenews.net/articles/senate-hearing-looks-to-kick-start-permitting-negotiations/", "summary": "Reports that lawmakers are restarting permitting talks after the December collapse, with Sen. Heinrich saying the Manchin-Barrasso bill is a good starting point and Rep. Westerman insisting reform needs 60 Senate votes and cannot ride in reconciliation.", "stance": "reporting", "quote": {"text": "To do the type of permitting reform that our country desperately needs, it needs 60 votes in the Senate, and it’s gotta be bipartisan to get 60 votes in the Senate,", "speaker": "Rep. Bruce Westerman"}, "topics": ["congress", "nepa", "transmission"], "sector": "media"}
+```
+
+```json
+{"id": "2025-02-14-niskanen-center-what-s-next-breakthroughs-and-roadblocks-in-e", "date": "2025-02-14", "type": "analysis", "outlet": "Niskanen Center", "author": "Rachel Levine and Swad Sathe", "title": "What's next? Breakthroughs and roadblocks in electric transmission regulation.", "url": "https://www.niskanencenter.org/whats-next-breakthroughs-and-roadblocks-in-electric-transmission-regulation/", "summary": "Niskanen reviews the last Congress's transmission record, including the failed Energy Permitting Reform Act of 2024, and says FERC Order 1920-A will remain a key issue for the 119th Congress.", "stance": "neutral", "quote": {"text": "FERC’s Order 1920-A will remain a key issue for the 119th Congress as additional rehearing requests and compliance mandates unfold.", "speaker": "Rachel Levine and Swad Sathe, Niskanen Center"}, "topics": ["transmission", "congress"], "sector": "think_tank"}
+```
+
+```json
+{"id": "2025-02-04-earthjustice-north-dakota-federal-judge-upends-key-environmen", "date": "2025-02-04", "type": "org_statement", "outlet": "Earthjustice", "author": "Earthjustice", "title": "North Dakota Federal Judge Upends Key Environmental Regulations", "url": "https://earthjustice.org/press/2025/north-dakota-federal-judge-upends-key-environmental-regulations", "summary": "Earthjustice says a North Dakota federal judge, in a suit by twenty-one Republican attorneys general, vacated CEQ's NEPA Phase II regulations on the ground that Congress never gave CEQ binding rulemaking authority, with attorney Jan Hasselman warning the ruling will weaken environmental reviews.", "stance": "opposes", "quote": {"text": "The court’s ruling will weaken environmental reviews and will further harm communities already struggling with polluted land, air, and water,", "speaker": "Jan Hasselman, Earthjustice attorney"}, "topics": ["ceq", "courts", "nepa"], "sector": "environmental_group"}
+```
+
+```json
 {"id": "2025-01-27-morgan-lewis-executive-orders-move-oil-gas-permitting-reform-to-top-of-agenda", "date": "2025-01-27", "type": "analysis", "outlet": "Morgan Lewis", "title": "Executive Orders Move Oil & Gas Development, Permitting Reform to Top of Trump-Vance Energy Agenda", "url": "https://www.morganlewis.com/pubs/2025/01/executive-orders-move-oil-gas-development-permitting-reform-to-top-of-trump-vance-energy-agenda", "summary": "Law firm client alert on the energy executive orders signed Jan. 20, 2025, which direct agencies to act on infrastructure and energy supply and to speed development of domestic fossil fuel resources.", "stance": "neutral", "topics": ["white-house", "fossil"], "sector": "industry"}
+```
+
+```json
+{"id": "2025-01-15-congressional-research-service-via-everycrsreport-com-marin-a", "date": "2025-01-15", "type": "gov_document", "outlet": "Congressional Research Service (via EveryCRSReport.com)", "author": "Abigail A. Graber", "title": "Marin Audubon Society v. Federal Aviation Administration: D.C. Circuit Challenges CEQ’s Authority to Issue NEPA Regulations", "url": "https://www.everycrsreport.com/reports/LSB11260.html", "summary": "A CRS legal sidebar explains that two D.C. Circuit judges declared CEQ's NEPA regulations ultra vires although no party challenged them, and says Congress's 2023 NEPA amendments codified much of CEQ's framework.", "stance": "neutral", "quote": {"text": "Should the panel decision in Marin Audubon opinion stand, courts may revisit whether and how CEQ’s interpretation of NEPA affects their review of agency compliance with the statute.", "speaker": "CRS legal sidebar"}, "topics": ["ceq", "courts", "nepa"], "sector": "agency"}
+```
+
+```json
+{"id": "2024-12-19-heatmap-news-republicans-will-regret-killing-permitting-refor", "date": "2024-12-19", "type": "analysis", "outlet": "Heatmap News", "author": "Robinson Meyer", "title": "Republicans Will Regret Killing Permitting Reform", "url": "https://heatmap.news/politics/republicans-permitting-reform", "summary": "Meyer argues Republicans erred by not moving the Manchin-Barrasso deal after talks over Westerman's NEPA lawsuit limits collapsed, and expects no new bipartisan chance until late 2026.", "stance": "opposes", "quote": {"text": "Even if lawmakers could not agree on NEPA changes, I think Republicans made a mistake by not moving forward with the Manchin-Barrasso deal.", "speaker": "Robinson Meyer, Heatmap"}, "topics": ["congress", "nepa", "courts"], "sector": "media"}
+```
+
+```json
+{"id": "2024-12-16-washington-examiner-lawmakers-give-up-on-bipartisan-permittin", "date": "2024-12-16", "type": "news", "outlet": "Washington Examiner", "author": "Maydeen Merino", "title": "Lawmakers give up on bipartisan permitting reform bill seen as critical for energy", "url": "https://www.washingtonexaminer.com/policy/energy-and-environment/3262307/lawmakers-give-up-on-bipartisan-permitting-reform-bill-seen-as-critical-for-energy/", "summary": "Reports that key senators said talks to pass the Manchin-Barrasso Energy Permitting Reform Act with House NEPA changes from Rep. Westerman had broken down, with Sen. Manchin lamenting the lost opportunity and Sen. Carper blaming House Republicans.", "stance": "reporting", "quote": {"text": "It’s a shame that our country is losing this monumental opportunity to advance the commonsense, bipartisan permitting reform bill that has strong support in the United States Senate", "speaker": "Sen. Joe Manchin"}, "topics": ["congress", "nepa"], "sector": "media"}
+```
+
+```json
+{"id": "2024-12-16-senate-environment-and-public-works-committee-democrats-carpe", "date": "2024-12-16", "type": "gov_press_release", "outlet": "Senate Environment and Public Works Committee (Democrats)", "author": "Sen. Tom Carper", "title": "Carper Statement on Permitting Reform", "url": "https://www.epw.senate.gov/public/index.cfm/2024/12/statement-on-permitting-reform-from-senate-environment-and-public-works-committee-chairman-tom-carper", "summary": "EPW Chairman Carper says Democrats offered NEPA reforms Republicans sought and blames House Republicans for walking away from a bipartisan permitting deal.", "stance": "mixed", "quote": {"text": "Unfortunately, instead of taking real policy wins, House Republicans let their perfect be the enemy of the good.", "speaker": "Sen. Tom Carper"}, "topics": ["congress", "nepa"], "sector": "congress"}
+```
+
+```json
+{"id": "2024-12-12-heatmap-news-this-might-be-the-last-chance-for-permitting-ref", "date": "2024-12-12", "type": "analysis", "outlet": "Heatmap News", "author": "Robinson Meyer", "title": "This Might Be the Last Chance for Permitting Reform", "url": "https://heatmap.news/politics/permitting-bill-manchin-barrasso-westerman", "summary": "Heatmap's Robinson Meyer weighs the Manchin-Barrasso bill as Rep. Westerman reworks it to add NEPA changes, citing Third Way and RMI estimates that its transmission provisions would outweigh its oil and gas emissions.", "stance": "mixed", "quote": {"text": "The legislation was announced in July and then … nothing happened.", "speaker": "Robinson Meyer, Heatmap"}, "topics": ["congress", "transmission", "nepa"], "sector": "media"}
+```
+
+```json
+{"id": "2024-09-27-e-e-news-by-politico-permitting-talks-create-tension-between", "date": "2024-09-27", "type": "news", "outlet": "E&E News by POLITICO", "author": "Kelsey Brugger", "title": "Permitting talks create tension between Democrats, greens", "url": "https://www.eenews.net/articles/permitting-talks-create-tension-between-democrats-greens/", "summary": "Reports a tense Capitol Hill meeting where Sen. Heinrich defended the Manchin-Barrasso bill to environmental groups, while Sen. Merkley opposed its oil and gas provisions and Sen. Schatz said the temperature on permitting reform is down.", "stance": "reporting", "quote": {"text": "To solve climate change, we’re going to have to build stuff,", "speaker": "Sen. Martin Heinrich"}, "topics": ["congress", "transmission", "fossil"], "sector": "media"}
+```
+
+```json
+{"id": "2024-09-16-arnold-porter-congress-considers-comprehensive-permitting-ref", "date": "2024-09-16", "type": "analysis", "outlet": "Arnold & Porter", "author": "Emily Orler, Allison B. Rumsey and Ethan G. Shenkman", "title": "Congress Considers Comprehensive Permitting Reform With Major Implications for Energy Transition", "url": "https://www.arnoldporter.com/en/perspectives/blogs/environmental-edge/2024/09/permitting-reform-implications-for-energy-transition", "summary": "Arnold & Porter lawyers call S. 4753 the most serious and likely final attempt at broad permitting reform in the 118th Congress and describe its 150-day lawsuit deadline, transmission backstop siting and mining mill-site changes.", "stance": "reporting", "quote": {"text": "In the next three months, Sen. Joe Manchin (I-WV) will make his last push for comprehensive permitting reform legislation", "speaker": "Arnold & Porter attorneys"}, "topics": ["congress", "courts", "transmission", "mining"], "sector": "industry"}
+```
+
+```json
+{"id": "2024-09-11-house-committee-on-natural-resources-modernizing-nepa-through", "date": "2024-09-11", "type": "gov_press_release", "outlet": "House Committee on Natural Resources", "author": "Committee Press Office", "title": "Modernizing NEPA Through Permitting Reform", "url": "https://naturalresources.house.gov/news/documentsingle.aspx?DocumentID=416501", "summary": "Chairman Westerman opens a legislative hearing on a NEPA discussion draft that would limit analysis, clarify when NEPA applies and set limits and timelines for judicial review, plus a resolution disapproving CEQ's Phase Two rule.", "stance": "supports", "quote": {"text": "We have the incredible opportunity to solve some of the most pressing issues facing our communities by streamlining permitting for crucial infrastructure projects and eliminating bureaucratic red tape that is holding back development of our domestic energy and mineral resources.", "speaker": "Rep. Bruce Westerman"}, "topics": ["nepa", "courts", "ceq", "congress"], "sector": "congress"}
+```
+
+```json
+{"id": "2024-08-05-holland-knight-energy-chairman-manchin-s-permitting-bill-move", "date": "2024-08-05", "type": "analysis", "outlet": "Holland & Knight", "author": "Elizabeth Leoty Craddock and Beth A. Viola", "title": "Energy Chairman Manchin's Permitting Bill Moves Through Committee in Careful Balancing Act", "url": "https://www.hklaw.com/en/insights/publications/2024/08/energy-chairman-manchins-permitting-bill-moves-through-committee", "summary": "A law-firm alert walks through the seven titles of S. 4753, including the 150-day statute of limitations for lawsuits and the transmission title that makes FERC lead agency, and notes the 15-4 committee vote with Sanders, Wyden, Hirono and Hawley opposed.", "stance": "reporting", "quote": {"text": "Chairman Manchin said the bill is a careful balancing act that includes \"meaningful and reasonable changes when it comes to both energy production and emissions reductions.\"", "speaker": "Holland & Knight, quoting Sen. Joe Manchin"}, "topics": ["congress", "courts", "transmission"], "sector": "industry"}
+```
+
+```json
+{"id": "2024-07-31-washington-examiner-major-bipartisan-permitting-overhaul-bill", "date": "2024-07-31", "type": "news", "outlet": "Washington Examiner", "author": "Maydeen Merino", "title": "Major bipartisan permitting overhaul bill clears Senate committee", "url": "https://www.washingtonexaminer.com/policy/energy-and-environment/3106148/major-bipartisan-permitting-overhaul-bill-clears-senate-committee/", "summary": "Reports the Senate Energy Committee passed the Manchin-Barrasso bill 15-4 and that Majority Leader Schumer had downplayed its prospects for a floor vote.", "stance": "reporting", "quote": {"text": "We did this for a year and a half in the most bipartisan way it can possibly be done, and we did it in the most toxic atmosphere,", "speaker": "Sen. Joe Manchin"}, "topics": ["congress"], "sector": "media"}
+```
+
+```json
+{"id": "2024-07-31-senate-energy-and-natural-resources-committee-republican-sena", "date": "2024-07-31", "type": "gov_press_release", "outlet": "Senate Energy and Natural Resources Committee (Republican)", "author": "Senate ENR Committee Republicans", "title": "Senate Energy and Natural Resources Committee Advances the Manchin-Barrasso Bipartisan Permitting Reform Act", "url": "https://www.energy.senate.gov/2024/7/senate-energy-and-natural-resources-committee-advances-the-manchin-barrasso-bipartisan-permitting-reform-act", "summary": "The Senate Energy Committee reported the Energy Permitting Reform Act 15-4, and ranking member Barrasso called it targeted, timely and good for all Americans.", "stance": "supports", "quote": {"text": "Our bill is a true all-of-the-above energy policy – targeted, timely, and good for all Americans.", "speaker": "Sen. John Barrasso"}, "topics": ["congress"], "sector": "congress"}
+```
+
+```json
+{"id": "2024-07-31-american-clean-power-association-acp-statement-on-committee-p", "date": "2024-07-31", "type": "org_statement", "outlet": "American Clean Power Association", "author": "Jason Grumet", "title": "ACP Statement on Committee Passage of Energy Permitting Reform Act", "url": "https://cleanpower.org/news/acp-statement-on-committee-passage-energy-permitting-reform-act/", "summary": "ACP CEO Jason Grumet says the 15-4 committee vote on the Energy Permitting Reform Act creates an effective framework for building high-voltage transmission and urges the Senate to advance it.", "stance": "supports", "quote": {"text": "The legislation is both bold and balanced, creating an effective policy framework for building new high-voltage transmission.", "speaker": "Jason Grumet, American Clean Power Association"}, "topics": ["transmission", "wind-solar", "congress"], "sector": "trade_association"}
+```
+
+```json
+{"id": "2024-07-23-utility-dive-bipartisan-energy-permitting-bill-ups-ferc-trans", "date": "2024-07-23", "type": "news", "outlet": "Utility Dive", "author": "Ethan Howland", "title": "Bipartisan energy permitting bill ups FERC transmission siting authority, requires interregional planning", "url": "https://www.utilitydive.com/news/manchin-barrasso-permitting-reform-bill-ferc-transmission-siting-interregional-planning/722108/", "summary": "Reports that Manchin and Barrasso's bill would expand FERC backstop siting for transmission lines and require an interregional planning rule, with clean energy groups backing it and the Sierra Club calling it a handout to fossil fuels.", "stance": "reporting", "quote": {"text": "Ranking Member Barrasso and I have put together a commonsense, bipartisan piece of legislation that will speed up permitting and provide more certainty for all types of energy and mineral projects without bypassing important protections for our environment and impacted communities,", "speaker": "Sen. Joe Manchin"}, "topics": ["transmission", "congress"], "sector": "media"}
 ```
 
