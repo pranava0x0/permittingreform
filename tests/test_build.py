@@ -910,3 +910,18 @@ class AbsenceClaims(unittest.TestCase):
         self.assertNotIn(claim, " ".join(core["checks"]["cites"]["gaps"]))
         self.assertIn("No export provisions. (the text is silent on this", build.section_markdown(core, paras, sec))
 
+
+
+class Topics(unittest.TestCase):
+    """A research tag maps to a canonical topic or is dropped on purpose; an unmapped one stops integration."""
+
+    def test_synonyms_map_and_unknown_tags_fail(self) -> None:
+        known = json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))
+        self.assertEqual(vocab.topics(["tribes", "nhpa", "law-firm-alert"], known), ["tribal", "historic-preservation"])
+        with self.assertRaises(SystemExit):
+            vocab.topics(["not-a-topic"], known)
+
+    def test_every_mapped_topic_is_canonical(self) -> None:
+        known = json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))
+        for tag, topic in vocab.TOPIC_MAP.items():
+            self.assertTrue(topic is None or topic in known, f"{tag} maps to {topic}, not in data/topics.json")

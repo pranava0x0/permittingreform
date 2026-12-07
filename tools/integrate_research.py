@@ -35,6 +35,22 @@ TOPIC_MAP = {
     "judicial-review": "courts", "litigation": "courts", "offshore-wind": "offshore",
     "speed-act": "congress", "senate-deal": "congress", "house": "congress",
     "permitting-council": None, "environmental-justice": None,
+    # Research agents' synonyms for canonical topics (data/topics.json).
+    "house-vote": "congress", "house-floor": "congress", "house-action": "congress", "senate-vote": "congress",
+    "votes": "congress", "managers-amendment": "congress", "amendments": "congress", "merkley": "congress",
+    "trump": "white-house", "legal": "courts",
+    "nhpa": "historic-preservation", "nhpa-106": "historic-preservation", "section-106": "historic-preservation",
+    "tribes": "tribal", "tribal-consultation": "tribal", "cwa": "clean-water-act", "water": "clean-water-act",
+    "oil-gas": "fossil", "gas": "fossil", "pipelines": "fossil", "fossil-fuels": "fossil",
+    "wind": "wind-solar", "grid": "transmission", "endangered-species": "esa",
+    # Tags with no canonical topic: dropped on purpose.
+    "environment": None, "pollution": None, "climate": None, "emissions": None, "environmental-groups": None,
+    "public-input": None, "process": None, "permitting": None, "affordability": None, "costs": None,
+    "electricity-costs": None, "ratepayer-protection": None, "ratepayers": None, "utilities": None, "ferc": None,
+    "public-lands": None, "clean-energy": None, "renewables": None, "wildlife": None, "nuclear": None,
+    "broadband": None, "states": None, "energy-data": None, "rule": None, "industry": None, "labor": None,
+    "jobs": None, "rhodium": None, "federal-funding": None, "think-tank": None, "law-firm-alert": None,
+    "implementation": None, "clean-air-act": None, "pjm": "transmission",
 }
 # Timeline events tied to the bill sections that respond to them.
 EVENT_SECTIONS = {
@@ -93,6 +109,9 @@ def clean_text(value):
 def topics(raw: list[str], known: dict) -> list[str]:
     out: list[str] = []
     for t in raw or []:
+        if t not in known and t not in TOPIC_MAP:
+            # A tag nobody mapped would vanish and hide the item from its topic filter: fail loud.
+            raise SystemExit(f"integrate: unknown topic '{t}'; add it to data/topics.json or TOPIC_MAP")
         t = TOPIC_MAP.get(t, t)
         if t and t in known and t not in out:
             out.append(t)

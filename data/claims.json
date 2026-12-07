@@ -5712,6 +5712,111 @@
      "look": "who pays the cost"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-05-cnbc-1",
+   "media_url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+   "speaker": "CNBC",
+   "quote": "BAAJA also requires data centers to pay the full cost of infrastructure built to serve them.",
+   "about": "Data center costs",
+   "review": [
+    {
+     "section": "2107",
+     "text": "it is the policy of the United States that computational load owners and computational load operators bear the full cost of any electric service that they require and the full cost of any infrastructure built to serve them, regardless of whether they take the electric service that they request, so that such costs are not borne by other customers, including residential customers;",
+     "look": "who pays the cost"
+    },
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "who pays the cost"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-05-flegal-1",
+   "media_url": "https://x.com/JaneAFlegal/status/2129382310508114347",
+   "speaker": "Jane Flegal",
+   "quote": "It is going to enable FERC to write a lot of new regs, gives government power it doesn't have",
+   "about": "FERC rulemaking",
+   "review": [
+    {
+     "section": "2107",
+     "text": "shall issue a final rule requiring public utilities and transmitting utilities to establish or revise transmission rates for eligible computational load customers seeking transmission service on behalf of computational load owners and computational load operators",
+     "look": "what FERC is directed to write"
+    },
+    {
+     "section": "2103",
+     "text": "Criteria governing the selection by transmission planning regions, for construction or modification, of regional and interregional transmission facilities that— “(A) provide improved reliability; “(B) protect or benefit consumers; and “(C) are consistent with the public interest.",
+     "look": "what FERC is directed to write"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-05-flegal-2",
+   "media_url": "https://x.com/JaneAFlegal/status/2129385283170836665",
+   "speaker": "Jane Flegal",
+   "quote": "the whole transmission title fundamentally reshapes grid planning",
+   "about": "Transmission planning",
+   "review": [
+    {
+     "section": "2103",
+     "text": "Criteria governing the selection by transmission planning regions, for construction or modification, of regional and interregional transmission facilities that— “(A) provide improved reliability; “(B) protect or benefit consumers; and “(C) are consistent with the public interest.",
+     "look": "what planning regions must weigh"
+    },
+    {
+     "section": "2103",
+     "text": "not less frequently than once every 4 years, with the first planning cycle commencing not later than 1 year after the date on which the Commission approves the applicable planning process",
+     "look": "how often planning runs"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-06-yglesias-1",
+   "media_url": "https://x.com/mattyglesias/status/2129652386839052345",
+   "speaker": "Matthew Yglesias",
+   "quote": "the National Park Service Organic Act and the Clean Air Act are totally unimpaired by BAAJA and there is no change in the water quality standards set by the Clean Water Act.",
+   "about": "Clean Air and Clean Water Act changes",
+   "review": [
+    {
+     "section": "1601",
+     "text": "Section 319(b) of the Clean Air Act (42 U.S.C. 7619(b)) is amended",
+     "look": "which Clean Air Act provisions change"
+    },
+    {
+     "section": "1201",
+     "text": "In developing any criterion under this subsection, the Administrator shall carry out a rulemaking under section 553 of title 5, United States Code.",
+     "look": "which Clean Water Act provisions change"
+    },
+    {
+     "section": "1202",
+     "text": "The scope of a certification provided under this section shall be limited to ensuring compliance with water quality requirements.",
+     "look": "which Clean Water Act provisions change"
+    },
+    {
+     "section": "1203",
+     "text": "is amended by striking “five years” and inserting “10 years”",
+     "look": "which Clean Water Act provisions change"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-04-cogent-x-1",
+   "media_url": "https://x.com/CogentLG/status/2128915265702199804",
+   "speaker": "Cogent Law Group",
+   "quote": "It sets a 150-day filing deadline for certain NEPA claims and limits when agencies can revisit permits for covered projects.",
+   "about": "Lawsuit deadline and permit certainty",
+   "review": [
+    {
+     "section": "1110",
+     "text": "is filed not later than 150 days after the date on which, unless a shorter deadline is specified under Federal law— “(A) in the case of a claim in which an environmental impact statement was prepared, the applicable authorization was published in the Federal Register; and “(B) in the case of any other claim, the authorization was made public;",
+     "look": "the number of days and which claims"
+    },
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which permits and which agency actions"
+    }
+   ]
   }
  ],
  "skipped": [
@@ -6094,6 +6199,21 @@
    "media_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
    "quote": "The law is projected to cut electric bills by up to $366 per year, lower other household expenses by up to $257 per year, raise real wages by up to $922 per year, boost GDP by up to $243 billion annually, and unlock up to $1.5 trillion in new investment and energy projects.",
    "why": "A forecast of economic effects; no passage states a household saving."
+  },
+  {
+   "media_url": "https://x.com/mattyglesias/status/2129590969813151883",
+   "quote": "a bill that their own analysis says reduces greenhouse gas emissions",
+   "why": "About another group's emissions analysis, not a provision of the text."
+  },
+  {
+   "media_url": "https://x.com/NatResources/status/2128950013527040501",
+   "quote": "The Bipartisan American Affordability and Jobs Act will rebuild our infrastructure, unleash our abundant natural resources and advance American innovation.",
+   "why": "A forecast of the law's effects; no passage states it."
+  },
+  {
+   "media_url": "https://x.com/crackthemessage/status/2129787442534436884",
+   "quote": "#BAAJA is indeed creating opportunities to build HSR projects across the US.",
+   "why": "A forecast of the law's effects; no passage states it."
   }
  ]
 }
