@@ -96,6 +96,15 @@ class HouseFloor(unittest.TestCase):
                                               "Bipartisan American Affordability and Jobs Act of 2026"])
         self.assertEqual((out[1]["posted"], out[1]["mentions"]), (False, []))
 
+    def test_the_technical_changes_bill_is_found_under_suspension(self):
+        # 2026-12-07: the week's list gained S. 5848 and a match on H.R. 2347 alone reported nothing.
+        week = WEEK.replace('<legis-num>H.R. 2332</legis-num><floor-text>SHARE Act</floor-text>',
+                            '<legis-num>S. 5848 </legis-num><floor-text>A bill to make technical changes</floor-text>')
+        out, errors = self.run_floor((200, week), (200, NOT_FOUND))
+        self.assertEqual(errors, [])
+        self.assertIn("Items that may be considered under suspension of the rules: S. 5848, A bill to make technical changes",
+                      out[0]["mentions"])
+
     def test_a_page_for_another_week_is_an_error(self):
         out, errors = self.run_floor((200, WEEK.replace("2026-11-30", "2026-11-16")), (200, NOT_FOUND))
         self.assertTrue(errors and "2026-11-16" in errors[0], errors)

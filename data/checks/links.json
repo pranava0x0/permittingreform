@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-08",
  "results": {
   "http://legal-planet.org/2026/11/08/the-revised-permitting-reform-bill/": {
    "cls": "ok",
@@ -869,7 +869,7 @@
   "https://dailycaller.com/2026/10/08/senate-permitting-bill-data-centers-pay-grid-upgrades-electric-bills-capito-heinrich-lee-whitehouse/": {
    "cls": "ok",
    "kind": "page",
-   "note": "",
+   "note": "HTTP 502",
    "status": 200,
    "where": [
     "timeline.2026-10-08-lee-confident-lame-duck-vote.source",
@@ -984,6 +984,16 @@
    "status": 200,
    "where": [
     "media.2026-11-23-house-natural-resources-committee-democrats-ranking-member-h"
+   ]
+  },
+  "https://docs.house.gov/floor/Default.aspx?date=20261207": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "overview.status",
+    "overview.next"
    ]
   },
   "https://dustyjohnson.house.gov/media/press-releases/johnsons-bipartisan-digital-permitting-bill-passes-us-house": {
@@ -3233,11 +3243,10 @@
    ]
   },
   "https://signalnewsbinghamton.com/press-releases/154842/grow-americas-infrastructure-now-spokesman-craig-stevens-on-president-trump-signing-the-bipartisan-american-affordability-and-jobs-act/": {
-   "browser": "2026-12-07",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-12-03-grow-america-s-infrastructur-grow-america-s-infrastructure-now-spokesman-c"
    ]
@@ -3370,41 +3379,37 @@
    ]
   },
   "https://thebreakthrough.org/issues/energy/the-faulty-logic-at-the-heart-of-environmentalist-opposition-to-baaja": {
-   "browser": "2026-11-30",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-10-30-breakthrough-institute-the-faulty-logic-at"
    ]
   },
   "https://thebreakthrough.org/issues/energy/understanding-nepa-litigation": {
-   "browser": "2026-11-30",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "speed.nepa-litigation.3"
    ]
   },
   "https://thebreakthrough.org/issues/environmental-regulatory-reform/the-fall-of-permitting-reform": {
-   "browser": "2026-11-30",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2025-11-18-breakthrough-institute-fall-of-permitting-reform"
    ]
   },
   "https://thebreakthrough.org/press/release-breakthrough-institute-statement-on-the-bipartisan-american-affordability-and-jobs-act-of-2026": {
-   "browser": "2026-11-30",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "people.marc-levitt.source",
     "people.marc-levitt.quote",
@@ -4047,10 +4052,10 @@
    ]
   },
   "https://www.armstrong.senate.gov/senator-armstrong-praises-senate-vote-to-advance-landmark-bipartisan-permitting-reform-legislation/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "people.alan-armstrong.source",
     "people.alan-armstrong.quote",
@@ -7042,10 +7047,11 @@
    ]
   },
   "https://www.heinrich.senate.gov/newsroom/press-releases/heinrich-statement-on-vote-against-husted-backed-bill-that-fails-to-make-data-centers-pay-for-grid-upgrades": {
-   "cls": "ok",
+   "browser": "2026-10-27",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.heinrich-2026-09-30-statement-rpa-vote"
    ]
@@ -8030,11 +8036,10 @@
    ]
   },
   "https://www.newsfromthestates.com/article/new-mexico-students-walk-out-classes-protest-data-centers-us-sen-heinrichs-permitting-bill": {
-   "browser": "2026-11-03",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "timeline.2026-10-27-new-mexico-student-walkouts.source",
     "media.2026-10-27-new-mexico-student-walkouts"
@@ -8172,11 +8177,10 @@
    ]
   },
   "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill": {
-   "browser": "2026-12-07",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "takes.2026-10-19-nrdc-1",
     "media.2026-10-19-nrdc-assessment-baaja"
@@ -8788,10 +8792,11 @@
    ]
   },
   "https://www.semiconductors.org/sia-urges-senate-to-pass-bipartisan-permitting-reform-legislation-to-boost-u-s-competitiveness/": {
-   "cls": "ok",
+   "browser": "2026-11-15",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-11-04-semiconductor-industry-association-sia-urges-senate-to"
    ]
@@ -9581,6 +9586,15 @@
     "media.2026-10-09-volts-whats-up-federal-permitting"
    ]
   },
+  "https://www.vox.com/politics/513318/baaja-data-centers-permitting-congress": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-vox-did-congress-just-give-a-handout-to-data-centers"
+   ]
+  },
   "https://www.warnock.senate.gov/newsroom/press-releases/warnock-statement-on-permitting-reform-bill/": {
    "cls": "ok",
    "kind": "page",
@@ -9710,6 +9724,15 @@
     "media.2026-11-09-the-washington-post-opinion-senate-advances-potentially"
    ]
   },
+  "https://www.washingtonpost.com/sports/2026/12/07/trump-officials-invoke-new-permitting-reform-law-effort-close-golf-course/": {
+   "cls": "error",
+   "kind": "page",
+   "note": "timeout: The read operation timed out",
+   "status": null,
+   "where": [
+    "media.2026-12-07-the-washington-post-trump-officials-invoke-new-permitting-reform-law-in-effort-to-close-golf-course"
+   ]
+  },
   "https://www.washingtonsun.com/congress/senators-release-bipartisan-american-affordability-and-jobs-act-permitting-reform": {
    "cls": "ok",
    "kind": "page",
@@ -9819,10 +9842,10 @@
    ]
   },
   "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-11-11-white-and-case-senate-permitting-bill-bolsters"
    ]
@@ -10403,6 +10426,15 @@
     "media.2026-12-04-x-apienergy-baaja-was-a-historic-bipartisan-achievement-for-america-s-energy-fu"
    ]
   },
+  "https://x.com/APIenergy/status/2129959595590177194": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-x-apienergy-baaja-lays-the-groundwork-for-a-new-era-of-american-energy-investment-and-infrastructure"
+   ]
+  },
   "https://x.com/AidanRMackenzie": {
    "cls": "ok",
    "kind": "page",
@@ -10519,6 +10551,15 @@
    "status": 200,
    "where": [
     "media.2026-12-02-x-aidanrmackenzie-senatorheinrich-is-right-baaja-will-get-better-an"
+   ]
+  },
+  "https://x.com/AidanRMackenzie/status/2130020879526474224": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-x-aidanrmackenzie-baaja-does-not-open-every-pipeline-whatever-that-means"
    ]
   },
   "https://x.com/AlaskaMiners/status/2127207995381776644": {
@@ -10831,7 +10872,7 @@
   "https://x.com/DavidPomerantz/status/2120933633674621385": {
    "cls": "ok",
    "kind": "x",
-   "note": "",
+   "note": "HTTP 503",
    "status": 200,
    "where": [
     "media.2026-11-12-x-davidpomerantz-this-has-to-be-a-red-line-for-dems-pull-suppo"
@@ -10997,6 +11038,15 @@
    "status": 200,
    "where": [
     "media.2026-12-03-x-housecommerce-with-potus-signing-of-the-bipartisan-american-affordability"
+   ]
+  },
+  "https://x.com/HouseCommerce/status/2130022582925598918": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-x-housecommerce-watch-with-the-bipartisan-american-affordability-and-jobs-act-now-law-american-families-could"
    ]
   },
   "https://x.com/IPAAaccess/status/2128633791954428049": {
@@ -11259,6 +11309,15 @@
    "status": 200,
    "where": [
     "media.2026-11-30-x-leaderjohnthune-919142"
+   ]
+  },
+  "https://x.com/LeaderJohnThune/status/2130056966102016193": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-x-leaderjohnthune-the-119th-congress-has-seen-some-big-bipartisan-wins-like-permitting-reform-and-the"
    ]
   },
   "https://x.com/MarcVeasey/status/2125457328866476172": {
@@ -11839,6 +11898,24 @@
    "status": 200,
    "where": [
     "media.2026-12-04-x-nicoportuondo-and-now-the-second-baaja-manager-s-amendment-is-on-the-house-su"
+   ]
+  },
+  "https://x.com/NicoPortuondo/status/2129930702426657163": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-x-nicoportuondo-the-baaja-manager-s-amendment-that-passed-the-senate-last-week-is-in-limbo"
+   ]
+  },
+  "https://x.com/NicoPortuondo/status/2130085655161999860": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-x-nicoportuondo-andddd-the-managers-amendment-back-on-the-suspension-calendar-now"
    ]
   },
   "https://x.com/Oceana_Pacific/status/2127530598025797671": {
@@ -12431,6 +12508,15 @@
     "media.2026-12-03-x-sencapito-now-because-of-baaja-my-state-and-our-country-no-longer-have"
    ]
   },
+  "https://x.com/SenCapito/status/2129633499233530226": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-06-x-sencapito-baaja-will-now-provide-certainty-for-projects-and-cut-red-tape-to-allow-america"
+   ]
+  },
   "https://x.com/SenJeffMerkley/status/2122087800828809278": {
    "cls": "ok",
    "kind": "x",
@@ -12584,6 +12670,15 @@
     "media.2026-11-30-x-senmikelee-574584"
    ]
   },
+  "https://x.com/SenMikeLee/status/2129628276406775821": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-06-x-senmikelee-sometimes-the-best-thing-government-can-do-to-make-life-more-affordable-is-get"
+   ]
+  },
   "https://x.com/SenSchumer": {
    "cls": "ok",
    "kind": "page",
@@ -12727,6 +12822,15 @@
    "where": [
     "timeline.2026-12-03-senate-passes-s-5848.source",
     "media.2026-12-03-x-senwhitehouse-a-final-manager-s-amendment-a-bundle-of-changes-to-baaja-was"
+   ]
+  },
+  "https://x.com/SenWhitehouse/status/2130082985991155971": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-x-senwhitehouse-i-ll-call-bs-on-that"
    ]
   },
   "https://x.com/SenatePress/status/2119938132543946807": {
@@ -13709,6 +13813,42 @@
     "media.2026-12-03-x-siegelscribe-dem-co-author-senatorheinrich-tells-me-at-the-capitol-after"
    ]
   },
+  "https://x.com/SiegelScribe/status/2128907532936548708": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-04-x-siegelscribe-news-house-gop-leadership-has-put-the-bipartisan-manager-s-amendment-to-baaja-on"
+   ]
+  },
+  "https://x.com/SiegelScribe/status/2128923785873031342": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-04-x-siegelscribe-the-manager-s-amendment-has-suspension-level-support"
+   ]
+  },
+  "https://x.com/SiegelScribe/status/2129022175529115928": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-04-x-siegelscribe-trump-reveling-in-baaja-at-reagan-defense-forum-per-briana-reilly"
+   ]
+  },
+  "https://x.com/SiegelScribe/status/2130080020886683941": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-x-siegelscribe-new-after-it-was-briefly-removed-the-baaja-manager-s-amendment-is-back-on"
+   ]
+  },
   "https://x.com/SteveForbesCEO/status/2121333893328499058": {
    "cls": "ok",
    "kind": "x",
@@ -13825,6 +13965,15 @@
    "status": 200,
    "where": [
     "media.2026-12-03-x-thirdwayenergy-jsfreed-describes-baaja-s-wide-reaching-coalition"
+   ]
+  },
+  "https://x.com/ThirdWayEnergy/status/2129635814590009606": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-06-x-thirdwayenergy-baaja-changes-the-status-quo"
    ]
   },
   "https://x.com/USRepMikeFlood/status/2123899316444008614": {

@@ -7,8 +7,15 @@
   }
  },
  "status": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-07",
   "points": [
+   {
+    "text": "On December 7 the House listed S. 5848 among the bills it may take up this week under suspension of the rules, which takes a two-thirds vote. The bill makes technical changes to the new law and passed the Senate on December 3. No day is set.",
+    "source": {
+     "label": "House floor schedule",
+     "url": "https://docs.house.gov/floor/Default.aspx?date=20261207"
+    }
+   },
    {
     "text": "On December 3 the President signed H.R. 2347 into law. The House had agreed to the Senate amendment on December 1, 249 to 176.",
     "source": {
@@ -192,6 +199,15 @@
     }
    }
   ]
+ },
+ "next": {
+  "until": "2026-12-11",
+  "as_of": "2026-12-07",
+  "text": "House may vote on S. 5848.",
+  "source": {
+   "label": "Schedule",
+   "url": "https://docs.house.gov/floor/Default.aspx?date=20261207"
+  }
  },
  "headlines": [
   {
