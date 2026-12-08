@@ -1,0 +1,85 @@
+{
+ "items": [
+  {
+   "id": "2026-12-07-the-washington-post-trump-officials-invoke-new-permitting-reform-law-in-effort-to-close-golf-course",
+   "date": "2026-12-07",
+   "type": "news",
+   "outlet": "The Washington Post",
+   "author": "Rick Maese",
+   "title": "Trump officials invoke new permitting-reform law in effort to close golf course",
+   "url": "https://www.washingtonpost.com/sports/2026/12/07/trump-officials-invoke-new-permitting-reform-law-effort-close-golf-course/",
+   "verified": true,
+   "summary": "The Washington Post reports the administration cited the new law in a December 6 court filing asking a federal judge to let it close East Potomac Golf Links, in what the Post says appears to be the government's first use of the law in a major case.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The 55-page filing appears to be the first time the federal government has cited the Bipartisan American Affordability and Jobs Act in a major case since President Donald Trump signed it last week.",
+    "speaker": "The Washington Post"
+   },
+   "topics": [
+    "courts",
+    "nepa",
+    "historic-preservation"
+   ],
+   "sector": "media",
+   "claims": [
+    {
+     "text": "The law substantially limits the remedies available when agencies are found to have violated the National Environmental Policy Act or the National Historic Preservation Act.",
+     "speaker": "The Washington Post",
+     "about": "court remedies under NEPA and NHPA",
+     "sections_hint": [
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-vox-did-congress-just-give-a-handout-to-data-centers",
+   "date": "2026-12-07",
+   "type": "analysis",
+   "outlet": "Vox",
+   "author": "Eric Levitz",
+   "title": "Did Congress just give a handout to data centers?",
+   "url": "https://www.vox.com/politics/513318/baaja-data-centers-permitting-congress",
+   "verified": true,
+   "summary": "Vox's Eric Levitz argues the law imposes new costs on data centers and lets States charge them more, and that it may add to data center construction mainly by making electricity more plentiful.",
+   "stance": "supports",
+   "quote": {
+    "text": "BAAJA is a “giveaway” to data centers only because it’s a gift to all users of electricity.",
+    "speaker": "Eric Levitz, Vox"
+   },
+   "topics": [
+    "data-centers",
+    "transmission"
+   ],
+   "sector": "media",
+   "claims": [
+    {
+     "text": "Under the law, data centers will be legally obligated to pay for any new power infrastructure that their energy consumption necessitates.",
+     "speaker": "Eric Levitz, Vox",
+     "about": "data center infrastructure costs",
+     "sections_hint": [
+      "2107"
+     ]
+    },
+    {
+     "text": "the law explicitly empowers states to discriminate against data centers in the electricity market",
+     "speaker": "Eric Levitz, Vox",
+     "about": "State rates for data centers",
+     "sections_hint": [
+      "2107"
+     ]
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "what": "CBO list of bills under suspension, week of December 7 (cbo.gov/publication/62900)",
+   "why": "HTTP 403 to scripts; the House floor schedule XML is the source used"
+  },
+  {
+   "what": "NYT opinion, December 4 (democrats-infrastructure-permitting-law)",
+   "why": "HTTP 403 to scripts; not read"
+  }
+ ]
+}

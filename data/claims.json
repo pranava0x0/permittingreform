@@ -5817,6 +5817,77 @@
      "look": "which permits and which agency actions"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-07-wapo-1",
+   "media_url": "https://www.washingtonpost.com/sports/2026/12/07/trump-officials-invoke-new-permitting-reform-law-effort-close-golf-course/",
+   "speaker": "The Washington Post",
+   "quote": "The law substantially limits the remedies available when agencies are found to have violated the National Environmental Policy Act or the National Historic Preservation Act.",
+   "about": "Court remedies under NEPA and the preservation law",
+   "review": [
+    {
+     "section": "1110",
+     "text": "if a court determines that an authorization does not comply with the requirements of this Act, the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency",
+     "look": "which remedies a court may order"
+    },
+    {
+     "section": "1110",
+     "text": "there is a substantial likelihood the authorization violates a Federal law other than— “(aa) this Act; or “(bb) division A of subtitle III of title 54, United States Code",
+     "look": "which laws a preliminary injunction may rest on"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-07-vox-1",
+   "media_url": "https://www.vox.com/politics/513318/baaja-data-centers-permitting-congress",
+   "speaker": "Eric Levitz, Vox",
+   "quote": "Under the law, data centers will be legally obligated to pay for any new power infrastructure that their energy consumption necessitates.",
+   "about": "Data center infrastructure costs",
+   "review": [
+    {
+     "section": "2107",
+     "text": "it is the policy of the United States that computational load owners and computational load operators bear the full cost of any electric service that they require and the full cost of any infrastructure built to serve them, regardless of whether they take the electric service that they request, so that such costs are not borne by other customers, including residential customers",
+     "look": "who pays, and whether it depends on taking the service"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-07-vox-2",
+   "media_url": "https://www.vox.com/politics/513318/baaja-data-centers-permitting-congress",
+   "speaker": "Eric Levitz, Vox",
+   "quote": "the law explicitly empowers states to discriminate against data centers in the electricity market",
+   "about": "State rates for data centers",
+   "review": [
+    {
+     "section": "2107",
+     "text": "A State may— “(1) treat computational load owners and computational load operators as a separate class of retail electric service; and “(2) establish rates, charges, terms, conditions, and interconnection or service priorities for computational load owners and computational load operators that differ from, and that are less favorable than, those applicable to other large industrial, manufacturing, or commercial loads",
+     "look": "what a State may set for data centers"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-07-mackenzie-x-1",
+   "media_url": "https://x.com/AidanRMackenzie/status/2130020879526474224",
+   "speaker": "Aidan Mackenzie",
+   "quote": "The bill's only provisions for pipelines are limited to streamlining federal approvals within existing rights-of-way (that already get approved) and the state Section 401 changes.",
+   "about": "Pipeline provisions",
+   "review": [
+    {
+     "section": "2102",
+     "text": "The term ‘covered activity’ means any repair, maintenance, replacement, upgrade, rebuilding, modification, optimization, minor relocation, looping, compression, capacity-enhancement project, or addition to a covered facility",
+     "look": "which pipeline work is covered"
+    },
+    {
+     "section": "2102",
+     "text": "shall not be considered a major Federal action under the National Environmental Policy Act of 1969 (42 U.S.C. 4321 et seq.) if the covered activity remains within a covered area",
+     "look": "where the work must take place"
+    },
+    {
+     "section": "1202",
+     "text": "Notwithstanding the first sentence of subsection (a)(1), any applicant for a certificate of public convenience and necessity for a project under section 7 of the Natural Gas Act (15 U.S.C. 717f) or a Federal authorization or permit required to construct, modify, or operate an interstate transmission line project that may result in a direct point source discharge into the waters of the United States",
+     "look": "which projects need a State certification"
+    }
+   ]
   }
  ],
  "skipped": [
@@ -6213,6 +6284,11 @@
   {
    "media_url": "https://x.com/crackthemessage/status/2129787442534436884",
    "quote": "#BAAJA is indeed creating opportunities to build HSR projects across the US.",
+   "why": "A forecast of the law's effects; no passage states it."
+  },
+  {
+   "media_url": "https://x.com/HouseCommerce/status/2130022582925598918",
+   "quote": "American families could save up to $250 a year on their electric bills.",
    "why": "A forecast of the law's effects; no passage states it."
   }
  ]
