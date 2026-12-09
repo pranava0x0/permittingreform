@@ -49,7 +49,7 @@ SITE_URL = "https://pranava0x0.github.io/permittingreform/"
 REPO_URL = "https://github.com/pranava0x0/permittingreform"
 PDF_NAME = "bill.pdf"
 # The date the datasets were last captured and checked. Bump on a data refresh, not on a rebuild.
-DATA_AS_OF = "2026-12-07"
+DATA_AS_OF = "2026-12-08"
 # The day a build is for. The latest step is the newest timeline milestone on or before that day, and a
 # `next` whose day has passed is left out of every output: core data, llms.txt, llms-full.txt and the
 # no-script pages. A committed build is dated to DATA_AS_OF, so it stays deterministic and ci can prove
