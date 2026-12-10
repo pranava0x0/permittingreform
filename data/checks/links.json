@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "results": {
   "http://legal-planet.org/2026/11/08/the-revised-permitting-reform-bill/": {
    "cls": "ok",
@@ -480,6 +480,15 @@
     "media.2026-11-30-buffalo-s-fire-senate-approved-permitting-reform-legisl"
    ]
   },
+  "https://buildamericacaucus-harder.house.gov/media/press-releases/baaja-harder-cole-lead-bipartisan-bicameral-introduction-of-legislation-to-enact-senate-manager-s-amendment-reforms": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-03-rep-josh-harder-baaja-harder-cole-lead-bipartisan-bicameral"
+   ]
+  },
   "https://buildamericacaucus-harder.house.gov/media/press-releases/permitting-build-america-caucus-chairs-call-on-congress-to-pass-senate-permitting-deal": {
    "cls": "ok",
    "kind": "page",
@@ -763,6 +772,18 @@
     "overview.status"
    ]
   },
+  "https://clerk.house.gov/floor/20261209.xml": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "overview.status",
+    "overview.next",
+    "timeline.2026-12-09-house-passes-s-5848.source",
+    "amend.s-5848.source"
+   ]
+  },
   "https://clerk.house.gov/xml/lists/MemberData.xml": {
    "cls": "ok",
    "kind": "page",
@@ -1001,8 +1022,7 @@
    "note": "",
    "status": 200,
    "where": [
-    "overview.status",
-    "overview.next"
+    "overview.status"
    ]
   },
   "https://dustyjohnson.house.gov/media/press-releases/johnsons-bipartisan-digital-permitting-bill-passes-us-house": {
@@ -3468,6 +3488,16 @@
     "media.2026-11-25-the-hill-house-prepares-to-vote-on-bipartisan-ene"
    ]
   },
+  "https://thehill.com/policy/energy-environment/6269638-baaja-permitting-reform-tribes-data-centers/": {
+   "browser": "2026-12-09",
+   "cls": "blocked",
+   "kind": "page",
+   "note": "HTTP 403",
+   "status": 403,
+   "where": [
+    "media.2026-12-09-the-hill-house-passes-tweaks-to-permitting-bill-aimed-at-mi"
+   ]
+  },
   "https://theintercept.com/2026/12/01/baaja-house-vote-ice-detention-centers/": {
    "cls": "ok",
    "kind": "page",
@@ -3768,6 +3798,15 @@
    "status": 200,
    "where": [
     "media.2026-11-30-reuters-via-whtc-us-house-democratic-leader-says-permitti"
+   ]
+  },
+  "https://whtc.com/2026/12/09/us-house-passes-energy-permitting-bill-fixes-sending-to-trump/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-reuters-via-whtc-us-house-passes-energy-permitting-bill-fix"
    ]
   },
   "https://wisconsinexaminer.com/?p=48840": {
@@ -4368,6 +4407,15 @@
    "status": 200,
    "where": [
     "media.2026-12-03-breitbart-trump-signs-permitting-reform-bill-estimated-to-u"
+   ]
+  },
+  "https://www.buffalosfire.com/tribal-leaders-say-baaja-amendment-fails-to-substantially-address-the-bills-most-damaging-provisions": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-08-buffalo-s-fire-tribal-leaders-baaja-amendment-fails-to-subs"
    ]
   },
   "https://www.c2es.org/?p=25710": {
@@ -5106,6 +5154,16 @@
    "status": 200,
    "where": [
     "media.2026-12-03-deseret-news-trump-signs-lee-s-energy-permitting-bill"
+   ]
+  },
+  "https://www.dlapiper.com/en/insights/publications/2026/12/baaja-permitting-reform": {
+   "browser": "2026-12-09",
+   "cls": "blocked",
+   "kind": "page",
+   "note": "HTTP 429",
+   "status": 429,
+   "where": [
+    "media.2026-12-04-dla-piper-the-bipartisan-american-affordability-and-jobs-ac"
    ]
   },
   "https://www.doi.gov/pressreleases/department-interior-curbs-preferential-treatment-wind-energy": {
@@ -6253,6 +6311,15 @@
     "people.jim-walsh.quote"
    ]
   },
+  "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-food-water-watch-180-groups-to-congress-reject-egregious-da"
+   ]
+  },
   "https://www.foxnews.com/politics/trumps-sweeping-energy-victory-could-save-american-families-hundreds-year-experts-flag-major-caveat": {
    "cls": "ok",
    "kind": "page",
@@ -6542,7 +6609,7 @@
   "https://www.govinfo.gov/content/pkg/BILLS-119hr8739ih/html/BILLS-119hr8739ih.htm": {
    "cls": "ok",
    "kind": "page",
-   "note": "",
+   "note": "timeout: The read operation timed out",
    "status": 200,
    "where": [
     "compare.included.H.R. 8739",
@@ -6616,7 +6683,7 @@
   "https://www.govinfo.gov/content/pkg/BILLS-119hr9614eh/html/BILLS-119hr9614eh.htm": {
    "cls": "ok",
    "kind": "page",
-   "note": "",
+   "note": "read with curl",
    "status": 200,
    "where": [
     "compare.included.H.R. 9614"
@@ -9751,6 +9818,15 @@
     "media.2026-12-02-washington-examiner-daily-on-energy-we-re-just-getting-started-with-"
    ]
   },
+  "https://www.washingtonexaminer.com/news/house/4828882/congress-tweaks-landmark-baaja-permitting-reform-one-week-law/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-washington-examiner-congress-tweaks-baaja-permitting-reform"
+   ]
+  },
   "https://www.washingtonexaminer.com/policy/energy-and-environment/3106148/major-bipartisan-permitting-overhaul-bill-clears-senate-committee/": {
    "cls": "ok",
    "kind": "page",
@@ -10526,6 +10602,15 @@
     "media.2026-12-08-x-apienergy-this-is-going-to-make-it-easier-to-build-infrastructure-that"
    ]
   },
+  "https://x.com/APIenergy/status/2130773986262856001": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-apienergy-we-now-have-the-predictability-the-clarity-the-transparen"
+   ]
+  },
   "https://x.com/AidanRMackenzie": {
    "cls": "ok",
    "kind": "page",
@@ -11113,6 +11198,15 @@
     "media.2026-11-11-x-flintdibble-american-archaeology-is-facing-an-existential"
    ]
   },
+  "https://x.com/FrankPallone/status/2130831998956777763": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-frankpallone-i-m-a-yes-on-the-baaja-manager-s-amendment-because-it"
+   ]
+  },
   "https://x.com/Heritage/status/2128640723629039642": {
    "cls": "ok",
    "kind": "x",
@@ -11147,6 +11241,16 @@
    "status": 200,
    "where": [
     "media.2026-12-07-x-housecommerce-watch-with-the-bipartisan-american-affordability-and-jobs-act-now-law-american-families-could"
+   ]
+  },
+  "https://x.com/HouseDailyPress/status/2130806157140730249": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "timeline.2026-12-09-house-passes-s-5848.source",
+    "media.2026-12-09-x-housedailypress-the-house-is-beginning-up-to-40-mins-debate-on-s-58"
    ]
   },
   "https://x.com/IPAAaccess/status/2128633791954428049": {
@@ -11637,6 +11741,24 @@
     "media.2026-12-08-x-nathpo_org-this-from-hopi-thpo-stewart-koyiyumptewa-is-why-nathpo-will"
    ]
   },
+  "https://x.com/NATHPO_org/status/2130771467856187662": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-nathpo_org-this-is-why-nathpo-will-continue-working-with-tribal-lea"
+   ]
+  },
+  "https://x.com/NCAI1944/status/2130346243159187588": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-08-x-ncai1944-join-ncai-and-tribal-leaders-for-a-baaja-debrief-webinar-o"
+   ]
+  },
   "https://x.com/NRDC/status/2125631949511233936": {
    "cls": "ok",
    "kind": "x",
@@ -12036,6 +12158,15 @@
     "media.2026-12-07-x-nicoportuondo-andddd-the-managers-amendment-back-on-the-suspension-calendar-now"
    ]
   },
+  "https://x.com/NicoPortuondo/status/2130813222395458042": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-nicoportuondo-the-managers-amendment-to-the-permitting-reform-bill"
+   ]
+  },
   "https://x.com/Oceana_Pacific/status/2127530598025797671": {
    "cls": "ok",
    "kind": "x",
@@ -12405,6 +12536,15 @@
    "status": 200,
    "where": [
     "media.2026-12-08-x-repscottpeters-we-need-to-tackle-the-climate-crisis-but-right-now-permittin"
+   ]
+  },
+  "https://x.com/RepScottPeters/status/2130788991867699437": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-repscottpeters-i-was-glad-to-support-baaja-which-will-lower-costs-d"
    ]
   },
   "https://x.com/RepSummerLee/status/2123497047714341164": {
@@ -12994,6 +13134,15 @@
    "status": 200,
    "where": [
     "media.2026-12-08-x-senwhitehouse-good-progress-and-all-thanks-to-baaja"
+   ]
+  },
+  "https://x.com/SenWhitehouse/status/2130725814303850748": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-senwhitehouse-thank-you-secgranholm-and-natkeohane-baaja-lowers-emi"
    ]
   },
   "https://x.com/SenatePress/status/2119938132543946807": {
@@ -14030,6 +14179,52 @@
     "media.2026-12-08-x-siegelscribe-i-just-caught-up-w-stauber"
    ]
   },
+  "https://x.com/SiegelScribe/status/2130807912608211423": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-siegelscribe-debate-on-this-happening-now-on-floor-repgusbilirakis"
+   ]
+  },
+  "https://x.com/SiegelScribe/status/2130808945451163842": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-siegelscribe-dem-rep-stansbury-of-new-mexico-is-criticizing-the-baa"
+   ]
+  },
+  "https://x.com/SiegelScribe/status/2130809512042909903": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "timeline.2026-12-09-house-passes-s-5848.source",
+    "media.2026-12-09-x-siegelscribe-news-it-s-done-the-house-by-voice-vote-passed-a-manage"
+   ]
+  },
+  "https://x.com/SiegelScribe/status/2130811215630794773": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-siegelscribe-this-amendment-to-baaja-already-passed-the-senate-unan"
+   ]
+  },
+  "https://x.com/SiegelScribe/status/2130814838683345282": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-siegelscribe-the-substance-of-the-amendment-is-strong-but-more-than"
+   ]
+  },
   "https://x.com/SteveForbesCEO/status/2121333893328499058": {
    "cls": "ok",
    "kind": "x",
@@ -14155,6 +14350,15 @@
    "status": 200,
    "where": [
     "media.2026-12-06-x-thirdwayenergy-baaja-changes-the-status-quo"
+   ]
+  },
+  "https://x.com/ThirdWayEnergy/status/2130734976563867667": {
+   "cls": "ok",
+   "kind": "x",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-09-x-thirdwayenergy-a-vote-for-baaja-was-a-vote-for-over-100k-new-jobs"
    ]
   },
   "https://x.com/USRepMikeFlood/status/2123899316444008614": {

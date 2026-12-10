@@ -114,5 +114,31 @@ class HouseFloor(unittest.TestCase):
         self.assertEqual(len(errors), 2, errors)
 
 
+HOUSE_DAY = """<legislative_activity><floor_actions>
+<floor_action act-id="H37300"><action_time for-search="20261209T18:39:18">6:39:18 P.M. -</action_time>
+<action_item>S. 5848</action_item><action_description> On motion to suspend the rules and pass the bill Agreed to by voice vote. </action_description></floor_action>
+<floor_action act-id="H37300"><action_time for-search="20261209T17:02:00">5:02:00 P.M. -</action_time>
+<action_item>S. 675</action_item><action_description> On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays. </action_description></floor_action>
+</floor_actions></legislative_activity>"""
+
+
+class HouseLog(unittest.TestCase):
+    def run_log(self, pages):
+        errors = []
+        with patch.object(R, "fetch", fake(pages)):
+            out = R.house_log(R.dt.date(2026, 12, 8), R.dt.date(2026, 12, 9), errors)
+        return out, errors
+
+    def test_a_voice_vote_on_the_bill_is_found_and_another_bill_is_not(self):
+        # 2026-12-09: the House passed S. 5848 by voice vote; no roll call and no schedule line showed it.
+        out, errors = self.run_log({R.HOUSE_LOG.format(d="20261209"): (200, HOUSE_DAY)})
+        self.assertEqual(errors, [])  # December 8 answers 404 here: a day with no log is not an error
+        self.assertEqual(out, ["2026-12-09 6:39:18 P.M. - S. 5848 On motion to suspend the rules and pass the bill Agreed to by voice vote."])
+
+    def test_a_server_error_is_reported(self):
+        out, errors = self.run_log({R.HOUSE_LOG.format(d="20261208"): (503, ""), R.HOUSE_LOG.format(d="20261209"): (200, HOUSE_DAY)})
+        self.assertTrue(errors and "2026-12-08" in errors[0], errors)
+
+
 if __name__ == "__main__":
     unittest.main()

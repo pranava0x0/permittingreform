@@ -6167,6 +6167,95 @@
      "look": "which remedies a court may order under the historic preservation law"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-09-the-hill-1",
+   "media_url": "https://thehill.com/policy/energy-environment/6269638-baaja-permitting-reform-tribes-data-centers/",
+   "speaker": "The Hill",
+   "quote": "As it stands now, the law excludes projects that are not “subject to substantial federal control and responsibility,”",
+   "about": "which projects get historic preservation review",
+   "review": [
+    {
+     "section": "2301",
+     "text": "The term ‘undertaking’ means a project, activity, or program that— “(i) requires a Federal permit, license, or approval; and “(ii) is subject to substantial Federal control and responsibility.",
+     "look": "which projects count"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-09-washington-examiner-1",
+   "media_url": "https://www.washingtonexaminer.com/news/house/4828882/congress-tweaks-landmark-baaja-permitting-reform-one-week-law/",
+   "speaker": "Washington Examiner",
+   "quote": "As written, BAAJA excluded projects that are “not subject to substantial federal control and responsibility.”",
+   "about": "which projects get historic preservation review",
+   "review": [
+    {
+     "section": "2301",
+     "text": "The term ‘undertaking’ means a project, activity, or program that— “(i) requires a Federal permit, license, or approval; and “(ii) is subject to substantial Federal control and responsibility.",
+     "look": "which projects count"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-09-washington-examiner-2",
+   "media_url": "https://www.washingtonexaminer.com/news/house/4828882/congress-tweaks-landmark-baaja-permitting-reform-one-week-law/",
+   "speaker": "Washington Examiner",
+   "quote": "When originally signed, BAAJA allocated $200 million for the Historic Preservation Fund.",
+   "about": "Historic Preservation Fund money",
+   "review": [
+    {
+     "section": "2302",
+     "text": "For each of fiscal years 2027 through 2036, there is authorized to be appropriated, from the unappropriated balance of the Historic Preservation Fund on September 30, 2026, or the general fund of the Treasury, $200,000,000 for deposit in the Historic Preservation Fund.",
+     "look": "the amount, the years and whether the money is authorized or appropriated"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-04-dla-piper-1",
+   "media_url": "https://www.dlapiper.com/en/insights/publications/2026/12/baaja-permitting-reform",
+   "speaker": "DLA Piper attorneys",
+   "quote": "Under Section 1401, agencies generally cannot revoke, suspend, or change a permit once it is in effect, except in narrow cases.",
+   "about": "permit certainty",
+   "review": [
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which actions are barred and from what date"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-04-dla-piper-2",
+   "media_url": "https://www.dlapiper.com/en/insights/publications/2026/12/baaja-permitting-reform",
+   "speaker": "DLA Piper attorneys",
+   "quote": "Tribes and other parties get firm 30-day response windows, and lawsuits must be filed within 150 days.",
+   "about": "historic preservation review deadlines",
+   "review": [
+    {
+     "section": "2301",
+     "text": "If the State Historic Preservation Officer, Tribal Historic Preservation Officer, Indian tribe, Native Hawaiian organization, or local government fails to respond within 30 days of receipt of a request for review of any report or finding by the applicable Federal official, the applicable Federal official shall proceed to the",
+     "look": "the number of days and what happens when no response comes"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-09-repscottpeters-x-1",
+   "media_url": "https://x.com/RepScottPeters/status/2130788991867699437",
+   "speaker": "Rep. Scott Peters",
+   "quote": "make data centers foot their own costs",
+   "about": "data center costs",
+   "review": [
+    {
+     "section": "2107",
+     "text": "it is the policy of the United States that computational load owners and computational load operators bear the full cost of any electric service that they require and the full cost of any infrastructure built to serve them, regardless of whether they take the electric service that they request, so that such costs are not borne by other customers, including residential customers;",
+     "look": "who pays the cost"
+    },
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "who pays the cost"
+    }
+   ]
   }
  ],
  "skipped": [
@@ -6574,6 +6663,46 @@
    "media_url": "https://www.rigzone.com/news/baaja_permitting_bill_becomes_law-07-dec-2026-185252-article/",
    "quote": "permitting reform does not extend the windows within which projects must begin construction to qualify for credits",
    "why": "A statement about tax-credit deadlines in another law; no passage of this law to point at."
+  },
+  {
+   "media_url": "https://whtc.com/2026/12/09/us-house-passes-energy-permitting-bill-fixes-sending-to-trump/",
+   "quote": "raises authorization for the Historic Preservation Fund to $300 million from $200 million.",
+   "why": "Describes S. 5848, a separate bill that has passed both chambers and is not yet law, not the text of H.R. 2347 as signed."
+  },
+  {
+   "media_url": "https://thehill.com/policy/energy-environment/6269638-baaja-permitting-reform-tribes-data-centers/",
+   "quote": "the new measure exempts facilities or equipment that are “primarily” used to provide wireline or mobile internet access.",
+   "why": "Describes S. 5848, a separate bill that has passed both chambers and is not yet law, not the text of H.R. 2347 as signed."
+  },
+  {
+   "media_url": "https://www.washingtonexaminer.com/news/house/4828882/congress-tweaks-landmark-baaja-permitting-reform-one-week-law/",
+   "quote": "It also gives regulators with the Federal Energy Regulatory Commission the authority to require project developers to restore the land after construction, as a condition of their permit.",
+   "why": "Describes S. 5848, a separate bill that has passed both chambers and is not yet law, not the text of H.R. 2347 as signed."
+  },
+  {
+   "media_url": "https://www.buffalosfire.com/tribal-leaders-say-baaja-amendment-fails-to-substantially-address-the-bills-most-damaging-provisions",
+   "quote": "The amendment appropriates $300 million for the Historic Preservation Fund",
+   "why": "Describes S. 5848, a separate bill that has passed both chambers and is not yet law, not the text of H.R. 2347 as signed."
+  },
+  {
+   "media_url": "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",
+   "quote": "legislation that would create exemptions for data centers from ratepayer protections in BAAJA",
+   "why": "Describes S. 5848, a separate bill that has passed both chambers and is not yet law, not the text of H.R. 2347 as signed."
+  },
+  {
+   "media_url": "https://buildamericacaucus-harder.house.gov/media/press-releases/baaja-harder-cole-lead-bipartisan-bicameral-introduction-of-legislation-to-enact-senate-manager-s-amendment-reforms",
+   "quote": "This amendment makes permitting requirements even clearer, strengthens protections for Tribal sovereignty, and adds new safeguards for landowners throughout transmission line siting and construction.",
+   "why": "Describes S. 5848, a separate bill that has passed both chambers and is not yet law, not the text of H.R. 2347 as signed."
+  },
+  {
+   "media_url": "https://x.com/ThirdWayEnergy/status/2130734976563867667",
+   "quote": "A vote for BAAJA was a vote for over 100k new jobs.",
+   "why": "A forecast of the law's effects; no passage states it."
+  },
+  {
+   "media_url": "https://x.com/SenWhitehouse/status/2130725814303850748",
+   "quote": "BAAJA lowers emissions and costs by bringing more clean (affordable) energy on the grid faster.",
+   "why": "A forecast of the law's effects; no passage states it."
   }
  ]
 }
