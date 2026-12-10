@@ -52,16 +52,29 @@ class Rolls(unittest.TestCase):
 
 
 class FloorLog(unittest.TestCase):
-    def run_main(self, lines, seen):
-        state = {"senate_last": 279, "house_last": 327, "checked": "2026-11-21", "floor_log_seen": seen}
+    def run_main(self, lines, seen, house_lines=(), house_seen=()):
+        state = {"senate_last": 279, "house_last": 327, "checked": "2026-11-21", "floor_log_seen": seen,
+                 "house_log_seen": list(house_seen)}
         tmp = Path(tempfile.mkdtemp()) / "floor_state.json"
         tmp.write_text(json.dumps(state))
         with patch.object(R, "senate", lambda a, e: []), patch.object(R, "house", lambda a, e: []), \
              patch.object(R, "record", lambda a, b, e: []), patch.object(R, "house_floor", lambda t, e: []), \
              patch.object(R, "floor_log", lambda e: {"url": "u", "lines": lines, "next": ""}), \
+             patch.object(R, "house_log", lambda a, b, e: list(house_lines)), \
+             patch.object(R, "fetch", self.no_network), \
              patch.object(R, "STATE", tmp), patch.object(sys, "argv", ["x", "--today", "2026-11-21"]), \
              patch("builtins.print"):
             return R.main()
+
+    @staticmethod
+    def no_network(url, timeout=30):
+        # Every source main() reads is stubbed above; a source added without a stub fails here, not on the network.
+        raise AssertionError(f"main() fetched {url} in a unit test")
+
+    def test_new_house_log_action_touches_the_bill_and_a_seen_one_does_not(self):
+        line = "2026-12-09 6:39:18 P.M. - S. 5848 On motion to suspend the rules and pass the bill Agreed to by voice vote."
+        self.assertEqual(self.run_main([], [], house_lines=[line]), 10)
+        self.assertEqual(self.run_main([], [], house_lines=[line], house_seen=[line]), 0)
 
     def test_new_floor_log_line_touches_the_bill(self):
         self.assertEqual(self.run_main(["H.R. 2347 passed"], []), 10)
