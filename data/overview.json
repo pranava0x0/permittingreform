@@ -7,8 +7,15 @@
   }
  },
  "status": {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "points": [
+   {
+    "text": "On December 9 the House passed S. 5848 by voice vote under suspension of the rules. The Senate passed the same bill on December 3, so it goes to the President. It makes technical changes to the new law.",
+    "source": {
+     "label": "House floor proceedings",
+     "url": "https://clerk.house.gov/floor/20261209.xml"
+    }
+   },
    {
     "text": "On December 8 the House received the Senate's message that it had passed S. 5848 and did not take the bill up. The bill stays on the week's suspension list. The House next meets on December 9 at 10 a.m.",
     "source": {
@@ -208,12 +215,12 @@
   ]
  },
  "next": {
-  "until": "2026-12-11",
-  "as_of": "2026-12-08",
-  "text": "House may vote on S. 5848.",
+  "until": "2026-12-24",
+  "as_of": "2026-12-09",
+  "text": "S. 5848 goes to the President.",
   "source": {
-   "label": "Schedule",
-   "url": "https://docs.house.gov/floor/Default.aspx?date=20261207"
+   "label": "House",
+   "url": "https://clerk.house.gov/floor/20261209.xml"
   }
  },
  "headlines": [

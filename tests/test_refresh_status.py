@@ -52,16 +52,29 @@ class Rolls(unittest.TestCase):
 
 
 class FloorLog(unittest.TestCase):
-    def run_main(self, lines, seen):
-        state = {"senate_last": 279, "house_last": 327, "checked": "2026-11-21", "floor_log_seen": seen}
+    def run_main(self, lines, seen, house_lines=(), house_seen=()):
+        state = {"senate_last": 279, "house_last": 327, "checked": "2026-11-21", "floor_log_seen": seen,
+                 "house_log_seen": list(house_seen)}
         tmp = Path(tempfile.mkdtemp()) / "floor_state.json"
         tmp.write_text(json.dumps(state))
         with patch.object(R, "senate", lambda a, e: []), patch.object(R, "house", lambda a, e: []), \
              patch.object(R, "record", lambda a, b, e: []), patch.object(R, "house_floor", lambda t, e: []), \
              patch.object(R, "floor_log", lambda e: {"url": "u", "lines": lines, "next": ""}), \
+             patch.object(R, "house_log", lambda a, b, e: list(house_lines)), \
+             patch.object(R, "fetch", self.no_network), \
              patch.object(R, "STATE", tmp), patch.object(sys, "argv", ["x", "--today", "2026-11-21"]), \
              patch("builtins.print"):
             return R.main()
+
+    @staticmethod
+    def no_network(url, timeout=30):
+        # Every source main() reads is stubbed above; a source added without a stub fails here, not on the network.
+        raise AssertionError(f"main() fetched {url} in a unit test")
+
+    def test_new_house_log_action_touches_the_bill_and_a_seen_one_does_not(self):
+        line = "2026-12-09 6:39:18 P.M. - S. 5848 On motion to suspend the rules and pass the bill Agreed to by voice vote."
+        self.assertEqual(self.run_main([], [], house_lines=[line]), 10)
+        self.assertEqual(self.run_main([], [], house_lines=[line], house_seen=[line]), 0)
 
     def test_new_floor_log_line_touches_the_bill(self):
         self.assertEqual(self.run_main(["H.R. 2347 passed"], []), 10)
@@ -112,6 +125,32 @@ class HouseFloor(unittest.TestCase):
     def test_a_page_that_is_not_the_schedule_is_an_error(self):
         out, errors = self.run_floor((200, "<html>Bills this week</html>"), (503, ""))
         self.assertEqual(len(errors), 2, errors)
+
+
+HOUSE_DAY = """<legislative_activity><floor_actions>
+<floor_action act-id="H37300"><action_time for-search="20261209T18:39:18">6:39:18 P.M. -</action_time>
+<action_item>S. 5848</action_item><action_description> On motion to suspend the rules and pass the bill Agreed to by voice vote. </action_description></floor_action>
+<floor_action act-id="H37300"><action_time for-search="20261209T17:02:00">5:02:00 P.M. -</action_time>
+<action_item>S. 675</action_item><action_description> On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays. </action_description></floor_action>
+</floor_actions></legislative_activity>"""
+
+
+class HouseLog(unittest.TestCase):
+    def run_log(self, pages):
+        errors = []
+        with patch.object(R, "fetch", fake(pages)):
+            out = R.house_log(R.dt.date(2026, 12, 8), R.dt.date(2026, 12, 9), errors)
+        return out, errors
+
+    def test_a_voice_vote_on_the_bill_is_found_and_another_bill_is_not(self):
+        # 2026-12-09: the House passed S. 5848 by voice vote; no roll call and no schedule line showed it.
+        out, errors = self.run_log({R.HOUSE_LOG.format(d="20261209"): (200, HOUSE_DAY)})
+        self.assertEqual(errors, [])  # December 8 answers 404 here: a day with no log is not an error
+        self.assertEqual(out, ["2026-12-09 6:39:18 P.M. - S. 5848 On motion to suspend the rules and pass the bill Agreed to by voice vote."])
+
+    def test_a_server_error_is_reported(self):
+        out, errors = self.run_log({R.HOUSE_LOG.format(d="20261208"): (503, ""), R.HOUSE_LOG.format(d="20261209"): (200, HOUSE_DAY)})
+        self.assertTrue(errors and "2026-12-08" in errors[0], errors)
 
 
 if __name__ == "__main__":

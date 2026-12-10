@@ -42,6 +42,9 @@ CREC_MODS = "https://www.govinfo.gov/metadata/pkg/CREC-{d}/mods.xml"
 # H.R. 2347 under "pursuant to a rule" went unseen).
 HOUSE_FLOOR = "https://docs.house.gov/floor/Download.aspx?file=/billsthisweek/{d}/{d}.xml"
 DAILYPRESS = "https://www.dailypress.senate.gov/?nc={t}"
+# The House floor log for one day. A bill passed by voice vote has no roll call and, once passed,
+# no line on the schedule: on 2026-12-09 the House passed S. 5848 that way and only this log showed it.
+HOUSE_LOG = "https://clerk.house.gov/floor/{d}.xml"
 # Bills to look for on the House schedule: the law's vehicle and S. 5848, the Senate-passed
 # technical changes to it (on 2026-12-07 the week's list gained S. 5848 and a match on
 # H.R. 2347 alone reported "0 items").
@@ -166,6 +169,24 @@ def house_floor(today: dt.date, errors: list[str]) -> list[dict]:
     return out
 
 
+def house_log(since: dt.date, today: dt.date, errors: list[str]) -> list[str]:
+    """Each House floor action on H.R. 2347 or S. 5848 from the last check through today, as
+    "<date> <time> <bill> <action>". A day the House did not meet answers 404, which is no log."""
+    out, d = [], since
+    while d <= today:
+        url = HOUSE_LOG.format(d=d.strftime("%Y%m%d"))
+        status, page = fetch(url)
+        if status == 200 and "<floor_actions" in page:
+            for act in re.findall(r"<floor_action\b.*?</floor_action>", page, re.S):
+                item, text = tag(act, "action_item"), tag(act, "action_description")
+                if FLOOR_BILLS.search(item) or FLOOR_BILLS.search(text):
+                    out.append(f"{d.isoformat()} {tag(act, 'action_time')} {item} {text}".replace("  ", " ")[:400])
+        elif status != 404:
+            errors.append(f"House floor log {d}: HTTP {status}, no floor actions XML")
+        d += dt.timedelta(days=1)
+    return sorted(set(out))
+
+
 def floor_log(errors: list[str]) -> dict:
     url = DAILYPRESS.format(t=int(time.time()))
     status, page = fetch(url)
@@ -196,13 +217,16 @@ def main() -> int:
         "house": house(state["house_last"], errors),
         "record": record(dt.date.fromisoformat(state["checked"]), today, errors),
         "house_floor": house_floor(today, errors),
+        "house_log": house_log(dt.date.fromisoformat(state["checked"]), today, errors),
         "senate_floor": floor_log(errors),
         "errors": errors,
     }
     seen_log = set(state.get("floor_log_seen", []))
     rep["senate_floor"]["new"] = [x for x in rep["senate_floor"]["lines"] if x not in seen_log]
+    seen_house = set(state.get("house_log_seen", []))
+    rep["house_log_new"] = [x for x in rep["house_log"] if x not in seen_house]
     touches = (any(r["bill"] for r in rep["senate"] + rep["house"]) or rep["record"]
-               or any(w["mentions"] for w in rep["house_floor"]) or rep["senate_floor"]["new"])
+               or any(w["mentions"] for w in rep["house_floor"]) or rep["senate_floor"]["new"] or rep["house_log_new"])
     if a.json:
         print(json.dumps(rep, ensure_ascii=False, indent=1))
     else:
@@ -217,6 +241,9 @@ def main() -> int:
             print(f"  House floor week of {w['week_of']}: " + (f"{len(w['mentions'])} item(s) on H.R. 2347 or S. 5848" if w["posted"] else "not posted yet") + f" {w['url']}")
             for m in w["mentions"]:
                 print(f"    ... {m}")
+        print(f"  House floor log: {len(rep['house_log'])} action(s) on H.R. 2347 or S. 5848, {len(rep['house_log_new'])} new since the last --write")
+        for x in rep["house_log_new"]:
+            print(f"    ... {x}")
         sf = rep["senate_floor"]
         print(f"  Senate floor log: {len(sf['lines'])} line(s) on the bill, {len(sf['new'])} new since the last --write; {sf.get('next', '')}")
         for x in sf["new"]:
@@ -228,7 +255,8 @@ def main() -> int:
         new = {"senate_last": max([state["senate_last"]] + [r["number"] for r in rep["senate"]]),
                "house_last": max([state["house_last"]] + [r["number"] for r in rep["house"]]),
                "checked": today.isoformat(),
-               "floor_log_seen": sorted(set(state.get("floor_log_seen", [])) | set(rep["senate_floor"]["lines"]))}
+               "floor_log_seen": sorted(set(state.get("floor_log_seen", [])) | set(rep["senate_floor"]["lines"])),
+               "house_log_seen": sorted(set(state.get("house_log_seen", [])) | set(rep["house_log"]))}
         STATE.write_text(json.dumps(new, indent=1) + "\n")
     if errors:
         return 2
