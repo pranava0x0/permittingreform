@@ -2603,6 +2603,7 @@
           D.passed && D.passed.pages[r.id] ? el("a", { href: D.passed.pdf + "#page=" + D.passed.pages[r.id][0], target: "_blank", rel: "noopener" }, "Passed " + S.formatPages(D.passed.pages[r.id][0], D.passed.pages[r.id][1])) : null,
           o ? el("a", { href: secHref(o.n) }, "September version") : null),
         o ? compareLinks(o.n) : null,
+        r.status !== "dropped" ? pendingNote(null, r.n) : null,
         origin ? el("section", { class: "sec-part", "aria-labelledby": "h-am-origin" },
           el("h2", { id: "h-am-origin" }, "Source bill"),
           el("p", null, ext(origin.url, origin.bill + ", " + origin.name), ". Introduced " + S.formatDate(origin.introduced) + " by " + origin.sponsor +
@@ -2659,8 +2660,8 @@
     return pendingFor(hit && hit.n ? hit.n : n);
   }
   const subId = (id) => id.replace(/^([a-z])/, "($1)");
-  function pendingNote(n) {
-    const list = pendingChanges(n);
+  function pendingNote(n, law) {
+    const list = law ? pendingFor(law) : pendingChanges(n);
     if (!list.length) return null;
     const P = D.s5848;
     return el("details", { class: "am-note pending" },
