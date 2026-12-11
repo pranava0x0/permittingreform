@@ -332,8 +332,8 @@
         : rh && rh.tally.length ? card("#/votes", "House vote: what members say", rh.tally.map((t) => t[1] + " " + t[0].toLowerCase()).join(" · ")) : null,
       rv.length ? card("#/votes/senate", "Senate votes", rv.slice().reverse().map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · ")) : null,
       re && re.count ? card("#/positions/estimates", "Published estimates", re.count + " figures from " + re.publishers + " publishers") : null);
-    const about = el("p", { class: "note overview-note" }, "Not yet law. Bill pages show the " + S.formatDate(m.released) + " text: " + num(m.pages) + " pages, " + m.sections + " sections. ",
-      ix ? ["The text both chambers passed is on the ", el("a", { href: "#/amendments" }, "Amendments"), " pages. "] : null,
+    const about = el("p", { class: "note overview-note" }, "Law since December 3. Bill pages show the " + S.formatDate(m.released).replace(/, \d{4}$/, "") + " draft; ",
+      ix ? ["the signed text is under ", el("a", { href: "#/amendments" }, "Amendments"), ". "] : null,
       pdfLink(1, "Bill PDF", "plain"), " · ", ext(o.summary.source.url, "Senate EPW release"), " · ",
       el("a", { href: "#/method" }, D.checks.inference && (D.checks.inference.stale || D.checks.inference.flagged || D.checks.inference.unchecked) ? "Review incomplete" : "Review status"));
 
@@ -608,6 +608,7 @@
       ownerLine(s.n, true),
       compareLinks(s.n),
       amendNote(s.n),
+      pendingNote(s.n),
       el("section", { class: "sec-part machine", "aria-labelledby": "h-sum" },
         el("h2", { id: "h-sum" }, "Summary", el("span", { class: "credit-inline" }, "AI-written")),
         s.ps.map((para) => el("p", { class: "summary" }, citedSentences(para, s.n))),
@@ -2602,6 +2603,7 @@
           D.passed && D.passed.pages[r.id] ? el("a", { href: D.passed.pdf + "#page=" + D.passed.pages[r.id][0], target: "_blank", rel: "noopener" }, "Passed " + S.formatPages(D.passed.pages[r.id][0], D.passed.pages[r.id][1])) : null,
           o ? el("a", { href: secHref(o.n) }, "September version") : null),
         o ? compareLinks(o.n) : null,
+        r.status !== "dropped" ? pendingNote(null, r.n) : null,
         origin ? el("section", { class: "sec-part", "aria-labelledby": "h-am-origin" },
           el("h2", { id: "h-am-origin" }, "Source bill"),
           el("p", null, ext(origin.url, origin.bill + ", " + origin.name), ". Introduced " + S.formatDate(origin.introduced) + " by " + origin.sponsor +
@@ -2647,6 +2649,27 @@
     const verb = { edited: "edits", dropped: "drops", moved: "renumbers" }[hit.status];
     return el("p", { class: "am-note" }, "The " + S.formatDate(ix.date) + " substitute " + verb + " this section" + (hit.status === "moved" ? " as Sec. " + hit.n : "") + ". ",
       el("a", { href: "#/amendments/sec/" + hit.id }, "See the changes"));
+  }
+
+  /* S. 5848 amends the law; on a section page, what it would change there and its text. */
+  function pendingFor(law) {
+    return D.s5848 ? D.s5848.changes.filter((c) => c.sections.indexOf(law) >= 0) : [];
+  }
+  function pendingChanges(n) {
+    const hit = D.amend_index && D.amend_index.sections[n];
+    return pendingFor(hit && hit.n ? hit.n : n);
+  }
+  const subId = (id) => id.replace(/^([a-z])/, "($1)");
+  function pendingNote(n, law) {
+    const list = law ? pendingFor(law) : pendingChanges(n);
+    if (!list.length) return null;
+    const P = D.s5848;
+    return el("details", { class: "am-note pending" },
+      el("summary", null, P.status_text + " It would change this section: " + list.map((c) => "section 1" + subId(c.id)).join(", ") + "."),
+      list.map((c) => el("div", { class: "pending-change" },
+        el("p", null, el("strong", null, subId(c.id) + " " + c.heading + ". "), c.note, el("span", { class: "credit-inline" }, "AI-written")),
+        el("blockquote", { class: "pending-text" }, c.text))),
+      el("p", null, ext(P.source.url, P.source.label)));
   }
 
   /* ---------- router ---------- */
