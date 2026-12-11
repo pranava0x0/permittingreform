@@ -320,8 +320,8 @@
 
       // A scheduled date in the past says so, rather than reading as upcoming.
       nextStep());
-    /* The four questions a first-time reader asks after "what is it", one tap each. Positions on the
-       September bill and reactions to the November substitute are counted apart, never pooled. */
+    /* Start here: what agencies must do under the law, one tap each. The debate grid below keeps
+       positions on the September bill and reactions to the November substitute apart, never pooled. */
     const card = (href, title, sub) => el("a", { class: "start-card", href: href }, el("span", { class: "start-title" }, title), el("span", { class: "start-sub" }, sub));
     const dated = D.coming_due || [];
     const start = el("nav", { class: "start-grid", "aria-label": "Start here" },
@@ -346,7 +346,7 @@
         el("span", { class: "due-date" }, S.formatDate(x.date)),
         el("span", { class: "due-what" }, el("strong", null, x.agency || "Agency"), ": " + x.action + " ",
           el("a", { href: "#/implementation/" + x.section }, "Sec. " + x.section))))),
-      el("p", null, el("a", { href: "#/deadlines" }, "All " + dated.length + " deadlines"), ahead.length < dated.length ? " · " + (dated.length - ahead.length) + " past" : null)) : null;
+      el("p", null, el("a", { href: "#/deadlines" }, "Every action with a due date"), ahead.length < dated.length ? " · " + (dated.length - ahead.length) + " past" : null)) : null;
     const about = el("p", { class: "note overview-note" }, "Law since December 3. Bill pages show the " + S.formatDate(m.released).replace(/, \d{4}$/, "") + " draft; ",
       ix ? ["the signed text is under ", el("a", { href: "#/amendments" }, "Amendments"), ". "] : null,
       pdfLink(1, "Bill PDF", "plain"), " · ", ext(o.summary.source.url, "Senate EPW release"), " · ",
