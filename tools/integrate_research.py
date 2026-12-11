@@ -51,6 +51,8 @@ TOPIC_MAP = {
     "broadband": None, "states": None, "energy-data": None, "rule": None, "industry": None, "labor": None,
     "jobs": None, "rhodium": None, "federal-funding": None, "think-tank": None, "law-firm-alert": None,
     "implementation": None, "clean-air-act": None, "pjm": "transmission",
+    "enactment": "white-house", "s5848": "congress", "clean-air": None, "editorial": None, "analysis": None,
+    "staffing": None, "state-local": None, "permit-certainty": "permit-certainty",
 }
 # Timeline events tied to the bill sections that respond to them.
 EVENT_SECTIONS = {
