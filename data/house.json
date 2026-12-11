@@ -1,6 +1,6 @@
 {
  "_about": "What House members have said about the bill the Senate passed, the Senate amendment to H.R. 2347. One row per member, named by Bioguide id; tools/build.py takes the name, party, state and district from data/house/roster.json (tools/house_roster.py). says: yes (says they will vote yes), for (speaks for the bill by name or urges Congress to pass it; no vote stated), not_as_written (cannot support it as written, in its current form or without changes), against (speaks against the bill by name; no vote stated), no (says they will vote no, or urges a no vote), undecided. basis: stated (the member's own words), signed (a letter or joint statement the member put their name to), reported (a named reporter's or outlet's sentence; speaker names them). quote is verbatim from url. A statement about permitting in general that does not refer to this bill is not a row. Nothing is inferred from party, caucus, committee or an earlier vote. groups say for, not_as_written or against; speaker marks a row that quotes an outlet's report. counts are other sites' tallies, described and not adopted.",
- "as_of": "2026-12-01",
+ "as_of": "2026-12-10",
  "note": "Each row quotes the member. No one is placed by party or past votes.",
  "rules": {
   "url": "https://rules.house.gov/bill/119/hr-2347",
@@ -1877,6 +1877,17 @@
    "url": "https://www.kuer.org/politics-government/2026-12-01/house-passes-bajaa-bipartisan-american-affordability-jobs-act",
    "outlet": "KUER",
    "speaker": "KUER"
+  },
+  {
+   "id": "L000601",
+   "roll": 332,
+   "vote": "Nay",
+   "kind": "interview",
+   "basis": "stated",
+   "date": "2026-12-10",
+   "quote": "I voted against it in part because I want to really make sure that this gets fixed in the coming weeks",
+   "url": "https://wcpo.com/news/local-news/new-federal-law-aims-to-protect-residents-from-data-center-electricity-costs-but-questions-remain",
+   "outlet": "WCPO 9 (Cincinnati)"
   }
  ]
 }
