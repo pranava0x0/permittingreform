@@ -105,7 +105,8 @@ def build(errors: list[str]) -> dict | None:
     if not floor:
         errors.append("S. 5848: no row in data/amendments.json floor")
     return {"number": "S. 5848", "source": SOURCE, "status": (floor or {}).get("status"),
-            "status_text": STATUS_TEXT.get((floor or {}).get("status"), ""), "changes": changes}
+            "status_text": STATUS_TEXT.get((floor or {}).get("status"), ""),
+            "verb": "changes" if (floor or {}).get("status") == "law" else "would change", "changes": changes}
 
 
 def by_section(doc: dict | None) -> dict:

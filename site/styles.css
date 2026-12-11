@@ -775,6 +775,11 @@ ins { background: var(--ins-bg); color: var(--ins-text); text-decoration: underl
 .am-stance > summary::after { margin-left: 12px; }
 
 /* Overview: one tap to each of the questions after "what is it". */
+.due-list { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
+.due-list li { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid var(--border); }
+.due-what { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.due-date { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: var(--fs-small); }
+@media (min-width: 600px) { .due-list li { grid-template-columns: 9em 1fr; gap: 12px; } .due-date { font-size: inherit; } }
 .start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: 16px 0 4px; border-bottom: 1px solid var(--border); }
 .start-card { display: flex; flex-direction: column; gap: 2px; min-height: 56px; padding: 8px 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
 .start-title { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }

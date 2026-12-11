@@ -314,6 +314,7 @@
       el("h1", null, "BAAJA"),
       el("p", { class: "subtitle" }, m.short_title),
       el("p", { class: "summary" }, o.summary.text),
+      o.law ? el("p", { class: "facts" }, o.law.text + " ", ext(o.law.source.url, o.law.source.label)) : null,
       el("p", { class: "facts" }, "Introduced " + S.formatDate(m.released).replace(/, \d{4}$/, "") + " by Sens. " + m.sponsors.map((x) => x.replace(/ \(.*$/, "").split(" ").pop()).join(", ").replace(/, ([^,]*)$/, " and $1") +
         ". ", ext(o.summary.source.url, o.summary.source.label)),
 
@@ -322,23 +323,37 @@
     /* The four questions a first-time reader asks after "what is it", one tap each. Positions on the
        September bill and reactions to the November substitute are counted apart, never pooled. */
     const card = (href, title, sub) => el("a", { class: "start-card", href: href }, el("span", { class: "start-title" }, title), el("span", { class: "start-sub" }, sub));
+    const dated = D.coming_due || [];
     const start = el("nav", { class: "start-grid", "aria-label": "Start here" },
+      D.recent.implementation ? card("#/implementation", "Implementation", D.recent.implementation.actions + " agency actions by section") : null,
+      dated.length ? card("#/deadlines", "Deadlines", dated.length + " actions with a due date") : null,
+      card("#/agencies", "By agency", "What each agency must do"),
+      card("#/compare", "Compare with current law", "Current law, SPEED Act, 2024 Senate bill"));
+    const debate = el("nav", { class: "start-grid", "aria-label": "The debate and the votes" },
       ix ? card("#/amendments", "What changed on " + S.formatDate(ix.date).replace(/, \d{4}$/, ""), ix.counts.edited + " sections edited, " + ix.counts["new"] + " added") : null,
       pos ? card("#/positions", "Positions on the bill", pos.supports + " support · " + pos.opposes + " oppose") : null,
       ix ? card("#/amendments/reactions", "Reactions to the substitute", ix.reactions.supports + " support · " + ix.reactions.opposes + " oppose") : null,
-      D.recent.implementation ? card("#/implementation", "Implementation", D.recent.implementation.actions + " agency actions · " + D.recent.implementation.tracked + " duties tracked") : null,
-      card("#/compare", "Compare with other bills", "Current law, SPEED Act, 2024 Senate bill"),
       (D.recent.house_votes || []).length ? card("#/votes", "House passage", D.recent.house_votes.map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · "))
         : rh && rh.tally.length ? card("#/votes", "House vote: what members say", rh.tally.map((t) => t[1] + " " + t[0].toLowerCase()).join(" · ")) : null,
       rv.length ? card("#/votes/senate", "Senate votes", rv.slice().reverse().map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · ")) : null,
       re && re.count ? card("#/positions/estimates", "Published estimates", re.count + " figures from " + re.publishers + " publishers") : null);
+    /* The next agency deadlines, counted from the signing; past ones drop off on the reader's own date. */
+    const today = new Date().toISOString().slice(0, 10);
+    const ahead = dated.filter((x) => x.date >= today);
+    const due = ahead.length ? el("section", { class: "block", "aria-labelledby": "h-due" },
+      el("h2", { id: "h-due" }, "Coming due"),
+      el("ul", { class: "due-list" }, ahead.slice(0, 4).map((x) => el("li", null,
+        el("span", { class: "due-date" }, S.formatDate(x.date)),
+        el("span", { class: "due-what" }, el("strong", null, x.agency || "Agency"), ": " + x.action + " ",
+          el("a", { href: "#/implementation/" + x.section }, "Sec. " + x.section))))),
+      el("p", null, el("a", { href: "#/deadlines" }, "All " + dated.length + " deadlines"), ahead.length < dated.length ? " · " + (dated.length - ahead.length) + " past" : null)) : null;
     const about = el("p", { class: "note overview-note" }, "Law since December 3. Bill pages show the " + S.formatDate(m.released).replace(/, \d{4}$/, "") + " draft; ",
       ix ? ["the signed text is under ", el("a", { href: "#/amendments" }, "Amendments"), ". "] : null,
       pdfLink(1, "Bill PDF", "plain"), " · ", ext(o.summary.source.url, "Senate EPW release"), " · ",
       el("a", { href: "#/method" }, D.checks.inference && (D.checks.inference.stale || D.checks.inference.flagged || D.checks.inference.unchecked) ? "Review incomplete" : "Review status"));
 
     const status = el("section", { class: "block", "aria-labelledby": "h-status" },
-      el("h2", { id: "h-status" }, "Status"),
+      el("h2", { id: "h-status" }, "The road to the law"),
       el("ul", { class: "status-list" }, o.status.points.map((p) =>
         el("li", null, p.text + " ", el("span", { class: "sources-inline" }, ext(p.source.url, p.source.label))))));
 
@@ -409,9 +424,11 @@
             el("span", { class: "feed-meta" }, S.formatDate(e.date))))),
           el("p", null, el("a", { href: "#/timeline" }, "All " + D.recent.counts.timeline + " events")))));
 
-    return [head, el("div", { class: "rows" }, foldBlock(status)), provisions, start,
+    return [head, provisions, due, start,
       el("section", { class: "block", "aria-labelledby": "h-more" }, el("h2", { id: "h-more" }, "More detail"),
-        el("div", { class: "rows" }, foldBlock(clocks), foldBlock(money), foldBlock(changes), foldBlock(latest))), about];
+        el("div", { class: "rows" }, foldBlock(clocks), foldBlock(money), foldBlock(changes),
+          foldBlock(el("section", { class: "block", "aria-labelledby": "h-debate" }, el("h2", { id: "h-debate" }, "The debate and the votes"), debate)),
+          foldBlock(status), foldBlock(latest))), about];
   }
 
   /* ---------- bill: index, section, search ---------- */
@@ -2665,7 +2682,7 @@
     if (!list.length) return null;
     const P = D.s5848;
     return el("details", { class: "am-note pending" },
-      el("summary", null, P.status_text + " It would change this section: " + list.map((c) => "section 1" + subId(c.id)).join(", ") + "."),
+      el("summary", null, P.status_text + " It " + P.verb + " this section: " + list.map((c) => "section 1" + subId(c.id)).join(", ") + "."),
       list.map((c) => el("div", { class: "pending-change" },
         el("p", null, el("strong", null, subId(c.id) + " " + c.heading + ". "), c.note, el("span", { class: "credit-inline" }, "AI-written")),
         el("blockquote", { class: "pending-text" }, c.text))),
