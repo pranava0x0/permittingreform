@@ -21,6 +21,7 @@ Standard library only. Output is deterministic: running it twice changes nothing
 """
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import html
 import json
@@ -115,6 +116,7 @@ def browser_core(core: dict) -> dict:
     out = {k: v for k, v in core.items() if k not in ("takes", "amend", "agencies") and k not in NEWS_KEYS + NEWS_EXTRA}
     out["amend_index"] = amendments.index(core.get("amend"))
     out["owners"] = section_owners(core.get("agencies"))
+    out["coming_due"] = coming_due(core.get("agencies"))
     media = sorted(core["media"], key=lambda it: it["date"], reverse=True)[:6]
     marks = sorted((e for e in core["timeline"] if e.get("milestone")), key=lambda e: e["date"], reverse=True)[:6]
     out["recent"] = {
@@ -131,6 +133,22 @@ def browser_core(core: dict) -> dict:
         "estimates": {"count": len(core["estimates"]["estimates"]), "publishers": len({e["publisher"] for e in core["estimates"]["estimates"]})},
     }
     return out
+
+
+def coming_due(a: dict | None) -> list[dict]:
+    """Every action with a due date, soonest first, for the Overview's "Coming due" list. The page drops the
+    ones already past on the reader's own date."""
+    if not a or not (a["implementation"].get("enacted") or {}).get("date"):
+        return []
+    enacted = dt.date.fromisoformat(a["implementation"]["enacted"]["date"])
+    out = []
+    for r in agency_rows(a):
+        if r["days_after_enactment"] == "":
+            continue
+        out.append({"date": (enacted + dt.timedelta(days=r["days_after_enactment"])).isoformat(), "id": r["id"],
+                    "section": r["id"].split("-")[0], "heading": r["section_heading"], "action": r["action_summary"],
+                    "agency": r["agency_statute"]})
+    return sorted(out, key=lambda x: (x["date"], x["section"], x["id"]))
 
 
 def positions_summary(core: dict) -> dict:
@@ -1245,7 +1263,7 @@ def section_markdown(core: dict, paras: dict, sec: dict) -> str:
     ix = (amendments.index(core.get("amend")) or {}).get("sections", {}).get(sec["n"]) or {}
     pending = [c for c in (core.get("s5848") or {}).get("changes", []) if (ix.get("n") or sec["n"]) in c["sections"]]
     if pending:
-        out += ["## Changes S. 5848 would make", "", core["s5848"]["status_text"], ""]
+        out += [("## Changes S. 5848 makes" if core["s5848"]["status"] == "law" else "## Changes S. 5848 would make"), "", core["s5848"]["status_text"], ""]
         for c in pending:
             out += [f"- Section 1({c['id'][0]}){c['id'][1:]} {c['heading']}. {c['note']} (AI-written)", "", f"  > {c['text']}", ""]
         out += [f"[{core['s5848']['source']['label']}]({core['s5848']['source']['url']})", ""]
@@ -1933,7 +1951,7 @@ def reader_html(core: dict, page: str) -> str:
 
     title, description = READER_PAGES[page]
     route = {"coverage": "media", "comparisons": "compare"}.get(page, page)
-    nav = [link("index.html", "Overview"), link("implementation.html", "Implementation"), link("reading.html", "Bill")]
+    nav = [link("index.html", "Overview"), link("implementation.html", "Implementation"), link("reading.html", "Provisions")]
     nav.extend(link(key + ".html", name) for key, name in (("issues", "Key issues"), ("timeline", "Timeline"), ("coverage", "Coverage")))
     out = [static_head(core, page, title, description),
            '<body><main><nav aria-label="Tracker pages">' + ' · '.join(nav) + '</nav>',
@@ -2127,7 +2145,7 @@ def amendments_html(core: dict) -> str:
         return link(f"{pdf}#page={c[0]}", f"{label} p. {c[0]}, line {c[1]}")
 
     sub = a["substitute"]
-    nav = [link("index.html", "Overview"), link("implementation.html", "Implementation"), link("reading.html", "Bill"), link("issues.html", "Key issues"),
+    nav = [link("index.html", "Overview"), link("implementation.html", "Implementation"), link("reading.html", "Provisions"), link("issues.html", "Key issues"),
            link("timeline.html", "Timeline"), link("coverage.html", "Coverage")]
     c = a["counts"]
     out = [static_head(core, "amendments", AMEND_TITLE, AMEND_DESCRIPTION),
@@ -2266,7 +2284,16 @@ def main() -> int:
                        f'{html.escape(latest["text"])}</a> <a href="{html.escape(latest["source"]["url"])}">{html.escape(latest["source"]["label"])}</a></p>')
     if upcoming:
         content.append(f"<p><strong>Next:</strong> {sourced(upcoming)}</p>")
-    content += ["<h2>Status</h2>", "<ul>", *(f"<li>{sourced(p)}</li>" for p in overview["status"]["points"]), "</ul>"]
+    if overview.get("law"):
+        content.insert(2, f"<p>{sourced(overview['law'])}</p>")
+    content += ["<h2>Provisions</h2>", "<ul>",
+                *(f'<li><strong>{html.escape(h["title"])}.</strong> {html.escape(h["text"])}</li>' for h in overview["headlines"]), "</ul>"]
+    ahead = [x for x in coming_due(core.get("agencies")) if x["date"] >= DATA_AS_OF][:4]
+    if ahead:
+        content += ["<h2>Coming due</h2>", "<ul>", *(f'<li>{html.escape(x["date"])}: {html.escape(x["agency"] or "Agency")}, '
+                                                     f'Sec. {html.escape(x["section"])} ({html.escape(x["heading"])})</li>' for x in ahead),
+                    "</ul>", '<p><a href="implementation.html#tracker">Every action and its deadline</a></p>']
+    content += ["<h2>The road to the law</h2>", "<ul>", *(f"<li>{sourced(p)}</li>" for p in overview["status"]["points"]), "</ul>"]
     hs = core["house"]
     content += ["<h2>House vote</h2>",
                 f'<p>{hs["voting"] - hs["silent"]} of {hs["voting"]} voting members have a statement on record: '
@@ -2278,8 +2305,6 @@ def main() -> int:
                   for rc in core["votes"]["roll_calls"]), "</ul>",
                 f'<p><a href="issues.html#estimates">Published estimates</a>: {len(core["estimates"]["estimates"])} figures from '
                 f'{len({e["publisher"] for e in core["estimates"]["estimates"]})} publishers on what the bill would do, each with its scenario and source sentence.</p>']
-    content += ["<h2>Provisions</h2>", "<ul>",
-                *(f'<li><strong>{html.escape(h["title"])}.</strong> {html.escape(h["text"])}</li>' for h in overview["headlines"]), "</ul>"]
     content.append('<p>Text editions: <a href="reading.html">every section</a> · <a href="amendments.html">amendments</a> · '
                    + " · ".join(f'<a href="{page}.html">{html.escape(title)}</a>' for page, (title, _) in READER_PAGES.items()) + "</p>")
     # Asset URLs carry a hash of the file's bytes, so a returning reader never runs new HTML against old CSS or JS.

@@ -1,62 +1,66 @@
 {
+ "next-agency-deadline": {
+  "taps": 0,
+  "screens": 1.44
+ },
  "vote-date": {
   "taps": 0,
-  "screens": 0.51
+  "screens": 0.55
  },
  "vote-status": {
   "taps": 1,
-  "screens": 0.65
+  "screens": 2.58
  },
  "who-for-against": {
-  "taps": 2,
+  "taps": 3,
   "screens": 1.03
  },
  "why-split": {
-  "taps": 2,
+  "taps": 3,
   "screens": 2.21
  },
  "what-it-does": {
   "taps": 0,
-  "screens": 0.7
+  "screens": 0.69
  },
  "nepa-deadlines": {
   "taps": 1,
-  "screens": 0.8
+  "screens": 0.79
  },
  "lawsuits": {
   "taps": 1,
-  "screens": 0.86
+  "screens": 0.85
  },
  "permit-certainty": {
   "taps": 1,
-  "screens": 0.92
+  "screens": 0.91
  },
  "dc-costs": {
   "taps": 1,
-  "screens": 0.98
+  "screens": 0.97
  },
  "transmission": {
   "taps": 1,
-  "screens": 1.04
+  "screens": 1.03
  },
  "exclusions": {
   "taps": 1,
-  "screens": 1.1
+  "screens": 1.09
  },
  "cwa": {
   "taps": 1,
-  "screens": 1.16
+  "screens": 1.15
  },
  "esa": {
   "taps": 1,
-  "screens": 1.22
+  "screens": 1.21
  },
  "tribes-106": {
   "taps": 1,
-  "screens": 1.29
+  "screens": 1.28
  },
  "tribes-dispute": {
-  "taps": 3,
+  "taps": 4,
   "screens": 0.82
  },
  "vs-current-law": {
@@ -65,7 +69,7 @@
  },
  "vs-earlier-bills": {
   "taps": 1,
-  "screens": 2.24
+  "screens": 2.46
  },
  "vs-speed-courts": {
   "taps": 4,
@@ -85,58 +89,58 @@
  },
  "wind-solar": {
   "taps": 1,
-  "screens": 0.65
+  "screens": 2.58
  },
  "agency-deadlines": {
   "taps": 1,
-  "screens": 2.12
+  "screens": 2.34
  },
  "amend-key-changes": {
-  "taps": 1,
-  "screens": 0.63
+  "taps": 2,
+  "screens": 0.73
  },
  "amend-section": {
-  "taps": 2,
-  "screens": 0.62
+  "taps": 3,
+  "screens": 0.65
  },
  "amend-reactions": {
-  "taps": 2,
-  "screens": 2.26
+  "taps": 3,
+  "screens": 2.36
  },
  "bill-positions": {
-  "taps": 1,
+  "taps": 2,
   "screens": 0.91
  },
  "house-vote": {
-  "taps": 1,
-  "screens": 0.64
+  "taps": 2,
+  "screens": 0.56
  },
  "house-member-words": {
-  "taps": 2,
-  "screens": 1.21
+  "taps": 3,
+  "screens": 0.76
  },
  "senate-votes": {
-  "taps": 1,
-  "screens": 2.39
+  "taps": 2,
+  "screens": 1.65
  },
  "how-each-senator-voted": {
-  "taps": 2,
-  "screens": 2.78
+  "taps": 3,
+  "screens": 1.84
  },
  "stated-vs-vote": {
-  "taps": 2,
-  "screens": 3.04
+  "taps": 3,
+  "screens": 2.37
  },
  "estimates-emissions": {
-  "taps": 2,
+  "taps": 3,
   "screens": 1.67
  },
  "estimates-prices": {
-  "taps": 2,
+  "taps": 3,
   "screens": 1.73
  },
  "estimates-time": {
-  "taps": 2,
+  "taps": 3,
   "screens": 2
  },
  "amend-vs-bills": {
@@ -149,14 +153,14 @@
  },
  "timeline": {
   "taps": 1,
-  "screens": 0.69
+  "screens": 0.71
  },
  "claim-check": {
   "taps": 2,
-  "screens": 0.72
+  "screens": 0.77
  },
  "commentary-opposes": {
   "taps": 3,
-  "screens": 0.92
+  "screens": 0.76
  }
 }
