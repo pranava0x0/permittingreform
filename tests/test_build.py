@@ -111,7 +111,9 @@ class Build(unittest.TestCase):
             self.assertIn("stale: true", text)
             self.assertIn("3 flagged", text)
             self.assertIn("9 unchecked", text)
-            self.assertIn("not enacted law" if text.startswith("# Bipartisan") else "proposed" if text.startswith("# Sec.") else "Proposed", text)
+            # Each export says the law was signed and that it reads the September 30 draft.
+            self.assertIn("signed into law", text.lower())
+            self.assertIn("September 30", text)
 
     def test_next_step_until_is_never_printed_as_a_date(self):
         # `until` only hides a week-only notice; printing it would state an action date no source gives.

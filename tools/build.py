@@ -34,6 +34,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agencies as agencymap  # noqa: E402
 import amendments  # noqa: E402
+import s5848  # noqa: E402
 import recommend  # noqa: E402
 import xlsx  # noqa: E402
 import billtext  # noqa: E402
@@ -1081,6 +1082,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "estimates": estimates,
         "checks": checks,
         "amend": amendments.build(errors),
+        "s5848": s5848.build(errors),
         "agencies": agencymap.build(errors),
         "passed": load_passed(errors),
     }
@@ -1170,7 +1172,7 @@ def llms_txt(core: dict) -> str:
         "",
         "## Reading and retrieval",
         "",
-        "Independent tracker. BAAJA is the September 30, 2026 draft, not enacted law. Summaries are AI-assisted. Verify legal claims against the official PDF and compare the specified versions, not later amendments.",
+        "Independent tracker. BAAJA was signed into law on December 3, 2026 (Public Law 119-155). The section pages and these exports read the September 30, 2026 draft; the text that became law is in the Amendments JSON. Summaries are AI-assisted. Verify legal claims against the official PDF and compare the specified versions, not later amendments.",
         "PDF citations use printed bill pages and lines. A matching quote proves occurrence; it does not validate nearby interpretations. Source positions describe the cited item, not every position held by its author.",
         f"- [{AMEND_TITLE}]({m['site_url']}amendments.html): {AMEND_DESCRIPTION}",
         f"- [Amendments JSON]({m['site_url']}data/amend.json): every section's status in the November 7 substitute, change notes with page-and-line cites in either PDF, word-level redlines, floor amendments, every amendment filed in the Congressional Record, and reactions with sources.",
@@ -1237,9 +1239,17 @@ def section_markdown(core: dict, paras: dict, sec: dict) -> str:
     def citation(c: list) -> str:
         return pdf_citation(base, c)
 
-    out = [f"# Sec. {sec['n']}. {sec['h']}", "", "BAAJA draft released September 30, 2026. AI-assisted analysis; proposed changes.",
+    out = [f"# Sec. {sec['n']}. {sec['h']}", "", "BAAJA draft released September 30, 2026; signed into law, as amended, December 3, 2026. This page reads the September 30 draft. AI-assisted analysis.",
            "", review_coverage(core), "", f"[Official PDF]({core['meta']['source_pdf']}) · [Browser section]({base}#/bill/sec/{sec['n']})",
-           "", "## Summary", ""]
+           ""]
+    ix = (amendments.index(core.get("amend")) or {}).get("sections", {}).get(sec["n"]) or {}
+    pending = [c for c in (core.get("s5848") or {}).get("changes", []) if (ix.get("n") or sec["n"]) in c["sections"]]
+    if pending:
+        out += ["## Changes S. 5848 would make", "", core["s5848"]["status_text"], ""]
+        for c in pending:
+            out += [f"- Section 1({c['id'][0]}){c['id'][1:]} {c['heading']}. {c['note']} (AI-written)", "", f"  > {c['text']}", ""]
+        out += [f"[{core['s5848']['source']['label']}]({core['s5848']['source']['url']})", ""]
+    out += ["## Summary", ""]
     for para in sec["ps"]:
         out += [" ".join(t["t"] + (f" ({citation(t['c'])})" if t.get("c") else " (the text is silent on this; confirmed by the summary review)" if t.get("absent") else "") for t in para), ""]
     out += ["## Key points", ""]
@@ -2189,7 +2199,7 @@ def reading_html(core: dict) -> str:
     esc = html.escape
     out = [static_head(core, "reading", READING_TITLE, READING_DESCRIPTION) + '<body>',
            '<main id="main"><h1>Permitting Reform: section index</h1>',
-           '<p>September 30, 2026 BAAJA draft. Proposed changes; AI-assisted summaries.</p>',
+           '<p>September 30, 2026 BAAJA draft; signed into law, as amended, December 3, 2026. These pages read the September 30 draft; AI-assisted summaries.</p>',
            f'<p>{esc(review_coverage(core))}</p>',
            '<p><a href="index.html">Interactive tracker</a> · <a href="amendments.html">November 7 substitute and amendments</a> · <a href="llms.txt">Agent index</a> · <a href="llms-full.txt">Full text and analysis</a> · <a href="data/core.json">Tracker JSON</a></p>']
     for sec in core["sections"]:
