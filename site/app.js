@@ -338,7 +338,7 @@
       rv.length ? card("#/votes/senate", "Senate votes", rv.slice().reverse().map((v) => shortDate(v.date) + ": " + v.yeas + " to " + v.nays).join(" · ")) : null,
       re && re.count ? card("#/positions/estimates", "Published estimates", re.count + " figures from " + re.publishers + " publishers") : null);
     /* The next agency deadlines, counted from the signing; past ones drop off on the reader's own date. */
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date().toLocaleDateString("sv");
     const ahead = dated.filter((x) => x.date >= today);
     const due = ahead.length ? el("section", { class: "block", "aria-labelledby": "h-due" },
       el("h2", { id: "h-due" }, "Coming due"),
@@ -2118,7 +2118,7 @@
     const st = A.implementation.status[x.id];
     if (st) return { key: st.status, text: st.status === "done" ? "Done" : "In progress", st: st };
     if (!A.implementation.enacted) return { key: "waiting", text: "Awaiting enactment" };
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date().toLocaleDateString("sv");
     const due = x.due || (x.clock && x.clock.type === "date" ? x.clock.date : null);
     return due && due < today ? { key: "overdue", text: "Overdue" } : { key: "not_started", text: "Not started" };
   }
