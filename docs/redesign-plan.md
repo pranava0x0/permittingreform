@@ -152,6 +152,14 @@ Research entries marked `unverified` are leads. None ships before its source pag
 3. Keys: NRC ADAMS and regulations.gov are deferred.
 4. Pull requests: one long-lived redesign branch, `jam/hungry-tereshkova-fc4886`, with a single pull request.
 
+## Where it stands
+
+As of 2026-12-13: research and plan committed on `jam/hungry-tereshkova-fc4886`, nothing pushed, no phase started. `.sessions/handoff.md` is rewritten by a hook each turn, so this section is the durable handoff.
+
+Phases 0 and 1 touch different files and can start in either order. First command of phase 1, which answers one of the two unchecked questions:
+
+    curl -sG "https://data.permits.performance.gov/resource/mcm3-xbid.json" --data-urlencode '$select=project_field_project_status,count(distinct project_id)' --data-urlencode '$group=project_field_project_status'
+
 ## Backlog from this research
 
 - Licensing and authorizations beyond environmental review.
