@@ -107,6 +107,27 @@ class AgencyMap(unittest.TestCase):
         errors, _ = self.run_build(self.action(lead=[{"agency": "states", "span": "shall issue a rule not later than"}]))
         self.assertTrue(any("cannot lead" in e for e in errors), errors)
 
+    def test_state_date_is_checked_against_the_print(self):
+        def run(**kw):
+            d = {"what": "States act.", "date": "2027-12-31", "span": "180 days after the date of enactment",
+                 "page": 1, "lines": "2-2"}
+            d.update(kw)
+            errors = []
+            doc = {"sections": [{"section": "9001", "actions": [self.action()], "state_dates": [d]}]}
+            agencies.build(errors, doc=doc, registry=self.REG, passed={"9001": self.SEC})
+            return errors
+        self.assertEqual(run(), [])
+        self.assertTrue(any("not page 1, lines 1-1" in e for e in run(lines="1-1")), run(lines="1-1"))
+        self.assertTrue(any("0 times" in e for e in run(span="365 days after")), run(span="365 days after"))
+        self.assertTrue(any("needs what and date" in e for e in run(what="")), run(what=""))
+
+    def test_state_dates_in_the_data(self):
+        # The State Support Center guide (2026-12-11) tables two dates the law sets for States.
+        doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))
+        got = {s["section"]: [d["date"] for d in s.get("state_dates", [])] for s in doc["sections"]}
+        self.assertEqual(got["1202"], ["2027-12-31"])
+        self.assertTrue(got["2108"][0].startswith("18 months after enactment"))
+
     def test_static_exports_carry_every_action(self):
         # Codex, PR #38: the shared duties (all_agencies, 92 leads) were missing from agencies.html and llms-full.txt.
         doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))

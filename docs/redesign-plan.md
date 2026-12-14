@@ -215,3 +215,5 @@ Next: phase 0 or phase 2 (pages that read `data/projects/`). Confirming crosswal
 - Forest Service per-forest project pages.
 - A list of state environmental review statutes: none was found.
 - A scheduled run of `make projects` in CI.
+- Dates the law sets for states. `data/agencies.json` lists federal actors' actions, so it leaves out two dates the State Support Center's state guide (December 11) tables: a certifying authority may add 401 application requirements by written notice until December 31, 2027, and only by regulation after (1202), and the 2108 market-access rules take effect 18 months after enactment. Both are in the passed text, and the guide is on those section pages as coverage. A state view would need its own list.
+- Section 1132's public tracker of major reviews, once it exists, as a project source; and the 1121 data standards (due February 1, 2027), which may replace the pic-standards names `data/projects/` uses.

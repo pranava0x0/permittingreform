@@ -1,5 +1,5 @@
 {
- "_about": "data/agencies.json lists, section by section, each action the passed text gives a federal actor: the agency the text names to lead it and the agencies it names in support, each with the words of the text that name them (a span the build finds exactly once in the section), and agencies the text does not name that have a stake in the action (`equities`, each with a reason).",
+ "_about": "data/agencies.json lists, section by section, each action the passed text gives a federal actor: the agency the text names to lead it and the agencies it names in support, each with the words of the text that name them (a span the build finds exactly once in the section), and agencies the text does not name that have a stake in the action (`equities`, each with a reason). A section may also list `state_dates`: dates the text sets for States rather than for a federal actor, each with what happens, the date, and a span of the text with its printed page and lines (checked against the print).",
  "text": "Senate-passed text of H.R. 2347 (SA 6883 as adopted November 18, 2026)",
  "sections": [
   {
@@ -2130,6 +2130,15 @@
        "why": "EPA's national and state NPDES programs set the discharge limits the certification must reference."
       }
      ]
+    }
+   ],
+   "state_dates": [
+    {
+     "what": "A certifying authority that has not issued regulations on what a certification application must contain must treat an application with the statutory items as complete; until then it may ask for more by a single written notice.",
+     "date": "2027-12-31",
+     "span": "Beginning on or after December 31, 2027, if a certifying authority fails to promulgate regulations",
+     "page": 115,
+     "lines": "12-14"
     }
    ]
   },
@@ -4896,6 +4905,15 @@
        "why": "OMB would apportion and score the authorization."
       }
      ]
+    }
+   ],
+   "state_dates": [
+    {
+     "what": "Transmission Organization rules that bar qualifying distributed energy aggregations from wholesale markets become unlawful.",
+     "date": "18 months after enactment (June 3, 2028)",
+     "span": "Effective on the date that is 18 months after the date of enactment of this section, the following",
+     "page": 295,
+     "lines": "17-19"
     }
    ]
   },

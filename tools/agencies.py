@@ -7,7 +7,9 @@
 data/agencies.json lists, section by section, each action the passed text gives a federal actor:
 the agency the text names to lead it and the agencies it names in support, each with the words of the
 text that name them (a span the build finds exactly once in the section), and agencies the text does
-not name that have a stake in the action (`equities`, each with a reason).
+not name that have a stake in the action (`equities`, each with a reason). A section may also list
+`state_dates`: dates the text sets for States rather than for a federal actor, each with what happens,
+the date, and a span of the text with its printed page and lines (checked against the print).
 
 Research input: data/research/agencies-2026-12-01/ (CONTRACT.md, part-*.json).
 """
@@ -153,6 +155,15 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
         # The engrossed print's contents page breaks long headings with hyphens; the substitute's headings are clean.
         s["heading"] = clean_heads.get(num, sec["heading"])
         s["title"] = " ".join(x for x in (sec.get("title"), sec.get("title_heading")) if x)
+        for d in s.get("state_dates", []):
+            where = f"agencies Sec. {num} state date {d.get('date')!r}"
+            if not (str(d.get("what", "")).strip() and str(d.get("date", "")).strip()):
+                errors.append(f"{where}: needs what and date")
+            span_ok(where, sec, d.get("span", ""), "the span")
+            at = billtext.locate(sec["lines"], d.get("span", ""))
+            if at and (d.get("page"), d.get("lines")) != (at["p1"], f"{at['l1']}-{at['l2']}"):
+                errors.append(f"{where}: the span is at page {at['p1']}, lines {at['l1']}-{at['l2']}, "
+                              f"not page {d.get('page')}, lines {d.get('lines')}")
         if not s["actions"] and not s.get("none"):
             errors.append(f"agencies Sec. {num}: no actions and no sentence saying why")
         for a in s["actions"]:

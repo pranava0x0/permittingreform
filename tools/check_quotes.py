@@ -235,7 +235,9 @@ def main() -> int:
         else:
             r["result"], r["share"] = match(r["text"], page.text)
             r["note"] = page.note
-            if r["result"] == "missing" and len(page.text) < 1500:
+            # Count words, not whitespace: a page builder can pad a near-empty shell past the cutoff
+            # (statesupportcenter.org/baaja: 2,054 characters, the guide itself in an embedded PDF).
+            if r["result"] == "missing" and len(" ".join(page.text.split())) < 1500:
                 r["result"], r["note"] = "unreachable", "page returned too little text to search (script-rendered)"
                 from_browser(r, opened)
 
