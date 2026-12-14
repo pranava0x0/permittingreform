@@ -112,6 +112,8 @@ def rel(d: dt.date) -> str:
         return "tomorrow"
     if n == -1:
         return "yesterday"
+    if abs(n) >= 365:
+        return f"in {span_days(n)}" if n > 0 else f"{span_days(n)} ago"
     return f"in {n} days" if n > 0 else f"{-n} days ago"
 
 
@@ -293,7 +295,7 @@ def shell(direction: str, page: str, title: str, body: str, current: str) -> str
 {body}
 </main>
 <footer class="foot">
-<p>Mockup dated {fmt(TODAY, True)}, drawn from the repository's data. States, The law, Tools and Method are not drawn. <a href="../index.html">Compare the three directions</a></p>
+<p>Mockup, {fmt(TODAY, True)}. <a href="../index.html">Compare the three directions</a></p>
 </footer>
 <script src="app.js"></script>
 </body>
@@ -301,7 +303,7 @@ def shell(direction: str, page: str, title: str, body: str, current: str) -> str
 """
 
 
-STATUS_WORD = {"ok": "Done", "soon": "Due soon", "late": "Late", "idle": "Not due"}
+STATUS_WORD = {"ok": "Met", "soon": "Due soon", "late": "Late", "idle": "Not due"}
 
 
 def who(d: dict, reg: dict, long: bool = False) -> str:
@@ -311,8 +313,7 @@ def who(d: dict, reg: dict, long: bool = False) -> str:
 def deadline_row(d: dict, reg: dict) -> str:
     return (f'<li class="row drow s-{d["status"]}" id="d-{d["id"]}">'
             f'<span class="when">{cal(d["due"])}<span class="rel">{rel(d["due"])}</span></span>'
-            f'<span class="what"><span class="who">{e(who(d, reg))}</span><span class="act">{e(d["action"])}</span>'
-            f'<span class="sec">Section {d["section"]}</span></span>'
+            f'<span class="what"><span class="who">{e(who(d, reg))}</span><span class="act">{e(d["action"])}</span></span>'
             f'<span class="st">{STATUS_WORD[d["status"]]}</span></li>')
 
 
@@ -329,19 +330,9 @@ def strip(deadlines: list[dict]) -> str:
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     later = [d for d in deadlines if d["due"].year > 2028]
     summary = "; ".join(f"{MONTHS[k[1] - 1]} {k[0]}: {len(v)}" for k, v in sorted(by_month.items()))
-    tail = f'<p class="strip-tail">{len(later)} more falls on {fmt(later[0]["due"], True)}.</p>' if later else ""
+    tail = f'<p class="strip-tail">{len(later)} more on {fmt(later[0]["due"], True)}</p>' if later else ""
     return (f'<figure class="strip-fig"><ol class="strip" role="img" aria-label="Deadlines in each month. {e(summary)}">{"".join(cols)}</ol>'
             f'<figcaption><span class="axis"><span>Dec 2026</span><span>2027</span><span>2028</span></span>{tail}</figcaption></figure>')
-
-
-LEGEND = """<details class="legend"><summary><span class="lg-t">Status words</span>
-<span class="lg-k"><i class="s-ok">Done</i><i class="s-soon">Due soon</i><i class="s-late">Late</i><i class="s-idle">Not due</i></span></summary>
-<dl>
-<div class="s-ok"><dt>Done</dt><dd>The agency did it, and a public source says so.</dd></div>
-<div class="s-soon"><dt>Due soon</dt><dd>Due within 30 days and not done.</dd></div>
-<div class="s-late"><dt>Late</dt><dd>The due date has passed with no public record that it was done.</dd></div>
-<div class="s-idle"><dt>Not due</dt><dd>The due date is more than 30 days away.</dd></div>
-</dl></details>"""
 
 
 def state_name(code: str) -> str:
@@ -352,16 +343,17 @@ def project_row(p: dict, hidden: bool = False) -> str:
     n = p["next"]
     if n:
         late = n["now"] < TODAY
-        nxt = (f'<span class="next{" is-late" if late else ""}"><span class="nl">{"Overdue" if late else "Next"}</span> '
-               f'<span class="nn">{e(n["name"])}</span> <span class="nd">{time_tag(n["now"])} <span class="rel">{rel(n["now"])}</span></span></span>')
+        nxt = (f'<span class="next{" is-late" if late else ""}"><span class="nn">{e(n["name"])}</span> '
+               f'<span class="nd">{time_tag(n["now"])} <span class="rel">{rel(n["now"])}</span></span></span>')
     else:
-        nxt = '<span class="next none"><span class="nl">Next</span> <span class="nn">No dated step ahead</span></span>'
-    text = " ".join((p["title"], p["lead"], p["sponsor"], p["sector"], state_name(p["state"]))).lower()
+        nxt = '<span class="next none"><span class="nn">No dated step ahead</span></span>'
+    state = state_name(p["state"])
+    text = " ".join((p["title"], p["lead"], p["sponsor"], p["sector"], state)).lower()
     href = "project.html" if p["id"] == FEATURE else "#p-" + p["id"].split(":")[1]
+    where = state if p["lead_short"] == state else f'{state} · {p["lead_short"]}'  # California leads its own delegated reviews
     return (f'<li class="row prow s-{p["status"]}" data-status="{p["status"]}" data-agency="{e(p["lead_short"])}" data-state="{e(p["state"])}" '
             f'data-sector="{e(p["sector"])}" data-text="{e(text)}"{" data-more" if hidden else ""}>'
-            f'<a href="{href}"><span class="pt">{e(p["title"])}</span>'
-            f'<span class="pm">{e(p["lead_short"])} · {e(state_name(p["state"]))} · {e(p["sector"])}</span>'
+            f'<a href="{href}"><span class="pt">{e(p["title"])}</span><span class="pm">{e(where)}</span>'
             f'{nxt}<span class="st">{p["word"]}</span></a></li>')
 
 
@@ -379,12 +371,10 @@ def by_next(p: dict) -> tuple:
 
 def hero(direction: str, deadlines: list[dict], meta: dict) -> str:
     first = deadlines[0]
-    reg = meta["registry"]
     n = len(deadlines)
     met = sum(d["status"] == "ok" for d in deadlines)
     soon = sum(d["status"] == "soon" for d in deadlines)
-    lede = (f'The first is <a href="agencies.html#d-{first["id"]}">{fmt(first["due"], True)}</a>, {rel(first["due"])}, '
-            f'and it falls to {e(who(first, reg, True).lower())}.')
+    lede = f'First due <a href="agencies.html#d-{first["id"]}">{fmt(first["due"], True)}</a>, {rel(first["due"])}.'
     if direction == "board":
         digits = "".join(f"<b>{c}</b>" for c in f'{first["left"]:02d}')
         return (f'<section class="hero"><p class="count" aria-hidden="true"><span class="cl">First deadline in</span>'
@@ -392,29 +382,28 @@ def hero(direction: str, deadlines: list[dict], meta: dict) -> str:
                 f'<h1>No deadline has come due yet.</h1><p class="lede">{lede}</p></section>')
     if direction == "signal":
         dots = "".join(f'<i class="s-{d["status"]}"></i>' for d in deadlines)
-        return (f'<section class="hero"><div class="hero-in"><h1><span class="big">{met}<small> of {n}</small></span> deadlines met so far</h1>'
-                f'<p class="lede">None has come due yet. {lede}</p></div>'
+        return (f'<section class="hero"><div class="hero-in"><h1><span class="big">{met}<small> of {n}</small></span> deadlines met</h1>'
+                f'<p class="lede">{lede}</p></div>'
                 f'<div class="matrix" role="img" aria-label="{n} deadlines: {met} met, {soon} due within 30 days, {n - met - soon} not due yet">{dots}</div></section>')
     return f'<section class="hero"><h1>No deadline has come due yet.</h1><p class="lede">{lede}</p></section>'
 
 
 def home(direction: str, deadlines: list[dict], meta: dict, projects: list[dict], summary: dict) -> str:
     reg = meta["registry"]
-    horizon = TODAY + dt.timedelta(days=90)
-    in90 = sum(TODAY <= d["due"] <= horizon for d in deadlines)
-    met = sum(d["status"] == "ok" for d in deadlines)
-    late = sum(d["status"] == "late" for d in deadlines)
+    n = collections.Counter(d["status"] for d in deadlines)
+    # Signal's headline block already carries the total and the count met.
+    count_tiles = (("", len(deadlines), "deadlines"), ("ok", n["ok"], "met"), ("soon", n["soon"], "due soon"),
+                   ("late", n["late"], "late"), ("idle", n["idle"], "not due"))
+    if direction == "signal":
+        count_tiles = count_tiles[2:]
+    else:
+        count_tiles = count_tiles[:4]
+    tiles = "".join(f'<a class="tile{" s-" + k if k else ""}" href="agencies.html"><b>{v}</b><span>{w}</span></a>' for k, v, w in count_tiles)
     coming = "".join(deadline_row(d, reg) for d in deadlines[:HOME_ROWS])
     c = collections.Counter(p["status"] for p in projects)
     upcoming = sorted(projects, key=by_next)[:HOME_ROWS]
-    law = summary["law clock results"]
     return f"""{hero(direction, deadlines, meta)}
-<section class="tiles" aria-label="Deadlines at a glance">
-<a class="tile" href="agencies.html"><b>{len(deadlines)}</b><span>deadlines set</span></a>
-<a class="tile s-soon" href="agencies.html"><b>{in90}</b><span>due by {fmt(horizon)}</span></a>
-<a class="tile s-ok" href="agencies.html"><b>{met}</b><span>met</span></a>
-<a class="tile s-late" href="agencies.html"><b>{late}</b><span>late</span></a>
-</section>
+<section class="tiles" aria-label="Deadline counts">{tiles}</section>
 <section class="block b-coming" aria-labelledby="h-coming"><h2 id="h-coming">Coming due</h2>
 <ol class="rows">{coming}</ol>
 <a class="all" href="agencies.html">All {len(deadlines)} deadlines</a></section>
@@ -422,17 +411,15 @@ def home(direction: str, deadlines: list[dict], meta: dict, projects: list[dict]
 {strip(deadlines)}</section>
 <section class="block b-projects" aria-labelledby="h-proj"><h2 id="h-proj">Projects in federal review</h2>
 <div class="tiles t-proj">
-<a class="tile" href="projects.html"><b>{len(projects)}</b><span>open projects</span></a>
+<a class="tile" href="projects.html"><b>{len(projects)}</b><span>open</span></a>
 <a class="tile s-ok" href="projects.html?status=ok"><b>{c["ok"]}</b><span>on schedule</span></a>
-<a class="tile s-late" href="projects.html?status=late"><b>{c["late"]}</b><span>with a step overdue</span></a>
+<a class="tile s-late" href="projects.html?status=late"><b>{c["late"]}</b><span>step overdue</span></a>
 <a class="tile s-idle" href="projects.html?status=paused"><b>{c["paused"]}</b><span>paused</span></a>
 </div>
-<p class="clockline">{law["law_2023:overdue"]} open environmental reviews have run past the time limit in the 2023 law. {law["law_2023:running"]} are still inside it.</p>
 <ol class="rows">{"".join(project_row(p) for p in upcoming)}</ol>
 <a class="all" href="projects.html">All {len(projects)} projects</a></section>
-<section class="block b-actions" aria-labelledby="h-act"><h2 id="h-act">Agency actions under the law</h2>
-<p class="empty">None on the public record yet. Last checked {fmt(TODAY, True)}.</p></section>
-{LEGEND}"""
+<section class="block b-actions" aria-labelledby="h-act"><h2 id="h-act">Agency actions</h2>
+<p class="empty">None yet. Checked {fmt(TODAY, True)}.</p></section>"""
 
 
 def agencies_page(deadlines: list[dict], meta: dict) -> str:
@@ -459,18 +446,14 @@ def agencies_page(deadlines: list[dict], meta: dict) -> str:
         by_agency.append(
             f'<li class="row arow s-{nxt["status"]}"><a href="#a-{k}">'
             f'<span class="an">{e(reg[k]["short"])}</span><span class="af">{e(reg[k]["name"])}</span>'
-            f'<span class="n">{n} deadline{"" if n == 1 else "s"}</span>'
-            f'<span class="next"><span class="nl">Next</span> <span class="nd">{time_tag(nxt["due"])} <span class="rel">{rel(nxt["due"])}</span></span>'
-            f'<span class="nn">{e(nxt["action"])}</span></span></a></li>')
-    return f"""<section class="phead"><h1>Agency deadlines</h1>
-<p class="lede">{len(deadlines)} deadlines count from the signing on {fmt(meta["enacted"], True)}. The law gives federal actors {meta["actions"]} actions in all.</p></section>
+            f'<span class="n">{n} deadline{"" if n == 1 else "s"}, next {time_tag(nxt["due"])}</span></a></li>')
+    return f"""<section class="phead"><h1>Agency deadlines</h1></section>
 <div class="seg" role="group" aria-label="Arrange deadlines"><a href="?by=date" data-by="date" aria-current="true">By date</a><a href="?by=agency" data-by="agency">By agency</a></div>
-<section class="block by-date" id="by-date" aria-labelledby="h-cal"><h2 id="h-cal">Deadline calendar</h2>
+<section class="block by-date" id="by-date" aria-label="By date">
 {strip(deadlines)}
 <div class="groups">{"".join(by_date)}</div></section>
-<section class="block by-agency" id="by-agency" aria-labelledby="h-ag"><h2 id="h-ag">Agencies</h2>
-<ol class="rows">{"".join(by_agency)}</ol></section>
-{LEGEND}"""
+<section class="block by-agency" id="by-agency" aria-label="By agency">
+<ol class="rows">{"".join(by_agency)}</ol></section>"""
 
 
 def projects_page(projects: list[dict], summary: dict) -> str:
@@ -486,54 +469,41 @@ def projects_page(projects: list[dict], summary: dict) -> str:
     tile_html = "".join(f'<a class="chip{cls}" href="?status={k}" data-status="{k}"{CUR if not k else ""}><b>{n}</b><span>{w}</span></a>'
                         for k, w, n, cls in tiles)
     rows = "".join(project_row(p, hidden=i >= LIST_ROWS) for i, p in enumerate(ranked))
-    return f"""<section class="phead"><h1>Projects in federal review</h1>
-<p class="lede">{len(projects)} open projects on the federal Permitting Dashboard, of {summary["projects"]:,} it has listed.</p></section>
+    return f"""<section class="phead"><h1>Projects in federal review</h1></section>
 <div class="chips" role="group" aria-label="Filter by status">{tile_html}</div>
 <form class="filters" role="search" aria-label="Filter projects">
-<label class="f-q"><span class="vh">Search projects</span><input type="search" name="q" placeholder="Search name, sponsor or state" autocomplete="off"></label>
+<label class="f-q"><span class="vh">Search projects</span><input type="search" name="q" placeholder="Search projects" autocomplete="off"></label>
 <button type="button" class="f-toggle" aria-expanded="false" aria-controls="f-sel">Filters</button><div class="f-sel" id="f-sel">
 <label><span>Agency</span><select name="agency"><option value="">Any agency</option>{opts("lead_short", lambda v: v)}</select></label>
 <label><span>State</span><select name="state"><option value="">Any state</option>{opts("state", lambda v: STATES.get(v, v))}</select></label>
 <label><span>Sector</span><select name="sector"><option value="">Any sector</option>{opts("sector", lambda v: v)}</select></label>
 </div>
 </form>
-<p class="readout" aria-live="polite"><span data-count>Showing {len(projects)} of {len(projects)}</span> <button type="button" data-clear hidden>Clear filters</button></p>
+<p class="readout" aria-live="polite" hidden><span data-count></span> <button type="button" data-clear>Clear</button></p>
 <ol class="rows plist">{rows}</ol>
 <button type="button" class="all" data-show-all>Show all {len(projects)}</button>
-<p class="src">Source: Permitting Dashboard open data as of {fmt(day(summary["as_of"]["dashboard"]), True)}. Soonest step first.</p>"""
+<p class="src">Source: Permitting Dashboard, {fmt(day(summary["as_of"]["dashboard"]), True)}</p>"""
 
 
 CLOCK_WORD = {"met": ("ok", "Limit met"), "missed": ("late", "Limit missed"), "running": ("idle", "Inside the limit"),
               "overdue": ("late", "Past the limit"), "ended": ("idle", "Review ended")}
-CLOCK_BASIS = {
-    "law_2023": "from the 2023 text of the National Environmental Policy Act, which governs reviews begun before H.R. 2347 was signed",
-    "law_2026": "from section 1106 of H.R. 2347",
-}
 REVIEW_WORD = {"eis": "impact statement", "ea": "environmental assessment"}
 
 
 def clock_block(c: dict) -> str:
     law = c["law"]
     used, limit = c.get("days_used"), law["limit_days"]
-    if used is None or not c.get("start"):
+    if used is None:
         return ""
     cls, word = CLOCK_WORD[law["result"]]
-    start = day(c["start"]["date"])
-    start_name = TYPE_NAMES.get(c["start"]["event"], c["start"]["event"]).lower()
-    end = c.get("end") or {}
-    if c["status"] == "complete" and end.get("date"):
-        span = f'from the {start_name} on {fmt(start, True)} to the {TYPE_NAMES.get(end["event"], end["event"]).lower()} on {fmt(day(end["date"]), True)}'
-    else:
-        span = f"since the {start_name} on {fmt(start, True)}"
     return (f'<section class="block clock s-{cls}" aria-labelledby="h-clock"><h2 id="h-clock">Time limit for the {REVIEW_WORD.get(c["review"], "review")}</h2>'
             f'<div class="meter" style="--u:{min(used / limit * 100, 100):.1f}%" role="img" aria-label="{used} of {limit} days used"><i></i></div>'
-            f'<p class="clock-fig"><b>{used} of {limit} days</b> used <span class="st">{word}</span></p>'
-            f'<p class="fine">Counted {span}. The limit of {law["limit"]} is {CLOCK_BASIS[law["basis"]]}; for this review it falls on {fmt(day(law["due"]), True)}.</p></section>')
+            f'<p class="clock-fig"><b>{used} of {limit} days</b> used <span class="st">{word}</span></p></section>')
 
 
 def project_page(p: dict, summary: dict) -> str:
     steps = p["steps"]
-    dates = [d for s in steps for d in (s["base"], s["now"]) if d] + [TODAY]
+    dates = [d for s in steps for d in (s["base"], s["now"]) if d]
     lo, hi = min(dates), max(dates)
     total = (hi - lo).days or 1
 
@@ -555,61 +525,52 @@ def project_page(p: dict, summary: dict) -> str:
         items = []
         for s in ss:
             slip = s["slip"]
-            if slip is None:
-                note = ""
-            elif s["done"]:
-                note = "on the planned day" if slip == 0 else f"{span_days(slip)} {'late' if slip > 0 else 'early'}"
+            # A step that moved shows both dates, the planned one struck through, and the bar. One that held shows one date.
+            if slip:
+                word = ("late" if slip > 0 else "early") if s["done"] else ("later" if slip > 0 else "earlier")
+                note = f' <span class="slip">{span_days(slip)} {word}</span>'
+                dates = (f'<s class="pl"><span class="vh">Planned </span>{time_tag(s["base"])}</s> '
+                         f'<span class="ac"><span class="vh">{"done" if s["done"] else "now due"} </span>{time_tag(s["now"])}</span>')
+                track = (f'<span class="track" style="--p:{pos(s["base"])};--a:{pos(s["now"])}" aria-hidden="true">'
+                         f'<i class="tl"></i><i class="tp"></i><i class="ta"></i></span>')
             else:
-                note = "date unchanged" if slip == 0 else f"moved {span_days(slip)} {'later' if slip > 0 else 'earlier'}"
+                note = track = ""
+                dates = f'<span class="ac">{time_tag(s["now"] or s["base"])}</span>'
             cls = " slipped" if slip and slip > 0 else ""
-            planned = f'<span class="pl"><i>Planned</i> {time_tag(s["base"])}</span>' if s["base"] else '<span class="pl"><i>Planned</i> no date</span>'
-            actual = f'<span class="ac"><i>{"Done" if s["done"] else "Now due"}</i> {time_tag(s["now"])}</span>' if s["now"] else ""
-            style = f'--p:{pos(s["base"] or s["now"])};--a:{pos(s["now"] or s["base"])}'
             items.append(f'<li class="step s-{s["status"]}{cls}"><span class="dot" aria-hidden="true"></span><span class="sname">{e(s["name"])}</span>'
-                         f'<span class="dates">{planned}{actual}</span><span class="slip">{note}</span>'
-                         f'<span class="track" style="{style}" aria-hidden="true"><i class="tl"></i><i class="tp"></i><i class="ta"></i></span>'
+                         f'<span class="dates">{dates}{note}</span>{track}'
                          f'<span class="st">{s["word"]}</span></li>')
         done = sum(s["done"] for s in ss)
         ahead = [s for s in ss if s["open"]]
         if ahead:
-            watch = f'Next {fmt(ahead[0]["now"])}'
+            watch = f'next {fmt(ahead[0]["now"])}'
         elif done == len(ss):
-            watch = f'Finished {fmt(ss[-1]["now"])}'
+            watch = fmt(ss[-1]["now"])
         else:
-            watch = "No dated step ahead"
+            watch = ""
         is_next = bool(n and n["proc"] == proc)
         state = "ok" if done == len(ss) else "late" if any(s["status"] == "late" for s in ss) else "idle"
         reviews.append(f'<details class="review s-{state}"{" open" if is_next else ""}><summary><span class="rn">{e(ss[0]["action"])}</span>'
                        f'<span class="ra">{e(ss[0]["agency"])}</span><span class="n">{done} of {len(ss)} done</span><span class="rw">{watch}</span></summary>'
                        f'<ol class="steps">{"".join(items)}</ol></details>')
-    rod = next((s for s in steps if s["name"] == "Record of decision"), None)
     facts = (("Lead agency", p["lead"]), ("State", state_name(p["state"])), ("Sector", p["sector"]),
-             ("Sponsor", p["sponsor"]), ("Estimated cost", p["cost"]), ("Dashboard category", p["category"]))
-    rod_line = ""
-    if rod and rod["slip"]:
-        rod_line = (f'<div class="fig"><b>{span_days(rod["slip"])}</b><span>later than first planned for the record of decision: '
-                    f'{fmt(rod["base"])} then, {fmt(rod["now"])} now</span></div>')
+             ("Sponsor", p["sponsor"]), ("Estimated cost", p["cost"]))
     nextcard = ""
     if n:
-        nextcard = (f'<section class="nextcard s-{n["status"]}" aria-labelledby="h-next"><h2 id="h-next">{"Overdue step" if n["now"] < TODAY else "Next step"}</h2>'
-                    f'<p class="nc-name">{e(n["name"])}</p>'
-                    f'<p class="nc-when">{time_tag(n["now"], True)} <span class="rel">{rel(n["now"])}</span></p>'
-                    f'<p class="nc-by">{e(n["action"])} · {e(n["agency"])}</p></section>')
+        late = n["now"] < TODAY
+        nextcard = (f'<section class="nextcard s-{n["status"]}" aria-label="{"Overdue step" if late else "Next step"}"><h2>{e(n["name"])}</h2>'
+                    f'<p class="nc-when">{"Was due" if late else "Due"} {time_tag(n["now"], True)} <span class="rel">{rel(n["now"])}</span></p>'
+                    f'<p class="nc-by">{e(n["agency"])}</p></section>')
     return f"""<nav class="crumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a></nav>
 <section class="phead"><h1>{e(p["title"])}</h1>
-<p class="pstatus s-{p["status"]}"><span class="st">{p["word"]}</span> <span class="fine">against the agency's current dates</span></p></section>
+<p class="pstatus s-{p["status"]}"><span class="st">{p["word"]}</span> <span class="fine">{p["n_done"]} of {len(steps)} steps done</span></p></section>
 {nextcard}
-<section class="figs" aria-label="Progress">
-<div class="fig"><b>{p["n_done"]} of {len(steps)}</b><span>steps done across {len(by_proc)} reviews and permits</span></div>
-{rod_line}
-</section>
 {clock_block(p["clocks"][0]) if p["clocks"] else ""}
-<section class="block timeline" aria-labelledby="h-tl"><h2 id="h-tl">Planned and actual dates</h2>
-<p class="tl-key"><span class="k-p">Planned date</span><span class="k-a">Actual or current date</span><span class="k-t">Today</span></p>
-<div class="reviews" style="--t:{pos(TODAY)}">{"".join(reviews)}</div></section>
+<section class="block timeline" aria-labelledby="h-tl"><h2 id="h-tl">Reviews and permits</h2>
+<div class="reviews">{"".join(reviews)}</div></section>
 <section class="block facts" aria-labelledby="h-facts"><h2 id="h-facts">About the project</h2>
 <dl>{"".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in facts if v)}</dl>
-<p class="src">Source: <a href="{e(p["url"])}">this project on the Permitting Dashboard</a>, as of {fmt(day(summary["as_of"]["dashboard"]), True)}.</p></section>"""
+<p class="src">Source: <a href="{e(p["url"])}">Permitting Dashboard</a>, {fmt(day(summary["as_of"]["dashboard"]), True)}</p></section>"""
 
 
 # ---------------------------------------------------------------- the page that compares the three
