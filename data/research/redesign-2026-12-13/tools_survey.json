@@ -1,0 +1,1077 @@
+{
+ "generated": "2026-12-13",
+ "tools": [
+  {
+   "id": "ce-explorer",
+   "name": "CE Explorer (Categorical Exclusion Explorer)",
+   "maker": "CEQ Permitting Innovation Center with GSA TTS",
+   "group": "A",
+   "url": "https://ce.permitting.innovation.gov/",
+   "does": "Searchable, downloadable database of every NEPA categorical exclusion that federal agencies have established, now fed by agency-published machine-readable data (DOE first).",
+   "users": "Federal agencies finding and adopting CEs; applicants and the public.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Nov 2026 update: live data feed; over 2,100 CEs from more than 80 agencies; DOE first agency hosting machine-readable CEs",
+     "quote": "This live data feed replaces the time-consuming manual update process.",
+     "url": "https://www.whitehouse.gov/releases/2026/11/ceq-pilots-tech-to-improve-interagency-coordination-in-establishing-adopting-categorical-exclusions-under-nepa/",
+     "evidence_kind": "government-source",
+     "date": "2026-11-05"
+    },
+    {
+     "claim": "Launched June 2025 as first Permitting Innovation Center tool",
+     "quote": "",
+     "url": "https://www.whitehouse.gov/releases/2025/06/ceq-led-permitting-innovation-center-debuts-tech-to-streamline-nepa-reviews-ce-explorer",
+     "evidence_kind": "government-source",
+     "date": "2025-06-05",
+     "unverified": true
+    }
+   ],
+   "open_data": "Yes: machine-readable download; live feed of agency-published CE data",
+   "law_link": "Sec. 1121 (new NEPA sec. 209 eNEPA technologies) tells CEQ to prioritize prototype tools incl. automated screening for categorical exclusions.",
+   "importance": "medium",
+   "why": "Gives every agency one public list of 2,100+ CEs from 80+ agencies, but it is a lookup, not a permit workflow; no usage counts were published."
+  },
+  {
+   "id": "neps-data-standard",
+   "name": "NEPA and Permitting Data and Technology Standard",
+   "maker": "CEQ",
+   "group": "A",
+   "url": "https://permitting.innovation.gov/resources/data-standard/",
+   "does": "Common data specification (taxonomy of projects, processes, documents, comments, milestones) that agency permitting software is encouraged to adopt so systems can exchange data.",
+   "users": "Federal agency IT/CIO offices and software vendors.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Page lists it as a priority initiative",
+     "quote": "Specification for standardizing environmental permitting data across federal agencies.",
+     "url": "https://permitting.innovation.gov/",
+     "evidence_kind": "government-source",
+     "date": "2026-12"
+    },
+    {
+     "claim": "v1.0 May 30 2025; v1.2 Aug 18 2025",
+     "quote": "",
+     "url": "https://permitting.innovation.gov/resources/data-standard/",
+     "evidence_kind": "government-source",
+     "date": "2025-08-18",
+     "unverified": true
+    }
+   ],
+   "open_data": "Yes: public specification",
+   "law_link": "Sec. 1121 requires CEQ to publish data standards within 60 days of enactment (about Feb 1, 2027) and guidance within 120 days; this makes the existing voluntary standard statutory.",
+   "importance": "high",
+   "why": "The law makes data standards and guidance the basis for every agency system, so it is the layer the rest of the federal tool stack must conform to."
+  },
+  {
+   "id": "permitting-innovators-catalog",
+   "name": "Permitting Innovators program and Solutions Catalog",
+   "maker": "CEQ Permitting Innovation Center (with NASA CoECI)",
+   "group": "A",
+   "url": "https://permitting.innovation.gov/resources/permitting-innovators/",
+   "does": "Competitive call for private permitting technology; selected solutions shown at a July 31, 2026 expo and listed in a catalog for agency procurement.",
+   "users": "Federal agencies assessing vendors.",
+   "stage": "pilot",
+   "evidence": [
+    {
+     "claim": "Expo held July 31, 2026; catalog is an archive of technologies shared with agencies",
+     "quote": "an archive of environmental review and permitting technologies",
+     "url": "https://permitting.innovation.gov/resources/permitting-innovators/",
+     "evidence_kind": "government-source",
+     "date": "2026-07-31"
+    },
+    {
+     "claim": "Selected tools support document analysis, workflow management, data access and integration, routine task automation",
+     "quote": "The selected technology solutions represent a range of approaches to improving federal permitting, including tools that support document analysis, workflow management, data access and integration, and routine task automation.",
+     "url": "https://www.whitehouse.gov/releases/2026/07/white-house-ceq-announces-technology-solutions-selected-to-showcase-at-permitting-innovators-expo/",
+     "evidence_kind": "government-source",
+     "date": "2026-07-09"
+    }
+   ],
+   "open_data": "No vendor list found on the fetched pages",
+   "law_link": "Feeds prototype-tool and shared-service work under Sec. 1121.",
+   "importance": "low",
+   "why": "The fetched pages name no companies or counts, so effect on actual reviews cannot be shown yet."
+  },
+  {
+   "id": "permitai-pnnl",
+   "name": "PermitAI (PNNL): NEPATEC, SearchNEPA, CommentNEPA, EngageNEPA, PolicyAI, NEPA-MCP",
+   "maker": "Pacific Northwest National Laboratory for DOE Office of Policy",
+   "group": "A",
+   "url": "https://www.pnnl.gov/projects/permitai",
+   "does": "AI-ready corpus of NEPA documents (NEPATEC) plus search, comment-analysis and engagement tools for reviewers, and an open-source toolkit giving AI agents live access to federal environmental data.",
+   "users": "Federal NEPA reviewers (beta); stated plan to serve state and local agencies and later the public.",
+   "stage": "pilot",
+   "evidence": [
+    {
+     "claim": "Oct 19 2026: NEPATEC3.0 has 188,000 documents, 630,000+ map images, 135,000 GeoTIFFs; NEPA-MCP has 23 MCP servers with 56 tools; both open, NEPATEC3.0 on Hugging Face",
+     "quote": "the largest publicly available geo-enriched map repository of NEPA environmental review documents",
+     "url": "https://www.pnnl.gov/news-media/permitai-team-delivers-one-stop-shop-federal-permitting-data",
+     "evidence_kind": "government-source",
+     "date": "2026-10-19"
+    },
+    {
+     "claim": "SearchNEPA covers 140,000+ documents; designed for federal reviewers; CommentNEPA/EngageNEPA named without detail",
+     "quote": "NEPATEC's more than 140,000 NEPA documents and decisions",
+     "url": "https://www.pnnl.gov/news-media/permitai-public-private-partnership-speeds-environmental-review-drafting-tasks",
+     "evidence_kind": "government-source",
+     "date": "2026-06-29"
+    },
+    {
+     "claim": "Partnered with CEQ and the Permitting Council on data standard and services",
+     "quote": "",
+     "url": "https://www.pnnl.gov/news-media/permitai-team-delivers-one-stop-shop-federal-permitting-data",
+     "evidence_kind": "government-source",
+     "date": "2026-10-19",
+     "unverified": true
+    }
+   ],
+   "open_data": "Yes: NEPATEC on Hugging Face; NEPA-MCP open source",
+   "law_link": "Sec. 1121 provision on document tools enabling AI analysis of past decisions and AI comment analysis matches this toolset.",
+   "importance": "high",
+   "why": "NEPATEC is the largest open NEPA corpus (188,000 documents) and is the data base other AI tools build on, though SearchNEPA use was limited to federal beta testers."
+  },
+  {
+   "id": "draftnepabench",
+   "name": "DraftNEPABench",
+   "maker": "PNNL with OpenAI",
+   "group": "A",
+   "url": "https://www.pnnl.gov/news-media/permitai-public-private-partnership-speeds-environmental-review-drafting-tasks",
+   "does": "Benchmark of 102 test cases from real EISs for judging whether AI coding agents can draft EIS subsections with citations.",
+   "users": "Researchers and agencies evaluating AI drafting.",
+   "stage": "pilot",
+   "evidence": [
+    {
+     "claim": "102 cases across 19 agencies, 19 expert-written tasks; peer-reviewed research presented May 2026; needs human oversight",
+     "quote": "",
+     "url": "https://www.pnnl.gov/news-media/permitai-public-private-partnership-speeds-environmental-review-drafting-tasks",
+     "evidence_kind": "government-source",
+     "date": "2026-06-29",
+     "unverified": true
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "Relates to AI drafting provisions in Sec. 1121 only loosely.",
+   "importance": "low",
+   "why": "A research benchmark, not a deployed review tool; its value is evidence on whether AI drafting works."
+  },
+  {
+   "id": "citap",
+   "name": "CITAP Portal (Coordinated Interagency Transmission Authorizations and Permits)",
+   "maker": "DOE Office of Electricity / Grid Deployment Office",
+   "group": "A",
+   "url": "https://citap.gov/",
+   "does": "Online portal where transmission developers submit materials and track a coordinated federal review aiming at one EIS in two years under FPA 216(h).",
+   "users": "Interstate transmission developers and federal permitting agencies.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Program goal: one EIS on a two-year timeline; start via pre-application request",
+     "quote": "",
+     "url": "https://citap.gov/about",
+     "evidence_kind": "government-source",
+     "date": "",
+     "unverified": true
+    },
+    {
+     "claim": "Portal project list showed one project, Warm Springs Power Pathway, with request dated 05/21/2025",
+     "quote": "",
+     "url": "https://citap.gov/",
+     "evidence_kind": "government-source",
+     "date": "2025-05-21",
+     "unverified": true
+    }
+   ],
+   "open_data": "No evidence of public API",
+   "law_link": "Overlaps with Sec. 1121 shared authorization portal; transmission provisions elsewhere in BAAJA not checked.",
+   "importance": "low",
+   "why": "Only one project appeared in the portal listing seen, so effect on transmission permitting is unproven."
+  },
+  {
+   "id": "usace-rrs",
+   "name": "USACE Regulatory Request System (RRS)",
+   "maker": "US Army Corps of Engineers",
+   "group": "A",
+   "url": "https://rrs.usace.army.mil/",
+   "does": "Web portal to submit Section 404/10 permit applications, pre-construction notices and jurisdictional determination requests with a status dashboard.",
+   "users": "Applicants and Corps regulatory staff, all districts.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Beta launched Jan 2024; becomes primary/preferred submission process Oct 1, 2026; no volume reported",
+     "quote": "We've noticed a difference already in the applications that are submitted through the new system.",
+     "url": "https://www.army.mil/article/292673/new_usace_regulatory_request_system_improves_permit_process_nationwide",
+     "evidence_kind": "government-source",
+     "date": "2026-05-19"
+    }
+   ],
+   "open_data": "No evidence",
+   "law_link": "Candidate for the application-submission portals Sec. 1121 asks CEQ to prototype.",
+   "importance": "high",
+   "why": "Becomes the Corps' primary intake for the Clean Water Act permits that most projects need as of Oct 1, 2026, though request counts are not published."
+  },
+  {
+   "id": "ipac",
+   "name": "IPaC (Information for Planning and Consultation)",
+   "maker": "US Fish and Wildlife Service",
+   "group": "A",
+   "url": "https://ipac.ecosphere.fws.gov/",
+   "does": "Generates official endangered species lists and supports ESA Section 7 consultation packages for a drawn project area.",
+   "users": "Private citizens, consultants and federal action agencies.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Tool purpose",
+     "quote": "Quickly and easily identify USFWS managed resources and suggested conservation measures for your project.",
+     "url": "https://ipac.ecosphere.fws.gov/",
+     "evidence_kind": "government-source",
+     "date": ""
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "none found",
+   "importance": "high",
+   "why": "System of record for official ESA species lists, a step in most federal project reviews; usage counts not published on the page."
+  },
+  {
+   "id": "nepassist",
+   "name": "NEPAssist",
+   "maker": "US EPA",
+   "group": "A",
+   "url": "https://www.epa.gov/nepa/nepassist",
+   "does": "Web mapping tool that screens environmental indicators for a user-drawn project area early in planning.",
+   "users": "NEPA practitioners and agency staff.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Tool description",
+     "quote": "NEPAssist is a tool that facilitates the environmental review process and project planning",
+     "url": "https://www.epa.gov/nepa/nepassist",
+     "evidence_kind": "government-source",
+     "date": "2026-01-20"
+    }
+   ],
+   "open_data": "Draws from EPA GIS web services; no public API stated",
+   "law_link": "none found",
+   "importance": "medium",
+   "why": "Long-running screening aid used in early review, but no use figures and no workflow function."
+  },
+  {
+   "id": "federal-permitting-dashboard",
+   "name": "Federal Permitting Dashboard",
+   "maker": "Permitting Council, hosted by DOT",
+   "group": "A",
+   "url": "https://www.permits.performance.gov/",
+   "does": "Public schedule and status tracker for FAST-41 covered projects and transparency projects, with a data portal.",
+   "users": "Agencies, project sponsors, public, Congress.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Q1 FY26 report: 52 active covered projects (50 prior quarter)",
+     "quote": "there were 52 active covered projects on the Federal Permitting Dashboard",
+     "url": "https://www.permitting.gov/sites/default/files/2026-03/Permitting-Council_FY26Q1-Quarterly-Performance-Report_508.pdf",
+     "evidence_kind": "government-source",
+     "date": "2026-03",
+     "unverified": true
+    }
+   ],
+   "open_data": "Yes: Permitting Dashboard Data Portal (per search summary)",
+   "law_link": "Sec. 1132 puts the new Environmental Review and Permitting Tracker inside the Dashboard; covered-project entries serve as Tracker entries.",
+   "importance": "high",
+   "why": "It is the system of record for FAST-41 schedules and the law builds the Tracker on it, even though only about 52 covered projects are active."
+  },
+  {
+   "id": "nrc-inl-microsoft-everstar",
+   "name": "AI nuclear licensing drafting (INL/Microsoft Azure; Everstar Gordian)",
+   "maker": "DOE NE, Idaho National Laboratory, Argonne, Microsoft, Everstar",
+   "group": "A",
+   "url": "https://www.energy.gov/ne/articles/department-energy-unleashes-ai-reduce-reactor-licensing-timelines",
+   "does": "Generative AI that drafts safety analysis and license application documents for NRC submissions, reviewed by experts.",
+   "users": "DOE reactor demonstration teams; NRC working group sought.",
+   "stage": "pilot",
+   "evidence": [
+    {
+     "claim": "Test case turned a safety analysis document into 208 pages in one day versus four to six weeks typically",
+     "quote": "experts design, AI accelerates, and experts validate",
+     "url": "https://www.energy.gov/ne/articles/department-energy-unleashes-ai-reduce-reactor-licensing-timelines",
+     "evidence_kind": "government-source",
+     "date": "2026-03-26"
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none found",
+   "importance": "low",
+   "why": "One demonstration on a DOE document; no NRC adoption found."
+  },
+  {
+   "id": "doi-ai-comment",
+   "name": "Interior AI and public comment analysis (SO 3444; OEPC comment tool)",
+   "maker": "Department of the Interior",
+   "group": "A",
+   "url": "https://www.bdlaw.com/publications/using-ai-in-nepa-analysis-and-permitting/",
+   "does": "Interior order expanding AI use plus a planned AI tool for synthesizing NEPA public comments.",
+   "users": "Interior bureaus.",
+   "stage": "announced",
+   "evidence": [
+    {
+     "claim": "Secretarial Order on AI says DOI is already seeing results",
+     "quote": "already seeing results",
+     "url": "https://www.bdlaw.com/publications/using-ai-in-nepa-analysis-and-permitting/",
+     "evidence_kind": "press",
+     "date": ""
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "Sec. 1121 comment-analysis tools",
+   "importance": "unknown",
+   "why": "No vendor, contract or usage figures found; the $6.5M comment tool figure was seen only in a search summary."
+  },
+  {
+   "id": "solarapp-plus",
+   "name": "SolarAPP+",
+   "maker": "SolarAPP Foundation (nonprofit; developed at NREL)",
+   "group": "B",
+   "url": "https://solarapp.nrel.gov/",
+   "does": "Instant automated code-compliance permitting for residential rooftop solar and storage; permit issued on submission.",
+   "users": "Local building departments and solar installers in 17 states.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Scale as of mid-2025",
+     "quote": "surpassed 100,000 permits issued",
+     "url": "https://www.solarpowerworldonline.com/2025/07/streamlining-solar-permitting-key-to-making-solar-affordable-in-post-ira-times/",
+     "evidence_kind": "press",
+     "date": "2025-07"
+    },
+    {
+     "claim": "Reach",
+     "quote": "available across over 300 jurisdictions in 17 states",
+     "url": "https://www.solarpowerworldonline.com/2025/07/streamlining-solar-permitting-key-to-making-solar-affordable-in-post-ira-times/",
+     "evidence_kind": "press",
+     "date": "2025-07"
+    },
+    {
+     "claim": "Time saved claim by the Foundation's own leader",
+     "quote": "100,000 hours saved of permitting department staff time for jurisdictions",
+     "url": "https://www.solarpowerworldonline.com/2025/07/streamlining-solar-permitting-key-to-making-solar-affordable-in-post-ira-times/",
+     "evidence_kind": "vendor-claim",
+     "date": "2025-07"
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "none found; residential-scale building permits are outside federal environmental review",
+   "importance": "high",
+   "why": "100,000+ permits across 300+ jurisdictions is the largest verified automated-permit deployment found, though limited to rooftop solar and the author leads the Foundation."
+  },
+  {
+   "id": "archistar-echeck",
+   "name": "Archistar eCheck (LA County 'PreCheck')",
+   "maker": "Archistar (Australia)",
+   "group": "B",
+   "url": "https://recovery.lacounty.gov/la-county-echeck/",
+   "does": "AI check of site plans and building designs against zoning and building code for post-fire rebuilds in Los Angeles; available on a California statewide contract.",
+   "users": "Owners of single-family homes in Altadena and Sunset Mesa; LA City and County plan reviewers.",
+   "stage": "pilot",
+   "evidence": [
+    {
+     "claim": "State announcement: free to LA City and County, on statewide contract any local government can use",
+     "quote": "available on a statewide contract that any local government can now access quickly",
+     "url": "https://www.news.caloes.ca.gov/governor-newsom-announces-launch-of-new-ai-tool-to-supercharge-the-approval-of-building-permits-and-speed-recovery-from-los-angeles-fires/",
+     "evidence_kind": "government-source",
+     "date": "2025-04-30"
+    },
+    {
+     "claim": "County page gives turnaround but no outcome data",
+     "quote": "a cutting-edge AI tool that reviews site plans for compliance with zoning",
+     "url": "https://recovery.lacounty.gov/la-county-echeck/",
+     "evidence_kind": "government-source",
+     "date": ""
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "medium",
+   "why": "Statewide contract and free LA deployment make it the most visible state-backed AI plan check, but no plan counts or accuracy data were published on the county page."
+  },
+  {
+   "id": "civcheck-clariti",
+   "name": "CivCheck (acquired by Clariti)",
+   "maker": "Clariti Software",
+   "group": "B",
+   "url": "https://www.govtech.com/artificial-intelligence/cities-are-using-ai-to-speed-up-housing-project-permitting",
+   "does": "AI pre-screening of building permit applications for completeness and code compliance.",
+   "users": "More than 20 cities per the company, including Honolulu and Seattle (pilot).",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Honolulu: processing time fell from 73 days to 32.5; Seattle June 2026 pilot: 87% accuracy on completeness and 92% on design compliance",
+     "quote": "Clariti acquired CivCheck, and CivCheck says it works with more than 20 cities",
+     "url": "https://www.govtech.com/artificial-intelligence/cities-are-using-ai-to-speed-up-housing-project-permitting",
+     "evidence_kind": "press",
+     "date": "2026-08"
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "medium",
+   "why": "Honolulu and Seattle figures are measured by cities, but Seattle declined full adoption and the 20-city count is the vendor's claim."
+  },
+  {
+   "id": "govstream-ai",
+   "name": "Govstream.ai",
+   "maker": "Govstream.ai (Seattle area)",
+   "group": "B",
+   "url": "https://geekwire.com/2025/seattle-area-startup-govstream-ai-raises-3-6m-to-improve-city-permitting-processes-using-ai",
+   "does": "AI layer on top of a city's existing permitting systems with an assistant for applicants and staff.",
+   "users": "Contracted with Louisville KY and Bellevue WA per its CEO.",
+   "stage": "pilot",
+   "evidence": [
+    {
+     "claim": "$3.6M seed round December 2025 (seen only in search summary)",
+     "quote": "",
+     "url": "https://geekwire.com/2025/seattle-area-startup-govstream-ai-raises-3-6m-to-improve-city-permitting-processes-using-ai",
+     "evidence_kind": "press",
+     "date": "2025-12-04",
+     "unverified": true
+    },
+    {
+     "claim": "CEO says contracted with Louisville and Bellevue; no performance figures",
+     "quote": "applying for the wrong permit",
+     "url": "https://www.govtech.com/artificial-intelligence/cities-are-using-ai-to-speed-up-housing-project-permitting",
+     "evidence_kind": "press",
+     "date": "2026-08"
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Two city contracts and a seed round, with no published results."
+  },
+  {
+   "id": "symbium",
+   "name": "Symbium",
+   "maker": "Symbium (Stanford spin-out)",
+   "group": "B",
+   "url": "https://www.westerncity.com/article/ai-shaking-local-permitting-processes",
+   "does": "Instant permitting platform for rooftop solar, panel upgrades, EV chargers and re-roofing; ADU version in development in Bakersfield.",
+   "users": "Bakersfield CA (full rollout July 2025).",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Bakersfield review time fell from 30-60 minutes of staff time to near-instant",
+     "quote": "Instead of having a staff member spending 30 minutes per review to an hour",
+     "url": "https://www.westerncity.com/article/ai-shaking-local-permitting-processes",
+     "evidence_kind": "press",
+     "date": "2025"
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Only one city confirmed in sources fetched."
+  },
+  {
+   "id": "accela",
+   "name": "Accela (Civic Platform, ePermitHub, AI Precheck)",
+   "maker": "Accela",
+   "group": "B",
+   "url": "https://www.accela.com/",
+   "does": "Government permitting and licensing platform; adding AI precheck of submissions.",
+   "users": "900+ government agencies per the vendor.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Customer base",
+     "quote": "900+ government agencies, including 50%+ of top U.S. cities and counties",
+     "url": "https://www.accela.com/",
+     "evidence_kind": "vendor-claim",
+     "date": ""
+    },
+    {
+     "claim": "AI product",
+     "quote": "AI Precheck, in ePermitHub, helps deliver more complete submissions, less rework, and faster reviews.",
+     "url": "https://www.accela.com/",
+     "evidence_kind": "vendor-claim",
+     "date": ""
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "Federal law's interoperability goals could affect vendors; none named",
+   "importance": "high",
+   "why": "Largest permitting system of record among local governments by the vendor's own count; AI add-on has no independent outcome data."
+  },
+  {
+   "id": "opengov",
+   "name": "OpenGov Permitting and Licensing (AI Review)",
+   "maker": "OpenGov",
+   "group": "B",
+   "url": "https://opengov.com/products/permitting-and-licensing/",
+   "does": "Cloud permitting platform with AI review that checks completeness and routes applications.",
+   "users": "Local governments; page gives conflicting counts (2,000+ and 700+).",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Conflicting customer counts on one page",
+     "quote": "2,000+ customers using OpenGov",
+     "url": "https://opengov.com/products/permitting-and-licensing/",
+     "evidence_kind": "vendor-claim",
+     "date": ""
+    },
+    {
+     "claim": "Same page, different figure",
+     "quote": "Join 700+ governments using OpenGov.",
+     "url": "https://opengov.com/products/permitting-and-licensing/",
+     "evidence_kind": "vendor-claim",
+     "date": ""
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "none",
+   "importance": "medium",
+   "why": "Wide local use but the page's two customer counts disagree and permitting is one of several product lines."
+  },
+  {
+   "id": "virginia-deq-ai",
+   "name": "Virginia DEQ AI permit completeness review",
+   "maker": "Virginia Department of Environmental Quality (vendor not named)",
+   "group": "B",
+   "url": "https://statetechmagazine.com/article/2026/07/virginia-deq-uses-ai-speed-environmental-permit-reviews",
+   "does": "Compares uploaded permit materials with checklists for each permit type, flags gaps and cites code sections before human review.",
+   "users": "DEQ staff and applicants across 124 major permit types in 12 programs.",
+   "stage": "pilot",
+   "evidence": [
+    {
+     "claim": "Average permit processing time fell from 339 days to about 115 days (article does not attribute entirely to AI); proof of concept done, production pending",
+     "quote": "It will tell you if it’s good or bad, and if it’s bad, it cites the code section that you’re not complying with.",
+     "url": "https://statetechmagazine.com/article/2026/07/virginia-deq-uses-ai-speed-environmental-permit-reviews",
+     "evidence_kind": "press",
+     "date": "2026-07-07"
+    }
+   ],
+   "open_data": "No",
+   "law_link": "Relevant to state delegation after wetlands rule changes",
+   "importance": "medium",
+   "why": "A state environmental permit agency testing AI on real permits with a stated 339 to 115 day drop, but still pre-production."
+  },
+  {
+   "id": "denver-ai-plan-review",
+   "name": "Denver AI Guided Plan Review platform",
+   "maker": "vendor not named in source",
+   "group": "B",
+   "url": "https://www.govtech.com/artificial-intelligence/cities-are-using-ai-to-speed-up-housing-project-permitting",
+   "does": "AI plan review platform aiming to raise first-round pass rate from about 37% to 80%.",
+   "users": "Denver building permit applicants",
+   "stage": "announced",
+   "evidence": [
+    {
+     "claim": "Five-year contract of roughly $4.6M approved in March 2026",
+     "quote": "to increase that to 80%",
+     "url": "https://www.govtech.com/artificial-intelligence/cities-are-using-ai-to-speed-up-housing-project-permitting",
+     "evidence_kind": "press",
+     "date": "2026-08"
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Contract approved but outcomes not yet reported."
+  },
+  {
+   "id": "usace-regulatory-modernization",
+   "name": "USACE Regulatory Program Digital Modernization Initiative",
+   "maker": "US Army Corps of Engineers (funded by Permitting Council)",
+   "group": "A",
+   "url": "https://www.permitting.gov/newsroom/press-releases/permitting-council-announces-14-million-investment-permitting-technology",
+   "does": "Consolidates five legacy regulatory systems into one AI-supported, workflow-driven platform.",
+   "users": "Corps regulatory staff and applicants",
+   "stage": "announced",
+   "evidence": [
+    {
+     "claim": "$7.1M award from the Permitting Council's Environmental Review Improvement Fund, June 12 2026",
+     "quote": "a fully integrated, AI-augmented, workflow-driven system",
+     "url": "https://www.permitting.gov/newsroom/press-releases/permitting-council-announces-14-million-investment-permitting-technology",
+     "evidence_kind": "government-source",
+     "date": "2026-06-12"
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "Sec. 1133 creates a Permitting Improvement Fund for agency performance; this award predates it",
+   "importance": "medium",
+   "why": "Largest of the three $14.7M awards and targets the Corps' system of record, but it is funded, not yet delivered."
+  },
+  {
+   "id": "uscg-bridge-permit",
+   "name": "USCG Online Bridge Permit IT Solution",
+   "maker": "US Coast Guard (funded by Permitting Council)",
+   "group": "A",
+   "url": "https://www.permitting.gov/newsroom/press-releases/permitting-council-announces-14-million-investment-permitting-technology",
+   "does": "New online bridge permit application system with applicant communication and file sharing.",
+   "users": "Bridge permit applicants and Coast Guard staff",
+   "stage": "announced",
+   "evidence": [
+    {
+     "claim": "$4.8M award, June 12 2026",
+     "quote": "develop a new online bridge permit application system",
+     "url": "https://www.permitting.gov/newsroom/press-releases/permitting-council-announces-14-million-investment-permitting-technology",
+     "evidence_kind": "government-source",
+     "date": "2026-06-12"
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Narrow permit type and still in development."
+  },
+  {
+   "id": "ntia-tiered-ea-agent",
+   "name": "NTIA Tiered EA Agent Tool",
+   "maker": "NTIA, Commerce (funded by Permitting Council)",
+   "group": "A",
+   "url": "https://www.permitting.gov/newsroom/press-releases/permitting-council-announces-14-million-investment-permitting-technology",
+   "does": "AI drafting of environmental assessments for broadband projects that cannot be categorically excluded.",
+   "users": "NTIA environmental staff",
+   "stage": "announced",
+   "evidence": [
+    {
+     "claim": "$2.8M award, June 12 2026",
+     "quote": "automating EA drafting for projects that cannot be categorically excluded",
+     "url": "https://www.permitting.gov/newsroom/press-releases/permitting-council-announces-14-million-investment-permitting-technology",
+     "evidence_kind": "government-source",
+     "date": "2026-06-12"
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "Matches Sec. 1121 aim of AI-assisted analysis",
+   "importance": "low",
+   "why": "One of the few federally funded AI drafting tools, but unbuilt and limited to broadband EAs."
+  },
+  {
+   "id": "cdo-comment-analysis",
+   "name": "CDO Council public comment analysis pilot",
+   "maker": "Federal Chief Data Officers Council",
+   "group": "A",
+   "url": "https://www.cdo.gov/news/public-comment-analysis-pilot",
+   "does": "Open models and software to detect duplicate and similar public comments, adoptable by any agency.",
+   "users": "Federal agencies (rulemaking comments)",
+   "stage": "pilot",
+   "evidence": [
+    {
+     "claim": "Search summary: report found BigBird best for duplicate detection; page not fetched (host did not resolve)",
+     "quote": "",
+     "url": "https://www.cdo.gov/news/public-comment-analysis-pilot",
+     "evidence_kind": "government-source",
+     "date": "",
+     "unverified": true
+    }
+   ],
+   "open_data": "Said to be adoptable; unverified",
+   "law_link": "Sec. 1121 automated comment compilation tools",
+   "importance": "unknown",
+   "why": "Page could not be fetched, so adoption is unverified."
+  },
+  {
+   "id": "permitflow",
+   "name": "PermitFlow",
+   "maker": "PermitFlow",
+   "group": "C",
+   "url": "https://permitflow.com/blog/permitflow-series-b",
+   "does": "AI software that prepares, submits and tracks construction permit applications and inspections for builders.",
+   "users": "Contractors, home builders, developers; Amazon, Lennar, IKEA, Toll Brothers named.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "$54M Series B led by Accel; platform supported over $20 billion in construction value (company figure)",
+     "quote": "We're building AI agents that power the physical world",
+     "url": "https://permitflow.com/blog/permitflow-series-b",
+     "evidence_kind": "vendor-claim",
+     "date": "2025-12-02"
+    },
+    {
+     "claim": "Total raised $90-91M per aggregators; 167 employees (third-party tracker)",
+     "quote": "",
+     "url": "https://www.cbinsights.com/company/permitflow",
+     "evidence_kind": "press",
+     "date": "2026-10",
+     "unverified": true
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none; focused on building permits not environmental review",
+   "importance": "medium",
+   "why": "Best-funded private permit-filing tool and named large customers, but no permit counts or independent results, and little role in environmental review."
+  },
+  {
+   "id": "greenlite",
+   "name": "GreenLite (LiteTable, Private Plan Review)",
+   "maker": "GreenLite",
+   "group": "C",
+   "url": "https://www.insightpartners.com/ideas/greenlite-raises-49-5m-series-b/",
+   "does": "Third-party AI-assisted plan review that issues code-compliance reviews in place of city review where state law allows.",
+   "users": "Nearly 100 national brands including Walgreens, O'Reilly, TD Bank (company claim).",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "$49.5M Series B led by Insight Partners; claims 75% cut in permit timelines",
+     "quote": "GreenLite’s full-stack Private Plan Review approach delivers building permits in days, not months,",
+     "url": "https://www.insightpartners.com/ideas/greenlite-raises-49-5m-series-b/",
+     "evidence_kind": "vendor-claim",
+     "date": "2025-09"
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Funding is verified but the 75% claim and customer list come from the investor's release; no jurisdictions or permit volumes given."
+  },
+  {
+   "id": "paces",
+   "name": "Paces",
+   "maker": "Paces (Brooklyn)",
+   "group": "C",
+   "url": "https://www.utilitydive.com/news/data-platform-paces-nabs-11m-to-scale-clean-energy-development/722760/",
+   "does": "Site-selection data platform for clean energy developers that combines environmental, grid, permitting and zoning data and a Permitting Predictor risk score.",
+   "users": "Clean energy developers; expanding to EV charging and data centers.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "$11M Series A led by Navitas Capital (2024)",
+     "quote": "Paces is committed to maximizing the climate benefits of every piece of land.",
+     "url": "https://www.utilitydive.com/news/data-platform-paces-nabs-11m-to-scale-clean-energy-development/722760/",
+     "evidence_kind": "press",
+     "date": "2024-07"
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Funded and live but no customer count or results published; the page is 2024."
+  },
+  {
+   "id": "transect",
+   "name": "Transect (Critical Issues Analysis, Risk Monitor)",
+   "maker": "Transect",
+   "group": "C",
+   "url": "https://transect.com",
+   "does": "Environmental, permitting and community-sentiment risk assessment for energy and data center sites with expert review.",
+   "users": "Energy developers; logos include NextEra, Engie, RWE, NY Power Authority.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Customer logos and testimonial; no scale figures",
+     "quote": "It is the tip of our spear for nuclear site selection and licensing.",
+     "url": "https://transect.com",
+     "evidence_kind": "vendor-claim",
+     "date": ""
+    },
+    {
+     "claim": "Says it cuts a 3-5 week, $6,000 review to minutes (search summary only)",
+     "quote": "",
+     "url": "https://transect.com",
+     "evidence_kind": "vendor-claim",
+     "date": "",
+     "unverified": true
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Recognizable developer logos but no counts, funding or outcomes on the page; logos are not proof of paying use."
+  },
+  {
+   "id": "icf-energyinsite",
+   "name": "ICF EnergyInsite",
+   "maker": "ICF",
+   "group": "C",
+   "url": "https://www.icf.com/technology/renewable-energy-siting-energyinsite",
+   "does": "Market analysis and siting platform combining geospatial, infrastructure and environmental data with grid constraint analysis.",
+   "users": "Investors, developers, data centers, utilities.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Product description; no scale figures",
+     "quote": "Reveal grid constraints, cost-saving opportunities, and battery storage optimization",
+     "url": "https://www.icf.com/technology/renewable-energy-siting-energyinsite",
+     "evidence_kind": "vendor-claim",
+     "date": ""
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "unknown",
+   "why": "Page offers no numbers on use."
+  },
+  {
+   "id": "sitepath",
+   "name": "SitePath",
+   "maker": "SitePath Intelligence",
+   "group": "C",
+   "url": "https://www.utilitydive.com/press-release/20260807-sitepath-intelligence-launches-county-level-permitting-intelligence-platfor-1/",
+   "does": "County and municipal permitting, zoning, moratorium and setback intelligence for renewable developers, each record linked to a public source.",
+   "users": "Developers, utilities, consultants.",
+   "stage": "announced",
+   "evidence": [
+    {
+     "claim": "Launched Aug 2026; more than 20 demo requests in 48 hours",
+     "quote": "consolidates verified intelligence from thousands of jurisdictions",
+     "url": "https://www.utilitydive.com/press-release/20260807-sitepath-intelligence-launches-county-level-permitting-intelligence-platfor-1/",
+     "evidence_kind": "vendor-claim",
+     "date": "2026-08-07"
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Four months old with demo requests only."
+  },
+  {
+   "id": "enverus-renewable-sentiment",
+   "name": "Enverus PRISM Renewable Sentiment",
+   "maker": "Enverus",
+   "group": "C",
+   "url": "https://www.enverus.com/blog/renewable-sentiment-the-siting-signal-youre-not-tracking/",
+   "does": "Adds local regulatory and social sentiment to siting maps with substations, lines and interconnection queues.",
+   "users": "Enverus PRISM customers",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Live for customers with Parcels and Suitable Land Analytics (page returned 403; from search summary)",
+     "quote": "",
+     "url": "https://www.enverus.com/blog/renewable-sentiment-the-siting-signal-youre-not-tracking/",
+     "evidence_kind": "vendor-claim",
+     "date": "",
+     "unverified": true
+    }
+   ],
+   "open_data": "No",
+   "law_link": "none",
+   "importance": "unknown",
+   "why": "Page not fetched; only a search summary."
+  },
+  {
+   "id": "nepaccess",
+   "name": "NEPAccess",
+   "maker": "University of Arizona (NSF-seeded)",
+   "group": "D",
+   "url": "https://www.nepaccess.org/",
+   "does": "Searchable platform of NEPA documents with map search and comment-analysis tools.",
+   "users": "Researchers, practitioners, public.",
+   "stage": "discontinued",
+   "evidence": [
+    {
+     "claim": "Public search ended May 2024; team seeking support to restore access",
+     "quote": "we are no longer able to provide the NEPAccess public search functions",
+     "url": "https://www.nepaccess.org/",
+     "evidence_kind": "government-source",
+     "date": "2024-05"
+    }
+   ],
+   "open_data": "No longer public",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Public search has been offline since May 2024 after federal funding lapsed; NEPATEC now fills the gap."
+  },
+  {
+   "id": "50-states-of-permitting",
+   "name": "50 States of Permitting",
+   "maker": "Environmental Policy Innovation Center with Lawyers For Good Government",
+   "group": "D",
+   "url": "https://www.policyinnovation.org/insights/50-states-of-permitting",
+   "does": "Interactive database of state permitting reforms such as deemed approvals and permitting offices.",
+   "users": "State policymakers, advocates, researchers.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Self-described scope",
+     "quote": "the most comprehensive database of state permitting reform",
+     "url": "https://www.policyinnovation.org/insights/50-states-of-permitting",
+     "evidence_kind": "press",
+     "date": ""
+    }
+   ],
+   "open_data": "unknown",
+   "law_link": "none",
+   "importance": "low",
+   "why": "Covers state reform text, not federal implementation; record count not stated."
+  },
+  {
+   "id": "clean-investment-monitor",
+   "name": "Clean Investment Monitor",
+   "maker": "Rhodium Group and MIT CEEPR",
+   "group": "D",
+   "url": "https://www.cleaninvestmentmonitor.org/about",
+   "does": "Quarterly tracker of clean energy investment, announcements and cancellations by state and facility.",
+   "users": "Analysts, press, policymakers.",
+   "stage": "live",
+   "evidence": [
+    {
+     "claim": "Quarterly updates; free download of state and facility data via ClimateDeck",
+     "quote": "The data is updated on a quarterly basis.",
+     "url": "https://www.cleaninvestmentmonitor.org/about",
+     "evidence_kind": "press",
+     "date": ""
+    }
+   ],
+   "open_data": "Yes: free download on ClimateDeck",
+   "law_link": "none; context for projects permits affect",
+   "importance": "medium",
+   "why": "Widely cited cancellation counts show what is built, which permitting outcomes ultimately affect, but it does not track permits."
+  }
+ ],
+ "law_ordered_tools": [
+  {
+   "section_or_topic": "Sec. 1121 (new NEPA sec. 209): eNEPA data standards",
+   "what_must_be_built": "CEQ must develop, publish and iteratively update data standards for authorization data (projects, processes, documents, comments, geospatial, events, milestones).",
+   "deadline": "60 days after enactment (about 2027-02-01)",
+   "status": "CEQ already published a voluntary standard (v1.2, Aug 2025); statutory clock started Dec 3 2026",
+   "source_url": "local: data/bill/passed_raw.txt (H.R. 2347 EAS), Sec. 1121",
+   "quote": "Not later than 60 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026"
+  },
+  {
+   "section_or_topic": "Sec. 1121: guidance and minimum functional requirements",
+   "what_must_be_built": "Guidance telling agencies how to implement data standards and minimum functional requirements: application data sharing, automated project screening, case management, GIS tools, document management, comment analysis, record management, shared services.",
+   "deadline": "120 days after enactment (about 2027-04-02)",
+   "status": "not yet due",
+   "source_url": "local: data/bill/passed_raw.txt, Sec. 1121",
+   "quote": "the Chairman shall publish guidance for how each Federal agency responsible for environmental reviews or authorizations shall implement"
+  },
+  {
+   "section_or_topic": "Sec. 1121: agency implementation",
+   "what_must_be_built": "Each key permitting agency compares its systems to the standards (90 days), files an implementation plan, and begins implementing (180 days); CIOs report twice a year.",
+   "deadline": "90 and 180 days after enactment (about 2027-03-03 and 2027-06-01)",
+   "status": "not yet due",
+   "source_url": "local: data/bill/passed_raw.txt, Sec. 1121(c)",
+   "quote": "not later than 180 days after that date of enactment, begin implementing the data standards"
+  },
+  {
+   "section_or_topic": "Sec. 1121: prototype tools",
+   "what_must_be_built": "CEQ, with GSA, CIO Council, OMB, Permitting Council and agencies, designs, tests and builds prototype tools (case management, application submission and comment-tracking portals, automation, data exchange).",
+   "deadline": "none stated",
+   "status": "CEQ Permitting Innovation Center already building prototypes (CE Explorer)",
+   "source_url": "local: data/bill/passed_raw.txt, Sec. 1121(d)(1)",
+   "quote": "design, test, and build prototype tools for environmental reviews and authorizations"
+  },
+  {
+   "section_or_topic": "Sec. 1121: ePermit unified interagency data system and authorization portal",
+   "what_must_be_built": "A common interactive cloud-based authorization portal hosted by GSA with real-time tracking, single-point submission by sponsors, public access to non-sensitive data, congressional access including AI system configurations.",
+   "deadline": "Shared-services pilot within 1 year (about 2027-12-03); full system by 2028-12-01 to the maximum extent practicable",
+   "status": "not started under the statute",
+   "source_url": "local: data/bill/passed_raw.txt, Sec. 1121(d)(2)-(3)",
+   "quote": "not later than December 1, 2028, the Chairman shall develop and implement the ePermit unified interagency data system"
+  },
+  {
+   "section_or_topic": "Sec. 1132: Environmental Review and Permitting Tracker",
+   "what_must_be_built": "Online database inside the Federal Permitting Dashboard tracking each EIS and late EA 'transparency project'; entry within 14 days of a notice of intent; updates posted within 7 days; quarterly schedule updates.",
+   "deadline": "entries 14 days after EIS notice of intent; no build deadline stated",
+   "status": "Dashboard exists; Tracker not yet built",
+   "source_url": "local: data/bill/passed_raw.txt, Sec. 1132",
+   "quote": "an online database, to be known as the ‘‘Environmental Review and Permitting Tracker’’"
+  }
+ ],
+ "peer_trackers": [
+  {
+   "name": "Federal Permitting Dashboard (permits.performance.gov)",
+   "url": "https://www.permits.performance.gov/",
+   "what_it_tracks": "FAST-41 covered projects and transparency projects; BAAJA Sec. 1132 puts the new Tracker inside it.",
+   "how_it_differs": "Official federal project schedules, not statute-level implementation of BAAJA deadlines."
+  },
+  {
+   "name": "50 States of Permitting (EPIC)",
+   "url": "https://www.policyinnovation.org/insights/50-states-of-permitting",
+   "what_it_tracks": "State permitting reform",
+   "how_it_differs": "State-level, not the federal law."
+  },
+  {
+   "name": "No standalone BAAJA implementation tracker found",
+   "url": "",
+   "what_it_tracks": "Searched twice (including extended mode) for a site tracking agency deadlines under H.R. 2347; results were law-firm alerts, CRS report R49510, Axios coverage and an IFP explainer, no tracker.",
+   "how_it_differs": "This site appears to be the only dedicated one; absence is not proof."
+  }
+ ],
+ "not_verified": [
+  {
+   "name": "BLM ePlanning",
+   "searched": "fetched eplanning.blm.gov/eplanning-ui/home: 404; no other source fetched"
+  },
+  {
+   "name": "FERC AI pilot",
+   "searched": "search 'FERC artificial intelligence pilot environmental review': only hydropower CE rulemakings found, no AI tool"
+  },
+  {
+   "name": "NRC AI pilot (agency-run)",
+   "searched": "found only DOE/INL/Microsoft work, no NRC-run pilot confirmed"
+  },
+  {
+   "name": "CEQ 'CE Works' / unified NEPA portal prototype",
+   "searched": "permitting.innovation.gov fetched; page mentions neither"
+  },
+  {
+   "name": "Tyler Technologies EnerGov",
+   "searched": "appears in vendor comparison search results only; no Tyler page fetched"
+  },
+  {
+   "name": "CivicPlus",
+   "searched": "not found in any result"
+  },
+  {
+   "name": "Camino (permitting)",
+   "searched": "search returned nothing relevant"
+  },
+  {
+   "name": "Pennsylvania state AI permitting",
+   "searched": "searched with Shapiro/DEP; no AI permitting tool found"
+  },
+  {
+   "name": "Minnesota MNIT environmental permitting transformation",
+   "searched": "named in B&D article table only; not fetched"
+  },
+  {
+   "name": "Texas, New Jersey state AI permitting",
+   "searched": "searched; only Harris County $750,000 AI program (Aug 2026) found"
+  },
+  {
+   "name": "Pulley",
+   "searched": "Pulley is a cap-table product; no permitting tool found, not searched further"
+  },
+  {
+   "name": "Blumen",
+   "searched": "search returned nothing on permitting or siting"
+  },
+  {
+   "name": "Thalo Labs / Hazel / Aalo (NEPA AI startups)",
+   "searched": "combined search found none; not listed"
+  },
+  {
+   "name": "Spark, LandGate, Anderson Optimization",
+   "searched": "no 2026 results found in searches"
+  },
+  {
+   "name": "Jacobs AI Engage",
+   "searched": "seen only in a search summary of a 2025 article; launch unconfirmed"
+  },
+  {
+   "name": "Stantec, AECOM, SWCA, ESA AI products",
+   "searched": "search for 2026 NEPA AI launches returned none"
+  },
+  {
+   "name": "ABT CommentCounts",
+   "searched": "search summary only; page not fetched"
+  },
+  {
+   "name": "Sabin Center, Institute for Progress, Niskanen, CATF, BPC, R Street, Abundance Institute, Heatmap, E&E, Canary permitting trackers",
+   "searched": "two searches found no dedicated permitting tracker from any of them; IFP has a BAAJA explainer PDF (not fetched)"
+  },
+  {
+   "name": "Navigating NEPA (Breakthrough)",
+   "searched": "found only Breakthrough's 387-case NEPA litigation analysis, not fetched"
+  },
+  {
+   "name": "Open-source NEPA tools on GitHub",
+   "searched": "not searched; NEPA-MCP and NEPATEC are covered under PermitAI"
+  },
+  {
+   "name": "Clean Investment Monitor relation to permitting",
+   "searched": "included as context only"
+  }
+ ],
+ "not_found": []
+}
