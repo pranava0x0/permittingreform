@@ -187,7 +187,14 @@ Research entries marked `unverified` are leads. None ships before its source pag
 
 ## Where it stands
 
-As of 2026-12-14: phases 0 (design direction) and 1 (project data) are done and committed on `jam/hungry-tereshkova-fc4886`, merged at `0c33903`; nothing pushed. The site pages (phase 2) have not started. `.sessions/handoff.md` is rewritten by a hook each turn, so this section is the durable handoff.
+As of 2026-12-14: phases 0, 1 and 2 are done and committed on `jam/hungry-tereshkova-fc4886`; nothing pushed. `.sessions/handoff.md` is rewritten by a hook each turn, so this section is the durable handoff.
+
+Phase 2 output (`3f08ac3` and the commit after it):
+
+- `tools/pages.py`, called by `tools/build.py`, writes Home (`site/index.html`), Agencies and 9 agency pages (each agency that leads a dated deadline). The old single page is `site/law.html` under the shared header. Home sends every old `#/route` to its new place; `tests/redirects.test.cjs` checks them all.
+- The law has 46 dated deadlines, not 42: 42 count from enactment and 4 carry a calendar date in the text (1121-8, 1602-10/11/12).
+- `tools/measure_pages.py` checks 24 views (4 pages, 3 widths, 2 themes) and both reader paths: 0 failures after the 44 px target fix. At 375 px Home is 2.2 screens, Agencies 2.8, an agency page 1.7. The next deadline takes 0 taps; an agency's next deadline 3 (2 at 1280 px). Details and the page-weight baseline are in `uat.md`.
+- The brand stays "Permitting Reform"; the mockups said "Permitting Tracker". The owner has not chosen.
 
 Phase 1 output, from `make projects` (Dashboard data as of 2026-12-12, Federal Register to 2026-12-14):
 
@@ -212,16 +219,16 @@ Phase 0 output:
 - Copy rule from the owner: little text, no explanations of the interface, no small labels over headings.
 - Signal at 375 px after the copy pass: Home 2.7 screens, Agencies 1.9, Projects 2.4, a project page 2.9.
 
-Open before or during phase 2:
+Open items:
 
-1. The mockups say 582 of 1,779 projects are open; the summary above says 306 reviews are open. Pages need one stated definition.
-2. `69ad201` added `state_dates` to sections 1202 and 2108 in `data/agencies.json`. No page shows them, and the mockups were built before it; rerun `docs/mockups/make.py` and `measure.py`.
-3. Deadline rows need short titles in `data/agencies.json`.
+1. Open: a project is open when its Dashboard status is In Progress, Paused or Planned (`OPEN_STATUSES` in `tools/projects.py`; 582 in `data/projects/summary.json`). The 306 above counts open EA and EIS reviews, a different unit; phase 3 pages show projects.
+2. Done: the two State dates from sections 1202 and 2108 show on Agencies.
+3. Done: 46 short titles, checked by `tools/agencies.py`.
 4. Section 1102 takes some projects out of NEPA review (for example transportation projects with $10M or less in DOT funding). A review that drops out should not show as late; the clocks do not handle this.
 5. A cold `make projects` run has not been compared with a warm one; a Federal Register 429 stopped the second download. The partial cache is `data/cache/sources.cold-partial`.
-6. The web quote check now gets HTTP 403 for 5 older quotes on three sites. The regenerated `data/checks/quotes.json` and `data/checks.json` are uncommitted.
+6. The web quote check gets HTTP 403 for 5 quotes on three sites (armstrong.senate.gov, bloomberg.com, westernlaw.org). The scripted browser (`tools/browser_quotes.py`) got a 403 or a human check on all three; they need a hand read in the logged-in browser, then `make quotes`. The 2026-12-14 check results are committed as they came out, so the site says 5 quotes sit on pages that would not open.
 
-Next: phase 2 (page generator, navigation, Home, Agencies, redirects) in a fresh session. Confirming crosswalk rows can happen any time; set `status` to `confirmed` or `rejected` and rerun `make projects`.
+Next: code review of phase 2, then phase 3 (Projects and project pages). Confirming crosswalk rows can happen any time; set `status` to `confirmed` or `rejected` and rerun `make projects`.
 
 ## Backlog from this research
 

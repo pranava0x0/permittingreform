@@ -96,3 +96,27 @@ Roll calls moved off Debate to their own page, Bill → Votes (`#/votes`). Findi
 - A misplaced edit broke the bill section "What others say" block; `make check`, perf and reader paths all passed, and UAT caught it by timing out on `#/bill/sec/1106`.
 
 Perf against `main` at 2c2e667 (cold load, 375x812, Slow 4G): Positions 433 → 435 KB, 2,512 → 2,513 ms ready, CLS 0 → 0; the new Votes page is 9 requests, 405 KB, 2,494 ms ready, CLS 0, 1.3 screens. Other pages within 25 ms.
+
+## December 14, 2026: Home, Agencies, agency pages and old addresses (redesign phase 2)
+
+Runner: `python3 tools/measure_pages.py` (serves `site/` itself; numbers in `docs/measurements-pages.json`, screenshots in `.test-artifacts/pages/`). It loads Home, Agencies, `agencies/doe.html` and `law.html` at 375×812, 768×1024 and 1280×800 in light and dark, runs axe-core color-contrast, and clicks the two reader paths.
+
+Flows to repeat:
+
+1. Home: the hero says how many of 46 deadlines are met and links the next due date; the count tiles end above the bottom bar. The date link opens Agencies at that date's row.
+2. Agencies: By date shows the date groups with the first group open; By agency lists the agencies with their next date. `agencies.html#by-agency` opens By agency. At 1280 px both columns show and the switch is not needed.
+3. An agency page (`agencies/doe.html`): the next-deadline card is the first thing under the name; "Agencies" goes back.
+4. Old addresses on Home: `#/deadlines` → `agencies.html`, `#/agencies` → `agencies.html#by-agency`, `#/agencies/doe` → `agencies/doe.html`, every other route (`#/implementation`, `#/votes`, `#/method`) → `law.html#/<route>`. `tests/redirects.test.cjs` covers every route in `make test`; this pass also checked them in the browser pane.
+
+| Page | 375 px | 768 px | 1280 px |
+|---|---|---|---|
+| Home | 2.2 screens, tiles end at 427/754 | 1.9 | 2.0 |
+| Agencies | 2.8, first row ends at 545/754 | 2.1 | 2.7 |
+| Agency (DOE) | 1.7, card ends at 318/754 | 1.2 | 1.4 |
+| law.html | 3.1 | 2.0 | 2.2 |
+
+Taps: the next deadline is on Home with no tap. An agency's next deadline is 3 taps (Agencies, By agency, the agency) at 375 and 768 px, 2 at 1280 px.
+
+All 24 views: no sideways scroll (document, elements, and each nav and row container's own `scrollWidth`), no console errors, axe contrast 0 failures (47 to 141 checked nodes per view), theme follows the system setting. The first run found three targets under 44 px at 375 px: the row titles (`a.act`, 34 px tall) and the hero date link (42, then 43.75). Their padding in `site/signal.css` now gives 44 px without moving the layout.
+
+Page weight, cold load at 375×812 (`node tools/perf_audit.cjs`, Slow 4G for the last two columns): Home 5 requests, 9 KB, 294 ms ready, LCP 464 ms; Agencies 5, 11 KB, 255 ms, 484 ms; DOE 5, 8 KB, 258 ms, 456 ms; CLS 0 on all three. law.html's overview is 9 requests, 265 KB, 2,053 ms. This is the baseline for the new pages.

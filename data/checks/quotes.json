@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11",
+ "checked": "2026-12-14",
  "bill": {
   "total": 174,
   "verified": 174
@@ -21,7 +21,7 @@
    "url": "https://media.cadc.uscourts.gov/opinions/docs/2024/11/23-1067-2084381.pdf",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "timeout: The read operation timed out"
   },
   {
    "where": "timeline.2025-01-20-eo-14154-unleashing-american-energy",
@@ -514,9 +514,9 @@
    "text": "Tonight’s vote marks a major step forward. I applaud my colleagues on both sides of the aisle for coming together to advance meaningful permitting reforms",
    "speaker": "Alan Armstrong",
    "url": "https://www.armstrong.senate.gov/senator-armstrong-praises-senate-vote-to-advance-landmark-bipartisan-permitting-reform-legislation/",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
   },
   {
    "where": "people.hakeem-jeffries",
@@ -613,9 +613,9 @@
    "text": "The Bipartisan American Affordability and Jobs Act of 2026 is a true, heroic breakthrough for permitting reform",
    "speaker": "Marc Levitt",
    "url": "https://thebreakthrough.org/press/release-breakthrough-institute-statement-on-the-bipartisan-american-affordability-and-jobs-act-of-2026",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-30"
+   "note": ""
   },
   {
    "where": "people.aidan-mackenzie",
@@ -1216,18 +1216,72 @@
    "text": "In a motion filed on Thursday with the commission, whose five members regulate public utilities in Louisiana, the Sierra Club argues that regulators need to reassess Entergy's proposal before approving it to comply with the new measure.",
    "speaker": "Bloomberg reporters Coco Liu and Leslie Kaufman",
    "url": "https://www.bloomberg.com/news/articles/2026-12-11/meta-s-louisiana-project-faces-challenge-under-new-permitting-law",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
   },
   {
    "where": "claims.c-2026-12-11-bloomberg-1",
    "text": "requires data centers to pay billions of dollars for their electric grid costs rather than passing those expenses on to households and other businesses",
    "speaker": "Bloomberg reporters Coco Liu and Leslie Kaufman",
    "url": "https://www.bloomberg.com/news/articles/2026-12-11/meta-s-louisiana-project-faces-challenge-under-new-permitting-law",
-   "result": "verified",
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
+  },
+  {
+   "where": "media.2026-12-11-state-support-center-state-guide-to-the-bipartisan-american-affordability-and-jo",
+   "text": "States with assigned NEPA responsibilities are directly bound by these deadlines.",
+   "speaker": "State Support Center",
+   "url": "https://www.statesupportcenter.org/baaja",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-14"
+  },
+  {
+   "where": "refs.2026-12-11-state-support-center-state-guide-to-the-bipartisan-american-affordability-and-jo.1106",
+   "text": "States with assigned NEPA responsibilities are directly bound by these deadlines.",
+   "speaker": "",
+   "url": "https://www.statesupportcenter.org/baaja",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-12-14"
+  },
+  {
+   "where": "refs.2026-12-11-state-support-center-state-guide-to-the-bipartisan-american-affordability-and-jo.1132",
+   "text": "Section 1132 creates a public tracker of major federal environmental reviews that will show schedule changes and related litigation.",
+   "speaker": "",
+   "url": "https://www.statesupportcenter.org/baaja",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-12-14"
+  },
+  {
+   "where": "refs.2026-12-11-state-support-center-state-guide-to-the-bipartisan-american-affordability-and-jo.1202",
+   "text": "States can add application requirements by a single written notice until December 31, 2027, and after that, by regulation (Section 1202).",
+   "speaker": "",
+   "url": "https://www.statesupportcenter.org/baaja",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-12-14"
+  },
+  {
+   "where": "refs.2026-12-11-state-support-center-state-guide-to-the-bipartisan-american-affordability-and-jo.2107",
+   "text": "States gain a new floor on data center customer protections.",
+   "speaker": "",
+   "url": "https://www.statesupportcenter.org/baaja",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-12-14"
+  },
+  {
+   "where": "refs.2026-12-11-state-support-center-state-guide-to-the-bipartisan-american-affordability-and-jo.2108",
+   "text": "Section 2108(c) makes RTO rules that block qualifying aggregations of at least 100 kilowatts from energy, capacity, or ancillary services markets unlawful after 18 months.",
+   "speaker": "",
+   "url": "https://www.statesupportcenter.org/baaja",
+   "result": "browser",
+   "share": 1.0,
+   "note": "read in a browser on 2026-12-14"
   },
   {
    "where": "media.2026-12-10-x-thirdwayenergy-permitting-reform-will-make-energy-in-america-more",
@@ -4519,9 +4573,9 @@
    "text": "It doesn't come at the expense of clean air, clean water, or public safety.",
    "speaker": "Craig Stevens, GAIN",
    "url": "https://signalnewsbinghamton.com/press-releases/154842/grow-americas-infrastructure-now-spokesman-craig-stevens-on-president-trump-signing-the-bipartisan-american-affordability-and-jobs-act/",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-12-07"
+   "note": ""
   },
   {
    "where": "media.2026-12-03-grist-trump-signed-a-bill-that-speeds-up-clean-energy-envir",
@@ -11638,81 +11692,81 @@
    "text": "The vote on cloture followed the November 7, 2026 release of the Manager’s Substitute Amendment, incorporating changes from negotiations with the House of Representatives, the Trump administration, Tribal nations",
    "speaker": "White & Case LLP (law firm alert)",
    "url": "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-07"
   },
   {
    "where": "refs.2026-11-11-white-and-case-senate-permitting-bill-bolsters.2101",
    "text": "BAAJA revises Section 216 of the FPA to authorize FERC to issue construction permits directly to interstate transmission facilities operating at 230 kV or higher",
    "speaker": "",
    "url": "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-07"
   },
   {
    "where": "refs.2026-11-11-white-and-case-senate-permitting-bill-bolsters.2103",
    "text": "BAAJA directs FERC to require transmission providers to establish long-term interregional transmission planning processes utilizing a unified timeline, common modeling assumptions, and a joint process",
    "speaker": "",
    "url": "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-07"
   },
   {
    "where": "refs.2026-11-11-white-and-case-senate-permitting-bill-bolsters.2105",
    "text": "BAAJA amends the FPA to eliminate any federal right of first refusal (ROFR) for incumbent utilities",
    "speaker": "",
    "url": "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-07"
   },
   {
    "where": "refs.2026-11-11-white-and-case-senate-permitting-bill-bolsters.2106",
    "text": "BAAJA adds a new Section 318 to the FPA requiring the consolidation of generator interconnection and regional transmission planning processes across a 20-year demand forecast horizon",
    "speaker": "",
    "url": "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-07"
   },
   {
    "where": "refs.2026-11-11-white-and-case-senate-permitting-bill-bolsters.2107",
    "text": "To implement this mandate, the proposed legislation directs FERC to issue a Policy Statement within 90 days of bill passage.",
    "speaker": "",
    "url": "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-07"
   },
   {
    "where": "refs.2026-11-11-white-and-case-senate-permitting-bill-bolsters.2110",
    "text": "directing FERC to initiate a rulemaking governing the deployment of artificial intelligence and machine learning in generator interconnection study processes.",
    "speaker": "",
    "url": "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-07"
   },
   {
    "where": "refs.2026-11-11-white-and-case-senate-permitting-bill-bolsters.2116",
    "text": "the proposed legislation adds a new section to the Federal Power Act making RTO/ISO corporate governance explicitly subject to FERC’s jurisdiction.",
    "speaker": "",
    "url": "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-07"
   },
   {
    "where": "refs.2026-11-11-white-and-case-senate-permitting-bill-bolsters.2117",
    "text": "The proposed legislation also establishes the U.S. Department of Energy (DOE) Data Center Community Assistance Program.",
    "speaker": "",
    "url": "https://www.whitecase.com/insight-alert/senate-permitting-bill-bolsters-data-center-provisions-moves-full-vote",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-12-07"
   },
   {
    "where": "media.2026-11-11-planetizen-bill-to-overhaul-energy",
@@ -11989,9 +12043,9 @@
    "text": "Tonight’s vote marks a major step forward. I applaud my colleagues on both sides of the aisle for coming together to advance meaningful permitting reforms",
    "speaker": "Alan Armstrong, U.S. Senator (R-Okla.)",
    "url": "https://www.armstrong.senate.gov/senator-armstrong-praises-senate-vote-to-advance-landmark-bipartisan-permitting-reform-legislation/",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
   },
   {
    "where": "media.2026-11-10-office-of-sen-bennet-statement-on-permitting",
@@ -13636,9 +13690,9 @@
    "text": "Permitting reform will help America build faster. That is why SIA is pleased to support the Bipartisan American Affordability and Jobs Act of 2026.",
    "speaker": "Michael Robbins, President and CEO, SIA",
    "url": "https://www.semiconductors.org/sia-urges-senate-to-pass-bipartisan-permitting-reform-legislation-to-boost-u-s-competitiveness/",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-11-15"
   },
   {
    "where": "media.2026-11-04-heatmap-blue-wave",
@@ -13915,9 +13969,9 @@
    "text": "Since these reflexive pronouncements, more modeling has been released, which shows the ways in which BAAJA’s passage is likely to lower, not raise, emissions.",
    "speaker": "Breakthrough Institute, analysis",
    "url": "https://thebreakthrough.org/issues/energy/the-faulty-logic-at-the-heart-of-environmentalist-opposition-to-baaja",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-30"
+   "note": ""
   },
   {
    "where": "media.2026-10-29-resources-for-the-projected-effects-of-the",
@@ -14635,9 +14689,9 @@
    "text": "The bill would dramatically curtail the rights and powers of Tribes enshrined in Section 106 of the NHPA",
    "speaker": "NRDC",
    "url": "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-12-07"
+   "note": ""
   },
   {
    "where": "media.2026-10-19-mackenzie-x-nhpa",
@@ -17020,9 +17074,9 @@
    "text": "The Bipartisan American Affordability and Jobs Act of 2026 is a true, heroic breakthrough for permitting reform",
    "speaker": "Marc Levitt, Breakthrough Institute",
    "url": "https://thebreakthrough.org/press/release-breakthrough-institute-statement-on-the-bipartisan-american-affordability-and-jobs-act-of-2026",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-30"
+   "note": ""
   },
   {
    "where": "media.2026-09-30-bpc-action-urges-congress-to-pass-the-bill",
@@ -17875,9 +17929,9 @@
    "text": "The first rule of negotiation is that it’s impossible to reach workable solutions with bad-faith actors",
    "speaker": "Erik Schlenker-Goodrich, Western Environmental Law Center",
    "url": "https://westernlaw.org/73-western-groups-to-senate-leadership-no-deal-with-devil-on-permit-reform/",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
+   "result": "unreachable",
+   "share": 0.0,
+   "note": "blocked: HTTP 403"
   },
   {
    "where": "media.2026-04-15-rep-scott-peters-peters-leads-sweeping-bipartisan-federal-per",
@@ -18334,9 +18388,9 @@
    "text": "No chair can carry a comprehensive deal alone.",
    "speaker": "Elizabeth McCarthy, Breakthrough Institute",
    "url": "https://thebreakthrough.org/issues/environmental-regulatory-reform/the-fall-of-permitting-reform",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-30"
+   "note": ""
   },
   {
    "where": "media.2025-10-23-ee-news-whitehouse-threatens-to-blow-up-permitting-talks",
@@ -19621,9 +19675,9 @@
    "text": "mechanisms that will limit Tribal participation in decisions concerning federally connected projects and what Tribal interests are protected",
    "speaker": "NRDC assessment",
    "url": "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-12-07"
+   "note": ""
   },
   {
    "where": "takes.2026-10-13-ifp-tribal-1",
@@ -20161,9 +20215,9 @@
    "text": "On average, 4.2 years elapsed between publication of an environmental impact statement or environmental assessment and conclusion of the corresponding legal challenge at the appellate level.",
    "speaker": "Breakthrough Institute",
    "url": "https://thebreakthrough.org/issues/energy/understanding-nepa-litigation",
-   "result": "browser",
+   "result": "verified",
    "share": 1.0,
-   "note": "read in a browser on 2026-11-30"
+   "note": ""
   },
   {
    "where": "speed.interconnection.0",

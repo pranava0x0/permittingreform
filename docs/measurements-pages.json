@@ -1,0 +1,536 @@
+{
+ "agencies/1280/dark": {
+  "answer": 530,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 141,
+   "violations": []
+  },
+  "docH": 2152,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 2.7,
+  "small": [],
+  "theme": "dark",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 380
+ },
+ "agencies/1280/light": {
+  "answer": 530,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 141,
+   "violations": []
+  },
+  "docH": 2152,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 2.7,
+  "small": [],
+  "theme": "light",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 380
+ },
+ "agencies/375/dark": {
+  "answer": 545,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 98,
+   "violations": []
+  },
+  "docH": 2273,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 2.8,
+  "small": [],
+  "theme": "dark",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 260
+ },
+ "agencies/375/light": {
+  "answer": 545,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 98,
+   "violations": []
+  },
+  "docH": 2273,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 2.8,
+  "small": [],
+  "theme": "light",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 260
+ },
+ "agencies/768/dark": {
+  "answer": 598,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 98,
+   "violations": []
+  },
+  "docH": 2201,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 2.1,
+  "small": [],
+  "theme": "dark",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 260
+ },
+ "agencies/768/light": {
+  "answer": 598,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 98,
+   "violations": []
+  },
+  "docH": 2201,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 2.1,
+  "small": [],
+  "theme": "light",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 260
+ },
+ "agency/1280/dark": {
+  "answer": 334,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 47,
+   "violations": []
+  },
+  "docH": 1150,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 1.4,
+  "small": [],
+  "theme": "dark",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 132
+ },
+ "agency/1280/light": {
+  "answer": 334,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 47,
+   "violations": []
+  },
+  "docH": 1150,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 1.4,
+  "small": [],
+  "theme": "light",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 132
+ },
+ "agency/375/dark": {
+  "answer": 318,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 47,
+   "violations": []
+  },
+  "docH": 1375,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 1.7,
+  "small": [],
+  "theme": "dark",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 132
+ },
+ "agency/375/light": {
+  "answer": 318,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 47,
+   "violations": []
+  },
+  "docH": 1375,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 1.7,
+  "small": [],
+  "theme": "light",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 132
+ },
+ "agency/768/dark": {
+  "answer": 334,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 47,
+   "violations": []
+  },
+  "docH": 1211,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 1.2,
+  "small": [],
+  "theme": "dark",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 132
+ },
+ "agency/768/light": {
+  "answer": 334,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 47,
+   "violations": []
+  },
+  "docH": 1211,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 1.2,
+  "small": [],
+  "theme": "light",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 132
+ },
+ "index/1280/dark": {
+  "answer": 588,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 85,
+   "violations": []
+  },
+  "docH": 1587,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 2.0,
+  "small": [],
+  "theme": "dark",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 168
+ },
+ "index/1280/light": {
+  "answer": 588,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 85,
+   "violations": []
+  },
+  "docH": 1587,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 2.0,
+  "small": [],
+  "theme": "light",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 168
+ },
+ "index/375/dark": {
+  "answer": 427,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 85,
+   "violations": []
+  },
+  "docH": 1797,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 2.2,
+  "small": [],
+  "theme": "dark",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 168
+ },
+ "index/375/light": {
+  "answer": 427,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 85,
+   "violations": []
+  },
+  "docH": 1797,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 2.2,
+  "small": [],
+  "theme": "light",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 168
+ },
+ "index/768/dark": {
+  "answer": 564,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 85,
+   "violations": []
+  },
+  "docH": 1952,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 1.9,
+  "small": [],
+  "theme": "dark",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 168
+ },
+ "index/768/light": {
+  "answer": 564,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 85,
+   "violations": []
+  },
+  "docH": 1952,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 1.9,
+  "small": [],
+  "theme": "light",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 168
+ },
+ "law/1280/dark": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 77,
+   "violations": []
+  },
+  "docH": 1755,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 2.2,
+  "small": [],
+  "theme": "dark",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 385
+ },
+ "law/1280/light": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 77,
+   "violations": []
+  },
+  "docH": 1755,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 2.2,
+  "small": [],
+  "theme": "light",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 385
+ },
+ "law/375/dark": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 76,
+   "violations": []
+  },
+  "docH": 2504,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 3.1,
+  "small": [],
+  "theme": "dark",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 385
+ },
+ "law/375/light": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 76,
+   "violations": []
+  },
+  "docH": 2504,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 3.1,
+  "small": [],
+  "theme": "light",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 385
+ },
+ "law/768/dark": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 77,
+   "violations": []
+  },
+  "docH": 2022,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 2.0,
+  "small": [],
+  "theme": "dark",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 385
+ },
+ "law/768/light": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 0,
+   "passes": 77,
+   "violations": []
+  },
+  "docH": 2022,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 2.0,
+  "small": [],
+  "theme": "light",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 385
+ },
+ "paths/1280/dark": {
+  "agency_card_above_fold": true,
+  "agency_deadline_taps": 2,
+  "next_deadline_taps": 0
+ },
+ "paths/1280/light": {
+  "agency_card_above_fold": true,
+  "agency_deadline_taps": 2,
+  "next_deadline_taps": 0
+ },
+ "paths/375/dark": {
+  "agency_card_above_fold": true,
+  "agency_deadline_taps": 3,
+  "next_deadline_taps": 0
+ },
+ "paths/375/light": {
+  "agency_card_above_fold": true,
+  "agency_deadline_taps": 3,
+  "next_deadline_taps": 0
+ },
+ "paths/768/dark": {
+  "agency_card_above_fold": true,
+  "agency_deadline_taps": 3,
+  "next_deadline_taps": 0
+ },
+ "paths/768/light": {
+  "agency_card_above_fold": true,
+  "agency_deadline_taps": 3,
+  "next_deadline_taps": 0
+ }
+}
