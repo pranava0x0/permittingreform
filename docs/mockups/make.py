@@ -22,11 +22,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import agencies  # noqa: E402
+import projects  # noqa: E402
 
 TODAY = dt.date(2026, 12, 13)
 DIRECTIONS = {"ledger": "Ledger", "board": "Board", "signal": "Signal"}
 FEATURE = "dashboard:103366"  # Seminoe Pumped Storage Project
-OPEN = ("In Progress", "Paused", "Planned")
+OPEN = projects.OPEN_STATUSES  # one definition of an open project, in tools/projects.py
 LIVE = ("In Progress", "Planned")  # a review in one of these can have a step due or overdue
 HOME_ROWS = 3
 LIST_ROWS = 8

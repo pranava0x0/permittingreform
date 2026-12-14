@@ -41,6 +41,7 @@ import xlsx  # noqa: E402
 import billtext  # noqa: E402
 import asamended  # noqa: E402
 import claims as claimrefs  # noqa: E402
+import pages  # noqa: E402
 import roll_call  # noqa: E402
 import house_roll_call  # noqa: E402
 
@@ -1957,7 +1958,7 @@ def reader_html(core: dict, page: str) -> str:
            '<body><main><nav aria-label="Tracker pages">' + ' · '.join(nav) + '</nav>',
            f'<h1>{esc(title)}</h1><p>{esc(description)}</p>',
            f'<p>{esc(core["meta"]["short_title"])} · Updated {esc(core["meta"]["as_of"])} · ' +
-           link("index.html#/" + route, "Open interactive view") + '</p>']
+           link("law.html#/" + route, "Open interactive view") + '</p>']
     if page == "comparisons":
         for group in core["compare"]["focused"]:
             out.append(f'<section id="{esc(group["id"])}"><h2>{esc(group["label"])}</h2><p>{esc(group["question"])}</p>')
@@ -2151,7 +2152,7 @@ def amendments_html(core: dict) -> str:
     out = [static_head(core, "amendments", AMEND_TITLE, AMEND_DESCRIPTION),
            '<body><main><nav aria-label="Tracker pages">' + ' · '.join(nav) + '</nav>',
            f'<h1>{esc(AMEND_TITLE)}</h1><p>{esc(AMEND_DESCRIPTION)}</p>',
-           f'<p>Updated {esc(a["as_of"])} · ' + link("index.html#/amendments", "Open interactive view") + '</p>',
+           f'<p>Updated {esc(a["as_of"])} · ' + link("law.html#/amendments", "Open interactive view") + '</p>',
            '<p>Jump to: ' + ' · '.join(link("#" + k, v) for k, v in (("key", "Key changes"), ("substitute", "All changes"), ("reactions", "Reactions"), ("floor", "Other amendments"), ("filed", "Filed amendments"))) + '</p>',
            '<h2 id="key">Key changes</h2><ul>' + ''.join(f'<li><a href="#sec-{esc(h["id"])}">{esc(h["label"])}, Sec. {esc(h["n"])}</a>: {esc(h["t"])} {pcite(h)}</li>' for h in a["highlights"]) + '</ul>',
            f'<h2 id="substitute">{esc(sub["title"])}</h2>',
@@ -2219,7 +2220,7 @@ def reading_html(core: dict) -> str:
            '<main id="main"><h1>Permitting Reform: section index</h1>',
            '<p>September 30, 2026 BAAJA draft; signed into law, as amended, December 3, 2026. These pages read the September 30 draft; AI-assisted summaries.</p>',
            f'<p>{esc(review_coverage(core))}</p>',
-           '<p><a href="index.html">Interactive tracker</a> · <a href="amendments.html">November 7 substitute and amendments</a> · <a href="llms.txt">Agent index</a> · <a href="llms-full.txt">Full text and analysis</a> · <a href="data/core.json">Tracker JSON</a></p>']
+           '<p><a href="law.html">Interactive tracker</a> · <a href="amendments.html">November 7 substitute and amendments</a> · <a href="llms.txt">Agent index</a> · <a href="llms-full.txt">Full text and analysis</a> · <a href="data/core.json">Tracker JSON</a></p>']
     for sec in core["sections"]:
         out += [f'<section id="sec-{sec["n"]}"><h2>Sec. {sec["n"]}. {esc(sec["h"])}</h2>',
                 f'<p>{esc(sec["plain"])}</p>',
@@ -2261,14 +2262,15 @@ def main() -> int:
     (SITE / "reading.html").write_text(reading_html(core), encoding="utf-8")
     for page in READER_PAGES:
         (SITE / f"{page}.html").write_text(reader_html(core, page), encoding="utf-8")
-    # The home page's JSON-LD dateModified follows the data, not a hand edit (it sat at Oct 2 after
+    # The law page's JSON-LD dateModified follows the data, not a hand edit (it sat at Oct 2 after
     # an Oct 20 refresh). A pattern that stops matching is an error, never a silent no-op.
-    index = SITE / "index.html"
+    # (The law page was the site's home until the Home, Agencies and agency pages came from tools/pages.py.)
+    index = SITE / "law.html"
     page = index.read_text(encoding="utf-8")
     stamped, n = re.subn(r'("dateModified":")\d{4}-\d{2}-\d{2}(")', r"\g<1>" + DATA_AS_OF + r"\g<2>", page)
     if n != 1:
-        raise SystemExit(f"build: expected one JSON-LD dateModified in site/index.html, found {n}")
-    # What a crawler, an answer engine or a reader without JavaScript gets from the home page:
+        raise SystemExit(f"build: expected one JSON-LD dateModified in site/law.html, found {n}")
+    # What a crawler, an answer engine or a reader without JavaScript gets from the law page:
     # the summary, where the bill stands, the next step and each headline provision, all sourced.
     overview = core["overview"]
     summary, latest, upcoming = overview["summary"], overview.get("latest"), overview.get("next")
@@ -2310,19 +2312,24 @@ def main() -> int:
     # Asset URLs carry a hash of the file's bytes, so a returning reader never runs new HTML against old CSS or JS.
     def asset_hash(rel: str) -> str:
         return hashlib.sha256((SITE / rel).read_bytes()).hexdigest()[:8]
-    for rel in ("styles.css", "data/core.js", "search.js", "app.js"):
+    for rel in ("styles.css", "shell.css", "data/core.js", "search.js", "app.js"):
         stamped, n = re.subn(r'((?:href|src)="' + re.escape(rel) + r'\?v=)[0-9a-f]+(")', lambda m: m[1] + asset_hash(rel) + m[2], stamped)
         if n != 1:
-            raise SystemExit(f"build: expected one versioned reference to {rel} in site/index.html, found {n}")
+            raise SystemExit(f"build: expected one versioned reference to {rel} in site/law.html, found {n}")
     stamped, n = re.subn(r"(window\.PR_V=)\{[^}]*\}", lambda m: m[1] + json.dumps({k: asset_hash(f"data/{k}.js") for k in LAZY_BUNDLES}, separators=(",", ":")), stamped)
     if n != 1:
-        raise SystemExit(f"build: expected one window.PR_V in site/index.html, found {n}")
+        raise SystemExit(f"build: expected one window.PR_V in site/law.html, found {n}")
     stamped, count = re.subn(r'(<!-- static overview -->).*?(<!-- /static overview -->)',
                              lambda m: m[1] + "\n".join(content) + m[2], stamped, flags=re.S)
     if count != 1:
         raise SystemExit("build: missing static overview markers")
+    stamped, count = re.subn(r"(<!-- shell -->).*?(<!-- /shell -->)", lambda m: m[1] + pages.header("The law") + m[2], stamped, flags=re.S)
+    if count != 1:
+        raise SystemExit("build: expected one <!-- shell --> marker in site/law.html")
     if stamped != page:
         index.write_text(stamped, encoding="utf-8")
+    # Home, Agencies and one page per agency; statuses are worked out on BUILD_DAY (the Pages workflow rebuilds daily).
+    generated = pages.write(dt.date.fromisoformat(BUILD_DAY), DATA_AS_OF, SITE_URL)
     for name, data in (("core", browser_core(core)), ("bill", paras), ("takes", core["takes"]), ("news", browser_news(core)), ("amend", core["amend"]), ("agencies", core["agencies"])):
         (SITE / f"data/{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (SITE / "sections").mkdir(exist_ok=True)
@@ -2330,7 +2337,7 @@ def main() -> int:
         (SITE / f"sections/{sec['n']}.md").write_text(section_markdown(core, paras, sec), encoding="utf-8")
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                     "\n".join(f"<url><loc>{SITE_URL}{path}</loc><lastmod>{DATA_AS_OF}</lastmod></url>" for path in
-                                              ("", "reading.html", "amendments.html", *(page + ".html" for page in READER_PAGES), "llms.txt", "llms-full.txt", *(f"sections/{s['n']}.md" for s in core["sections"]))) + "\n</urlset>\n", encoding="utf-8")
+                                              ("", *(p for p in generated if p != "index.html"), "law.html", "reading.html", "amendments.html", *(page + ".html" for page in READER_PAGES), "llms.txt", "llms-full.txt", *(f"sections/{s['n']}.md" for s in core["sections"]))) + "\n</urlset>\n", encoding="utf-8")
     if not (SITE / PDF_NAME).exists():
         print(f"build: site/{PDF_NAME} is missing; download it from {core['meta']['source_pdf']}", file=sys.stderr)
         return 1

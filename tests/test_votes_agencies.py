@@ -121,6 +121,29 @@ class AgencyMap(unittest.TestCase):
         self.assertTrue(any("0 times" in e for e in run(span="365 days after")), run(span="365 days after"))
         self.assertTrue(any("needs what and date" in e for e in run(what="")), run(what=""))
 
+    def test_a_dated_deadline_needs_a_short_title(self):
+        dated = {"deadline": "180 days after the date of enactment of this Act"}
+        errors, _ = self.run_build(self.action(**dated))
+        self.assertTrue(any("needs a short title" in e for e in errors), errors)
+        errors, _ = self.run_build(self.action(title="Issue the rule", **dated))
+        self.assertEqual(errors, [])
+        for bad in ("Issue the rule.", "", "one two three four five six seven eight"):
+            errors, _ = self.run_build(self.action(title=bad, **dated))
+            self.assertTrue(any("1 to 7 words" in e for e in errors), (bad, errors))
+
+    def test_a_state_date_gets_a_calendar_day(self):
+        def on(date):
+            errors = []
+            d = {"what": "States act.", "date": date, "span": "180 days after the date of enactment", "page": 1, "lines": "2-2"}
+            doc = {"sections": [{"section": "9001", "actions": [self.action()], "state_dates": [d]}]}
+            agencies.build(errors, doc=doc, registry=self.REG, passed={"9001": self.SEC})
+            return d.get("on"), errors
+        self.assertEqual(on("2027-12-31"), ("2027-12-31", []))
+        self.assertEqual(on("18 months after enactment (June 3, 2028)"), ("2028-06-03", []))
+        got, errors = on("18 months after enactment")
+        self.assertIsNone(got)
+        self.assertTrue(any("in parentheses" in e for e in errors), errors)
+
     def test_state_dates_in_the_data(self):
         # The State Support Center guide (2026-12-11) tables two dates the law sets for States.
         doc = json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))

@@ -2830,10 +2830,11 @@
     lastPath = path;
   }
 
-  /* The title row scrolls away; the tabs stay pinned. --pinned is the height left on screen. */
+  /* The shared header (shell.css) scrolls away; the tabs stay pinned. --pinned is the height left on screen. */
   const masthead = document.querySelector(".masthead");
   function pinMasthead() {
-    const top = masthead.querySelector(".masthead-top").offsetHeight;
+    const row = masthead.querySelector(".masthead-top");
+    const top = row ? row.offsetHeight : 0;
     masthead.style.top = -top + "px";
     document.documentElement.style.setProperty("--pinned", (masthead.offsetHeight - top) + "px");
   }
@@ -2863,10 +2864,7 @@
   /* Theme: the system's unless the reader picks one; the choice lasts for the session. */
   const toggle = document.getElementById("theme-toggle");
   function paintToggle() {
-    const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    toggle.setAttribute("title", dark ? "Light theme" : "Dark theme");
-    toggle.setAttribute("aria-pressed", dark ? "true" : "false");
-    toggle.setAttribute("aria-label", dark ? "Light theme" : "Dark theme");
+    toggle.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light theme" : "Dark theme";
   }
   toggle.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";

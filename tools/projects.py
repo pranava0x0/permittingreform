@@ -33,6 +33,9 @@ STATUS = ROOT / "data/cache/projects/status.json"
 SOURCES = {"dashboard": dashboard, "fr_notices": fr_notices}
 CROSSWALK = OUT / "crosswalk.json"
 CROSSWALK_MIN = 0.6  # token overlap (Jaccard) for a proposed title match
+# A project is open while the Dashboard lists it in one of these. The site counts open projects from
+# summary.json's "projects open" and nowhere else. ("reviews open" counts EA and EIS reviews, a different unit.)
+OPEN_STATUSES = ("In Progress", "Paused", "Planned")
 
 
 # --- status file -------------------------------------------------------------------
@@ -219,6 +222,8 @@ def summarize(out: dict) -> dict:
     rod = Counter(f"{c['rod']['basis']}:{c['rod'].get('result')}" for c in clocks if c.get("rod") and c["rod"]["basis"])
     return {
         "projects": len(out["projects"]),
+        "projects open": sum(1 for p in out["projects"] if p["current_status"] in OPEN_STATUSES),
+        "projects open by status": dict(sorted(Counter(p["current_status"] for p in out["projects"] if p["current_status"] in OPEN_STATUSES).items())),
         "projects_with_events": len({e["project_id"] for e in out["events"] if e["project_id"]}),
         "processes": len(out["processes"]),
         "events": len(out["events"]),

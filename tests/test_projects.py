@@ -283,6 +283,13 @@ class CommittedFiles(unittest.TestCase):
         for k in ("projects", "processes", "events", "notices"):
             self.assertEqual(len(self.data[k]), self.summary[k], k)
 
+    def test_open_projects_have_one_definition(self):
+        # The pages read "projects open" from summary.json; it counts projects, not reviews.
+        open_ = [p for p in self.data["projects"] if p["current_status"] in P.OPEN_STATUSES]
+        self.assertEqual(self.summary["projects open"], len(open_))
+        self.assertEqual(sum(self.summary["projects open by status"].values()), len(open_))
+        self.assertNotEqual(self.summary["projects open"], self.summary.get("reviews open"))
+
     def test_references_resolve(self):
         projects = {p["id"] for p in self.data["projects"]}
         processes = {p["id"]: p for p in self.data["processes"]}

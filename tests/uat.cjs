@@ -2,7 +2,8 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const base = process.env.UAT_BASE || 'http://127.0.0.1:8766/';
+const root = process.env.UAT_BASE || 'http://127.0.0.1:8766/';
+const base = root + 'law.html';
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const results = [], errors = [];
@@ -306,6 +307,7 @@ const base = process.env.UAT_BASE || 'http://127.0.0.1:8766/';
       }
       assert.equal(await page.locator('.pos-dispute:visible').count(), disputes.reduce((a,n)=>a+n,0));
       const before = await page.locator('html').getAttribute('data-theme');
+      await page.locator('.sh-more summary').click();
       await page.locator('#theme-toggle').click();
       assert.notEqual(await page.locator('html').getAttribute('data-theme'),before);
       await page.goto(base);
@@ -317,14 +319,14 @@ const base = process.env.UAT_BASE || 'http://127.0.0.1:8766/';
     }
     const textContext = await browser.newContext({javaScriptEnabled:false, viewport:{width:375,height:812}});
     const textPage = await textContext.newPage();
-    await textPage.goto(base+'reading.html');
+    await textPage.goto(root+'reading.html');
     const textSections = await textPage.locator('main section').count();
     assert.equal(textSections, JSON.parse(fs.readFileSync('site/data/core.json','utf8')).sections.length);
     assert.ok(await textPage.locator('#sec-2107').innerText().then(t=>t.includes('Ratepayer')));
     assert.ok(await textPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await textPage.screenshot({path:'uat-screenshots/375-text-index.png'});
     await textPage.setViewportSize({width:1280,height:800});
-    await textPage.goto(base+'reading.html');
+    await textPage.goto(root+'reading.html');
     await textPage.evaluate(() => document.fonts.ready);
     await textPage.screenshot({path:'uat-screenshots/1280-text-index.png'});
     await textContext.close();
@@ -357,9 +359,10 @@ const base = process.env.UAT_BASE || 'http://127.0.0.1:8766/';
     }
     await nav.goto(base+'#/people/outside/supports/trade_association');
     await nav.getByRole('navigation',{name:'Key issues pages'}).waitFor();
-    await nav.locator('.method-link').click();
+    await nav.locator('.sh-more summary').click();
+    await nav.locator('.sh-menu').getByRole('link',{name:'Method',exact:true}).click();
     await nav.getByRole('heading',{name:'Method',exact:true}).waitFor();
-    assert.equal(await nav.locator('.method-link').getAttribute('aria-current'),'page');
+    assert.equal(await nav.locator('.tabs [aria-current]').count(),0);
     assert.equal(await nav.locator('.subtabs').isVisible(),false);
     assert.ok(await nav.locator('.tabs').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
     await nav.goBack(); await nav.getByRole('navigation',{name:'Key issues pages'}).waitFor();
