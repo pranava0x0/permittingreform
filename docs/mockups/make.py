@@ -303,7 +303,7 @@ def shell(direction: str, page: str, title: str, body: str, current: str) -> str
 """
 
 
-STATUS_WORD = {"ok": "Done", "soon": "Due soon", "late": "Late", "idle": "Not due"}
+STATUS_WORD = {"ok": "Met", "soon": "Due soon", "late": "Late", "idle": "Not due"}
 
 
 def who(d: dict, reg: dict, long: bool = False) -> str:
