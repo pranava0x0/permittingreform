@@ -1,0 +1,320 @@
+"""Project sources (tools/sources/), clocks (tools/project_clock.py) and the files they write."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import govfetch  # noqa: E402
+import project_clock as C  # noqa: E402
+import projects as P  # noqa: E402
+from sources import dashboard as D  # noqa: E402
+from sources import fr_notices as F  # noqa: E402
+from sources.common import Fetcher, SourceError  # noqa: E402
+
+FIX = ROOT / "tests/fixtures/projects"
+
+
+def body(name: str) -> bytes:
+    return (FIX / name).read_bytes()
+
+
+class Server:
+    """A fake opener: url -> (status, content type, bytes). Counts calls."""
+
+    def __init__(self, routes: dict, default=None):
+        self.routes = routes
+        self.default = default
+        self.calls = []
+
+    def __call__(self, url):
+        self.calls.append(url)
+        if url in self.routes:
+            return self.routes[url]
+        if self.default:
+            return self.default(url)
+        return 404, "text/plain", b"not found"
+
+
+def fetcher(tmp: str, server: Server, **kw) -> Fetcher:
+    return Fetcher(kw.pop("name", "test"), cache_root=Path(tmp), opener=server,
+                   limiter=govfetch.HostRateLimiter(min_interval=0, jitter=0), sleep=lambda s: None, **kw)
+
+
+def dashboard_server(rows: list, page_size: int) -> Server:
+    routes = {D.count_url(): (200, "application/json", json.dumps([{"n": str(len(rows))}]).encode())}
+    for off in range(0, len(rows) + 1, page_size):
+        routes[D.page_url(off)] = (200, "application/json", json.dumps(rows[off:off + page_size]).encode())
+    return Server(routes)
+
+
+class DashboardFetch(unittest.TestCase):
+    def setUp(self):
+        self.rows = json.loads(body("dashboard_good.json"))
+        self.patch = patch.object(D, "PAGE_SIZE", 3)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+
+    def test_known_good_pages_and_normalizes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = D.fetch(fetcher(tmp, dashboard_server(self.rows, 3), name="dashboard"))
+        self.assertEqual(len(raw["rows"]), len(self.rows))
+        norm = D.normalize(raw)
+        self.assertEqual([p["id"] for p in norm["projects"]], ["dashboard:101", "dashboard:102"])
+        self.assertEqual(norm["as_of"], "2026-12-12")
+        p101 = norm["projects"][0]
+        self.assertEqual(p101["source_ids"]["fr_document"], ["2024-00123"])
+        self.assertEqual(p101["estimated_cost"], 1250000.0)
+        types = {p["id"]: p["type"] for p in norm["processes"]}
+        self.assertEqual(types, {"dashboard:9001": "eis", "dashboard:9002": "authorization", "dashboard:9003": "ea"})
+        ids = {e["id"] for e in norm["events"]}
+        self.assertNotIn("dashboard:90013", ids)  # not applicable and undated: dropped
+        typo = next(e for e in norm["events"] if e["id"] == "dashboard:90033")
+        self.assertEqual(typo["flags"], ["implausible_date"])
+        decision = next(e for e in norm["events"] if e["id"] == "dashboard:90021")
+        self.assertEqual(decision["type"], "decision")
+
+    def test_warm_cache_downloads_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            server = dashboard_server(self.rows, 3)
+            D.fetch(fetcher(tmp, server, name="dashboard"))
+            first = len(server.calls)
+            f2 = fetcher(tmp, server, name="dashboard")
+            D.fetch(f2)
+            self.assertEqual(len(server.calls), first)
+            self.assertEqual(f2.downloaded, 0)
+            self.assertEqual(f2.from_cache, first)
+
+    def test_known_bad_error_object_with_http_200_is_caught_and_not_cached(self):
+        server = Server({}, default=lambda url: (200, "application/json", body("dashboard_bad.json")))
+        with tempfile.TemporaryDirectory() as tmp:
+            f = fetcher(tmp, server, name="dashboard")
+            with self.assertRaisesRegex(SourceError, "error object"):
+                D.fetch(f)
+            self.assertFalse(f.cache.has(D.count_url()))
+
+    def test_empty_source_fails_loudly(self):
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "examined 0"):
+            D.fetch(fetcher(tmp, dashboard_server([], 3), name="dashboard"))
+
+    def test_short_fetch_against_the_count_fails(self):
+        server = dashboard_server(self.rows, 3)
+        server.routes[D.count_url()] = (200, "application/json", b'[{"n": "99"}]')
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "counts 99"):
+            D.fetch(fetcher(tmp, server, name="dashboard"))
+
+    def test_http_400_is_not_retried(self):
+        server = Server({}, default=lambda url: (400, "application/json", body("dashboard_bad.json")))
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "HTTP 400"):
+            D.fetch(fetcher(tmp, server, name="dashboard"))
+        self.assertEqual(len(server.calls), 1)
+
+    def test_offline_mode_refuses_to_download(self):
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "not in the cache"):
+            D.fetch(fetcher(tmp, dashboard_server(self.rows, 3), name="dashboard", offline=True))
+
+    def test_reference_ids(self):
+        ids = D.extract_ids("FR Doc. 2011-11657", "MVN-2012-02806", "2020-DOI-BLM-353-560", "Region 9")
+        self.assertEqual(ids["fr_document"], ["2011-11657"])
+        self.assertEqual(ids["corps_file"], ["MVN-2012-02806"])
+        self.assertEqual(D.extract_ids("Region 10"), {})
+
+
+def fr_server(search_body: bytes, weekly_body: bytes) -> Server:
+    weekly = "https://www.federalregister.gov/documents/full_text/text/2026/12/11/2026-25223.txt"
+
+    def route(url):
+        if url == weekly:
+            return 200, "text/html", weekly_body
+        if url.startswith(F.API):
+            if "Environmental+Impact+Statements%3B" in url:
+                return 200, "application/json", search_body
+            return 200, "application/json", json.dumps({"count": 0, "total_pages": 0, "results": []}).encode() \
+                if "record+of+decision" not in url else search_body
+        return 404, "text/plain", b""
+    return Server({}, default=route)
+
+
+class FederalRegister(unittest.TestCase):
+    def test_known_good_classifies_and_parses_weekly_list(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = F.fetch(fetcher(tmp, fr_server(body("fr_search_good.json"), body("fr_weekly_good.txt")), name="fr_notices"))
+        norm = F.normalize(raw)
+        kinds = {n["document_number"]: n["document_type"] for n in norm["notices"]}
+        self.assertEqual(kinds, {"2024-00123": "notice_of_intent", "2026-25223": "epa_weekly_eis_list",
+                                 "2026-24734": "record_of_decision"})
+        self.assertEqual(norm["stats"]["classified unclassified"], 1)  # "Sunshine Act Meetings": a phrase hit, not a notice
+        filings = {p["eis_number"]: p for p in norm["processes"]}
+        self.assertEqual(sorted(filings), ["20260144", "20260152", "20260153", "20260154"])
+        self.assertEqual(filings["20260153"]["title"], "Ballard Link Extension, Seattle, King County")
+        self.assertEqual(filings["20260153"]["status"], "final")
+        self.assertEqual(filings["20260154"]["type"], "seis")
+        self.assertIsNone(filings["20260154"]["comment_end"])
+        amended = filings["20260144"]
+        self.assertEqual(amended["comment_end"], "2027-02-02")
+        self.assertTrue(amended["first_seen_in_amendment"])
+        self.assertIn("Extending the Comment Period", amended["amendments"][0]["revision"])
+        self.assertEqual(norm["unparsed"], [])
+
+    def test_known_bad_api_error_with_http_200_is_caught(self):
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "API error"):
+            F.fetch(fetcher(tmp, fr_server(body("fr_search_bad.json"), b""), name="fr_notices"))
+
+    def test_known_bad_weekly_text_is_caught_and_not_cached(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = fetcher(tmp, fr_server(body("fr_search_good.json"), body("fr_weekly_bad.txt")), name="fr_notices")
+            with self.assertRaisesRegex(SourceError, "not a Federal Register document"):
+                F.fetch(f)
+            self.assertFalse(f.cache.has("https://www.federalregister.gov/documents/full_text/text/2026/12/11/2026-25223.txt"))
+
+    def test_empty_source_fails_loudly(self):
+        empty = json.dumps({"count": 0, "total_pages": 0, "results": []}).encode()
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "examined 0"):
+            F.fetch(fetcher(tmp, Server({}, default=lambda u: (200, "application/json", empty)), name="fr_notices"))
+
+    def test_classify_by_title_not_phrase(self):
+        cases = {
+            "Notice of Intent To Prepare a Supplemental Environmental Impact Statement for X": "notice_of_intent",
+            "Withdrawal of Notice of Intent To Prepare an Environmental Impact Statement for X": "notice_withdrawn",
+            "Notice of Availability of the Draft Environmental Impact Statement for X": "noa_draft_eis",
+            "Final Environmental Impact Statement for X; Notice of Availability": "noa_final_eis",
+            "Notice of Availability of the Record of Decision for the Final EIS for X": "record_of_decision",
+            "Final Environmental Impact Statement and Record of Decision for X": "final_eis_and_rod",
+            "Agency Information Collection Activities": "unclassified",
+        }
+        for title, want in cases.items():
+            self.assertEqual(F.classify({"title": title, "agencies": []}), want, title)
+
+
+class Clocks(unittest.TestCase):
+    def ev(self, t, actual=None, target=None, baseline=None, flags=None):
+        e = {"type": t, "datetime": actual, "target": target, "baseline": baseline}
+        if flags:
+            e["flags"] = flags
+        return e
+
+    def proc(self, kind="eis", status="In Progress"):
+        return {"id": "dashboard:1", "parent_project_id": "dashboard:9", "type": kind, "status": status}
+
+    def test_eis_started_before_2023_has_no_statutory_clock(self):
+        c = C.review_clock(self.proc(), [self.ev("notice_of_intent", "2020-01-01"), self.ev("final_eis", target="2026-01-01")], "2026-12-12")
+        self.assertIsNone(c["law"]["basis"])
+        self.assertEqual(c["agency_target"]["result"], "past_target")
+        self.assertEqual(c["agency_target"]["days_past_target"], 345)
+
+    def test_eis_started_after_fra_uses_2023_limit(self):
+        c = C.review_clock(self.proc(), [self.ev("notice_of_intent", "2024-01-15"), self.ev("final_eis", "2025-12-01")], "2026-12-12")
+        self.assertEqual((c["law"]["basis"], c["law"]["due"], c["law"]["result"]), ("law_2023", "2026-01-15", "met"))
+        self.assertIsNone(c["rod"]["basis"])  # EIS published before enactment: no ROD limit
+
+    def test_overdue_and_missed(self):
+        open_c = C.review_clock(self.proc(), [self.ev("notice_of_intent", "2023-07-01")], "2026-12-12")
+        self.assertEqual(open_c["law"]["result"], "overdue")
+        late = C.review_clock(self.proc(status="Complete"), [self.ev("notice_of_intent", "2023-07-01"), self.ev("final_eis", "2025-08-01")], "2026-12-12")
+        self.assertEqual(late["law"]["result"], "missed")
+
+    def test_ea_after_enactment_uses_2026_limit(self):
+        c = C.review_clock(self.proc("ea"), [self.ev("ea_determination", "2026-12-05")], "2026-12-12")
+        self.assertEqual((c["law"]["basis"], c["law"]["due"], c["law"]["result"], c["days_used"]), ("law_2026", "2027-12-05", "running", 7))
+
+    def test_rod_clock_binds_only_from_enactment(self):
+        c = C.review_clock(self.proc(), [self.ev("notice_of_intent", "2026-12-04"), self.ev("final_eis", "2026-12-04")], "2027-03-01")
+        self.assertEqual((c["rod"]["basis"], c["rod"]["due"], c["rod"]["result"]), ("law_2026", "2027-01-18", "overdue"))
+
+    def test_filing_without_rod_is_never_called_overdue(self):
+        c = C.filing_clock({"id": "eis:1", "parent_project_id": None, "type": "eis", "status": "final", "notice_date": "2026-12-11"}, "2027-06-01")
+        self.assertEqual(c["rod"]["result"], "no_rod_found")
+        self.assertIsNone(C.filing_clock({"id": "eis:2", "parent_project_id": None, "type": "eis", "status": "draft", "notice_date": "2026-12-11"}, "2027-06-01"))
+
+    def test_flagged_dates_are_not_used(self):
+        c = C.review_clock(self.proc("ea"), [self.ev("ea_determination", "0204-05-15", flags=["implausible_date"])], "2026-12-12")
+        self.assertIsNone(c["start"])
+        self.assertEqual(c["law"]["reason"], "no start date")
+
+    def test_cancelled_review_is_not_scored(self):
+        c = C.review_clock(self.proc(status="Cancelled"), [self.ev("notice_of_intent", "2024-01-01")], "2026-12-12")
+        self.assertEqual((c["status"], c["law"]["result"], c["days_used"]), ("ended", "ended", None))
+
+    def test_leap_day(self):
+        self.assertEqual(C.add_years("2024-02-29", 1), "2025-02-28")
+
+    def test_authorizations_get_no_clock(self):
+        self.assertIsNone(C.review_clock(self.proc("authorization"), [], "2026-12-12"))
+
+
+class Crosswalk(unittest.TestCase):
+    def test_title_match_is_proposed_and_review_status_survives(self):
+        projects = [{"id": "dashboard:1", "title": "Ballard Link Extension", "state": "WA"},
+                    {"id": "dashboard:2", "title": "Ballard Link Extension", "state": "OR"}]
+        processes = [{"id": "dashboard:10", "parent_project_id": "dashboard:1", "type": "eis", "source": "dashboard"},
+                     {"id": "dashboard:20", "parent_project_id": "dashboard:2", "type": "eis", "source": "dashboard"},
+                     {"id": "eis:20260153", "title": "Ballard Link Extension", "state": "WA", "source": "fr_notices", "type": "eis"}]
+        got = P.propose_matches(projects, processes, [], [])
+        self.assertEqual([(c["project_id"], c["record_id"], c["status"]) for c in got], [("dashboard:1", "eis:20260153", "proposed")])
+        got[0]["status"] = "rejected"
+        again = P.propose_matches(projects, processes, [], got)
+        self.assertEqual(again[0]["status"], "rejected")
+
+
+class Output(unittest.TestCase):
+    def test_records_round_trip_one_per_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "x.json"
+            P.write_records(path, {"what": "test"}, [{"b": 1, "a": "é"}, {"a": 2}])
+            self.assertEqual(P.read_records(path), [{"a": "é", "b": 1}, {"a": 2}])
+            self.assertEqual(len(path.read_text(encoding="utf-8").splitlines()), 5)
+
+
+class CommittedFiles(unittest.TestCase):
+    """data/projects/ as committed: every reference resolves and the summary counts match."""
+
+    @classmethod
+    def setUpClass(cls):
+        if not (ROOT / "data/projects/summary.json").exists():
+            raise unittest.SkipTest("data/projects not built")
+        cls.data = {k: P.read_records(ROOT / f"data/projects/{k}.json")
+                    for k in ("projects", "processes", "events", "notices", "clocks", "crosswalk")}
+        cls.summary = json.loads((ROOT / "data/projects/summary.json").read_text(encoding="utf-8"))
+
+    def test_counts_match_summary(self):
+        for k in ("projects", "processes", "events", "notices"):
+            self.assertEqual(len(self.data[k]), self.summary[k], k)
+
+    def test_references_resolve(self):
+        projects = {p["id"] for p in self.data["projects"]}
+        processes = {p["id"]: p for p in self.data["processes"]}
+        self.assertEqual(len(projects), len(self.data["projects"]))
+        for pr in processes.values():
+            self.assertTrue(pr["parent_project_id"] is None or pr["parent_project_id"] in projects, pr["id"])
+        for e in self.data["events"]:
+            self.assertIn(e["parent_process_id"], processes, e["id"])
+            self.assertEqual(e["project_id"], processes[e["parent_process_id"]]["parent_project_id"], e["id"])
+        for c in self.data["clocks"]:
+            self.assertIn(c["process_id"], processes)
+        for x in self.data["crosswalk"]:
+            self.assertIn(x["project_id"], projects)
+            self.assertIn(x["status"], ("proposed", "confirmed", "rejected"))
+
+    def test_clock_basis_matches_start_date(self):
+        for c in self.data["clocks"]:
+            law = c["law"]
+            if law["basis"] == "law_2026":
+                self.assertGreaterEqual(c["start"]["date"], C.ENACTED)
+            elif law["basis"] == "law_2023":
+                self.assertTrue(C.FRA_2023 <= c["start"]["date"] < C.ENACTED)
+            rod = c.get("rod")
+            if rod and rod["basis"]:
+                self.assertGreaterEqual(rod["from"], C.ENACTED)
+
+    def test_no_statutory_result_from_flagged_dates(self):
+        flagged = {e["parent_process_id"] for e in self.data["events"] if e.get("flags")}
+        for c in self.data["clocks"]:
+            if c["process_id"] in flagged and c.get("start"):
+                self.assertGreaterEqual(c["start"]["date"], D.EARLIEST_PLAUSIBLE)
+
+
+if __name__ == "__main__":
+    unittest.main()

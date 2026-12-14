@@ -2,7 +2,7 @@
 PY := python3
 PROSE := .test-artifacts/prose.md
 
-.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths
+.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status
 
 check: build test data quotes-bill claims prose design
 	@echo "make check: all gates green"
@@ -70,3 +70,13 @@ progress:
 # `make browser-quotes WRITE=1` records each quote it found in data/checks/browser.json.
 browser-quotes:
 	$(PY) tools/browser_quotes.py $(if $(WRITE),--write,)
+
+# Network: project sources (Permitting Dashboard, Federal Register) into data/projects/.
+# `make projects SOURCE=dashboard` fetches one source and rebuilds the rest from cache;
+# REFRESH=1 fetches again instead of reading data/cache/sources/.
+projects:
+	$(PY) tools/projects.py $(if $(SOURCE),--source $(SOURCE),) $(if $(REFRESH),--refresh,)
+
+# Is a `make projects` run moving? Reads data/cache/projects/status.json; exits 2 if the run died.
+projects-status:
+	$(PY) tools/projects.py --status

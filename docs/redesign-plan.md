@@ -110,8 +110,41 @@ Rules:
 - Sources join on exact ids only. A title match goes into a crosswalk file a person confirms.
 - Each fetched response is cached. A re-run parses the cache and downloads nothing.
 - Every fetcher prints how many records it examined and fails on zero.
-- Before any clock is shown, read the law's applicability clause: the limits may bind only reviews that start after a set date. Not checked yet.
-- Before designing the project page, count how many Dashboard projects carry target dates and how many are open. Not counted yet.
+- Before any clock is shown, read the law's applicability clause: the limits may bind only reviews that start after a set date. Answered below.
+- Before designing the project page, count how many Dashboard projects carry target dates and how many are open. Answered below.
+
+### What the Dashboard holds (queried 2026-12-13)
+
+Queried `mcm3-xbid.json` with `$select`, `$where` and `$group` as separate parameters.
+
+| Question | Plan assumed | Data said |
+|---|---|---|
+| Rows, projects | 24,467 rows, 1,779 projects | Same. 4,866 actions. |
+| Project status | Not counted | 1,009 Complete, 464 In Progress, 130 Cancelled, 99 Paused, 58 Class of Action Changed, 19 Planned |
+| Rows with a target date | Not counted | `completion_target` on 15,484 rows (1,709 projects); `baseline_target` on 14,344 rows (1,705); `completion_actual` on 11,528 rows (1,693) |
+| Rows with no date at all | Not counted | 8,916 rows on 1,773 projects. Each action carries its whole milestone template; 8,668 rows are marked `action_milestone_na`. |
+| Open projects still waiting on a dated step | Not counted | 481 projects (In Progress, Paused or Planned with a target and no actual) |
+| Action types | 1,359 EA, 1,121 Section 106, 558 ESA-FWS, 393 Sec 404, 364 EIS | Same, by distinct `action_id`. 61 types in all; 49 rows carry no action. |
+| EA and EIS actions by status | Not counted | 1,219 Complete, 227 In Progress, 112 Cancelled, 100 Paused, 65 Class of Action Changed, 20 Planned |
+| Dates | Not checked | Actual dates run from year 0204 (a typo) to 2027-10-01 (an "actual" in the future). The normalizer flags both. |
+
+The EIS milestone template has no "determination to prepare an EIS" step; the earliest EIS step is the notice of intent. The EA template does have "Determination to prepare an EA".
+
+### Do the section 1106 limits bind reviews already under way?
+
+Read in the passed text (`data/bill/passed_sections.json`) and the current code (`data/current_law/usc42-4336a.txt`).
+
+1. Section 1106 carries no applicability or effective-date clause for its rewrite of NEPA section 107(g). Other sections do: 1134(b) (page 107, lines 3-7), 1204(a)(2) (page 129, lines 6-10) and 1501(c) (page 200, lines 22-25) each say which pending matters they reach. Section 1106 is silent, so its amendments take effect on enactment, December 3, 2026.
+2. The 1-year EA and 2-year EIS limits are not new. NEPA 107(g)(1) has set them since the Fiscal Responsibility Act of 2023 (June 3, 2023), counted from "the sooner of" the determination, the right-of-way application being complete, and the notice of intent. Section 1106 (page 48, line 16 to page 51, line 13) replaces that paragraph: the same two limits now run from "the earlier of" the determination and the date the lead agency "notifies the project sponsor that the application for the proposed agency action is complete" (page 49, lines 1-12; page 51, lines 1-13). The notice of intent is no longer a starting point. Paragraph (2), which lets the lead agency extend a deadline in consultation with the applicant, is not struck.
+3. New in section 1106: a record of decision "Not later than 45 days after the date on which the lead agency publishes an environmental impact statement" (page 51, lines 15-20); authorizations within 90 days (participating agencies, page 51 line 23 to page 52 line 7) or 120 days (agencies not participating, page 52, lines 8-19); a FONSI within 7 days of a final EA (page 49, lines 16-21).
+4. The new report clause treats older documents as their own class: each lead agency reports each document "the preparation of which commenced before the date of enactment of the Fiscal Responsibility Act of 2023" and is not complete (page 61, line 22 to page 62, line 3).
+
+How the clock uses this:
+
+- `law_2026`: the 2026 limits apply where the starting event is on or after 2026-12-03 (a review started, or an EIS or EA published, after enactment).
+- `law_2023`: for an EA or EIS started from 2023-06-03 to 2026-12-02, the clock reports the 2023 version of the same limit, counted from the notice of intent (EIS) or the determination (EA). It is labelled as the 2023 text, not this law.
+- Started before 2023-06-03, or with no starting date: no statutory clock. The clock reports elapsed days against the agency's own target.
+- Whether the 2026 starting points reach back to reviews already under way is not settled by the text. The tracker does not score them against the 2026 limits.
 
 ## Scripts and skills
 
@@ -154,11 +187,26 @@ Research entries marked `unverified` are leads. None ships before its source pag
 
 ## Where it stands
 
-As of 2026-12-13: research and plan committed on `jam/hungry-tereshkova-fc4886`, nothing pushed, no phase started. `.sessions/handoff.md` is rewritten by a hook each turn, so this section is the durable handoff.
+As of 2026-12-13: phase 1 (project data) is built and committed on `jam/hungry-tereshkova-fc4886`; nothing pushed. Phase 0 and the site pages have not started. `.sessions/handoff.md` is rewritten by a hook each turn, so this section is the durable handoff.
 
-Phases 0 and 1 touch different files and can start in either order. First command of phase 1, which answers one of the two unchecked questions:
+Phase 1 output, from `make projects` (Dashboard data as of 2026-12-12, Federal Register to 2026-12-14):
 
-    curl -sG "https://data.permits.performance.gov/resource/mcm3-xbid.json" --data-urlencode '$select=project_field_project_status,count(distinct project_id)' --data-urlencode '$group=project_field_project_status'
+- 1,779 projects, 5,562 processes, 16,290 dated events, 841 classified Federal Register notices, 696 EIS filings from EPA's weekly lists.
+- 1,743 Dashboard EA and EIS reviews; 306 are open.
+- 458 reviews carry the 2023 limit (met 198, missed 76, overdue 90, running 77, ended 17). None carries the 2026 limit yet, because no Dashboard review started on or after 2026-12-03. The other 1,285 are reported against the agency's own target.
+- 102 title matches between Dashboard EIS projects and Federal Register records wait in `crosswalk.json` for a person to confirm; 48 of them are exact title matches.
+
+Where the data disagreed with this plan:
+
+1. Order of work said "1,779 projects with events". 1,709 have a dated event; 70 projects have no dated milestone at all.
+2. No Dashboard reference field holds a Federal Register document number inside the window, so the exact-id join joins 0 notices. Until people confirm crosswalk rows, Federal Register records stand alone.
+3. The Federal Register phrase searches return 2,260 documents, and 653 of them classify as nothing by title (mostly the broad "record of decision" phrase). Only 235 are notices of intent by title, against 706 hits for the notice-of-intent search.
+4. No record-of-decision clock binds yet: the 45-day ROD limit is new in section 1106 and applies only to reviews started under it.
+5. The EIS template has no determination step, so an EIS clock starts at the notice of intent.
+
+Committed size: `data/projects/` is 7.6 MB, written one record per line so a refresh shows which records changed. The rest of `data/` already commits 23 MB. Event names that repeat the milestone template, empty date fields and per-record source labels are left out to keep it there.
+
+Next: phase 0 or phase 2 (pages that read `data/projects/`). Confirming crosswalk rows can happen any time; set `status` to `confirmed` or `rejected` and rerun `make projects`.
 
 ## Backlog from this research
 
