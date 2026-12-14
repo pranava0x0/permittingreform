@@ -7,7 +7,7 @@
 
 For each direction x page x width x theme it loads the page from disk in headless Chromium and records:
 screen-heights (document height / viewport height), sideways overflow (the document and every element),
-touch targets under 44px, axe-core's color-contrast results, and whether the page's first answer ends above
+touch targets under 44px, the words a reader can see, axe-core's color-contrast results, and whether the page's first answer ends above
 the bottom bar without a scroll (Home: the count tiles; Agencies: the first deadline; Projects: the first project;
 a project: its next step). Screenshots go to
 .test-artifacts/mockups/ (not committed); numbers go to docs/mockups/measurements.json.
@@ -57,9 +57,17 @@ PROBE = """() => {
   const ANSWER = { 'p-index': '.tiles', 'p-agencies': '.dgroup .drow', 'p-projects': '.plist .prow', 'p-project': '.nextcard' };
   const ael = document.querySelector(ANSWER[document.body.className]);
   const answer = ael ? Math.round(ael.getBoundingClientRect().bottom + scrollY) : null;
+  // Words a reader can see: text in rendered boxes, so closed folds and filtered rows do not count. Clamped lines still do.
+  let words = 0;
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+    const el = t.parentElement;
+    if (!el.checkVisibility() || el.closest('.vh,.skip,script,style')) continue;
+    words += (t.nodeValue.match(/\S+/g) || []).length;
+  }
   const first = (sel) => { const el = document.querySelector(sel); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : null; };
   return { vw, vh, docW: document.documentElement.scrollWidth, docH: document.documentElement.scrollHeight, wide: wide.slice(0, 8),
-           clipped, small: small.slice(0, 12), nSmall: small.length, fold, answer,
+           clipped, small: small.slice(0, 12), nSmall: small.length, fold, answer, words,
            firstRow: first('.rows .row'), nextStep: first('.nextcard'), firstAgency: first('.arow') };
 }"""
 
@@ -117,7 +125,7 @@ def main() -> int:
                         failures += bool(bad)
                         flag = "FAIL" if bad else "ok  "
                         print(f"{flag} {key:34} screens {m['screens']:>5}  overflow {m['docW'] - m['vw']:>3}  wide {len(m['wide'])}  clipped {len(m['clipped'])}  "
-                              f"small {m['nSmall']:>2}  answer {m['answer']}/{m['fold']}  contrast fail {len(m['contrast']['violations']):>2} pass {m['contrast']['passes']:>3} unsure {m['contrast']['incomplete']}")
+                              f"small {m['nSmall']:>2}  words {m['words']:>4}  answer {m['answer']}/{m['fold']}  contrast fail {len(m['contrast']['violations']):>2} pass {m['contrast']['passes']:>3} unsure {m['contrast']['incomplete']}")
                         for line in (m["wide"] + m["clipped"] + m["small"] + m["contrast"]["violations"])[:6]:
                             print("       ", line[:170])
                     ctx.close()

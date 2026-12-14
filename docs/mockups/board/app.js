@@ -85,8 +85,8 @@
         if (ok) shown += 1;
         r.hidden = !ok || (!active && !expanded && r.hasAttribute("data-more"));
       });
-      count.textContent = "Showing " + shown + " of " + rows.length;
-      clear.hidden = !active;
+      count.textContent = shown + " of " + rows.length;
+      count.parentNode.hidden = !active;
       showAll.hidden = active || expanded;
       chips.forEach(function (c) {
         if (c.dataset.status === f.status) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");

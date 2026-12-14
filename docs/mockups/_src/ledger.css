@@ -148,8 +148,7 @@ h3 { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: u
 .pstatus { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
 .pstatus .st { font-size: 15px; }
 .nextcard { margin-top: 20px; padding: 14px 0 14px 16px; border-left: 3px solid var(--accent); }
-.nextcard h2 { padding: 0; border: 0; font-family: var(--sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.nc-name { margin-top: 4px; font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.2; }
+.nextcard h2 { padding: 0; border: 0; font-size: 24px; }
 .nc-when { margin-top: 4px; font-weight: 700; }
 .nc-when .rel { font-weight: 400; }
 .nc-by { margin-top: 2px; font-size: 14px; color: var(--muted); }
@@ -226,7 +225,6 @@ h3 { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: u
   .step { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3fr) 96px; align-items: start; }
   .step .sname { grid-column: 1; }
   .dates { grid-column: 2; grid-row: 1; }
-  .slip { grid-column: 3; grid-row: 1; }
   .step .st { grid-column: 4; justify-self: end; }
 }
 @media (min-width: 1100px) {
