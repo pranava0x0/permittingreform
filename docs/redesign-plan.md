@@ -1,6 +1,6 @@
 # Redesign plan: from the bill to how the law is carried out
 
-Written 2026-12-13. Status: proposed, not approved. No site code has changed.
+Written 2026-12-13. Status: approved by the owner on 2026-12-13 with the four defaults under Decisions. No site code has changed yet.
 
 H.R. 2347 became law on December 3, 2026. The site today explains the text. The redesign makes the site answer a different question: are agencies doing what the law orders, and how long is each project taking?
 
@@ -145,12 +145,12 @@ Data comes before screens, because the page design depends on what the data hold
 
 Research entries marked `unverified` are leads. None ships before its source page is fetched and the quote matched.
 
-## Decisions needed
+## Decisions (made 2026-12-13)
 
-1. Architecture: generated pages (option 2) or keep the single page.
-2. First release of Projects: Dashboard plus Federal Register notices, or wait for every source.
-3. Keys: whether to register the free NRC ADAMS and regulations.gov keys.
-4. Pull requests: none is open, so each phase needs a new one or a single long-lived redesign branch.
+1. Architecture: generated pages (option 2).
+2. First release of Projects: Dashboard plus Federal Register notices. Other sources follow in phases 4 and 7.
+3. Keys: NRC ADAMS and regulations.gov are deferred.
+4. Pull requests: one long-lived redesign branch, `jam/hungry-tereshkova-fc4886`, with a single pull request.
 
 ## Backlog from this research
 

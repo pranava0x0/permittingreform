@@ -1,22 +1,28 @@
-# Handoff, 2026-12-13 (redesign research and plan)
+# Handoff, 2026-12-14 00:08 UTC
 
-Branch `jam/hungry-tereshkova-fc4886`. Nothing pushed, no pull request open.
+Written by tools/hooks/handoff_hook.py at 239K context. Start a fresh session,
+read this file, check `git status`, and continue from the last request.
 
-## Done
+- Session transcript: `/Users/pranava/.claude/projects/-Users-pranava-Projects-Permitting-Reform--claude-worktrees-hungry-tereshkova-fc4886/c08d8911-3524-4c92-8d33-314b01a4ee30.jsonl`
+- Branch: `jam/hungry-tereshkova-fc4886`
 
-- Five Sonnet research runs, files in `data/research/redesign-2026-12-13/` (federal_cross_agency, federal_agency_systems, state_local, tools_survey, design_references).
-- `docs/redesign-plan.md`: findings, site map, architecture options, data model, scripts, order of work, four decisions the user has not made yet.
-- `docs/agent-runs.md`: one row for the research runs.
-- `make check` green on 2026-12-13. No site code or data file changed.
+## Last request
 
-## Not done
+<task-notification> <task-id>bkke7oxsa</task-id> <tool-use-id>toolu_01WGQvh3GGP5QLaDbjZyrvGA</tool-use-id> <output-file>/private/tmp/claude-501/-Users-pranava-Projects-Permitting-Reform--claude-worktrees-hungry-tereshkova-fc4886/c08d8911-3524-4c92-8d33-314b01a4ee30/tasks/bkke7oxsa.output</output-file> <status>completed</status> <summary>Background command "Run the offline gates and show what changed in the tree" completed (exit code 0)</summary> </task-notification>
 
-- The user has not approved the plan or answered its four decisions (architecture, first-release scope, API keys, pull requests).
-- Two checks the plan lists before any clock is shown: the law's applicability clause for the section 1106 limits, and how many Dashboard projects carry target dates.
-- Research entries marked `unverified` are leads only.
+## Uncommitted
 
-## Next
+```
+?? .sessions/context-4942fa78b87c6d58.json
+?? .sessions/routes-4942fa78b87c6d58.json
+```
 
-Start a fresh session, read `docs/redesign-plan.md`, get the user's answers, then phase 0 (design direction, Fable) or phase 1 (project data, Opus). First command of phase 1:
+## Recent commits
 
-    curl -sG "https://data.permits.performance.gov/resource/mcm3-xbid.json" --data-urlencode '$select=project_field_project_status,count(distinct project_id)' --data-urlencode '$group=project_field_project_status'
+```
+bdef565 Redesign research and plan: sources for a project and implementation tracker
+6fc26c3 Coming due links to the deadlines without a count that disagrees with the page (#70)
+4d4a601 Overview leads with the law's provisions and the agency deadlines coming due (#69)
+6f57af6 December 11: S. 5848's text on the law's section pages; coverage December 9 to 11 (#68)
+75b32d4 December 10: the Record prints the House debate on S. 5848; coverage December 9 and 10 (#67)
+```
