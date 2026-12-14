@@ -146,7 +146,7 @@ def redirect_script(pages: list[str]) -> str:
     return ("<script>/* Old addresses: #/<route> */(function(){var h=location.hash;if(h.indexOf(\"#/\")!==0)return;"
             "var p=h.slice(2).split(\"/\"),M=" + json.dumps(MOVED, separators=(",", ":")) + ",A=" + json.dumps(pages, separators=(",", ":")) + ";"
             "location.replace(p[0]===\"agencies\"&&p[1]?(A.indexOf(p[1])>=0?\"agencies/\"+p[1]+\".html\":\"" + LAW + "\"+h)"
-            ":M[p[0]]||\"" + LAW + "\"+h)})();</script>\n")
+            ":(Object.prototype.hasOwnProperty.call(M,p[0])&&M[p[0]])||\"" + LAW + "\"+h)})();</script>\n")
 
 
 # ---------------------------------------------------------------- shell

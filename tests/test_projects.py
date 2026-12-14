@@ -175,6 +175,21 @@ class FederalRegister(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "examined 0"):
             F.fetch(fetcher(tmp, Server({}, default=lambda u: (200, "application/json", empty)), name="fr_notices"))
 
+    def test_a_document_repeated_across_pages_does_not_hide_a_missing_one(self):
+        # order=oldest ties on publication date, so a page boundary can repeat one document and skip another;
+        # the row count still equals `count`. The check counts distinct documents.
+        doc = lambda n: {"document_number": n, "title": "Sunshine Act Meetings", "type": "Notice",
+                         "publication_date": "2026-01-01", "agencies": []}
+        pages = {1: [doc("A"), doc("B")], 2: [doc("B")]}
+
+        def route(url):
+            if "Environmental+Impact+Statements%3B" in url:
+                page = int(url.rsplit("page=", 1)[1])
+                return 200, "application/json", json.dumps({"count": 3, "total_pages": 2, "results": pages[page]}).encode()
+            return 200, "application/json", json.dumps({"count": 0, "total_pages": 0, "results": []}).encode()
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "2 distinct documents"):
+            F.fetch(fetcher(tmp, Server({}, default=route), name="fr_notices"))
+
     def test_classify_by_title_not_phrase(self):
         cases = {
             "Notice of Intent To Prepare a Supplemental Environmental Impact Statement for X": "notice_of_intent",
@@ -237,6 +252,14 @@ class Clocks(unittest.TestCase):
     def test_cancelled_review_is_not_scored(self):
         c = C.review_clock(self.proc(status="Cancelled"), [self.ev("notice_of_intent", "2024-01-01")], "2026-12-12")
         self.assertEqual((c["status"], c["law"]["result"], c["days_used"]), ("ended", "ended", None))
+
+    def test_complete_without_an_end_date_is_not_measured_to_today(self):
+        # A finished review with no dated final step: when it ended is unknown, so no day count grows with as_of.
+        evs = [self.ev("notice_of_intent", "2023-07-01"), self.ev("final_eis", target="2025-01-01")]
+        c = C.review_clock(self.proc(status="Complete"), evs, "2026-12-12")
+        self.assertEqual((c["status"], c["law"]["result"], c["days_used"]), ("complete", "no_end_date", None))
+        self.assertEqual(c["agency_target"]["result"], "no_end_date")
+        self.assertIsNone(c["agency_target"]["days_past_target"])
 
     def test_leap_day(self):
         self.assertEqual(C.add_years("2024-02-29", 1), "2025-02-28")

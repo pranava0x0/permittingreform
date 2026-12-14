@@ -70,6 +70,13 @@ test('every agency address lands on its page or on The law', () => {
   assert.equal(land('#/agencies/not-an-agency'), 'law.html#/agencies/not-an-agency');
 });
 
+test('a route named like an Object property goes to The law, not to a property of the map', () => {
+  // M[p[0]] once read inherited keys: #/constructor went to "function Object() { [native code] }".
+  for (const route of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+    assert.equal(land('#/' + route), 'law.html#/' + route);
+  }
+});
+
 test('an anchor that is not a route stays on Home', () => {
   for (const hash of ['', '#', '#main', '#by-agency']) assert.equal(land(hash), null, hash);
 });

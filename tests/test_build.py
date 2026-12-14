@@ -1,8 +1,11 @@
 """The build: no dangling references, and the committed site data matches its sources."""
+import contextlib
 import html
+import io
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 from unittest.mock import patch
@@ -27,6 +30,21 @@ class Build(unittest.TestCase):
             with patch.object(build, "SITE", Path(tmp)):
                 _, _, errors = build.build()
             self.assertTrue(any("PDF differs" in e for e in errors))
+
+    def test_main_writes_the_generated_pages_into_its_own_site_dir(self):
+        # build.main once called pages.write without site=, so with SITE redirected the law page went to the
+        # redirect and Home, Agencies and the agency pages still went to the real site/.
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            shutil.copytree(ROOT / "site", site)
+            for rel in ("index.html", "agencies.html"):
+                (site / rel).unlink()
+            shutil.rmtree(site / "agencies")
+            with patch.object(build, "SITE", site), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(build.main(), 0)
+            self.assertTrue((site / "index.html").is_file())
+            self.assertTrue((site / "agencies.html").is_file())
+            self.assertTrue(any((site / "agencies").glob("*.html")))
 
     def test_changed_review_inputs_mark_saved_coverage_stale(self):
         with patch.object(billtext, "review_fingerprint", return_value="different-inputs"):

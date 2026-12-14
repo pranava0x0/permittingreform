@@ -72,21 +72,22 @@ def fetch(fetcher: Fetcher) -> dict:
     hits: dict = {}
     examined = 0
     for key, (term, agency) in SEARCHES.items():
-        page, got = 1, 0
+        page, got = 1, set()
         while True:
             payload = fetcher.get_json(search_url(term, agency, page), check_search)
             results = payload.get("results") or []
-            got += len(results)
             for doc in results:
+                got.add(doc["document_number"])
                 docs.setdefault(doc["document_number"], doc)
                 hits.setdefault(doc["document_number"], []).append(key)
             if page >= (payload.get("total_pages") or 1) or not results:
                 break
             page += 1
-        if got != payload["count"]:
-            raise SourceError(f"fr_notices: search {key} returned {got} documents but counts {payload['count']}")
-        print(f"fr_notices: search {key}: {got} documents")
-        examined += got
+        # Distinct documents, not rows: pages ordered by publication date can repeat one document and skip another.
+        if len(got) != payload["count"]:
+            raise SourceError(f"fr_notices: search {key} returned {len(got)} distinct documents but counts {payload['count']}")
+        print(f"fr_notices: search {key}: {len(got)} documents")
+        examined += len(got)
     require_records(NAME, examined)
 
     texts = {}

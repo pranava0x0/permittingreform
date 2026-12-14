@@ -101,7 +101,9 @@ def review_clock(process: dict, events: list, as_of: str) -> Optional[dict]:
     if end and start and end < start:
         end_ev, end = None, None  # an end before the start is a data error, not a finished review
     state = "complete" if end or status in COMPLETE else "ended" if ended else "open"
-    measured_to = end or as_of
+    # Days are counted only to a known day: the dated end, or as_of while the review is open. A review marked
+    # complete with no dated final step ended on a day the data does not give, so it gets no day count.
+    measured_to = end or (as_of if state == "open" else None)
     clock = {
         "process_id": process["id"],
         "project_id": process["parent_project_id"],
@@ -111,7 +113,7 @@ def review_clock(process: dict, events: list, as_of: str) -> Optional[dict]:
         "start": {"date": start, "event": start_ev["type"]} if start_ev else None,
         "end": {"date": end, "event": end_ev["type"]} if end_ev else None,
         "as_of": as_of,
-        "days_used": days_between(start, measured_to) if start and state != "ended" else None,
+        "days_used": days_between(start, measured_to) if start and measured_to else None,
     }
 
     basis = basis_for(start)
@@ -131,7 +133,7 @@ def review_clock(process: dict, events: list, as_of: str) -> Optional[dict]:
     baseline = base_ev["baseline"] if base_ev else None
     agency = {"target": target, "baseline": baseline}
     if target:
-        agency["days_past_target"] = days_between(target, measured_to) if state != "ended" else None
+        agency["days_past_target"] = days_between(target, measured_to) if measured_to else None
         result = score(target, end, as_of, state)
         agency["result"] = AGENCY_WORDS.get(result, result)
         if clock["law"].get("due") and target > clock["law"]["due"]:

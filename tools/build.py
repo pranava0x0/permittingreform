@@ -2329,7 +2329,7 @@ def main() -> int:
     if stamped != page:
         index.write_text(stamped, encoding="utf-8")
     # Home, Agencies and one page per agency; statuses are worked out on BUILD_DAY (the Pages workflow rebuilds daily).
-    generated = pages.write(dt.date.fromisoformat(BUILD_DAY), DATA_AS_OF, SITE_URL)
+    generated = pages.write(dt.date.fromisoformat(BUILD_DAY), DATA_AS_OF, SITE_URL, site=SITE)
     for name, data in (("core", browser_core(core)), ("bill", paras), ("takes", core["takes"]), ("news", browser_news(core)), ("amend", core["amend"]), ("agencies", core["agencies"])):
         (SITE / f"data/{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (SITE / "sections").mkdir(exist_ok=True)
