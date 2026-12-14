@@ -187,7 +187,7 @@ Research entries marked `unverified` are leads. None ships before its source pag
 
 ## Where it stands
 
-As of 2026-12-13: phase 1 (project data) is built and committed on `jam/hungry-tereshkova-fc4886`; nothing pushed. Phase 0 and the site pages have not started. `.sessions/handoff.md` is rewritten by a hook each turn, so this section is the durable handoff.
+As of 2026-12-14: phases 0 (design direction) and 1 (project data) are done and committed on `jam/hungry-tereshkova-fc4886`, merged at `0c33903`; nothing pushed. The site pages (phase 2) have not started. `.sessions/handoff.md` is rewritten by a hook each turn, so this section is the durable handoff.
 
 Phase 1 output, from `make projects` (Dashboard data as of 2026-12-12, Federal Register to 2026-12-14):
 
@@ -206,7 +206,22 @@ Where the data disagreed with this plan:
 
 Committed size: `data/projects/` is 7.6 MB, written one record per line so a refresh shows which records changed. The rest of `data/` already commits 23 MB. Event names that repeat the milestone template, empty date fields and per-record source labels are left out to keep it there.
 
-Next: phase 0 or phase 2 (pages that read `data/projects/`). Confirming crosswalk rows can happen any time; set `status` to `confirmed` or `rejected` and rerun `make projects`.
+Phase 0 output:
+
+- The owner chose the Signal direction on 2026-12-13. `DESIGN.md` describes it; the earlier design text is in `LEDGER.md`. The mockups are in `docs/mockups/` (`make.py` builds them, `measure.py` checks 72 views).
+- Copy rule from the owner: little text, no explanations of the interface, no small labels over headings.
+- Signal at 375 px after the copy pass: Home 2.7 screens, Agencies 1.9, Projects 2.4, a project page 2.9.
+
+Open before or during phase 2:
+
+1. The mockups say 582 of 1,779 projects are open; the summary above says 306 reviews are open. Pages need one stated definition.
+2. `69ad201` added `state_dates` to sections 1202 and 2108 in `data/agencies.json`. No page shows them, and the mockups were built before it; rerun `docs/mockups/make.py` and `measure.py`.
+3. Deadline rows need short titles in `data/agencies.json`.
+4. Section 1102 takes some projects out of NEPA review (for example transportation projects with $10M or less in DOT funding). A review that drops out should not show as late; the clocks do not handle this.
+5. A cold `make projects` run has not been compared with a warm one; a Federal Register 429 stopped the second download. The partial cache is `data/cache/sources.cold-partial`.
+6. The web quote check now gets HTTP 403 for 5 older quotes on three sites. The regenerated `data/checks/quotes.json` and `data/checks.json` are uncommitted.
+
+Next: phase 2 (page generator, navigation, Home, Agencies, redirects) in a fresh session. Confirming crosswalk rows can happen any time; set `status` to `confirmed` or `rejected` and rerun `make projects`.
 
 ## Backlog from this research
 
