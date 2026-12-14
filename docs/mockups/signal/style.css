@@ -80,7 +80,7 @@ main { padding: 20px 16px 40px; margin: 0 auto; max-width: 720px; }
 .nav a svg { box-sizing: content-box; padding: 3px 14px; border-radius: 999px; }
 .nav a[aria-current] svg { background: var(--accent-bg); }
 .more .menu a:hover, .more .menu button:hover { background: var(--idle-bg); }
-@media (min-width: 768px) { .nav a { border-radius: 999px; font-weight: 600; } .nav a[aria-current] { background: var(--accent-bg); } }
+@media (min-width: 768px) { .nav { box-shadow: none; } .nav a { border-radius: 999px; font-weight: 600; } .nav a[aria-current] { background: var(--accent-bg); } }
 
 h1 { font-size: 28px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
 .lede { margin-top: 8px; font-size: 16px; line-height: 1.45; color: var(--muted); max-width: 60ch; }
