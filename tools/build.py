@@ -5,7 +5,8 @@ same-origin copy that makes #page=N links work, is committed as is):
   site/data/core.js   window.PR_DATA  (summaries, comparison, positions issues, recent news)
   site/data/bill.js   window.PR_BILL  (full bill text as paragraphs with page and line cites)
   site/data/takes.js  window.PR_TAKES (outside readings; section pages load it on demand)
-  site/data/news.js   window.PR_NEWS  (timeline, people, media; the News pages load it on demand)
+  site/data/news.js   window.PR_NEWS  (timeline, people, votes; the News pages load it on demand)
+  site/data/media.js  window.PR_MEDIA (coverage items; Coverage and Positions load it on demand)
   site/data/amend.js  window.PR_AMEND (the November 7 substitute against the September text, and
                       other amendments; the Amendments pages load it on demand)
   site/amendments.html the same, without JavaScript
@@ -163,7 +164,14 @@ def positions_summary(core: dict) -> dict:
 
 
 def browser_news(core: dict) -> dict:
+    """The whole research set, as data/news.json publishes it."""
     return {k: core[k] for k in NEWS_KEYS + NEWS_EXTRA}
+
+
+# The media list is 80% of the research set and only Coverage and Positions read it, so the browser gets it
+# as its own bundle (media.js). Timeline, Votes and People load news.js alone.
+def browser_news_js(core: dict) -> dict:
+    return {k: core[k] for k in NEWS_KEYS + NEWS_EXTRA if k != "media"}
 
 
 VOTE_CAST = ("Yea", "Nay", "Not Voting")
@@ -1441,7 +1449,7 @@ def llms_full(core: dict, paras: dict) -> str:
 
 
 # Bundles app.js fetches on demand; index.html carries a content hash for each (window.PR_V).
-LAZY_BUNDLES = ("bill", "news", "takes", "amend", "agencies")
+LAZY_BUNDLES = ("bill", "news", "media", "takes", "amend", "agencies")
 READER_PAGES = {
     "comparisons": ("Data center and digital permitting bills compared", "Compare BAAJA with data center siting and disclosure proposals, current E-NEPA law and the House and Senate ePermit bills."),
     "issues": ("Key issues in permitting reform", "What S. 5653 would change, the bill sections behind each provision, and how supporters and critics read them."),
@@ -2246,7 +2254,8 @@ def main() -> int:
     (SITE / "data/core.js").write_text(dump_js("PR_DATA", browser_core(core)), encoding="utf-8")
     (SITE / "data/bill.js").write_text(dump_js("PR_BILL", paras), encoding="utf-8")
     (SITE / "data/takes.js").write_text(dump_js("PR_TAKES", core["takes"]), encoding="utf-8")
-    (SITE / "data/news.js").write_text(dump_js("PR_NEWS", browser_news(core)), encoding="utf-8")
+    (SITE / "data/news.js").write_text(dump_js("PR_NEWS", browser_news_js(core)), encoding="utf-8")
+    (SITE / "data/media.js").write_text(dump_js("PR_MEDIA", core["media"]), encoding="utf-8")
     (SITE / "data/amend.js").write_text(dump_js("PR_AMEND", core["amend"]), encoding="utf-8")
     # The website's implementation table shows the workbook's columns, so it reads the same rows as the CSV.
     core["agencies"]["workbook"] = [{"ids": r["ids"], **{f: r[f] for f in WEB_WORKBOOK_FIELDS}} for r in workbook_rows(core["agencies"])]
@@ -2347,7 +2356,7 @@ def main() -> int:
         f"{sum(len(g['rows']) for g in core['compare']['groups'])} comparison rows, "
         f"{len(core['timeline'])} events, {len(core['people'])} people, {len(core['media'])} media items -> site/data/"
     )
-    for name in ("core.js", "bill.js", "takes.js", "news.js", "amend.js", "agencies.js"):
+    for name in ("core.js", "bill.js", "takes.js", "news.js", "media.js", "amend.js", "agencies.js"):
         print(f"build:   site/data/{name} {(SITE / 'data' / name).stat().st_size / 1024:.0f} KB")
     return 0
 

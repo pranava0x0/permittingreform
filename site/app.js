@@ -218,6 +218,23 @@
     return newsPromise;
   }
 
+  /* The coverage list is its own bundle: only Coverage and Positions read D.media. */
+  const MEDIA_PAGES = ["positions", "media"];
+  let mediaPromise = null;
+  function ensureMedia() {
+    if (D.media) return Promise.resolve(D);
+    if (!mediaPromise) {
+      mediaPromise = new Promise((resolve, reject) => {
+        const tag = document.createElement("script");
+        tag.src = "data/media.js?v=" + window.PR_V.media;
+        tag.onload = () => (window.PR_MEDIA ? (D.media = window.PR_MEDIA, resolve(D)) : reject(new Error("coverage did not load")));
+        tag.onerror = () => { mediaPromise = null; reject(new Error("coverage could not be fetched")); };
+        document.head.appendChild(tag);
+      });
+    }
+    return mediaPromise;
+  }
+
   /* Outside readings load with the first section page that needs them. The
      promise is cached so concurrent callers share one fetch. */
   let takesPromise = null;
@@ -2731,10 +2748,11 @@
     markTab(tab);
     let nodes;
     let keepScroll = false;
-    if (RESEARCH_PAGES.indexOf(tab) >= 0 && !D.timeline) {
+    const needMedia = MEDIA_PAGES.indexOf(tab) >= 0 && !D.media;
+    if ((RESEARCH_PAGES.indexOf(tab) >= 0 && !D.timeline) || needMedia) {
       // Render once the data arrives; lastPath stays unset so a linked event still opens.
       fill(view, loading("Loading"));
-      ensureNews().then(() => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) route(); })
+      Promise.all([ensureNews(), needMedia ? ensureMedia() : null]).then(() => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) route(); })
         .catch((err) => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === tab) fill(view, failure(err, "The timeline, people and coverage")); });
       return;
     }

@@ -16,7 +16,7 @@ checks that its fixed step dock clears the bottom bar (no fixed element may over
 
 It then walks two reader paths by clicking, at each width and theme, and counts taps:
   next deadline:            Home, with the date in the hero above the fold (0 taps)
-  an agency's next deadline: Home -> Agencies -> By agency (when that switch shows) -> the agency
+  an agency's next deadline: Home -> Agencies -> the agency (a link under the heading, or the By agency column)
 Screenshots go to .test-artifacts/pages/ (not committed); numbers go to docs/measurements-pages.json.
 Needs Python Playwright with Chromium, and axe-core (AXE_PATH, or any axe.min.js under ~/.npm).
 Exit 0 when every view passes, 1 when any fails, 2 when nothing was examined.
@@ -137,10 +137,9 @@ def walk_paths(page, base: str) -> dict:
     page.locator(".sh-nav a", has_text="Agencies").first.click()
     taps += 1
     page.wait_for_url("**/agencies.html*")
-    link = page.locator("#by-agency a", has_text=AGENCY).first
+    link = page.locator('.chips a[href="agencies/doe.html"]').first
     if not link.is_visible():
-        page.locator('.seg a[href="#by-agency"]').click()
-        taps += 1
+        link = page.locator("#by-agency a", has_text=AGENCY).first
     link.click()
     taps += 1
     page.wait_for_url("**/agencies/doe.html")

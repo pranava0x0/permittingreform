@@ -120,3 +120,16 @@ Taps: the next deadline is on Home with no tap. An agency's next deadline is 3 t
 All 24 views: no sideways scroll (document, elements, and each nav and row container's own `scrollWidth`), no console errors, axe contrast 0 failures (47 to 141 checked nodes per view), theme follows the system setting. The first run found three targets under 44 px at 375 px: the row titles (`a.act`, 34 px tall) and the hero date link (42, then 43.75). Their padding in `site/signal.css` now gives 44 px without moving the layout.
 
 Page weight, cold load at 375×812 (`node tools/perf_audit.cjs`, Slow 4G for the last two columns): Home 5 requests, 9 KB, 294 ms ready, LCP 464 ms; Agencies 5, 11 KB, 255 ms, 484 ms; DOE 5, 8 KB, 258 ms, 456 ms; CLS 0 on all three. law.html's overview is 9 requests, 265 KB, 2,053 ms. This is the baseline for the new pages.
+
+## December 14, 2026: after the review of PR 71 (fewer screens and taps, a lighter research bundle)
+
+Same runner and sizes; 30 views, 0 failures. Home drops the deadline strip (Agencies carries it) and the empty "Agency actions" card. Agencies replaces the By date / By agency switch with a row of agency links under the heading (hidden at 1100 px and up, where the By agency column shows). `agencies.html#by-agency` still opens that list on a phone.
+
+| Page | 375 px | 1280 px |
+|---|---|---|
+| Home | 1.8 screens (was 2.2), tiles end at 427/754 | 1.6 (was 2.0) |
+| Agencies | 2.9 (was 2.8), first row ends at 639/754 | 2.7 |
+
+Taps to an agency's next deadline: 2 at every width (was 3 at 375 and 768 px).
+
+`news.js` no longer carries the media list (1,470 KB of 1,930), which only Coverage and Positions read; it is `media.js`, loaded by those two views. Cold load at 375×812 on Slow 4G: Votes 711 → 370 KB and 4,105 → 2,558 ms ready; People 4,205 → 2,550 ms; Timeline 4,258 → 2,546 ms. Coverage (712 KB) and Positions (741 KB) are unchanged. On phones the law page's "On this page" links wrap instead of scrolling sideways.

@@ -57,7 +57,15 @@ class Build(unittest.TestCase):
     def test_committed_site_data_is_in_sync_with_the_sources(self):
         self.assertEqual((ROOT / "site/data/core.js").read_text(encoding="utf-8"), build.dump_js("PR_DATA", build.browser_core(CORE)))
         self.assertEqual((ROOT / "site/data/takes.js").read_text(encoding="utf-8"), build.dump_js("PR_TAKES", CORE["takes"]))
-        self.assertEqual((ROOT / "site/data/news.js").read_text(encoding="utf-8"), build.dump_js("PR_NEWS", build.browser_news(CORE)))
+        self.assertEqual((ROOT / "site/data/news.js").read_text(encoding="utf-8"), build.dump_js("PR_NEWS", build.browser_news_js(CORE)))
+        self.assertEqual((ROOT / "site/data/media.js").read_text(encoding="utf-8"), build.dump_js("PR_MEDIA", CORE["media"]))
+
+    def test_the_browser_bundles_split_the_research_set_without_losing_a_key(self):
+        # news.js was 1.9 MB, 80% of it the media list that only Coverage and Positions read (2026-12-14).
+        js = build.browser_news_js(CORE)
+        self.assertNotIn("media", js)
+        self.assertEqual({**js, "media": CORE["media"]}, build.browser_news(CORE))
+        self.assertIn("media", build.LAZY_BUNDLES)
         self.assertEqual((ROOT / "site/data/bill.js").read_text(encoding="utf-8"), build.dump_js("PR_BILL", PARAS))
         self.assertEqual((ROOT / "site/llms.txt").read_text(encoding="utf-8"), build.llms_txt(CORE))
 

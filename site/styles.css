@@ -721,9 +721,9 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
 .provision-detail > p { margin: 0 0 10px; }
 .section-fold > summary h2, .provision-detail > summary h3 { display: inline; margin: 0; font-size: var(--fs-body); }
 .section-fold > .block { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Phones: the jump links wrap. A sideways-scrolling row hid its last links with no sign they were there (2026-12-14). */
 @media (max-width: 639px) {
-  .jumps { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding-bottom: 4px; }
-  .jumps button, .jumps-label { flex: 0 0 auto; }
+  .jumps { column-gap: 14px; row-gap: 0; }
   .jumps button { min-height: 44px; }
 }
 
