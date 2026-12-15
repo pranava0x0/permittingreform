@@ -187,7 +187,7 @@ Research entries marked `unverified` are leads. None ships before its source pag
 
 ## Where it stands
 
-As of 2026-12-14: phases 0, 1 and 2 are done and committed on `jam/hungry-tereshkova-fc4886`; nothing pushed. `.sessions/handoff.md` is rewritten by a hook each turn, so this section is the durable handoff.
+As of 2026-12-14: phases 0, 1 and 2 are merged to `main` (PR 71, `e50b3af`) and live. A review pass after the merge (Home 1.8 screens at 375 px, 2 taps to an agency's deadline, a lighter research bundle) is in `uat.md`. `.sessions/handoff.md` is rewritten by a hook each turn, so this section is the durable handoff.
 
 Phase 2 output (`3f08ac3` and the commit after it):
 

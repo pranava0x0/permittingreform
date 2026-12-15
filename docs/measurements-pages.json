@@ -44,92 +44,92 @@
   "words": 380
  },
  "agencies/375/dark": {
-  "answer": 545,
+  "answer": 639,
   "clipped": [],
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 98,
+   "passes": 106,
    "violations": []
   },
   "covered": [],
-  "docH": 2273,
+  "docH": 2367,
   "docW": 375,
   "fold": 754,
   "nSmall": 0,
-  "screens": 2.8,
+  "screens": 2.9,
   "small": [],
   "theme": "dark",
   "vh": 812,
   "vw": 375,
   "wide": [],
-  "words": 260
+  "words": 267
  },
  "agencies/375/light": {
-  "answer": 545,
+  "answer": 639,
   "clipped": [],
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 98,
+   "passes": 106,
    "violations": []
   },
   "covered": [],
-  "docH": 2273,
+  "docH": 2367,
   "docW": 375,
   "fold": 754,
   "nSmall": 0,
-  "screens": 2.8,
+  "screens": 2.9,
   "small": [],
   "theme": "light",
   "vh": 812,
   "vw": 375,
   "wide": [],
-  "words": 260
+  "words": 267
  },
  "agencies/768/dark": {
-  "answer": 598,
+  "answer": 640,
   "clipped": [],
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 98,
+   "passes": 106,
    "violations": []
   },
   "covered": [],
-  "docH": 2201,
+  "docH": 2243,
   "docW": 768,
   "fold": 1024,
   "nSmall": 0,
-  "screens": 2.1,
+  "screens": 2.2,
   "small": [],
   "theme": "dark",
   "vh": 1024,
   "vw": 768,
   "wide": [],
-  "words": 260
+  "words": 267
  },
  "agencies/768/light": {
-  "answer": 598,
+  "answer": 640,
   "clipped": [],
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 98,
+   "passes": 106,
    "violations": []
   },
   "covered": [],
-  "docH": 2201,
+  "docH": 2243,
   "docW": 768,
   "fold": 1024,
   "nSmall": 0,
-  "screens": 2.1,
+  "screens": 2.2,
   "small": [],
   "theme": "light",
   "vh": 1024,
   "vw": 768,
   "wide": [],
-  "words": 260
+  "words": 267
  },
  "agency/1280/dark": {
   "answer": 334,
@@ -269,21 +269,21 @@
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 85,
+   "passes": 54,
    "violations": []
   },
   "covered": [],
-  "docH": 1587,
+  "docH": 1254,
   "docW": 1280,
   "fold": 800,
   "nSmall": 0,
-  "screens": 2.0,
+  "screens": 1.6,
   "small": [],
   "theme": "dark",
   "vh": 800,
   "vw": 1280,
   "wide": [],
-  "words": 168
+  "words": 129
  },
  "index/1280/light": {
   "answer": 588,
@@ -291,21 +291,21 @@
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 85,
+   "passes": 54,
    "violations": []
   },
   "covered": [],
-  "docH": 1587,
+  "docH": 1254,
   "docW": 1280,
   "fold": 800,
   "nSmall": 0,
-  "screens": 2.0,
+  "screens": 1.6,
   "small": [],
   "theme": "light",
   "vh": 800,
   "vw": 1280,
   "wide": [],
-  "words": 168
+  "words": 129
  },
  "index/375/dark": {
   "answer": 427,
@@ -313,21 +313,21 @@
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 85,
+   "passes": 54,
    "violations": []
   },
   "covered": [],
-  "docH": 1797,
+  "docH": 1427,
   "docW": 375,
   "fold": 754,
   "nSmall": 0,
-  "screens": 2.2,
+  "screens": 1.8,
   "small": [],
   "theme": "dark",
   "vh": 812,
   "vw": 375,
   "wide": [],
-  "words": 168
+  "words": 129
  },
  "index/375/light": {
   "answer": 427,
@@ -335,21 +335,21 @@
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 85,
+   "passes": 54,
    "violations": []
   },
   "covered": [],
-  "docH": 1797,
+  "docH": 1427,
   "docW": 375,
   "fold": 754,
   "nSmall": 0,
-  "screens": 2.2,
+  "screens": 1.8,
   "small": [],
   "theme": "light",
   "vh": 812,
   "vw": 375,
   "wide": [],
-  "words": 168
+  "words": 129
  },
  "index/768/dark": {
   "answer": 564,
@@ -357,21 +357,21 @@
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 85,
+   "passes": 54,
    "violations": []
   },
   "covered": [],
-  "docH": 1952,
+  "docH": 1544,
   "docW": 768,
   "fold": 1024,
   "nSmall": 0,
-  "screens": 1.9,
+  "screens": 1.5,
   "small": [],
   "theme": "dark",
   "vh": 1024,
   "vw": 768,
   "wide": [],
-  "words": 168
+  "words": 129
  },
  "index/768/light": {
   "answer": 564,
@@ -379,21 +379,21 @@
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 85,
+   "passes": 54,
    "violations": []
   },
   "covered": [],
-  "docH": 1952,
+  "docH": 1544,
   "docW": 768,
   "fold": 1024,
   "nSmall": 0,
-  "screens": 1.9,
+  "screens": 1.5,
   "small": [],
   "theme": "light",
   "vh": 1024,
   "vw": 768,
   "wide": [],
-  "words": 168
+  "words": 129
  },
  "law-section/1280/dark": {
   "answer": "n/a",
@@ -444,16 +444,16 @@
   "clipped": [],
   "console_errors": [],
   "contrast": {
-   "incomplete": 5,
-   "passes": 456,
+   "incomplete": 2,
+   "passes": 459,
    "violations": []
   },
   "covered": [],
-  "docH": 28842,
+  "docH": 28926,
   "docW": 375,
   "fold": 754,
   "nSmall": 0,
-  "screens": 35.5,
+  "screens": 35.6,
   "small": [],
   "theme": "dark",
   "vh": 812,
@@ -466,16 +466,16 @@
   "clipped": [],
   "console_errors": [],
   "contrast": {
-   "incomplete": 5,
-   "passes": 456,
+   "incomplete": 2,
+   "passes": 459,
    "violations": []
   },
   "covered": [],
-  "docH": 28842,
+  "docH": 28926,
   "docW": 375,
   "fold": 754,
   "nSmall": 0,
-  "screens": 35.5,
+  "screens": 35.6,
   "small": [],
   "theme": "light",
   "vh": 812,
@@ -671,22 +671,22 @@
  },
  "paths/375/dark": {
   "agency_card_above_fold": true,
-  "agency_deadline_taps": 3,
+  "agency_deadline_taps": 2,
   "next_deadline_taps": 0
  },
  "paths/375/light": {
   "agency_card_above_fold": true,
-  "agency_deadline_taps": 3,
+  "agency_deadline_taps": 2,
   "next_deadline_taps": 0
  },
  "paths/768/dark": {
   "agency_card_above_fold": true,
-  "agency_deadline_taps": 3,
+  "agency_deadline_taps": 2,
   "next_deadline_taps": 0
  },
  "paths/768/light": {
   "agency_card_above_fold": true,
-  "agency_deadline_taps": 3,
+  "agency_deadline_taps": 2,
   "next_deadline_taps": 0
  }
 }

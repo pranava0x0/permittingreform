@@ -270,17 +270,13 @@ def home(data: dict, proj: dict, today: dt.date) -> str:
 <section class="block b-coming" aria-labelledby="h-coming"><h2 id="h-coming">Coming due</h2>
 <ol class="rows">{coming}</ol>
 <a class="all" href="agencies.html">All {len(ds)} deadlines</a></section>
-<section class="block b-strip" aria-labelledby="h-strip"><h2 id="h-strip">Every deadline</h2>
-{strip(ds)}</section>
 <section class="block b-projects" aria-labelledby="h-proj"><h2 id="h-proj">Projects in federal review</h2>
 <div class="tiles t-proj"><div class="tile"><b>{proj["projects open"]}</b><span>open</span></div>
 <div class="tile"><b>{by.get("In Progress", 0)}</b><span>in progress</span></div>
 <div class="tile s-idle"><b>{by.get("Paused", 0)}</b><span>paused</span></div></div>
 <h3 class="sub">Reviews held to the 2023 time limits</h3>
 <div class="tiles t-clock">{clock_tiles}</div>
-<p class="src">Permitting Dashboard, {fmt(dash)}</p></section>
-<section class="block b-actions" aria-labelledby="h-act"><h2 id="h-act">Agency actions</h2>
-<p class="empty">None recorded yet.</p></section>"""
+<p class="src">Permitting Dashboard, {fmt(dash)}</p></section>"""
 
 
 def agencies_page(data: dict, today: dt.date) -> str:
@@ -316,8 +312,11 @@ def agencies_page(data: dict, today: dt.date) -> str:
             f'<li class="row arow s-{lead}"><{tag}>'
             f'<span class="an">{e(reg[k]["short"])}</span><span class="af">{e(reg[k]["name"])}</span>'
             f'<span class="n">{n} deadline{"" if n == 1 else "s"}, {when}</span></{tag.split()[0]}></li>')
+    # Below 1100px the by-agency list is hidden, so its pages sit one tap away as links under the heading.
+    chips = "".join(f'<a href="agencies/{e(k)}.html">{e(reg[k]["short"])}</a>'
+                    for k in sorted(data["lead_keys"], key=lambda k: (-len(per[k]), reg[k]["short"])))
     return f"""<section class="phead"><h1>Agency deadlines</h1></section>
-<div class="seg" role="group" aria-label="Arrange deadlines"><a href="#by-date" aria-current="true">By date</a><a href="#by-agency">By agency</a></div>
+<nav class="chips" aria-label="Agencies">{chips}<a href="{LAW}#/agencies">Every agency</a></nav>
 <section class="block by-date" id="by-date" aria-label="By date">
 {strip(ds)}
 <div class="groups">{"".join(by_date)}</div>

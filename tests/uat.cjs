@@ -15,9 +15,10 @@ const base = root + 'law.html';
       for (const theme of ['light', 'dark']) {
         await page.goto(base);
         await page.evaluate(t => {sessionStorage.setItem('pr-theme',t);document.documentElement.dataset.theme=t;},theme);
-        // Timeline, people and media load with the News pages; load them once so counts can be read.
-        await page.goto(base+'#/timeline');
-        await page.waitForFunction(() => Boolean(window.PR_DATA.timeline));
+        // Timeline and people load with the News pages (news.js); the media list loads only with Coverage and
+        // Positions (media.js). Coverage loads both, so every count below can be read.
+        await page.goto(base+'#/media');
+        await page.waitForFunction(() => Boolean(window.PR_DATA.timeline && window.PR_DATA.media));
         const n = await page.evaluate(() => ({
           compare: window.PR_DATA.compare.groups.reduce((a, g) => a + g.rows.length, 0) + (window.PR_DATA.compare.bills ? window.PR_DATA.compare.bills.rows.length : 0),
           media: Math.min(12,window.PR_DATA.media.length), timeline: Math.min(12,window.PR_DATA.timeline.length),

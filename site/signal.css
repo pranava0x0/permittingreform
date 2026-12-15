@@ -84,14 +84,13 @@ a.act:hover { text-decoration: underline; }
 .arow .n time { font-weight: 800; }
 
 /* Agencies */
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 16px; padding: 4px; background: var(--sg-idle-bg); border-radius: 999px; }
-.seg a { display: flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 700; text-decoration: none; color: var(--sg-muted); border-radius: 999px; }
-.seg a[aria-current] { color: var(--sg-ink); background: var(--sg-surface); box-shadow: var(--sg-shadow); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--sg-accent-bg); border-radius: 999px; color: var(--sg-accent); font-weight: 700; text-decoration: none; }
 .by-date, .by-agency { margin-top: 16px; }
 .by-date .strip-fig, .by-agency .rows { margin-top: 0; }
 .by-agency { display: none; }
-.p-agencies:has(#by-agency:target) .by-date, .js-agency .by-date { display: none; }
-.p-agencies:has(#by-agency:target) .by-agency, .js-agency .by-agency { display: block; }
+.p-agencies:has(#by-agency:target) .by-date { display: none; }
+.p-agencies:has(#by-agency:target) .by-agency { display: block; }
 .states-h { margin-top: 28px; }
 .groups { margin-top: 10px; display: grid; gap: 8px; }
 .dgroup { background: var(--sg-surface); border-radius: 16px; box-shadow: var(--sg-shadow); }
@@ -140,24 +139,22 @@ a.act:hover { text-decoration: underline; }
   .drow .what { grid-column: 2; grid-row: 1; }
   .drow .st { grid-column: 3; grid-row: 1; }
   .dgroup .drow { grid-template-columns: minmax(0, 1fr) auto; }
-  .seg { max-width: 360px; }
   .nextcard { padding: 24px 28px 12px; }
 }
 @media (min-width: 1100px) {
   main { max-width: 1160px; }
   .p-index main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
-  .p-index .hero, .p-index main > .tiles, .p-index .b-actions { grid-column: 1 / -1; }
-  .p-index .b-coming { grid-column: 1; grid-row: 3 / span 2; }
-  .p-index .b-strip { grid-column: 2; grid-row: 3; }
-  .p-index .b-projects { grid-column: 2; grid-row: 4; }
+  .p-index .hero, .p-index main > .tiles { grid-column: 1 / -1; }
+  .p-index .b-coming { grid-column: 1; grid-row: 3; }
+  .p-index .b-projects { grid-column: 2; grid-row: 3; }
   .p-index .drow { grid-template-columns: 1fr auto; }
   .p-index .drow .when { flex-direction: row; align-items: center; }
   .p-index .drow .what { grid-column: 1 / -1; grid-row: 2; }
   .p-index .drow .st { grid-column: 2; }
   .p-agencies main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 32px; align-items: start; }
   .p-agencies .phead { grid-column: 1 / -1; }
-  .p-agencies .seg { display: none; }
-  .p-agencies .by-date, .p-agencies.js-agency .by-date, .p-agencies:has(#by-agency:target) .by-date { display: block; grid-column: 1; }
-  .p-agencies .by-agency, .p-agencies.js-agency .by-agency { display: block; grid-column: 2; }
+  .p-agencies .chips { display: none; }
+  .p-agencies .by-date, .p-agencies:has(#by-agency:target) .by-date { display: block; grid-column: 1; }
+  .p-agencies .by-agency { display: block; grid-column: 2; }
   .p-agency main { max-width: 820px; }
 }
