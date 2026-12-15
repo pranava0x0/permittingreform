@@ -138,7 +138,14 @@ PERIOD_RE = re.compile(r",?\s*(Comment|Review|Wait) Period Ends:\s*(\d{1,2}\s*/\
 PERIOD_WORDS_RE = re.compile(r"Period Ends", re.I)
 CONTACT_RE = re.compile(r",?\s*Contact:\s*", re.I)
 REVISION_RE = re.compile(r"(Revision (?:to|of) (?:the )?FR Notice.*)$", re.I)
-SECTION_END_RE = re.compile(r"\s(?:Amended Notices?|Dated:|\[FR Doc\.)", re.I)
+SECTION_END_RE = re.compile(r"\s(?:Amended Notices?\b|Dated:|\[FR Doc\.)", re.I)
+# The heading is printed "Amended Notices", "Amended Notice" or "Amended Notice:".
+AMENDED_RE = re.compile(r"\sAmended Notices?\b:?")
+# What the state field of a weekly entry holds: a state or territory, or EPA's NAT (nationwide), PRO
+# (programmatic), REG (regional) or TT (trust territory). Agencies listed before it are joint leads.
+STATE_CODES = frozenset("""AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH
+    NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP NAT PRO REG TT""".split())
+MAX_AGENCIES = 5
 
 
 def notice_text(raw: str) -> str:
@@ -160,10 +167,16 @@ def _mdy(value: str) -> Optional[str]:
 
 def parse_entry(chunk: str) -> Optional[dict]:
     """'Draft, USFWS, AK, Title, Comment Period Ends: 01/04/2027, Contact: ...' -> fields, or None."""
-    parts = chunk.split(",", 3)
+    parts = [p.strip() for p in chunk.split(",", MAX_AGENCIES + 2)]
     if len(parts) < 4:
         return None
-    label, agency, state, rest = (p.strip() for p in parts)
+    # One or more lead agencies come before the state: "Draft Supplement, FHWA, FTA, WA, Title, ...".
+    at = next((i for i in range(2, min(len(parts) - 1, MAX_AGENCIES + 2)) if parts[i].upper() in STATE_CODES), 2)
+    label, agencies, state = parts[0], parts[1:at], parts[at]
+    agency = agencies[0]
+    rest = ",".join(chunk.split(",", at + 1)[at + 1:]).strip()
+    if not all(re.fullmatch(r"[A-Za-z][A-Za-z.&/ -]{0,40}", a) for a in agencies):
+        return None
     period = PERIOD_RE.search(rest)
     contact = CONTACT_RE.search(rest)
     cut = min(x.start() for x in (period, contact) if x) if (period or contact) else None
@@ -185,6 +198,7 @@ def parse_entry(chunk: str) -> Optional[dict]:
         "kind": kind,
         "supplemental": "supplement" in low,
         "lead_agency": agency,
+        **({"joint_agencies": agencies[1:]} if len(agencies) > 1 else {}),
         "state": state.upper(),
         "title": title,
         "comment_end": comment_end,
@@ -196,7 +210,7 @@ def parse_entry(chunk: str) -> Optional[dict]:
 def parse_weekly(raw: str) -> dict:
     """Split a weekly notice into filed entries and amended entries; count what did not parse."""
     text = notice_text(raw)
-    amended_at = re.search(r"\sAmended Notices?\s", text)
+    amended_at = AMENDED_RE.search(text)
     out = {"filed": [], "amended": [], "unparsed": []}
     starts = list(ENTRY_RE.finditer(text))
     for i, m in enumerate(starts):
@@ -297,6 +311,7 @@ def normalize(raw: dict) -> dict:
             "type_label": f"{f['label']} EIS",
             "status": f["kind"],
             "lead_agency": f["lead_agency"],
+            **({"joint_agencies": f["joint_agencies"]} if f.get("joint_agencies") else {}),
             "state": f["state"],
             "title": f["title"],
             "eis_number": eis,

@@ -208,6 +208,26 @@ class FederalRegister(unittest.TestCase):
             self.assertEqual(e["comment_end"], want, raw)
             self.assertEqual(e["title"], "Rat Eradication", raw)
 
+    def test_joint_lead_agencies_come_before_the_state(self):
+        # Notice 2024-21552 lists two leads: the state was read as "FTA" and the title began "WA,".
+        e = F.parse_entry("Draft Supplement, FHWA, FTA, WA, Interstate Bridge Replacement Program, "
+                          "Comment Period Ends: 11/12/2024, Contact: Example 000-000-0000.")
+        self.assertEqual((e["lead_agency"], e["joint_agencies"], e["state"], e["title"]),
+                         ("FHWA", ["FTA"], "WA", "Interstate Bridge Replacement Program"))
+        e = F.parse_entry("Final, USAF, USCG, USN, GU, Mariana Islands Training and Testing, Contact: X.")
+        self.assertEqual((e["lead_agency"], e["joint_agencies"], e["state"]), ("USAF", ["USCG", "USN"], "GU"))
+        e = F.parse_entry("Draft, USFWS, AK, Rat Eradication, Contact: X.")
+        self.assertEqual((e["lead_agency"], e["state"], "joint_agencies" in e), ("USFWS", "AK", False))
+
+    def test_amended_heading_with_a_colon_starts_the_amended_section(self):
+        # Notice 2024-01591 heads the section "Amended Notice:"; its amendment to 20230179 was read as a new filing.
+        weekly = ("<pre>EIS No. 20240001, Draft, BLM, NV, A, Comment Period Ends: 02/20/2024, Contact: X. "
+                  "Amended Notice: EIS No. 20230179, Draft, USFS, CA, B, Comment Period Ends: 02/23/2024, Contact: Y. "
+                  "Revision to FR Notice Published 12/22/2023; Extending the Comment Period. Dated: 1/1/2024.</pre>")
+        out = F.parse_weekly(weekly)
+        self.assertEqual([e["eis_number"] for e in out["filed"]], ["20240001"])
+        self.assertEqual([(e["eis_number"], e["comment_end"]) for e in out["amended"]], [("20230179", "2024-02-23")])
+
     def test_period_end_date_that_does_not_read_is_counted_not_nulled(self):
         # The date words must never ride along in a title with comment_end null; the entry is reported as unparsed.
         for raw in ("13/40/2023", "January 4, 2027"):

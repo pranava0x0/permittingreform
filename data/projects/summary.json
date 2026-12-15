@@ -3,18 +3,18 @@
   "dashboard": "2026-12-12",
   "fr_notices": "2026-12-14"
  },
- "crosswalk proposed": 105,
- "events": 16290,
+ "crosswalk proposed": 107,
+ "events": 16306,
  "fetched_at": {
   "dashboard": "2026-12-14T01:29:14Z",
   "fr_notices": "2026-12-14T01:29:37Z"
  },
  "file bytes": {
-  "clocks.json": 870065,
-  "crosswalk.json": 28578,
-  "events.json": 3684184,
+  "clocks.json": 870314,
+  "crosswalk.json": 29074,
+  "events.json": 3690940,
   "notices.json": 503133,
-  "processes.json": 1701361,
+  "processes.json": 1705460,
   "projects.json": 1196465
  },
  "law clock results": {
@@ -26,7 +26,7 @@
  },
  "notices": 841,
  "notices joined to a project by exact id": 0,
- "processes": 5562,
+ "processes": 5564,
  "projects": 1779,
  "projects open": 582,
  "projects open by status": {
@@ -53,9 +53,9 @@
    "rows without an action": 49
   },
   "fr_notices": {
-   "EIS numbers listed twice (kept first)": 16,
-   "amended EIS numbers filed before the window": 2,
-   "amended entries": 45,
+   "EIS numbers listed twice (kept first)": 2,
+   "amended EIS numbers filed before the window": 4,
+   "amended entries": 61,
    "classified epa_weekly_eis_list": 173,
    "classified final_eis_and_rod": 12,
    "classified noa_draft_eis": 120,
@@ -65,7 +65,7 @@
    "classified record_of_decision": 140,
    "classified unclassified": 653,
    "weekly entries": 757,
-   "weekly entries unparsed": 2
+   "weekly entries unparsed": 0
   }
  }
 }
