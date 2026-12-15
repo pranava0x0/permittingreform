@@ -307,6 +307,27 @@ class Clocks(unittest.TestCase):
         self.assertEqual(c["agency_target"]["result"], "no_end_date")
         self.assertIsNone(c["agency_target"]["days_past_target"])
 
+    def test_agency_target_comes_from_the_step_that_ended_the_review(self):
+        # Upper Barataria Basin (dashboard:81026): the final EIS has a target (2021-06-04) but no actual date, so the
+        # review ends at its record of decision, 2023-05-08. It was scored against the final EIS's target and shown
+        # 703 days late; the ROD's own target is 2023-05-08 and its baseline 2021-10-08.
+        evs = [self.ev("notice_of_intent", "2019-04-02", "2019-04-02", "2019-04-02"),
+               self.ev("final_eis", target="2021-06-04", baseline="2021-06-04"),
+               self.ev("record_of_decision", "2023-05-08", "2023-05-08", "2021-10-08")]
+        c = C.review_clock(self.proc(status="Complete"), evs, "2026-12-12")
+        self.assertEqual(c["end"], {"date": "2023-05-08", "event": "record_of_decision"})
+        self.assertEqual(c["agency_target"], {"target": "2023-05-08", "baseline": "2021-10-08",
+                                              "days_past_target": 0, "result": "on_target"})
+        # The other way round: a dated final EIS with no target of its own is not scored against the ROD's target.
+        evs = [self.ev("notice_of_intent", "2019-04-02"), self.ev("final_eis", "2022-01-01"),
+               self.ev("record_of_decision", target="2023-05-08", baseline="2021-10-08")]
+        c = C.review_clock(self.proc(status="Complete"), evs, "2026-12-12")
+        self.assertEqual(c["agency_target"], {"target": None, "baseline": None})
+        # An open review is still compared with the first step that would end it.
+        c = C.review_clock(self.proc(), [self.ev("notice_of_intent", "2019-04-02"), self.ev("final_eis", target="2027-01-01"),
+                                         self.ev("record_of_decision", target="2027-03-01")], "2026-12-12")
+        self.assertEqual((c["agency_target"]["target"], c["agency_target"]["result"]), ("2027-01-01", "running"))
+
     def test_leap_day(self):
         self.assertEqual(C.add_years("2024-02-29", 1), "2025-02-28")
 

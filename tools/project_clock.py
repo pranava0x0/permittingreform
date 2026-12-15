@@ -127,9 +127,12 @@ def review_clock(process: dict, events: list, as_of: str) -> Optional[dict]:
         clock["law"] = {"basis": None, "reason": "no start date" if not start else
                         "started before 2023-06-03" if start < FRA_2023 else "not covered"}
 
-    # The agency's own target for the step that ends the review.
-    target_ev = _first(events, END[kind], "target")
-    base_ev = _first(events, END[kind], "baseline")
+    # The agency's own target for the step that ended the review, the same step the law clock and days_used
+    # measure to. A review that ended at its record of decision (no dated final EIS) is compared with the ROD's
+    # target, never the final EIS's. An open review is compared with the first step that would end it.
+    target_types = (end_ev["type"],) if end_ev else END[kind]
+    target_ev = _first(events, target_types, "target")
+    base_ev = _first(events, target_types, "baseline")
     target = target_ev["target"] if target_ev else None
     baseline = base_ev["baseline"] if base_ev else None
     agency = {"target": target, "baseline": baseline}
