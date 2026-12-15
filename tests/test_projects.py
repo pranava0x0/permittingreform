@@ -336,6 +336,19 @@ class Clocks(unittest.TestCase):
                                          self.ev("record_of_decision", target="2027-03-01")], "2026-12-12")
         self.assertEqual((c["agency_target"]["target"], c["agency_target"]["result"]), ("2027-01-01", "running"))
 
+    def test_end_before_start_falls_back_to_the_next_completion_step(self):
+        # Ogden/Weber State University Transit (dashboard:79736): its final EA is dated before the 2018-06-08
+        # determination, a data error, but its FONSI on 2019-02-22 is a valid end. The clock used to drop the end.
+        evs = [self.ev("ea_determination", "2018-06-08"), self.ev("final_ea", "2018-01-01"),
+               self.ev("final_ea_fonsi", "2019-02-22")]
+        c = C.review_clock(self.proc("ea", status="Complete"), evs, "2026-12-12")
+        self.assertEqual(c["end"], {"date": "2019-02-22", "event": "final_ea_fonsi"})
+        self.assertEqual(c["days_used"], 259)
+        # With no valid completion step left, the review has no end.
+        c = C.review_clock(self.proc("ea", status="Complete"), evs[:2], "2026-12-12")
+        self.assertEqual((c["end"], c["law"]["result"] if c["law"].get("result") else None), (None, None))
+        self.assertEqual(c["status"], "complete")
+
     def test_leap_day(self):
         self.assertEqual(C.add_years("2024-02-29", 1), "2025-02-28")
 

@@ -55,10 +55,11 @@ def _usable(event: dict, field: str) -> bool:
     return field not in (event.get("flags") or {})
 
 
-def _first(events: list, types: tuple, field: str = "datetime") -> Optional[dict]:
-    """Earliest usable event of the first type in `types` that has a value in `field`."""
+def _first(events: list, types: tuple, field: str = "datetime", not_before: Optional[str] = None) -> Optional[dict]:
+    """Earliest usable event of the first type in `types` that has a value in `field` on or after `not_before`."""
     for t in types:
-        dated = sorted((e for e in events if e["type"] == t and e.get(field) and _usable(e, field)), key=lambda e: e[field])
+        dated = sorted((e for e in events if e["type"] == t and e.get(field) and _usable(e, field)
+                        and not (not_before and e[field] < not_before)), key=lambda e: e[field])
         if dated:
             return dated[0]
     return None
@@ -96,11 +97,11 @@ def review_clock(process: dict, events: list, as_of: str) -> Optional[dict]:
     status = process.get("status")
     ended = status in ENDED
     start_ev = _first(events, START[kind])
-    end_ev = _first(events, END[kind])
     start = start_ev["datetime"] if start_ev else None
+    # An end dated before the start is a data error, not a finished review: skip it and let the next
+    # completion step that is dated on or after the start supply the end.
+    end_ev = _first(events, END[kind], not_before=start)
     end = end_ev["datetime"] if end_ev else None
-    if end and start and end < start:
-        end_ev, end = None, None  # an end before the start is a data error, not a finished review
     state = "complete" if end or status in COMPLETE else "ended" if ended else "open"
     # Days are counted only to a known day: the dated end, or as_of while the review is open. A review marked
     # complete with no dated final step ended on a day the data does not give, so it gets no day count.
