@@ -1,13 +1,18 @@
-"""Shared fetch loop for the project sources: cache, rate limit, retries, and error checks.
+"""Shared fetch loop for the project sources: snapshot, rate limit, retries, and error checks.
 
-Every response is cached under data/cache/sources/<source>/ (gitignored) keyed by the
-full request URL. A re-run reads the cache and downloads nothing; `refresh=True`
-fetches again. A response is cached only after its payload check passes, so an error
-returned with HTTP 200 is never stored as data.
+Every raw response data/projects/ was built from is committed, gzipped, under
+data/projects/raw/<source>/ (see Snapshot), so a fresh checkout re-parses the outputs
+offline. A re-run reads the snapshot and downloads nothing; `refresh=True` fetches
+again. A download is kept only after its payload check passes, so an error returned
+with HTTP 200 is never stored as data, and it reaches the snapshot only through
+Fetcher.save(), which the run calls after the outputs built from it are written.
 """
 from __future__ import annotations
 
+import gzip
+import hashlib
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -18,7 +23,7 @@ from urllib.parse import urlencode, urlsplit
 import govfetch
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-CACHE_ROOT = ROOT / "data/cache/sources"
+SNAPSHOT_ROOT = ROOT / "data/projects/raw"
 USER_AGENT = "PermittingReformTracker/1.0 (+https://github.com/pranava0x0/permittingreform)"
 TIMEOUT = 90
 MIN_INTERVAL = 2.0  # seconds between requests to one host
@@ -49,16 +54,69 @@ def build_url(base: str, params: Optional[list] = None) -> str:
     return f"{base}?{urlencode(params)}" if params else base
 
 
-class Fetcher:
-    """Cached, rate-limited GETs for one source. Counts what it downloaded and what it read from cache."""
+class Snapshot:
+    """The raw responses one source's part of data/projects/ was built from, committed.
 
-    def __init__(self, source: str, *, cache_root: Optional[Path] = None, refresh: bool = False,
+    <dir>/<sha256 of the URL>.gz is a body, gzipped; <dir>/index.json records for each URL
+    when it was fetched, the body's sha256 and size, and its content type. A body whose
+    bytes no longer match the recorded sha256 is refused, not parsed."""
+
+    def __init__(self, directory: Path):
+        self.dir = Path(directory)
+        self.index_path = self.dir / "index.json"
+        self._manifest: Optional[dict] = None
+
+    @staticmethod
+    def name_for(url: str) -> str:
+        return hashlib.sha256(url.encode("utf-8")).hexdigest() + ".gz"
+
+    def manifest(self) -> dict:
+        if self._manifest is None:
+            self._manifest = json.loads(self.index_path.read_text(encoding="utf-8")) if self.index_path.exists() else {}
+        return self._manifest
+
+    def has(self, url: str) -> bool:
+        return url in self.manifest() and (self.dir / self.name_for(url)).is_file()
+
+    def get(self, url: str) -> bytes:
+        body = gzip.decompress((self.dir / self.name_for(url)).read_bytes())
+        want = self.manifest()[url]["sha256"]
+        if hashlib.sha256(body).hexdigest() != want:
+            raise SourceError(f"{self.dir}: the body stored for {url} does not match its recorded sha256 {want}")
+        return body
+
+    def write(self, fetched: dict, used: set) -> None:
+        """Store this run's downloads and drop every entry the run did not read, so the snapshot holds
+        exactly the responses the outputs were built from. `fetched` maps url -> (body, index entry)."""
+        missing = used - set(fetched) - set(self.manifest())
+        if missing:
+            raise SourceError(f"{self.dir}: {len(missing)} response(s) used but neither fetched nor stored")
+        manifest = {u: e for u, e in self.manifest().items() if u in used}
+        self.dir.mkdir(parents=True, exist_ok=True)
+        for url, (body, entry) in fetched.items():
+            (self.dir / self.name_for(url)).write_bytes(gzip.compress(body, compresslevel=9, mtime=0))
+            manifest[url] = entry
+        keep = {self.name_for(u) for u in manifest}
+        for path in self.dir.glob("*.gz"):
+            if path.name not in keep:
+                path.unlink()
+        tmp = self.index_path.with_name(f"index.json.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        os.replace(tmp, self.index_path)
+        self._manifest = manifest
+
+
+class Fetcher:
+    """Rate-limited GETs for one source, read from its snapshot when it holds the response.
+    Counts what it downloaded and what it read from the snapshot."""
+
+    def __init__(self, source: str, *, snapshot_root: Optional[Path] = None, refresh: bool = False,
                  offline: bool = False, opener: Optional[Opener] = None,
                  limiter: Optional[govfetch.HostRateLimiter] = None,
                  sleep: Callable[[float], None] = time.sleep,
                  progress: Optional[Callable[[dict], None]] = None):
         self.source = source
-        self.cache = govfetch.SourceCache(Path(cache_root or CACHE_ROOT) / source)
+        self.snapshot = Snapshot(Path(snapshot_root or SNAPSHOT_ROOT) / source)
         self.refresh = refresh
         self.offline = offline
         self.opener = opener or _urlopen
@@ -66,7 +124,9 @@ class Fetcher:
         self.sleep = sleep
         self.progress = progress
         self.downloaded = 0
-        self.from_cache = 0
+        self.from_cache = 0  # read from the snapshot; the name stays for the status file
+        self.fetched: dict = {}  # url -> (body, index entry): downloaded this run, not yet saved
+        self.used: set = set()  # every url this run read, downloaded or not
 
     def _report(self, url: str) -> None:
         if self.progress:
@@ -74,17 +134,27 @@ class Fetcher:
                            "from_cache": self.from_cache, "last_url": url})
 
     def fetched_at(self, url: str) -> Optional[str]:
-        entry = self.cache.load_manifest().get(url)
+        if url in self.fetched:
+            return self.fetched[url][1]["fetched_at"]
+        entry = self.snapshot.manifest().get(url)
         return entry["fetched_at"] if entry else None
+
+    def save(self) -> None:
+        """Write this run's responses to the snapshot. Call after the outputs built from them are written."""
+        self.snapshot.write(self.fetched, self.used)
 
     def get(self, url: str, check: Callable[[bytes, Optional[str]], None]) -> bytes:
         """Return the body for `url`. `check(body, content_type)` raises SourceError on a bad payload."""
-        if not self.refresh and self.cache.has(url):
+        if url in self.fetched:
+            return self.fetched[url][0]
+        if not self.refresh and self.snapshot.has(url):
+            body = self.snapshot.get(url)
+            self.used.add(url)
             self.from_cache += 1
             self._report(url)
-            return self.cache.get(url)
+            return body
         if self.offline:
-            raise SourceError(f"{self.source}: {url} is not in the cache; run `make projects SOURCE={self.source}`")
+            raise SourceError(f"{self.source}: {url} is not in the snapshot; run `make projects SOURCE={self.source}`")
         host = urlsplit(url).netloc
         last = ""
         for attempt in range(1, ATTEMPTS + 1):
@@ -97,8 +167,11 @@ class Fetcher:
                 continue
             kind = govfetch.classify_status(status)
             if kind == "ok":
-                check(body, ctype)  # raises before anything is cached
-                self.cache.put(url, body, content_type=ctype)
+                check(body, ctype)  # raises before anything is kept
+                self.fetched[url] = (body, {"fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                            "sha256": hashlib.sha256(body).hexdigest(), "byte_size": len(body),
+                                            "content_type": ctype})
+                self.used.add(url)
                 self.downloaded += 1
                 self._report(url)
                 return body

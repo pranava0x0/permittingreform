@@ -1,4 +1,5 @@
 """Project sources (tools/sources/), clocks (tools/project_clock.py) and the files they write."""
+import gzip
 import json
 import sys
 import tempfile
@@ -40,7 +41,7 @@ class Server:
 
 
 def fetcher(tmp: str, server: Server, **kw) -> Fetcher:
-    return Fetcher(kw.pop("name", "test"), cache_root=Path(tmp), opener=server,
+    return Fetcher(kw.pop("name", "test"), snapshot_root=Path(tmp), opener=server,
                    limiter=govfetch.HostRateLimiter(min_interval=0, jitter=0), sleep=lambda s: None, **kw)
 
 
@@ -80,7 +81,9 @@ class DashboardFetch(unittest.TestCase):
     def test_warm_cache_downloads_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
             server = dashboard_server(self.rows, 3)
-            D.fetch(fetcher(tmp, server, name="dashboard"))
+            f1 = fetcher(tmp, server, name="dashboard")
+            D.fetch(f1)
+            f1.save()
             first = len(server.calls)
             f2 = fetcher(tmp, server, name="dashboard")
             D.fetch(f2)
@@ -94,7 +97,9 @@ class DashboardFetch(unittest.TestCase):
             f = fetcher(tmp, server, name="dashboard")
             with self.assertRaisesRegex(SourceError, "error object"):
                 D.fetch(f)
-            self.assertFalse(f.cache.has(D.count_url()))
+            self.assertNotIn(D.count_url(), f.fetched)
+            f.save()
+            self.assertFalse(f.snapshot.has(D.count_url()))
 
     def test_empty_source_fails_loudly(self):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "examined 0"):
@@ -113,7 +118,7 @@ class DashboardFetch(unittest.TestCase):
         self.assertEqual(len(server.calls), 1)
 
     def test_offline_mode_refuses_to_download(self):
-        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "not in the cache"):
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "not in the snapshot"):
             D.fetch(fetcher(tmp, dashboard_server(self.rows, 3), name="dashboard", offline=True))
 
     def test_reference_ids(self):
@@ -168,7 +173,10 @@ class FederalRegister(unittest.TestCase):
             f = fetcher(tmp, fr_server(body("fr_search_good.json"), body("fr_weekly_bad.txt")), name="fr_notices")
             with self.assertRaisesRegex(SourceError, "not a Federal Register document"):
                 F.fetch(f)
-            self.assertFalse(f.cache.has("https://www.federalregister.gov/documents/full_text/text/2026/12/11/2026-25223.txt"))
+            bad = "https://www.federalregister.gov/documents/full_text/text/2026/12/11/2026-25223.txt"
+            self.assertNotIn(bad, f.fetched)
+            f.save()
+            self.assertFalse(f.snapshot.has(bad))
 
     def test_empty_source_fails_loudly(self):
         empty = json.dumps({"count": 0, "total_pages": 0, "results": []}).encode()
@@ -333,6 +341,56 @@ class Clocks(unittest.TestCase):
 
     def test_authorizations_get_no_clock(self):
         self.assertIsNone(C.review_clock(self.proc("authorization"), [], "2026-12-12"))
+
+
+class RawSnapshot(unittest.TestCase):
+    """AGENTS.md, "Ingesting a source's structured API", step 3: the raw responses are committed next to the
+    parsed output, and re-parsing them offline gives back the committed files byte for byte."""
+
+    def test_committed_snapshot_rebuilds_the_committed_files(self):
+        committed = sorted((ROOT / "data/projects").glob("*.json"))
+        self.assertTrue(committed, "data/projects/ holds no output")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            summary, fetchers = P.build(out, offline=True, status=P.Status(Path(tmp) / "status.json"))
+            self.assertEqual(sorted(p.name for p in out.glob("*.json")), [p.name for p in committed])
+            for path in committed:
+                self.assertEqual((out / path.name).read_bytes(), path.read_bytes(), f"{path.name} differs from a re-parse")
+        for f in fetchers:
+            self.assertEqual(f.downloaded, 0, f.source)
+            self.assertGreater(f.from_cache, 0, f.source)
+            # Exactly the responses the outputs were built from: none missing (the rebuild would fail) and none extra.
+            self.assertEqual(set(f.snapshot.manifest()), f.used, f.source)
+            self.assertEqual(sorted(p.name for p in f.snapshot.dir.glob("*.gz")),
+                             sorted(f.snapshot.name_for(u) for u in f.used), f.source)
+
+    def test_a_fetch_replaces_the_snapshot_and_drops_what_it_no_longer_reads(self):
+        rows = json.loads(body("dashboard_good.json"))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(D, "PAGE_SIZE", 3):
+            first = fetcher(tmp, dashboard_server(rows, 3), name="dashboard")
+            D.fetch(first)
+            self.assertFalse(first.snapshot.index_path.exists())  # nothing is written before save()
+            first.save()
+            pages_before = set(first.snapshot.manifest())
+            again = fetcher(tmp, dashboard_server(rows[:2], 3), name="dashboard", refresh=True)
+            raw = D.fetch(again)
+            again.save()
+            self.assertEqual(len(raw["rows"]), 2)
+            self.assertLess(set(again.snapshot.manifest()), pages_before)  # the second page is gone
+            self.assertEqual(len(list(again.snapshot.dir.glob("*.gz"))), len(again.snapshot.manifest()))
+            reread = fetcher(tmp, Server({}), name="dashboard", offline=True)
+            self.assertEqual(D.fetch(reread)["rows"], rows[:2])
+            self.assertEqual(reread.fetched_at(D.count_url()), again.fetched_at(D.count_url()))
+
+    def test_a_body_that_does_not_match_its_sha256_is_refused(self):
+        rows = json.loads(body("dashboard_good.json"))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(D, "PAGE_SIZE", 3):
+            f = fetcher(tmp, dashboard_server(rows, 3), name="dashboard")
+            D.fetch(f)
+            f.save()
+            (f.snapshot.dir / f.snapshot.name_for(D.count_url())).write_bytes(gzip.compress(b'[{"n": "99"}]'))
+            with self.assertRaisesRegex(SourceError, "does not match its recorded sha256"):
+                D.fetch(fetcher(tmp, Server({}), name="dashboard", offline=True))
 
 
 class PathDefaults(unittest.TestCase):

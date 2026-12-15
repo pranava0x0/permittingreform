@@ -71,11 +71,12 @@ progress:
 browser-quotes:
 	$(PY) tools/browser_quotes.py $(if $(WRITE),--write,)
 
-# Network: project sources (Permitting Dashboard, Federal Register) into data/projects/.
-# `make projects SOURCE=dashboard` fetches one source and rebuilds the rest from cache;
-# REFRESH=1 fetches again instead of reading data/cache/sources/.
+# Project sources (Permitting Dashboard, Federal Register) into data/projects/. Raw responses come
+# from the committed snapshot in data/projects/raw/; only one it lacks is downloaded.
+# `make projects SOURCE=dashboard` fetches one source and rebuilds the rest from the snapshot;
+# REFRESH=1 fetches again and writes a new snapshot; OFFLINE=1 downloads nothing.
 projects:
-	$(PY) tools/projects.py $(if $(SOURCE),--source $(SOURCE),) $(if $(REFRESH),--refresh,)
+	$(PY) tools/projects.py $(if $(SOURCE),--source $(SOURCE),) $(if $(REFRESH),--refresh,) $(if $(OFFLINE),--offline,)
 
 # Is a `make projects` run moving? Reads data/cache/projects/status.json; exits 2 if the run died.
 projects-status:

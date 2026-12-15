@@ -4,10 +4,14 @@
     python3 tools/projects.py                    # make projects
     python3 tools/projects.py --source dashboard # make projects SOURCE=dashboard
     python3 tools/projects.py --refresh          # make projects REFRESH=1: fetch again
+    python3 tools/projects.py --offline          # make projects OFFLINE=1: download nothing
     python3 tools/projects.py --status           # make projects-status
 
-A named source is fetched (from cache when it has the response); the others are
-rebuilt from their cache alone and fail if it is missing. Progress goes to
+Raw responses come from the committed snapshot in data/projects/raw/ when it has them.
+A named source is fetched (from the snapshot when it has the response); the others are
+rebuilt from the snapshot alone and fail if it is missing. With --offline every source
+is. A run that downloaded anything writes the snapshot again after the outputs, so the
+raw responses and the records parsed from them are committed together. Progress goes to
 data/cache/projects/status.json, which another terminal can read while a run goes.
 """
 from __future__ import annotations
@@ -25,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import project_clock  # noqa: E402
 from sources import dashboard, fr_notices  # noqa: E402
-from sources.common import CACHE_ROOT, Fetcher, SourceError  # noqa: E402
+from sources.common import Fetcher, SourceError  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/projects"
@@ -80,7 +84,7 @@ def show_status(path: Path | None = None) -> int:
         alive = False
     print(f"projects: {doc['state']} (stage {doc.get('stage')}), started {doc['started']}, updated {doc.get('updated')}")
     for name, s in doc.get("sources", {}).items():
-        print(f"  {name}: downloaded {s.get('downloaded', 0)}, from cache {s.get('from_cache', 0)}"
+        print(f"  {name}: downloaded {s.get('downloaded', 0)}, from snapshot {s.get('from_cache', 0)}"
               + (f", examined {s['examined']}" if "examined" in s else ""))
     if doc.get("error"):
         print(f"  error: {doc['error']}")
@@ -155,18 +159,18 @@ def propose_matches(projects: list, processes: list, notices: list, existing: li
 
 # --- run ---------------------------------------------------------------------------
 
-def run_source(name: str, *, fetch: bool, refresh: bool, status: Status, cache_root: Path | None = None) -> dict:
+def run_source(name: str, *, fetch: bool, refresh: bool, status: Status, snapshot_root: Path | None = None) -> tuple:
     mod = SOURCES[name]
-    status.stage(f"{name}: {'fetch' if fetch else 'read cache'}")
-    fetcher = Fetcher(name, cache_root=cache_root or CACHE_ROOT, refresh=refresh and fetch, offline=not fetch, progress=status.progress)
+    status.stage(f"{name}: {'fetch' if fetch else 'read snapshot'}")
+    fetcher = Fetcher(name, snapshot_root=snapshot_root, refresh=refresh and fetch, offline=not fetch, progress=status.progress)
     raw = mod.fetch(fetcher)
     status.stage(f"{name}: normalize")
     norm = mod.normalize(raw)
     status.doc["sources"].setdefault(name, {}).update(examined=norm["examined"], downloaded=fetcher.downloaded,
                                                        from_cache=fetcher.from_cache)
     status.write()
-    print(f"{name}: downloaded {fetcher.downloaded}, read {fetcher.from_cache} from cache")
-    return norm
+    print(f"{name}: downloaded {fetcher.downloaded}, read {fetcher.from_cache} from snapshot")
+    return norm, fetcher
 
 
 def assemble(dash: dict, fr: dict, existing_crosswalk: list) -> dict:
@@ -264,28 +268,47 @@ def write_all(out: dict, meta: dict, dest: Path | None = None) -> dict:
     return sizes
 
 
+def build(dest: Path | None = None, *, source: str | None = None, refresh: bool = False, offline: bool = False,
+          status: Status | None = None, snapshot_root: Path | None = None, crosswalk: Path | None = None) -> tuple:
+    """Read or fetch every source, write the output files to `dest`, return (summary, fetchers).
+
+    Saving the fetchers' snapshots is left to the caller, after this returns."""
+    dest = dest or OUT
+    status = status or Status()
+    runs = {name: run_source(name, fetch=not offline and source in (None, name), refresh=refresh, status=status,
+                             snapshot_root=snapshot_root) for name in SOURCES}
+    norm = {name: run[0] for name, run in runs.items()}
+    status.stage("assemble")
+    out = assemble(norm["dashboard"], norm["fr_notices"], read_records(crosswalk or CROSSWALK))
+    meta = {"as_of": {n: norm[n]["as_of"] for n in SOURCES}, "fetched_at": {n: norm[n]["fetched_at"] for n in SOURCES}}
+    sizes = write_all(out, meta, dest)
+    summary = summarize(out)
+    summary["source stats"] = {n: norm[n]["stats"] for n in SOURCES}
+    summary["file bytes"] = sizes
+    (dest / "summary.json").write_text(json.dumps({**meta, **summary}, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    return summary, [run[1] for run in runs.values()]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--source", choices=sorted(SOURCES), help="fetch only this source; rebuild the rest from cache")
-    ap.add_argument("--refresh", action="store_true", help="fetch again instead of reading the cache")
+    ap.add_argument("--source", choices=sorted(SOURCES), help="fetch only this source; rebuild the rest from the snapshot")
+    ap.add_argument("--refresh", action="store_true", help="fetch again instead of reading the snapshot")
+    ap.add_argument("--offline", action="store_true", help="rebuild from data/projects/raw/ alone; fail rather than download")
     ap.add_argument("--status", action="store_true", help="print the state of the current or last run")
     args = ap.parse_args(argv)
     if args.status:
         return show_status()
+    if args.offline and (args.source or args.refresh):
+        ap.error("--offline downloads nothing, so it takes neither --source nor --refresh")
 
     status = Status()
     status.write()
     try:
-        norm = {name: run_source(name, fetch=(args.source in (None, name)), refresh=args.refresh, status=status)
-                for name in SOURCES}
-        status.stage("assemble")
-        out = assemble(norm["dashboard"], norm["fr_notices"], read_records(CROSSWALK))
-        meta = {"as_of": {n: norm[n]["as_of"] for n in SOURCES}, "fetched_at": {n: norm[n]["fetched_at"] for n in SOURCES}}
-        sizes = write_all(out, meta)
-        summary = summarize(out)
-        summary["source stats"] = {n: norm[n]["stats"] for n in SOURCES}
-        summary["file bytes"] = sizes
-        (OUT / "summary.json").write_text(json.dumps({**meta, **summary}, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+        summary, fetchers = build(source=args.source, refresh=args.refresh, offline=args.offline, status=status)
+        status.stage("save snapshot")
+        for f in fetchers:
+            f.save()
+            print(f"{f.source}: snapshot holds {len(f.snapshot.manifest())} responses ({len(f.fetched)} new)")
         for k, v in summary.items():
             print(f"{k}: {v}")
         status.finish("done", summary={k: v for k, v in summary.items() if not isinstance(v, dict)})
