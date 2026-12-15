@@ -303,13 +303,19 @@ def agencies_page(data: dict, today: dt.date) -> str:
             per[k].append(d)
     by_agency = []
     for k, g in sorted(per.items(), key=lambda kv: (-len(kv[1]), reg[kv[0]]["short"])):
-        ahead = [d for d in g if d["status"] != "ok" and d["due"] >= today] or g
+        # Once every deadline is met or past, there is no "next": the row names the last one and takes the colour of
+        # the worst status (a late deadline outranks a met one).
+        ahead = [d for d in g if d["status"] != "ok" and d["due"] >= today]
+        if ahead:
+            lead, when = ahead[0]["status"], f'next {time_tag(ahead[0]["due"], False)}'
+        else:
+            lead, when = ("late" if any(d["status"] == "late" for d in g) else "ok"), f'last due {time_tag(g[-1]["due"], False)}'
         n = len(g)
         tag = f'a href="agencies/{e(k)}.html"' if k in data["lead_keys"] else "div"
         by_agency.append(
-            f'<li class="row arow s-{ahead[0]["status"]}"><{tag}>'
+            f'<li class="row arow s-{lead}"><{tag}>'
             f'<span class="an">{e(reg[k]["short"])}</span><span class="af">{e(reg[k]["name"])}</span>'
-            f'<span class="n">{n} deadline{"" if n == 1 else "s"}, next {time_tag(ahead[0]["due"], False)}</span></{tag.split()[0]}></li>')
+            f'<span class="n">{n} deadline{"" if n == 1 else "s"}, {when}</span></{tag.split()[0]}></li>')
     return f"""<section class="phead"><h1>Agency deadlines</h1></section>
 <div class="seg" role="group" aria-label="Arrange deadlines"><a href="#by-date" aria-current="true">By date</a><a href="#by-agency">By agency</a></div>
 <section class="block by-date" id="by-date" aria-label="By date">
@@ -349,8 +355,9 @@ def asset_versions(site: Path) -> dict[str, str]:
     return {name: hashlib.sha256((site / name).read_bytes()).hexdigest()[:8] for name in ("shell.css", "signal.css", "shell.js")}
 
 
-def write(today: dt.date, as_of: str, site_url: str, site: Path = SITE) -> list[str]:
+def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -> list[str]:
     """Writes Home, Agencies and one page per agency. Returns the paths written, relative to site/."""
+    site = site or SITE
     data = load(today)
     proj = project_summary()
     v = asset_versions(site)

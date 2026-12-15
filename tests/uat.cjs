@@ -39,8 +39,8 @@ const base = root + 'law.html';
           assert.ok(count > 0,route+' empty');
           if (expected) assert.equal(count,expected,route);
           if (route === 'overview') {
-            assert.equal(await page.locator('.brand-name').innerText(), 'Permitting Reform');
-            assert.ok(await page.locator('.brand-name').evaluate(el => el.getBoundingClientRect().height < parseFloat(getComputedStyle(el).lineHeight) * 1.5));
+            assert.equal(await page.locator('.sh-name').innerText(), 'Permitting Reform');
+            assert.ok(await page.locator('.sh-name').evaluate(el => el.getBoundingClientRect().height < parseFloat(getComputedStyle(el).lineHeight) * 1.5));
             // The lead says what the bill is and when the next vote is, then two rows (DESIGN.md, 2026-10-22); four provisions still fit the first phone screen.
             assert.ok(await page.locator('.overview-lede .summary').isVisible());
             assert.ok(await page.locator('.overview-lede .next-step').isVisible());
@@ -73,8 +73,10 @@ const base = root + 'law.html';
              Overview went to 2.6 on 2026-11-21: Senate passage added two status points and a timeline milestone (0.4 px over 2.55).
              Overview went to 2.7 on 2026-11-30: it gained a card with the count of what House members have said (2,158 px, 2.66 screens).
              Overview went to 3.05 on 2026-12-11: it leads with the law's provisions and a "Coming due" list of the next four agency
-             deadlines (436 px); the debate, votes and status moved into one fold under More detail (2,469 px, 3.04 screens). */
-          const budget = {overview:3.05,bill:2.5,compare:11,'compare/data-center-bills':4,communities:2,'communities/tribes':4,datacenters:5,speed:4,timeline:2,positions:4.75,votes:3,people:4.5,media:5};
+             deadlines (436 px); the debate, votes and status moved into one fold under More detail (2,469 px, 3.04 screens).
+             Overview went to 3.1 on 2026-12-14: the page moved to law.html under the shared header (56 px) and the phone
+             bottom bar's padding (60 px), less a shorter masthead (52 px); the view itself is unchanged (main 2,176 px). 2,511 px, 3.09 screens. */
+          const budget = {overview:3.1,bill:2.5,compare:11,'compare/data-center-bills':4,communities:2,'communities/tribes':4,datacenters:5,speed:4,timeline:2,positions:4.75,votes:3,people:4.5,media:5};
           if (width < 1024 && budget[route]) assert.ok(height <= page.viewportSize().height * budget[route], route+' scroll budget at '+width+': '+height);
           results.push({width,theme,route,count,height});
           if (theme === 'light' && [375,1280].includes(width) && route === 'compare/data-center-bills')

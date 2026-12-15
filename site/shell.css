@@ -44,15 +44,19 @@ html:not(.signal) .sh-top { position: relative; } /* The law pins its own tabs. 
 .sh-more summary::-webkit-details-marker { display: none; }
 .sh-menu { position: absolute; right: 0; top: 50px; min-width: 200px; padding: 6px; background: var(--sg-surface); border: 1px solid var(--sg-rule); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / .18); }
 .sh-menu a, .sh-menu button { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; background: none; border: 0; border-radius: 8px; text-align: left; text-decoration: none; cursor: pointer; }
+/* The theme button needs script; the head script sets data-theme whenever script runs, so without it the button is hidden. */
+html:not([data-theme]) [data-theme-toggle] { display: none; }
 .sh-menu a:hover, .sh-menu button:hover { background: var(--sg-idle-bg); }
 
-/* One nav: a bar fixed to the bottom on phones, part of the header from 768px. */
+/* One nav: a bar fixed to the bottom on phones, part of the header from 768px. --sh-nav-h is the room
+   it takes; the body pads by it and the law page's step dock (styles.css) sits above it. */
+:root { --sh-nav-h: calc(58px + env(safe-area-inset-bottom)); }
 .sh-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 26; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--sg-surface); box-shadow: 0 -1px 0 var(--sg-rule); }
 .sh-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; font-size: 11px; line-height: 1.1; text-decoration: none; color: var(--sg-muted); }
 .sh-nav a[aria-current] { color: var(--sg-accent); font-weight: 700; }
 .sh-nav svg { box-sizing: content-box; width: 22px; height: 22px; padding: 3px 14px; border-radius: 999px; }
 .sh-nav a[aria-current] svg { background: var(--sg-accent-bg); }
-body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+body { padding-bottom: calc(var(--sh-nav-h) + 2px); }
 
 .sh-foot { padding: 24px 16px 32px; margin: 0 auto; max-width: 720px; color: var(--sg-muted); font: 13px/1.5 var(--sg-sans); }
 .sh-foot p + p { margin-top: 8px; }
@@ -64,6 +68,7 @@ body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   .sh-nav a { flex-direction: row; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 600; border-radius: 999px; }
   .sh-nav a[aria-current] { background: var(--sg-accent-bg); }
   .sh-nav svg { display: none; }
+  :root { --sh-nav-h: 0px; }
   body { padding-bottom: 0; }
   .sh-foot { padding: 24px 24px 48px; }
 }

@@ -202,6 +202,7 @@ def normalize(raw: dict) -> dict:
         for r in prow:
             _merge_ids(ids, extract_ids(r.get("project_reference_id"), r.get("action_reference_id"), r.get("action_identifier")))
         refs = sorted({r.get("project_reference_id") for r in prow if r.get("project_reference_id")})
+        pause_start = pick("project_pause_start")  # picked once, so a conflict is counted once
         location = ", ".join(x for x in (pick("project_field_location_city"), pick("project_field_location_county")) if x) or pick("project_field_location_other")
         projects.append({
             "id": f"dashboard:{pid}",
@@ -218,7 +219,7 @@ def normalize(raw: dict) -> dict:
             "location_lat": _num(pick("project_lat")),
             "location_lon": _num(pick("project_lon")),
             "estimated_cost": _money(pick("total_estimated_project_cost")),
-            "pause": [day(pick("project_pause_start")), day(pick("project_pause_end"))] if pick("project_pause_start") else None,
+            "pause": [day(pause_start), day(pick("project_pause_end"))] if pause_start else None,
             "url": _url(next((r.get("project_url") for r in prow if r.get("project_url")), None)),
             "reference_ids": refs,
             "source_ids": ids,
@@ -268,8 +269,10 @@ def normalize(raw: dict) -> dict:
             etype = "decision"
         else:
             etype = "step"
-        flags = sorted(set(_flags(actual, as_of, True) + _flags(target, as_of, False) + _flags(baseline, as_of, False)))
-        for f in flags:
+        # Flags are kept per date field: a typo in the baseline (0022-09-27) must not discard a good actual date.
+        flags = {k: v for k, v in (("datetime", _flags(actual, as_of, True)), ("target", _flags(target, as_of, False)),
+                                   ("baseline", _flags(baseline, as_of, False))) if v}
+        for f in sorted({x for v in flags.values() for x in v}):
             stats[f"events flagged {f}"] += 1
         event = {
             "id": f"dashboard:{r['unique_id']}",

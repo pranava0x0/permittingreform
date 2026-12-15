@@ -41,8 +41,8 @@ OPEN_STATUSES = ("In Progress", "Paused", "Planned")
 # --- status file -------------------------------------------------------------------
 
 class Status:
-    def __init__(self, path: Path = STATUS):
-        self.path = path
+    def __init__(self, path: Path | None = None):
+        self.path = path or STATUS
         self.doc = {"pid": os.getpid(), "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "state": "running",
                     "stage": "start", "sources": {}}
 
@@ -67,7 +67,8 @@ class Status:
         self.write()
 
 
-def show_status(path: Path = STATUS) -> int:
+def show_status(path: Path | None = None) -> int:
+    path = path or STATUS
     if not path.exists():
         print(f"projects: no run recorded ({path.relative_to(ROOT)} is missing)")
         return 1
@@ -154,10 +155,10 @@ def propose_matches(projects: list, processes: list, notices: list, existing: li
 
 # --- run ---------------------------------------------------------------------------
 
-def run_source(name: str, *, fetch: bool, refresh: bool, status: Status, cache_root: Path = CACHE_ROOT) -> dict:
+def run_source(name: str, *, fetch: bool, refresh: bool, status: Status, cache_root: Path | None = None) -> dict:
     mod = SOURCES[name]
     status.stage(f"{name}: {'fetch' if fetch else 'read cache'}")
-    fetcher = Fetcher(name, cache_root=cache_root, refresh=refresh and fetch, offline=not fetch, progress=status.progress)
+    fetcher = Fetcher(name, cache_root=cache_root or CACHE_ROOT, refresh=refresh and fetch, offline=not fetch, progress=status.progress)
     raw = mod.fetch(fetcher)
     status.stage(f"{name}: normalize")
     norm = mod.normalize(raw)
@@ -254,7 +255,8 @@ ABOUT = {
 }
 
 
-def write_all(out: dict, meta: dict, dest: Path = OUT) -> dict:
+def write_all(out: dict, meta: dict, dest: Path | None = None) -> dict:
+    dest = dest or OUT
     dest.mkdir(parents=True, exist_ok=True)
     sizes = {}
     for key in ("projects", "processes", "events", "notices", "clocks", "crosswalk"):

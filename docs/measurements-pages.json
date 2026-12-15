@@ -8,6 +8,7 @@
    "passes": 141,
    "violations": []
   },
+  "covered": [],
   "docH": 2152,
   "docW": 1280,
   "fold": 800,
@@ -29,6 +30,7 @@
    "passes": 141,
    "violations": []
   },
+  "covered": [],
   "docH": 2152,
   "docW": 1280,
   "fold": 800,
@@ -50,6 +52,7 @@
    "passes": 98,
    "violations": []
   },
+  "covered": [],
   "docH": 2273,
   "docW": 375,
   "fold": 754,
@@ -71,6 +74,7 @@
    "passes": 98,
    "violations": []
   },
+  "covered": [],
   "docH": 2273,
   "docW": 375,
   "fold": 754,
@@ -92,6 +96,7 @@
    "passes": 98,
    "violations": []
   },
+  "covered": [],
   "docH": 2201,
   "docW": 768,
   "fold": 1024,
@@ -113,6 +118,7 @@
    "passes": 98,
    "violations": []
   },
+  "covered": [],
   "docH": 2201,
   "docW": 768,
   "fold": 1024,
@@ -134,6 +140,7 @@
    "passes": 47,
    "violations": []
   },
+  "covered": [],
   "docH": 1150,
   "docW": 1280,
   "fold": 800,
@@ -155,6 +162,7 @@
    "passes": 47,
    "violations": []
   },
+  "covered": [],
   "docH": 1150,
   "docW": 1280,
   "fold": 800,
@@ -176,6 +184,7 @@
    "passes": 47,
    "violations": []
   },
+  "covered": [],
   "docH": 1375,
   "docW": 375,
   "fold": 754,
@@ -197,6 +206,7 @@
    "passes": 47,
    "violations": []
   },
+  "covered": [],
   "docH": 1375,
   "docW": 375,
   "fold": 754,
@@ -218,6 +228,7 @@
    "passes": 47,
    "violations": []
   },
+  "covered": [],
   "docH": 1211,
   "docW": 768,
   "fold": 1024,
@@ -239,6 +250,7 @@
    "passes": 47,
    "violations": []
   },
+  "covered": [],
   "docH": 1211,
   "docW": 768,
   "fold": 1024,
@@ -260,6 +272,7 @@
    "passes": 85,
    "violations": []
   },
+  "covered": [],
   "docH": 1587,
   "docW": 1280,
   "fold": 800,
@@ -281,6 +294,7 @@
    "passes": 85,
    "violations": []
   },
+  "covered": [],
   "docH": 1587,
   "docW": 1280,
   "fold": 800,
@@ -302,6 +316,7 @@
    "passes": 85,
    "violations": []
   },
+  "covered": [],
   "docH": 1797,
   "docW": 375,
   "fold": 754,
@@ -323,6 +338,7 @@
    "passes": 85,
    "violations": []
   },
+  "covered": [],
   "docH": 1797,
   "docW": 375,
   "fold": 754,
@@ -344,6 +360,7 @@
    "passes": 85,
    "violations": []
   },
+  "covered": [],
   "docH": 1952,
   "docW": 768,
   "fold": 1024,
@@ -365,6 +382,7 @@
    "passes": 85,
    "violations": []
   },
+  "covered": [],
   "docH": 1952,
   "docW": 768,
   "fold": 1024,
@@ -377,6 +395,138 @@
   "wide": [],
   "words": 168
  },
+ "law-section/1280/dark": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 2,
+   "passes": 482,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 14592,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 18.2,
+  "small": [],
+  "theme": "dark",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 5699
+ },
+ "law-section/1280/light": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 2,
+   "passes": 482,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 14592,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 18.2,
+  "small": [],
+  "theme": "light",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 5699
+ },
+ "law-section/375/dark": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 5,
+   "passes": 456,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 28842,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 35.5,
+  "small": [],
+  "theme": "dark",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 5571
+ },
+ "law-section/375/light": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 5,
+   "passes": 456,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 28842,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 35.5,
+  "small": [],
+  "theme": "light",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 5571
+ },
+ "law-section/768/dark": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 2,
+   "passes": 462,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 15415,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 15.1,
+  "small": [],
+  "theme": "dark",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 5575
+ },
+ "law-section/768/light": {
+  "answer": "n/a",
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 2,
+   "passes": 462,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 15415,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 15.1,
+  "small": [],
+  "theme": "light",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 5575
+ },
  "law/1280/dark": {
   "answer": "n/a",
   "clipped": [],
@@ -386,6 +536,7 @@
    "passes": 77,
    "violations": []
   },
+  "covered": [],
   "docH": 1755,
   "docW": 1280,
   "fold": 800,
@@ -407,6 +558,7 @@
    "passes": 77,
    "violations": []
   },
+  "covered": [],
   "docH": 1755,
   "docW": 1280,
   "fold": 800,
@@ -428,6 +580,7 @@
    "passes": 76,
    "violations": []
   },
+  "covered": [],
   "docH": 2504,
   "docW": 375,
   "fold": 754,
@@ -449,6 +602,7 @@
    "passes": 76,
    "violations": []
   },
+  "covered": [],
   "docH": 2504,
   "docW": 375,
   "fold": 754,
@@ -470,6 +624,7 @@
    "passes": 77,
    "violations": []
   },
+  "covered": [],
   "docH": 2022,
   "docW": 768,
   "fold": 1024,
@@ -491,6 +646,7 @@
    "passes": 77,
    "violations": []
   },
+  "covered": [],
   "docH": 2022,
   "docW": 768,
   "fold": 1024,

@@ -73,7 +73,7 @@ class DashboardFetch(unittest.TestCase):
         ids = {e["id"] for e in norm["events"]}
         self.assertNotIn("dashboard:90013", ids)  # not applicable and undated: dropped
         typo = next(e for e in norm["events"] if e["id"] == "dashboard:90033")
-        self.assertEqual(typo["flags"], ["implausible_date"])
+        self.assertEqual(typo["flags"], {"datetime": ["implausible_date"]})
         decision = next(e for e in norm["events"] if e["id"] == "dashboard:90021")
         self.assertEqual(decision["type"], "decision")
 
@@ -190,6 +190,24 @@ class FederalRegister(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(SourceError, "2 distinct documents"):
             F.fetch(fetcher(tmp, Server({}, default=route), name="fr_notices"))
 
+    def test_period_end_dates_as_the_weekly_text_wraps_them(self):
+        # Seen in committed notices: 20230077 "08/09/ 2023", 20230133 "11/ 06/2023", 20230139 "12/7/2023".
+        cases = {"08/09/ 2023": "2023-08-09", "11/ 06/2023": "2023-11-06", "12/7/2023": "2023-12-07",
+                 "1/4/2027": "2027-01-04", "01/04/2027": "2027-01-04"}
+        for raw, want in cases.items():
+            e = F.parse_entry(f"Draft, USFWS, AK, Rat Eradication, Comment Period Ends: {raw}, Contact: Example 000-000-0000.")
+            self.assertIsNotNone(e, raw)
+            self.assertEqual(e["comment_end"], want, raw)
+            self.assertEqual(e["title"], "Rat Eradication", raw)
+
+    def test_period_end_date_that_does_not_read_is_counted_not_nulled(self):
+        # The date words must never ride along in a title with comment_end null; the entry is reported as unparsed.
+        for raw in ("13/40/2023", "January 4, 2027"):
+            chunk = f"Draft, USFWS, AK, Rat Eradication, Comment Period Ends: {raw}, Contact: Example 000-000-0000."
+            self.assertIsNone(F.parse_entry(chunk), raw)
+        weekly = "<pre>[FR Doc No: 1] EIS No. 20260001, Draft, USFWS, AK, A, Comment Period Ends: 13/40/2023, Contact: X. [FR Doc. 1]</pre>"
+        self.assertEqual(len(F.parse_weekly(weekly)["unparsed"]), 1)
+
     def test_classify_by_title_not_phrase(self):
         cases = {
             "Notice of Intent To Prepare a Supplemental Environmental Impact Statement for X": "notice_of_intent",
@@ -245,9 +263,37 @@ class Clocks(unittest.TestCase):
         self.assertIsNone(C.filing_clock({"id": "eis:2", "parent_project_id": None, "type": "eis", "status": "draft", "notice_date": "2026-12-11"}, "2027-06-01"))
 
     def test_flagged_dates_are_not_used(self):
-        c = C.review_clock(self.proc("ea"), [self.ev("ea_determination", "0204-05-15", flags=["implausible_date"])], "2026-12-12")
+        c = C.review_clock(self.proc("ea"), [self.ev("ea_determination", "0204-05-15", flags={"datetime": ["implausible_date"]})], "2026-12-12")
         self.assertIsNone(c["start"])
         self.assertEqual(c["law"]["reason"], "no start date")
+
+    def test_a_flag_on_one_date_field_keeps_the_others(self):
+        # Vincent Thomas Bridge Deck Replacement (dashboard:1091316881): baseline 0022-09-27 is a typo, the actual
+        # and target 2022-09-27 are good. The start must come from the actual; the baseline alone is dropped.
+        bad_base = self.ev("ea_determination", "2022-09-27", target="2022-09-27", baseline="0022-09-27",
+                           flags={"baseline": ["implausible_date"]})
+        c = C.review_clock(self.proc("ea"), [bad_base], "2026-12-12")
+        self.assertEqual(c["start"], {"date": "2022-09-27", "event": "ea_determination"})
+        end = self.ev("final_ea", target="2023-09-27", baseline="0023-09-27", flags={"baseline": ["implausible_date"]})
+        c = C.review_clock(self.proc("ea"), [bad_base, end], "2026-12-12")
+        self.assertEqual(c["agency_target"]["target"], "2023-09-27")
+        self.assertIsNone(c["agency_target"]["baseline"])
+
+    def test_normalizer_flags_only_the_bad_field(self):
+        row = {"project_id": "1", "action_id": "2", "unique_id": "3", "milestone_type": "milestone_env_ass_draft_pub",
+               "last_data_fetched": "2026-12-12T00:00:00.000", "action_milestone_completion_actual": "2022-09-27T00:00:00.000",
+               "action_milestone_completion_target": "2022-09-27T00:00:00.000", "action_milestone_baseline_target": "0022-09-27T00:00:00.000"}
+        ev = D.normalize({"rows": [row]})["events"][0]
+        self.assertEqual(ev["flags"], {"baseline": ["implausible_date"]})
+
+    def test_a_pause_conflict_is_counted_once(self):
+        # pick() counts a conflict each time it runs; the pause start was picked twice per project, so one project
+        # with two different pause starts showed "conflicting project_pause_start: 2" in summary.json.
+        rows = [{"project_id": "1", "action_id": "2", "unique_id": str(i), "milestone_type": "milestone_env_ass_draft_pub",
+                 "last_data_fetched": "2026-12-12T00:00:00.000", "action_milestone_completion_target": "2025-01-01T00:00:00.000",
+                 "project_pause_start": start} for i, start in enumerate(("2024-01-01T00:00:00.000", "2024-02-01T00:00:00.000"))]
+        stats = D.normalize({"rows": rows})["stats"]
+        self.assertEqual(stats["conflicting project_pause_start"], 1)
 
     def test_cancelled_review_is_not_scored(self):
         c = C.review_clock(self.proc(status="Cancelled"), [self.ev("notice_of_intent", "2024-01-01")], "2026-12-12")
@@ -267,6 +313,30 @@ class Clocks(unittest.TestCase):
     def test_authorizations_get_no_clock(self):
         self.assertIsNone(C.review_clock(self.proc("authorization"), [], "2026-12-12"))
 
+
+class PathDefaults(unittest.TestCase):
+    def test_no_module_path_is_bound_as_a_default_argument(self):
+        # A default bound at import cannot be redirected: with projects.OUT patched to a temp dir, write_all() still
+        # wrote to data/projects/. Paths resolve inside the function instead (CLAUDE.md, Python standards).
+        import inspect
+        import pages
+        from sources import common
+        found = []
+        for mod in (P, C, D, F, common, pages):
+            for name, obj in vars(mod).items():
+                fns = [obj] if inspect.isfunction(obj) else [m for m in vars(obj).values() if inspect.isfunction(m)] if inspect.isclass(obj) else []
+                for fn in fns:
+                    if fn.__module__ != mod.__name__:
+                        continue
+                    for prm in inspect.signature(fn).parameters.values():
+                        if isinstance(prm.default, Path):
+                            found.append(f"{mod.__name__}.{fn.__qualname__}({prm.name}={prm.default})")
+        self.assertEqual(found, [])
+
+    def test_write_all_follows_a_patched_out(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(P, "OUT", Path(tmp)):
+            P.write_all({k: [] for k in P.ABOUT}, {"as_of": {}})
+            self.assertTrue((Path(tmp) / "clocks.json").is_file())
 
 class Crosswalk(unittest.TestCase):
     def test_title_match_is_proposed_and_review_status_survives(self):

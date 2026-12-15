@@ -9,6 +9,7 @@ entry updates an EIS number filed earlier.
 """
 from __future__ import annotations
 
+import datetime
 import html
 import re
 from collections import Counter
@@ -132,7 +133,9 @@ def classify(doc: dict) -> str:
 # --- EPA weekly list --------------------------------------------------------------
 
 ENTRY_RE = re.compile(r"EIS No\.\s*(\d{8}),\s*")
-PERIOD_RE = re.compile(r",?\s*(Comment|Review|Wait) Period Ends:\s*(\d{2}/\d{2}/\d{4})", re.I)
+# The weekly text wraps lines and does not pad, so dates read "12/7/2023", "01/04/ 2027" or "11/ 06/2023".
+PERIOD_RE = re.compile(r",?\s*(Comment|Review|Wait) Period Ends:\s*(\d{1,2}\s*/\s*\d{1,2}\s*/\s*\d{4})", re.I)
+PERIOD_WORDS_RE = re.compile(r"Period Ends", re.I)
 CONTACT_RE = re.compile(r",?\s*Contact:\s*", re.I)
 REVISION_RE = re.compile(r"(Revision (?:to|of) (?:the )?FR Notice.*)$", re.I)
 SECTION_END_RE = re.compile(r"\s(?:Amended Notices?|Dated:|\[FR Doc\.)", re.I)
@@ -146,9 +149,13 @@ def notice_text(raw: str) -> str:
     return re.sub(r"\s+", " ", body).strip()
 
 
-def _mdy(value: str) -> str:
-    mm, dd, yyyy = value.split("/")
-    return f"{yyyy}-{mm}-{dd}"
+def _mdy(value: str) -> Optional[str]:
+    """'12/7/2023' or '01/04/ 2027' -> ISO; None when it is not a calendar date."""
+    mm, dd, yyyy = (int(x) for x in re.sub(r"\s+", "", value).split("/"))
+    try:
+        return datetime.date(yyyy, mm, dd).isoformat()
+    except ValueError:
+        return None
 
 
 def parse_entry(chunk: str) -> Optional[dict]:
@@ -167,6 +174,10 @@ def parse_entry(chunk: str) -> Optional[dict]:
     revision = REVISION_RE.search(tail)
     low = label.lower()
     kind = "draft" if "draft" in low else "final" if "final" in low else "other"
+    comment_end = _mdy(period.group(2)) if period else None
+    # A period-end date that did not read leaves its words in the title; the entry counts as unparsed instead.
+    if (period and not comment_end) or PERIOD_WORDS_RE.search(title):
+        return None
     if not title or not re.fullmatch(r"[A-Za-z][A-Za-z.&/ -]{0,40}", agency) or not re.fullmatch(r"[A-Za-z]{2,5}", state):
         return None
     return {
@@ -176,7 +187,7 @@ def parse_entry(chunk: str) -> Optional[dict]:
         "lead_agency": agency,
         "state": state.upper(),
         "title": title,
-        "comment_end": _mdy(period.group(2)) if period else None,
+        "comment_end": comment_end,
         "period_kind": period.group(1).lower() if period else None,
         "revision": revision.group(1).strip() if revision else None,
     }

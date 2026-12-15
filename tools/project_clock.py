@@ -50,14 +50,15 @@ def days_between(a: str, b: str) -> int:
     return (_d(b) - _d(a)).days
 
 
-def _usable(event: dict) -> bool:
-    return not event.get("flags")
+def _usable(event: dict, field: str) -> bool:
+    """A date is usable unless the normalizer flagged that field; a flag on another field does not count."""
+    return field not in (event.get("flags") or {})
 
 
 def _first(events: list, types: tuple, field: str = "datetime") -> Optional[dict]:
     """Earliest usable event of the first type in `types` that has a value in `field`."""
     for t in types:
-        dated = sorted((e for e in events if e["type"] == t and e.get(field) and _usable(e)), key=lambda e: e[field])
+        dated = sorted((e for e in events if e["type"] == t and e.get(field) and _usable(e, field)), key=lambda e: e[field])
         if dated:
             return dated[0]
     return None

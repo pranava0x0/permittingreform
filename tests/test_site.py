@@ -225,3 +225,32 @@ class Page(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GeneratedPages(unittest.TestCase):
+    def test_an_agency_with_nothing_ahead_is_not_given_a_past_next_date(self):
+        # The Pages workflow rebuilds daily with SITE_TODAY. From 2027-06-02 NRC's one deadline (2027-06-01) is past;
+        # the By agency row then read "1 deadline, next Jun 1, 2027", a date already gone, because the row fell back to
+        # the first deadline of any status.
+        import datetime as dt
+        import pages
+        today = dt.date(2027, 6, 2)
+        html = pages.agencies_page(pages.load(today), today)
+        rows = re.findall(r'<li class="row arow (s-\w+)">.*?<span class="n">(.*?)</span>', html)
+        self.assertTrue(rows)
+        for status, text in rows:
+            m = re.search(r'next <time datetime="([\d-]+)"', text)
+            if m:
+                self.assertGreaterEqual(dt.date.fromisoformat(m.group(1)), today, text)
+        nrc = re.search(r'<span class="an">NRC</span>.*?<span class="n">(.*?)</span>', html).group(1)
+        self.assertIn("last due", nrc)
+
+    def test_the_theme_button_is_hidden_when_script_does_not_run(self):
+        # Without script the generated pages (readable with no JS) showed a "Dark theme" button that did nothing.
+        # The head script always sets data-theme, so its absence means no script ran.
+        import pages
+        shell = (ROOT / "site/shell.css").read_text(encoding="utf-8")
+        self.assertIn('setAttribute("data-theme"', pages.THEME_SCRIPT)
+        self.assertRegex(shell, r"html:not\(\[data-theme\]\) \[data-theme-toggle\] \{ display: none; \}")
+        for rel in ("index.html", "agencies.html", "law.html"):
+            self.assertIn("data-theme-toggle", (ROOT / "site" / rel).read_text(encoding="utf-8"), rel)

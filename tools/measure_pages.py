@@ -11,7 +11,8 @@ sideways overflow (the document, every element, and each nav or row container's 
 touch targets under 44 px (links inside a sentence are exempt, WCAG 2.5.8), axe-core color-contrast
 results, and whether the page's first answer ends above the bottom bar without a scroll (Home: the
 count tiles; Agencies: the first row of the open date group; an agency: its next-deadline card).
-law.html is checked for overflow, the shared header's targets and contrast only.
+law.html is checked for overflow, the shared header's targets and contrast only; law.html#/bill/sec/1106 also
+checks that its fixed step dock clears the bottom bar (no fixed element may overlap the fixed nav).
 
 It then walks two reader paths by clicking, at each width and theme, and counts taps:
   next deadline:            Home, with the date in the hero above the fold (0 taps)
@@ -36,7 +37,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SHOTS = ROOT / ".test-artifacts/pages"
 OUT = ROOT / "docs/measurements-pages.json"
-PAGES = {"index": "index.html", "agencies": "agencies.html", "agency": "agencies/doe.html", "law": "law.html"}
+PAGES = {"index": "index.html", "agencies": "agencies.html", "agency": "agencies/doe.html", "law": "law.html",
+         "law-section": "law.html#/bill/sec/1106"}
+WAIT = {"law-section": ".step-dock"}  # a hash route renders after load
 SIZES = ((375, 812), (768, 1024), (1280, 800))
 THEMES = ("light", "dark")
 AGENCY = "Department of Energy"
@@ -51,8 +54,9 @@ PROBE = """(onlyShell) => {
       wide.push(el.tagName.toLowerCase() + '.' + el.className + ' ' + Math.round(r.left) + '..' + Math.round(r.right));
   }
   // A container that scrolls its own children never shows up as document overflow.
+  // On the law page only the shared header and nav are this redesign's; its own scrolling rows (.jumps) predate it.
   const clipped = [];
-  for (const el of document.querySelectorAll('nav, .sh-nav, .sh-top, .tiles, .seg, .chips, .filters, .dlist, .drow'))
+  for (const el of document.querySelectorAll(onlyShell ? '.sh-nav, .sh-top' : 'nav, .sh-nav, .sh-top, .tiles, .seg, .chips, .filters, .dlist, .drow'))
     if (el.checkVisibility() && el.scrollWidth > el.clientWidth + 1) clipped.push(el.tagName.toLowerCase() + '.' + el.className + ' ' + el.scrollWidth + '>' + el.clientWidth);
   const small = [];
   const targets = onlyShell ? '.sh-top a[href], .sh-top button, .sh-top summary, .sh-nav a[href]' : 'a[href], button, summary, select, input';
@@ -64,6 +68,17 @@ PROBE = """(onlyShell) => {
       small.push(el.tagName.toLowerCase() + '.' + el.className + ' "' + el.textContent.trim().slice(0, 24) + '" ' + Math.round(r.width) + 'x' + Math.round(r.height));
   }
   const nav = document.querySelector('.sh-nav');
+  // Any other fixed element that overlaps the fixed bottom bar takes taps meant for it (or loses its own).
+  const covered = [];
+  if (nav && getComputedStyle(nav).position === 'fixed') {
+    const n = nav.getBoundingClientRect();
+    for (const el of document.querySelectorAll('body *')) {
+      if (nav.contains(el) || el.contains(nav) || getComputedStyle(el).position !== 'fixed' || !el.checkVisibility()) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height && r.bottom > n.top + 0.5 && r.top < n.bottom && r.right > n.left && r.left < n.right)
+        covered.push(el.tagName.toLowerCase() + '.' + el.className + ' bottom ' + Math.round(r.bottom) + ' > nav top ' + Math.round(n.top));
+    }
+  }
   const fold = Math.round(vh - (nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().height : 0));
   const ANSWER = { 'p-index': '.tiles', 'p-agencies': '.dgroup[open] .drow', 'p-agency': '.nextcard' };
   const sel = ANSWER[document.body.className];
@@ -77,7 +92,7 @@ PROBE = """(onlyShell) => {
     words += (t.nodeValue.match(/\\S+/g) || []).length;
   }
   return { vw, vh, docW: document.documentElement.scrollWidth, docH: document.documentElement.scrollHeight, wide: wide.slice(0, 8),
-           clipped, small: small.slice(0, 12), nSmall: small.length, fold, answer: sel ? answer : 'n/a', words,
+           clipped, covered, small: small.slice(0, 12), nSmall: small.length, fold, answer: sel ? answer : 'n/a', words,
            theme: document.documentElement.getAttribute('data-theme') };
 }"""
 
@@ -155,18 +170,22 @@ def main() -> int:
                     page.on("pageerror", lambda e: errors.append(str(e)))
                     for name in names:
                         url = base + PAGES[name]
+                        if "#" in url:
+                            page.goto("about:blank")  # law.html -> law.html#/... is same-document and returns no response
                         resp = page.goto(url)
                         if not resp or resp.status != 200 or "Permitting Reform" not in page.title():
                             raise SystemExit(f"{url}: not the expected page ({resp.status if resp else 'no response'}, {page.title()!r})")
                         if page.evaluate("document.documentElement.clientWidth") < 300:
                             raise SystemExit(f"{url}: viewport too narrow to measure")
+                        if name in WAIT:
+                            page.wait_for_selector(WAIT[name], state="attached")
                         examined += 1
                         key = f"{name}/{w}/{theme}"
                         page.screenshot(path=str(SHOTS / f"{name}-{w}-{theme}.png"))
                         page.screenshot(path=str(SHOTS / f"{name}-{w}-{theme}-full.png"), full_page=True)
                         if shots_only:
                             continue
-                        m = page.evaluate(PROBE, name == "law")
+                        m = page.evaluate(PROBE, name.startswith("law"))
                         page.add_script_tag(content=axe)
                         m["contrast"] = page.evaluate(AXE_RUN)
                         m["screens"] = round(m["docH"] / m["vh"], 1)
@@ -174,14 +193,14 @@ def main() -> int:
                         errors.clear()
                         results[key] = m
                         below = m["answer"] != "n/a" and (m["answer"] is None or m["answer"] > m["fold"])
-                        bad = (m["docW"] > m["vw"] or m["wide"] or m["clipped"] or m["nSmall"] or m["contrast"]["violations"]
+                        bad = (m["docW"] > m["vw"] or m["wide"] or m["clipped"] or m["covered"] or m["nSmall"] or m["contrast"]["violations"]
                                or below or m["theme"] != theme or m["console_errors"])
                         failures += bool(bad)
                         print(f"{'FAIL' if bad else 'ok  '} {key:22} screens {m['screens']:>5}  overflow {m['docW'] - m['vw']:>3}  wide {len(m['wide'])}  "
-                              f"clipped {len(m['clipped'])}  small {m['nSmall']:>2}  words {m['words']:>4}  answer {m['answer']}/{m['fold']}  "
+                              f"clipped {len(m['clipped'])}  covered {len(m['covered'])}  small {m['nSmall']:>2}  words {m['words']:>4}  answer {m['answer']}/{m['fold']}  "
                               f"contrast fail {len(m['contrast']['violations']):>2} pass {m['contrast']['passes']:>3} unsure {m['contrast']['incomplete']}  "
                               f"theme {m['theme']}  console {len(m['console_errors'])}")
-                        for line in (m["wide"] + m["clipped"] + m["small"] + m["contrast"]["violations"] + m["console_errors"])[:6]:
+                        for line in (m["wide"] + m["clipped"] + m["covered"] + m["small"] + m["contrast"]["violations"] + m["console_errors"])[:6]:
                             print("       ", line[:170])
                     if not shots_only:
                         p = walk_paths(page, base)

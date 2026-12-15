@@ -52,13 +52,13 @@ def build_url(base: str, params: Optional[list] = None) -> str:
 class Fetcher:
     """Cached, rate-limited GETs for one source. Counts what it downloaded and what it read from cache."""
 
-    def __init__(self, source: str, *, cache_root: Path = CACHE_ROOT, refresh: bool = False,
+    def __init__(self, source: str, *, cache_root: Optional[Path] = None, refresh: bool = False,
                  offline: bool = False, opener: Optional[Opener] = None,
                  limiter: Optional[govfetch.HostRateLimiter] = None,
                  sleep: Callable[[float], None] = time.sleep,
                  progress: Optional[Callable[[dict], None]] = None):
         self.source = source
-        self.cache = govfetch.SourceCache(Path(cache_root) / source)
+        self.cache = govfetch.SourceCache(Path(cache_root or CACHE_ROOT) / source)
         self.refresh = refresh
         self.offline = offline
         self.opener = opener or _urlopen
