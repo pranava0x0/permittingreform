@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design directions for the permitting tracker</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f6f6f4, #14151a); --ink: light-dark(#17191e, #ecebe6); --muted: light-dark(#5a5f6b, #a4a9b4); --rule: light-dark(#d9d9d2, #30333b); --on: light-dark(#17191e, #ecebe6); --on-ink: light-dark(#ffffff, #14151a); }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px 64px; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1240px; margin: 0 auto; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: 20px; margin: 0 0 4px; }
+h3 { font-size: 17px; margin: 40px 0 8px; }
+p { margin: 0 0 10px; max-width: 72ch; }
+a { color: inherit; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; position: sticky; top: 0; padding: 8px 0; background: var(--bg); z-index: 2; }
+.bar button { min-height: 44px; padding: 0 16px; font: inherit; color: inherit; background: none; border: 1px solid var(--muted); border-radius: 8px; cursor: pointer; }
+.bar button[aria-pressed="true"] { background: var(--on); color: var(--on-ink); border-color: var(--on); }
+.bar .gap { flex: 1; }
+.dirs { display: flex; flex-wrap: wrap; gap: 24px; }
+.dir { width: 375px; max-width: 100%; }
+.dir p { font-size: 14px; color: var(--muted); min-height: 63px; }
+.dir p:last-child { min-height: 0; }
+.dir a { display: inline-flex; align-items: center; min-height: 44px; }
+iframe { display: block; width: 375px; max-width: 100%; height: 720px; border: 1px solid var(--rule); border-radius: 12px; background: #fff; }
+table { border-collapse: collapse; width: 100%; max-width: 860px; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>Design directions for the permitting tracker</h1>
+<h3>Recommendation</h3>
+<p>I recommend Signal. It answers the Home question in the largest type on the page: 0 of 42 deadlines met. Each deadline is a dot coloured by its status. It is the only direction that draws a step's planned date against its actual date as a bar. Its phone pages run up to half a screen longer than Board's.</p>
+<p>Board is the shortest on a phone and the least like other government trackers: a countdown in days, calendar blocks for dates, dark first. I find its uppercase fixed-width labels slower to scan on the Projects list, where names run long. Ledger is the easiest to read at length and the closest to the site today.</p>
+<p>The three share one page structure, so parts can be combined. Board's countdown and calendar blocks would fit inside Signal.</p>
+
+<div class="bar" role="group" aria-label="Screen and theme"><button type="button" data-page="index" aria-pressed="true">Home</button><button type="button" data-page="agencies" aria-pressed="false">Agencies</button><button type="button" data-page="projects" aria-pressed="false">Projects</button><button type="button" data-page="project" aria-pressed="false">One project</button><span class="gap"></span><button type="button" data-theme="light" aria-pressed="true">Light</button><button type="button" data-theme="dark" aria-pressed="false">Dark</button></div>
+<div class="dirs"><section class="dir"><h2>Ledger</h2><p>A printed public record. Paper and ink, serif figures, hairline rules and one blue. Nothing is boxed.</p><iframe title="Ledger mockup" data-dir="ledger" src="ledger/index.html?theme=light" width="375" height="720" loading="lazy"></iframe><p><a data-open="ledger" href="ledger/index.html">Open Ledger full size</a></p></section><section class="dir"><h2>Board</h2><p>A departures board. Dark by default, amber on black, dates and counts in a fixed-width face, the countdown first.</p><iframe title="Board mockup" data-dir="board" src="board/index.html?theme=light" width="375" height="720" loading="lazy"></iframe><p><a data-open="board" href="board/index.html">Open Board full size</a></p></section><section class="dir"><h2>Signal</h2><p>An app. One indigo block for the headline count, a dot for each deadline, rounded cards, bars for planned against actual.</p><iframe title="Signal mockup" data-dir="signal" src="signal/index.html?theme=light" width="375" height="720" loading="lazy"></iframe><p><a data-open="signal" href="signal/index.html">Open Signal full size</a></p></section></div>
+<h3>Measurements</h3>
+<p>72 page views measured (three directions, four pages, three widths, two themes). 0 failed a check. The checks: no sideways scroll, no control under 44 px, no text under 4.5:1 contrast (axe-core), and the first answer above the bottom bar at 375 px.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Direction</th><th scope="col">Page</th><th scope="col">Screens at 375</th><th scope="col">At 768</th><th scope="col">At 1280</th><th scope="col">First answer on the first phone screen</th></tr></thead>
+<tbody><tr><th scope="row">Ledger</th><td>Home</td><td>2.7</td><td>1.9</td><td>1.9</td><td>yes, at 292 of 753 px</td></tr><tr><th scope="row">Ledger</th><td>Agencies</td><td>1.9</td><td>1.5</td><td>1.9</td><td>yes, at 559 of 753 px</td></tr><tr><th scope="row">Ledger</th><td>Projects</td><td>2.2</td><td>1.3</td><td>1.5</td><td>yes, at 426 of 753 px</td></tr><tr><th scope="row">Ledger</th><td>One project</td><td>3.0</td><td>2.1</td><td>1.8</td><td>yes, at 372 of 753 px</td></tr><tr><th scope="row">Board</th><td>Home</td><td>2.4</td><td>1.8</td><td>1.9</td><td>yes, at 367 of 753 px</td></tr><tr><th scope="row">Board</th><td>Agencies</td><td>1.7</td><td>1.4</td><td>1.7</td><td>yes, at 510 of 753 px</td></tr><tr><th scope="row">Board</th><td>Projects</td><td>2.1</td><td>1.2</td><td>1.4</td><td>yes, at 364 of 753 px</td></tr><tr><th scope="row">Board</th><td>One project</td><td>2.9</td><td>2.1</td><td>1.7</td><td>yes, at 353 of 753 px</td></tr><tr><th scope="row">Signal</th><td>Home</td><td>2.7</td><td>2.1</td><td>2.2</td><td>yes, at 402 of 754 px</td></tr><tr><th scope="row">Signal</th><td>Agencies</td><td>1.9</td><td>1.5</td><td>1.9</td><td>yes, at 545 of 754 px</td></tr><tr><th scope="row">Signal</th><td>Projects</td><td>2.4</td><td>1.4</td><td>1.6</td><td>yes, at 410 of 754 px</td></tr><tr><th scope="row">Signal</th><td>One project</td><td>2.9</td><td>2.1</td><td>1.8</td><td>yes, at 375 of 754 px</td></tr></tbody></table></div>
+<h3>Taps</h3>
+<p>A project's next step takes one tap from any page: the Projects tab lists every project with its next step and date on the row. The project's own page, one more tap, opens with that step.</p>
+<p>An agency's next deadline takes two taps: Agencies, then By agency. Each agency row carries its next deadline. The next deadline for all agencies is on Home with no tap.</p>
+<h3>Data</h3>
+<p>Deadlines come from data/agencies.json. Projects, steps and review clocks come from data/projects, as of December 12, 2026. The pages are a snapshot dated December 13, 2026; make.py rebuilds them and measure.py checks them.</p>
+</main>
+<script>
+(function () {
+  var page = "index", theme = "light";
+  function draw() {
+    document.querySelectorAll("iframe").forEach(function (f) { f.src = f.dataset.dir + "/" + page + ".html?theme=" + theme; });
+    document.querySelectorAll("[data-open]").forEach(function (a) { a.href = a.dataset.open + "/" + page + ".html?theme=" + theme; });
+    document.querySelectorAll("[data-page]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.page === page ? "true" : "false"); });
+    document.querySelectorAll("[data-theme]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.theme === theme ? "true" : "false"); });
+  }
+  document.querySelector(".bar").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.page) page = b.dataset.page;
+    if (b.dataset.theme) theme = b.dataset.theme;
+    draw();
+  });
+})();
+</script>
+</body>
+</html>

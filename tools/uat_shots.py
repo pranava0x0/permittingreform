@@ -21,16 +21,16 @@ OUT = ROOT / "uat-screenshots"
 CHROME_PATHS = ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "google-chrome", "chromium", "chromium-browser")
 VIEWPORTS = {"phone": (375, 812), "tablet": (768, 1024), "desktop": (1280, 900)}
 ROUTES = {
-    "overview": "#/overview",
-    "bill": "#/bill",
-    "section": "#/bill/sec/1106",
-    "anchor": "#/bill/sec/1106/54-18/travel%20more%20than%2025%20miles",
-    "search": "#/bill/search/data%20center",
-    "compare": "#/compare",
-    "timeline": "#/timeline",
-    "people": "#/people",
-    "media": "#/media",
-    "method": "#/method",
+    "overview": "law.html#/overview",
+    "bill": "law.html#/bill",
+    "section": "law.html#/bill/sec/1106",
+    "anchor": "law.html#/bill/sec/1106/54-18/travel%20more%20than%2025%20miles",
+    "search": "law.html#/bill/search/data%20center",
+    "compare": "law.html#/compare",
+    "timeline": "law.html#/timeline",
+    "people": "law.html#/people",
+    "media": "law.html#/media",
+    "method": "law.html#/method",
 }
 
 

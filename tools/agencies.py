@@ -7,7 +7,9 @@
 data/agencies.json lists, section by section, each action the passed text gives a federal actor:
 the agency the text names to lead it and the agencies it names in support, each with the words of the
 text that name them (a span the build finds exactly once in the section), and agencies the text does
-not name that have a stake in the action (`equities`, each with a reason).
+not name that have a stake in the action (`equities`, each with a reason). A section may also list
+`state_dates`: dates the text sets for States rather than for a federal actor, each with what happens,
+the date, and a span of the text with its printed page and lines (checked against the print).
 
 Research input: data/research/agencies-2026-12-01/ (CONTRACT.md, part-*.json).
 """
@@ -33,6 +35,7 @@ STATUSES = ("in_progress", "done")
 # One-time duties the tracker follows: an agency issues, builds, funds, studies or reports something once
 # (or on a schedule). The rest are standing rules that apply in each review or permit.
 TRACKED_KINDS = ("rule", "report", "program", "funding", "study", "data", "staffing")
+TITLE_WORDS = 7
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 
@@ -153,6 +156,21 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
         # The engrossed print's contents page breaks long headings with hyphens; the substitute's headings are clean.
         s["heading"] = clean_heads.get(num, sec["heading"])
         s["title"] = " ".join(x for x in (sec.get("title"), sec.get("title_heading")) if x)
+        for d in s.get("state_dates", []):
+            where = f"agencies Sec. {num} state date {d.get('date')!r}"
+            if not (str(d.get("what", "")).strip() and str(d.get("date", "")).strip()):
+                errors.append(f"{where}: needs what and date")
+            # `on` is the calendar day the pages sort and print: the date itself, or the day it names in parentheses.
+            m = re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d.get("date", ""))) or re.search(r"\((" + "|".join(MONTHS) + r") (\d{1,2}), (\d{4})\)$", str(d.get("date", "")))
+            if not m:
+                errors.append(f"{where}: the date is YYYY-MM-DD or ends with a day in parentheses, like (June 3, 2028)")
+            else:
+                d["on"] = m[0] if m.re.pattern.startswith(r"\d") else f"{m[3]}-{MONTHS.index(m[1]) + 1:02d}-{int(m[2]):02d}"
+            span_ok(where, sec, d.get("span", ""), "the span")
+            at = billtext.locate(sec["lines"], d.get("span", ""))
+            if at and (d.get("page"), d.get("lines")) != (at["p1"], f"{at['l1']}-{at['l2']}"):
+                errors.append(f"{where}: the span is at page {at['p1']}, lines {at['l1']}-{at['l2']}, "
+                              f"not page {d.get('page')}, lines {d.get('lines')}")
         if not s["actions"] and not s.get("none"):
             errors.append(f"agencies Sec. {num}: no actions and no sentence saying why")
         for a in s["actions"]:
@@ -218,6 +236,12 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
             a["tracked"] = a["kind"] in TRACKED_KINDS or bool(c and c["type"] in ("enactment", "date", "recurring", "after_event", "sunset"))
             if c and c["type"] == "enactment" and track.get("enacted"):
                 a["due"] = due_date(track["enacted"]["date"], c)
+            # A deadline row on the site shows the title; the action sentence runs up to 75 words.
+            title = a.get("title")
+            if c and c["type"] in ("enactment", "date") and not title:
+                errors.append(f"agencies {a['id']}: a dated deadline needs a short title")
+            if title is not None and not (str(title).strip() and len(str(title).split()) <= TITLE_WORDS and not str(title).endswith(".")):
+                errors.append(f"agencies {a['id']}: a title is 1 to {TITLE_WORDS} words with no closing period: {title!r}")
     doc["implementation"] = track
     doc["index"] = {k: v for k, v in sorted(index.items())}
     doc["registry"] = registry

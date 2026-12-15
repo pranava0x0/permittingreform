@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
 
 CSS = (ROOT / "site/styles.css").read_text(encoding="utf-8")
-HTML = (ROOT / "site/index.html").read_text(encoding="utf-8")
+HTML = (ROOT / "site/law.html").read_text(encoding="utf-8")
 JS = (ROOT / "site/app.js").read_text(encoding="utf-8")
 HEX = re.compile(r"#[0-9A-Fa-f]{3,8}\b")
 
@@ -111,7 +111,11 @@ class Page(unittest.TestCase):
         self.assertNotRegex(JS, r'status\.points\[\d+\]\.source')
 
     def test_canonical_url_matches_the_build_setting(self):
-        self.assertIn(f'<link rel="canonical" href="{build.SITE_URL}">', HTML)
+        # The law page lives at law.html; Home (written by tools/pages.py) holds the site's own address.
+        self.assertIn(f'<link rel="canonical" href="{build.SITE_URL}law.html">', HTML)
+        home = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        self.assertIn(f'<link rel="canonical" href="{build.SITE_URL}">', home)
+        self.assertIn(f'<link rel="canonical" href="{build.SITE_URL}agencies.html">', (ROOT / "site/agencies.html").read_text(encoding="utf-8"))
 
     def test_data_never_reaches_an_html_sink(self):
         for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("):
@@ -168,7 +172,7 @@ class Page(unittest.TestCase):
         self.assertIn('tab === "positions" && parts[1] === "votes") { location.replace("#/votes")', JS)
 
     def test_votes_sit_in_the_bill_group_and_have_a_text_edition(self):
-        index = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        index = (ROOT / "site/law.html").read_text(encoding="utf-8")
         self.assertIn('["amendments","Amendments"],["votes","Votes"],["compare","Compare bills"]', index)
         self.assertNotIn("votesBlock", JS)
         votes = (ROOT / "site/votes.html").read_text(encoding="utf-8")
@@ -221,3 +225,32 @@ class Page(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GeneratedPages(unittest.TestCase):
+    def test_an_agency_with_nothing_ahead_is_not_given_a_past_next_date(self):
+        # The Pages workflow rebuilds daily with SITE_TODAY. From 2027-06-02 NRC's one deadline (2027-06-01) is past;
+        # the By agency row then read "1 deadline, next Jun 1, 2027", a date already gone, because the row fell back to
+        # the first deadline of any status.
+        import datetime as dt
+        import pages
+        today = dt.date(2027, 6, 2)
+        html = pages.agencies_page(pages.load(today), today)
+        rows = re.findall(r'<li class="row arow (s-\w+)">.*?<span class="n">(.*?)</span>', html)
+        self.assertTrue(rows)
+        for status, text in rows:
+            m = re.search(r'next <time datetime="([\d-]+)"', text)
+            if m:
+                self.assertGreaterEqual(dt.date.fromisoformat(m.group(1)), today, text)
+        nrc = re.search(r'<span class="an">NRC</span>.*?<span class="n">(.*?)</span>', html).group(1)
+        self.assertIn("last due", nrc)
+
+    def test_the_theme_button_is_hidden_when_script_does_not_run(self):
+        # Without script the generated pages (readable with no JS) showed a "Dark theme" button that did nothing.
+        # The head script always sets data-theme, so its absence means no script ran.
+        import pages
+        shell = (ROOT / "site/shell.css").read_text(encoding="utf-8")
+        self.assertIn('setAttribute("data-theme"', pages.THEME_SCRIPT)
+        self.assertRegex(shell, r"html:not\(\[data-theme\]\) \[data-theme-toggle\] \{ display: none; \}")
+        for rel in ("index.html", "agencies.html", "law.html"):
+            self.assertIn("data-theme-toggle", (ROOT / "site" / rel).read_text(encoding="utf-8"), rel)

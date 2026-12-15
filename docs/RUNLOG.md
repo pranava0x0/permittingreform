@@ -275,3 +275,11 @@ Mapped SA 7022's 14 edit instructions to sections of the substitute, with all th
 - Claims: 23 tied to passages of the signed text, 4 skipped (three counts of FERC actions, one describing S. 5848). The passages: court of appeals jurisdiction and remand without vacatur (1110, 2301); the 150-day window and standing (1110); data center costs and the 90-day FERC deadline (2107). Also the loan and grant exclusions (1102), state ESA consultation (1304), prescribed fires (1601), enrichment construction (1502), the 180-day NEPA procedures deadline (1103) and the regional planning rule (2103).
 - No X sweep this run.
 - Agents: Claude Sonnet 5.5 (article sweep, 254K tokens). Claude Opus 5.5 (main session: floor checks, S. 5848 parser, integration, claim passages, gates).
+
+## December 13, 2026: redesign phase 1, project data
+
+Built the Dashboard and Federal Register fetchers (`tools/sources/`), `tools/projects.py`, `tools/project_clock.py`, `make projects` and `make projects-status`, with fixtures and 29 tests. Answered the plan's two open questions: Dashboard distributions, and whether the section 1106 limits reach reviews already under way (the section has no applicability clause; recorded with page and line in the plan).
+
+- Cold run: 6 minutes 17 seconds, 183 downloads (6 Dashboard pages, 177 Federal Register). Warm runs: 0 downloads, byte-identical output.
+- Output: 1,779 projects, 5,562 processes, 16,290 events, 841 notices, 696 EIS filings, 102 crosswalk proposals. 306 of 1,743 reviews open; 458 carry the 2023 limit, none the 2026 limit.
+- Agents: Claude Opus 5.5 (main session, no subagents). A usage-limit stop mid-session; resumed after the reset. Worth it: the clock rule now rests on the text, and the data contradicted the plan in five places, listed under "Where it stands".

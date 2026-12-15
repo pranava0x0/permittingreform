@@ -10,7 +10,7 @@
    CLICK_ROUTES=positions,overview limits the run to those routes; CLICK_WIDTHS=375 to one width. */
 const { chromium } = require('playwright');
 const fs = require('node:fs');
-const base = process.env.UAT_BASE || 'http://127.0.0.1:8766/';
+const base = (process.env.UAT_BASE || 'http://127.0.0.1:8766/') + 'law.html';
 const RED_MS = 20000;   /* the hard limit: anything slower is a ship blocker */
 const SLOW_MS = 1000;   /* reported, not failed */
 const out = process.env.CLICKS_OUT || '.test-artifacts/clicks.json';
@@ -25,7 +25,7 @@ const ALL_ROUTES = ['overview', 'bill', 'bill/sec/1106', 'bill/sec/2107', 'bill/
 const CLICK_ROUTES = only('CLICK_ROUTES').length ? ALL_ROUTES.filter((r) => only('CLICK_ROUTES').includes(r)) : ALL_ROUTES;
 const unknown = only('CLICK_WIDTHS').filter((w) => !ALL_WIDTHS.some((v) => String(v.w) === w)).concat(only('CLICK_ROUTES').filter((r) => !ALL_ROUTES.includes(r)));
 if (unknown.length) { console.error(`clicks: CLICK_WIDTHS or CLICK_ROUTES names something this crawl does not have: ${unknown.join(', ')}`); process.exit(2); }
-const CONTROLS = '#view button, #view summary, #view select, #view a[href^="#"], .tabs a, .subtabs:not([hidden]) a, .method-link, #theme-toggle';
+const CONTROLS = '#view button, #view summary, #view select, #view a[href^="#"], .tabs a, .subtabs:not([hidden]) a, .sh-more summary';
 
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });

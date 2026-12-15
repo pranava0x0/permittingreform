@@ -1,0 +1,737 @@
+{
+ "generated": "2026-12-13",
+ "enumerations": [
+  {
+   "id": "sabin-opposition-restrictions",
+   "name": "Opposition to Renewable Energy Facilities in the US: restrictions database (Sept 2026 edition)",
+   "publisher": "Sabin Center for Climate Change Law, Columbia (with UT Austin Law)",
+   "url": "https://oppositionreport.org/restrictions/",
+   "lists": "State and local restrictions on wind, solar, storage and transmission siting (bans, moratoria, restrictive rules); fields: Title, Report Year, Status, Year Adopted, Date of Last Event, Level, State, County, Municipality, Type, Content, Citations",
+   "rows": "897 restriction rows (874 Local, 23 State; 829 In effect, 68 Expired; Type counts: Wind 429, Solar 302, Wind|Solar 120). Top states MI 98, NY 92, PA 61, IA 52, NE 46, VA 39. Companion contested-projects export: 568 rows.",
+   "format": "CSV (WordPress export links on the site's Current Data page)",
+   "license": "not stated on page; site disclaims legal advice, attribution to Sabin Center advisable",
+   "last_updated": "Site says database updated monthly; last update October 30, 2026 (per https://oppositionreport.org/reports/current/)",
+   "level": "both",
+   "probe": {
+    "tested": true,
+    "url": "https://oppositionreport.org/wp-load.php?security_key=04611eaf3d6d15e6&export_id=7&action=get_data",
+    "http_status": 200,
+    "result": "text/csv, 569,324 bytes, 897 data rows, 14 columns (ID,Title,Report Year,Status,Year Adopted,Date of Last Event,Level,State,County,County,Municipality,Type,Content,Citations); contested projects export_id=8 key bec1e2337cf73fbe returned 568 rows, 17 columns incl. Litigation, Capacity, Area. The security_key is scraped from the page's download links (/reports/current/); it may rotate, so the script should re-scrape the link rather than hard-code it. Duplicate 'County' column name in restrictions CSV."
+   },
+   "verdict": "core",
+   "why": "Only machine-readable, monthly-refreshed enumeration of local and state restrictions on renewables; one fetch, no auth."
+  },
+  {
+   "id": "nrel-wind-ordinances-2025",
+   "name": "U.S. Wind Siting Regulation and Zoning Ordinances (2025)",
+   "publisher": "NREL (DOE), INFRA-COMPASS LLM-collected",
+   "url": "https://catalog.data.gov/dataset/u-s-wind-siting-regulation-and-zoning-ordinances-2025",
+   "lists": "State and local (county, township) wind siting ordinances: setbacks, height, sound, bans; source-document URLs per row; GeoPackage of jurisdiction shapes (local only)",
+   "rows": "not counted (xlsx 2.7 MB not downloaded; row count unverified)",
+   "format": "XLSX + GPKG",
+   "license": "data.gov catalog page; NREL open data (license field not read)",
+   "last_updated": "Dataset last updated 2026-02-03 (catalog page); xlsx Last-Modified 2026-02-03; gpkg 2025-09-22",
+   "level": "both",
+   "probe": {
+    "tested": true,
+    "url": "https://data.openei.org/files/8519/Wind%20Ordinances%202025%20%281%29.xlsx",
+    "http_status": 200,
+    "result": "HEAD: content-length 2,733,185 (xlsx); GPKG 38,596,608 bytes (over 5 MB cap, not downloaded). Catalog page notes LLM-collected data 'make mistakes. Always validate'. The data.gov CKAN package_show API route returned 404 for this slug; HTML catalog page returned 200."
+   },
+   "verdict": "useful",
+   "why": "Detailed ordinance parameters, but a snapshot (not event-driven) and LLM-generated; good for county-level wind rule context, not for a news-style tracker."
+  },
+  {
+   "id": "siting-solutions-project",
+   "name": "Siting Solutions Project (Siting Solutions for America / Clean Tomorrow) state siting bill tracker and 'State of Siting: 2026 Legislative Round-Up'",
+   "publisher": "Siting Solutions Project",
+   "url": "https://www.canarymedia.com/articles/clean-energy/state-legislatures-clean-energy-permitting",
+   "lists": "State bills on renewable and storage siting/permitting, rated restrictive/neutral/permissive; 2026: 201 bills in 40 states, 29 enacted (16 permissive, 12 neutral, 1 restrictive per SolarQuarter)",
+   "rows": "201 bills (2026 round-up); weekly-updated tracker per secondary coverage",
+   "format": "unknown (tracker site URL not found; sitingsolutions.org and sitingsolutionsproject.org did not resolve)",
+   "license": "unknown",
+   "last_updated": "2026 round-up published July 2026",
+   "level": "state",
+   "probe": {
+    "tested": false,
+    "result": "Only press coverage fetched (Canary Media 2026-07-22, SolarQuarter 2026-07-21, pv-tech via WebFetch). Tracker URL not located; sitingsolutions.org and sitingsolutionsproject.org returned no connection."
+   },
+   "verdict": "useful",
+   "why": "Best state-bill-level enumeration of 2025-26 siting laws, but I could not locate a fetchable tracker. Needs follow-up to find the URL."
+  },
+  {
+   "id": "openstates-api",
+   "name": "Open States API v3",
+   "publisher": "Plural / Open States",
+   "url": "https://docs.openstates.org/api-v3/",
+   "lists": "State legislative bills, votes, legislators for all 50 states + DC + PR, searchable by keyword",
+   "rows": "n/a",
+   "format": "JSON API",
+   "license": "API key required (free registration); docs say keys required",
+   "last_updated": "live",
+   "level": "state",
+   "probe": {
+    "tested": true,
+    "url": "https://v3.openstates.org/jurisdictions",
+    "http_status": 403,
+    "result": "{\"detail\":\"Must provide API Key as ?apikey or X-API-KEY...\"} - key required; rate limits not read from docs page"
+   },
+   "verdict": "useful",
+   "why": "Free keyed route to find 'permitting', 'siting', 'environmental review' bills by state; needs a key stored as a secret."
+  },
+  {
+   "id": "legiscan",
+   "name": "LegiScan",
+   "publisher": "LegiScan",
+   "url": "https://legiscan.com/legiscan",
+   "lists": "State and federal bills; API and bulk datasets",
+   "rows": "n/a",
+   "format": "API / bulk",
+   "license": "not verified",
+   "last_updated": "live",
+   "level": "state",
+   "probe": {
+    "tested": true,
+    "url": "https://legiscan.com/legiscan",
+    "http_status": 403,
+    "result": "Cloudflare 'Just a moment' challenge page; terms/limits not verified"
+   },
+   "verdict": "skip",
+   "why": "Bot-checked site; Open States covers the same need with a documented keyed API."
+  },
+  {
+   "id": "nga-permitting",
+   "name": "NGA Permitting Reform project page (governor-endorsed federal reform priorities + state examples such as Delaware six-month cap)",
+   "publisher": "National Governors Association",
+   "url": "https://www.nga.org/permitting",
+   "lists": "Governors' federal reform recommendations; state examples",
+   "rows": "narrative",
+   "format": "HTML",
+   "license": "n/a",
+   "last_updated": "2026",
+   "level": "state",
+   "probe": {
+    "tested": true,
+    "url": "https://www.nga.org/permitting",
+    "http_status": 200,
+    "result": "HTML 161 KB, real content (governors' reform priorities, Delaware Gov. Meyer quote)"
+   },
+   "verdict": "useful",
+   "why": "Governor-side voice and state exemplars; not a dataset."
+  },
+  {
+   "id": "cei-fast-track",
+   "name": "Laboratories of Bureaucracy / Fast Track Environmental Permitting Reform in the States",
+   "publisher": "Competitive Enterprise Institute",
+   "url": "https://cei.org/wp-content/uploads/2025/07/Fast-Track-Environmental-Permitting-Reform-in-the-States-Final.pdf",
+   "lists": "State-initiated permitting-process reforms (e.g. Virginia Permit Transparency, Pennsylvania); explicitly sets aside Little NEPA laws",
+   "rows": "narrative (PDF)",
+   "format": "PDF",
+   "license": "n/a",
+   "last_updated": "July 2025",
+   "level": "state",
+   "probe": {
+    "tested": false
+   },
+   "verdict": "useful",
+   "why": "Source for the dashboards list; not fetched (search-summary only)."
+  },
+  {
+   "id": "nrel-solar-ordinances-2025",
+   "name": "U.S. Solar Siting Regulation and Zoning Ordinances (2025)",
+   "publisher": "National Laboratory of the Rockies (formerly NREL), DOE",
+   "url": "https://catalog.data.gov/dataset/u-s-solar-siting-regulation-and-zoning-ordinances-2025",
+   "lists": "State and local solar siting ordinances (setbacks, height, lot size, bans/moratoria) with source-document URLs; GPKG of jurisdictions",
+   "rows": "not counted",
+   "format": "XLSX + GPKG",
+   "license": "data.gov catalog; license field not read",
+   "last_updated": "2026-02-03 (catalog page)",
+   "level": "both",
+   "probe": {
+    "tested": true,
+    "url": "https://data.openei.org/files/8602/Solar%20Ordinances%202025.xlsx",
+    "http_status": 200,
+    "result": "Catalog page 200; xlsx linked at data.openei.org/files/8602/. Publisher name on catalog is now 'National Laboratory of the Rockies (NLR)' while wind page still says NREL. LLM-collected data."
+   },
+   "verdict": "useful",
+   "why": "Companion to the wind file; static annual snapshot."
+  },
+  {
+   "id": "nlc-data-center-tracker",
+   "name": "Data Center Local Action Tracker",
+   "publisher": "National League of Cities",
+   "url": "https://www.nlc.org/resource/data-center-local-action-tracker/",
+   "lists": "Local government actions on data centers: moratoria, bans, zoning standards, development agreements. Route Fifty (2026-08-28) reports 'at least 76 local governments' attempted moratoria or permanent bans, most successful.",
+   "rows": "76+ moratoria/bans attempts (per Route Fifty; table not seen)",
+   "format": "web resource behind a registration form",
+   "license": "unknown",
+   "last_updated": "launched August 2026",
+   "level": "local",
+   "probe": {
+    "tested": true,
+    "url": "https://www.nlc.org/resource/data-center-local-action-tracker/",
+    "http_status": 200,
+    "result": "Page 200 but content is gated by a login/registration form ('If you're an NLC Member, please login. Otherwise enter your information below'); no table or export visible to curl. Not scriptable without registering, which needs the user's decision."
+   },
+   "verdict": "skip for scripting; cite Route Fifty for the count"
+  },
+  {
+   "id": "data-center-watch",
+   "name": "Data Center Watch quarterly reports",
+   "publisher": "10a Labs (Data Center Watch)",
+   "url": "https://www.datacenterwatch.org/",
+   "lists": "Data center projects blocked or delayed by local opposition, with dollar value; reports for 2023-Q1 2025, Q2 2025, Q3-Q4 2025, Q1 2026, Q2 2026, Midterm 2026",
+   "rows": "report-level aggregates; Q2 2026: 45 projects, about $68 billion (per Tom's Hardware/Bloomberg, unverified)",
+   "format": "HTML + PDF reports",
+   "license": "unknown",
+   "last_updated": "Midterm 2026 post-election report on the home page",
+   "level": "local",
+   "probe": {
+    "tested": true,
+    "url": "https://www.datacenterwatch.org/",
+    "http_status": 200,
+    "result": "Home 200 (205 KB) listing the six reports; first report PDF HEAD 200, 577,960 bytes. No project-level CSV found."
+   },
+   "verdict": "useful",
+   "why": "Aggregates for narrative; no row-level feed."
+  },
+  {
+   "id": "programs-dc-moratoria",
+   "name": "Data Center Moratoriums Tracker",
+   "publisher": "Programs.com",
+   "url": "https://programs.com/resources/data-center-moratoriums-tracker/",
+   "lists": "State, county and municipal data center moratoria and bans since January 2022 (per search summary)",
+   "rows": "unknown",
+   "format": "HTML",
+   "license": "unknown",
+   "last_updated": "unknown",
+   "level": "both",
+   "probe": {
+    "tested": true,
+    "url": "https://programs.com/resources/data-center-moratoriums-tracker/",
+    "http_status": 403,
+    "result": "403 to curl"
+   },
+   "verdict": "skip",
+   "unverified": true,
+   "why": "Commercial content site, blocked, provenance unclear."
+  },
+  {
+   "id": "heatmap-pro",
+   "name": "Heatmap Pro opposition tracking",
+   "publisher": "Heatmap",
+   "url": "https://heatmap.news/pro",
+   "lists": "Contested clean-energy and data center projects, county restrictions and opposition risk scores (subscription)",
+   "rows": "unknown",
+   "format": "subscription product",
+   "license": "commercial",
+   "last_updated": "live",
+   "level": "local",
+   "probe": {
+    "tested": false
+   },
+   "verdict": "skip",
+   "unverified": true,
+   "why": "Paid; only cited via Heatmap news counts (e.g. 39 Virginia counties with solar restrictions) seen in search summaries."
+  }
+ ],
+ "notice_systems": [
+  {
+   "state": "WA",
+   "name": "SEPA Register (Ecology) on data.wa.gov",
+   "url": "https://data.wa.gov/resource/mmcb-z6jf.json",
+   "holds": "SEPA and NEPA documents posted to Ecology's SEPA Register since 2000: DNS, MDNS, DS, EIS notices with proposal description, lead agency, county, comment-due date",
+   "access": {
+    "method": "Socrata SODA API (open, no key needed for light use)",
+    "endpoint": "https://data.wa.gov/resource/mmcb-z6jf.json?$limit=N&$order=:id desc",
+    "format": "JSON (also CSV via .csv)",
+    "auth": "none for unauthenticated requests (throttled); app token optional"
+   },
+   "key_fields": [
+    "sepanumber",
+    "proposalname",
+    "proposaltypename",
+    "proposaldescription",
+    "leadagencyname",
+    "leadagencyissuedate",
+    "documenttypecode",
+    "countyname",
+    "commentsduedate",
+    "applicantname"
+   ],
+   "probe": {
+    "tested": true,
+    "http_status": 200,
+    "result": "select=count(*) returned 192363 rows; newest sepanumber 202605175 (Shelton Active Transportation Plan, DNS, issued 2026-12-11); dataset updatedAt 2026-12-13T15:03:38Z per data.wa.gov catalog API. HTML register at https://apps.ecology.wa.gov/separ/ also 200 (about 19,236 pages of 10)."
+   },
+   "gotchas": [
+    "Includes personal contact emails/phones of lead-agency staff; drop those fields",
+    "Many rows are non-energy (city plans); needs keyword/doc-type filter",
+    "Window of 'what a script can pull': it is notice-level, not decision-level"
+   ],
+   "verdict": "core"
+  },
+  {
+   "state": "NY",
+   "name": "NYSDEC DART (Department Application Review and Tracking) on data.ny.gov",
+   "url": "https://data.ny.gov/resource/mbk7-f2r2.json",
+   "holds": "DEC permit applications since 1988 with SEQR class and determination, status, final disposition (the underlying data of Environmental Notice Bulletin notices)",
+   "access": {
+    "method": "Socrata SODA API",
+    "endpoint": "https://data.ny.gov/resource/mbk7-f2r2.json?$where=date_received>'2026-01-01'",
+    "format": "JSON/CSV",
+    "auth": "none for light use"
+   },
+   "key_fields": [
+    "application_id",
+    "facility",
+    "town_or_city",
+    "applicant",
+    "permit_type",
+    "application_type",
+    "date_received",
+    "status",
+    "seqr_class",
+    "seqr_determination",
+    "lead_agency",
+    "final_disposition",
+    "permit_effective_date"
+   ],
+   "probe": {
+    "tested": true,
+    "http_status": 200,
+    "result": "count(*) = 497573 rows; updatedAt 2026-12-01. Since 2026-01-01 by seqr_class: Type II 5953, Unlisted 374, Type I 170, preempted 13. 1-row sample fields confirmed above. Not a notice-text feed; the ENB HTML page https://www.dec.ny.gov/enb/enb.html returned 200 (296 KB) but no RSS/JSON link found in it."
+   },
+   "gotchas": [
+    "DART covers DEC permits, not every SEQR lead agency (local boards file separately)",
+    "Type II means no SEQR review needed; only Type I/Unlisted are reviews"
+   ],
+   "verdict": "core"
+  },
+  {
+   "state": "CA",
+   "name": "CEQAnet (State Clearinghouse, Governor's Office of Land Use and Climate Innovation)",
+   "url": "https://ceqanet.lci.ca.gov/",
+   "holds": "CEQA (and some NEPA) documents submitted to State Clearinghouse since 1990",
+   "access": {
+    "method": "Web search with undocumented CSV export parameter (OutputFormat=CSV) per a 2023 county-level example; no documented API",
+    "endpoint": "https://ceqanet.lci.ca.gov/Search?StartRange=YYYY-MM-DD&EndRange=YYYY-MM-DD&OutputFormat=CSV",
+    "format": "CSV (claimed)",
+    "auth": "none, but bot challenge"
+   },
+   "key_fields": [],
+   "probe": {
+    "tested": true,
+    "http_status": 403,
+    "result": "Home page https://ceqanet.lci.ca.gov/ returned 200 with nav, but /Search/Advanced, /Search/Recent, /Search/Navigate and the CSV export URL all returned 403 'Security check' JS challenge page from curl. ceqanet.opr.ca.gov returns the same home page. data.ca.gov package_search for CEQAnet returned 0 datasets. Home page announces a 'California Knowledge Bank' at https://knowledge-bank.lci.ca.gov/ (not probed)."
+   },
+   "gotchas": [
+    "Bot challenge blocks script; the CSV route only works in a real browser session",
+    "Contact State Clearinghouse for bulk data (per search results; unverified)"
+   ],
+   "verdict": "hard: do not build on it without a browser or agreement; check the Knowledge Bank"
+  },
+  {
+   "state": "MN",
+   "name": "EQB Monitor and Environmental Review Projects Database",
+   "url": "https://www.eqb.state.mn.us/eqb-monitor",
+   "holds": "Weekly (Tuesday) notices of environmental review documents and comment periods; project database + interactive map",
+   "access": {
+    "method": "HTML page + PDF per issue; search app is an Angular SPA at https://webapp.pca.state.mn.us/eqb-search/search",
+    "endpoint": "https://webapp.pca.state.mn.us/eqb-search/search",
+    "format": "HTML/PDF; SPA backend API not identified",
+    "auth": "none"
+   },
+   "key_fields": [],
+   "probe": {
+    "tested": true,
+    "http_status": 200,
+    "result": "EQB Monitor page 200; says current issue is December 8, 2026, Volume 50 Number 49, weekly. Search page returned a 'Loading...' JS shell (not usable by curl); its JS bundle API endpoint not extracted."
+   },
+   "gotchas": [
+    "Search is a JS shell, so only weekly publication metadata is script-readable without more work"
+   ],
+   "verdict": "hard-ish: weekly PDF is stable; DB needs the SPA's API (not found)"
+  },
+  {
+   "state": "HI",
+   "name": "Environmental Review Program: The Environmental Notice (TEN)",
+   "url": "https://planning.hawaii.gov/erp/",
+   "holds": "Twice-monthly bulletin of EA/EIS notices (successor to OEQC; moved to Office of Planning and Sustainable Development)",
+   "access": {
+    "method": "One PDF per issue at predictable path; WordPress site",
+    "endpoint": "https://files.hawaii.gov/dbedt/erp/The_Environmental_Notice/2026-12-08-TEN.pdf",
+    "format": "PDF",
+    "auth": "none"
+   },
+   "key_fields": [],
+   "probe": {
+    "tested": true,
+    "http_status": 200,
+    "result": "HEAD on 2026-12-08-TEN.pdf: 200 application/pdf, 1,097,644 bytes (over 5 MB cap not an issue). WordPress REST /wp-json/wp/v2/posts returned [] (empty). Old health.hawaii.gov/oeqc page says 'Site Under Maintenance'. 2026 and 2027 publication calendars are PDFs on files.hawaii.gov."
+   },
+   "gotchas": [
+    "PDF only; no structured feed found",
+    "Old OEQC URLs are dead"
+   ],
+   "verdict": "PDF parse only"
+  },
+  {
+   "state": "MA",
+   "name": "MEPA Environmental Monitor",
+   "url": "https://eeaonline.eea.state.ma.us/EEA/emepa/emonitor.aspx",
+   "holds": "MEPA notices (ENF, EIR decisions); per search results the project database covers 1972 to present",
+   "access": {
+    "method": "ASP.NET WebForms pages",
+    "endpoint": "https://eeaonline.eea.state.ma.us/EEA/emepa/mepasearch.aspx",
+    "format": "HTML forms",
+    "auth": "none"
+   },
+   "key_fields": [],
+   "probe": {
+    "tested": true,
+    "http_status": 200,
+    "result": "emonitor.aspx returned 200 but its year drop-down lists only 2009-2022 (looks stale; current issues are on mass.gov). mass.gov/environmental-monitor and the MEPA office page returned 403 'Not allowed' to curl. mepasearch.aspx 200 is a form labelled 'old database'."
+   },
+   "gotchas": [
+    "Current monitor blocked to curl; legacy EEA site stale"
+   ],
+   "verdict": "no clean route found"
+  },
+  {
+   "state": "CT",
+   "name": "CEPA Environmental Monitor (OPM)",
+   "url": "https://portal.ct.gov/opm/cepa",
+   "holds": "Connecticut Environmental Policy Act notices",
+   "access": {
+    "method": "none found"
+   },
+   "key_fields": [],
+   "probe": {
+    "tested": true,
+    "http_status": 404,
+    "result": "Guessed portal.ct.gov URLs returned 404; data.ct.gov catalog search for 'environmental monitor CEPA' returned no datasets. Not a verified page."
+   },
+   "gotchas": [],
+   "verdict": "not verified"
+  }
+ ],
+ "dashboards": [
+  {
+   "state": "VA",
+   "name": "Virginia Permit Transparency (VPT)",
+   "url": "https://permits.virginia.gov/Permit/Search",
+   "shows": "Application-level status for 50+ permit types across participating state agencies; fields include applicationNumber, applicantName, status, permitType, locality, applicationReceivedDate, agency, programType",
+   "access": {
+    "method": "Undocumented server-side DataTables endpoint: POST https://permits.virginia.gov/Permit/SearchDatatable (form fields draw,start,length plus optional filters primarySearch, agencyIds, localityIds, applicationStatus, startDate, endDate)",
+    "format": "JSON",
+    "auth": "none; no antiforgery token needed in test"
+   },
+   "probe": {
+    "tested": true,
+    "http_status": 200,
+    "result": "POST with draw=1&start=0&length=3 returned recordsTotal 28041; rows like {applicationNumber:'53440', status:'In Progress', locality:'Buchanan', programType:'Gas & Oil', agency:'ENERGY', applicationReceivedDate:'2023-02-10'}. Only received date and status, so processing time must be derived. Terms of use not read."
+   },
+   "verdict": "core for a per-application timeline pull, with the caveat that the route is a site-internal endpoint that can change without notice."
+  },
+  {
+   "state": "PA",
+   "name": "PA DEP PAyback / Permit Decision Guarantee, SPEED program, permit tracker",
+   "url": "https://www.pa.gov/agencies/dep/programs-and-services/business",
+   "shows": "Aggregate counts: applications received and decided since PAyback launch (Nov 1, 2023), overdue count, fees refunded; SPEED expedited-review program. A DEP permit tracker launched Jan 2025 (press release, not fetched).",
+   "access": {
+    "method": "HTML text on the business page (counts in prose)",
+    "format": "HTML",
+    "auth": "none"
+   },
+   "probe": {
+    "tested": true,
+    "http_status": 200,
+    "result": "Page text: 'as of November 17, 2026, DEP has received 120,102 applications and authorization requests, and has made decisions on 119,898'; 34,095 received and 33,040 decided between January 1 and November 17, 2026; 'zero applications overdue in PAyback as of November 17, 2026'. No CSV/JSON link on page. The prose is scrapable but fragile."
+   },
+   "verdict": "useful: headline figures via regex on a stable page; no machine feed"
+  },
+  {
+   "state": "NJ",
+   "name": "New Jersey Permitting Dashboard Pilot (Permits.NJ.gov)",
+   "url": "https://permits.nj.gov/",
+   "shows": "Real-time review progress of 10 pilot projects across DEP and other agencies; shot-clock timelines still being added (per press coverage)",
+   "access": {
+    "method": "web app behind Incapsula bot protection"
+   },
+   "probe": {
+    "tested": true,
+    "http_status": 403,
+    "result": "permits.nj.gov returned 'Request unsuccessful. Incapsula incident' to curl. Governor's 2026-10-28 release (https://www.nj.gov/governor/news/2026/20261028a.shtml, fetched 200) announces the public view."
+   },
+   "verdict": "skip for scripting; cite the release"
+  },
+  {
+   "state": "SC",
+   "name": "SC DES Permitting Dashboard",
+   "url": "https://des.sc.gov/permits-regulations/permit-central/permitting-dashboard",
+   "shows": "Environmental permit statuses and timeframes (launched early 2026 per search coverage)",
+   "access": {
+    "method": "Embedded Power BI Government report (app.powerbigov.us) plus ArcGIS web experiences",
+    "format": "Power BI embed",
+    "auth": "none"
+   },
+   "probe": {
+    "tested": true,
+    "http_status": 200,
+    "result": "Page 200 and embeds a powerbigov.us view link; no CSV/API exposed. The ArcGIS experience linked from the resource page (f208b665...) is titled 'Lead Testing Survey and Results', unrelated."
+   },
+   "verdict": "skip"
+  },
+  {
+   "state": "CT",
+   "name": "CT DEEP Permit Timeliness Dashboard and Legacy Permit Dashboard",
+   "url": "https://portal.ct.gov/deep/about/transparency-predictability-and-efficiency/making-licensing-timeframes-more-transparent-initiative",
+   "shows": "Expected timeframes for 125 permit types; completion times; legacy permits older than 5 years (per search summary)",
+   "access": {
+    "method": "HTML page; dashboard link not found in fetched HTML"
+   },
+   "probe": {
+    "tested": true,
+    "http_status": 200,
+    "result": "Page 200 (47 KB) but no tableau/powerbi/arcgis link extracted; dashboard route not identified."
+   },
+   "verdict": "unverified; locate dashboard host before use",
+   "unverified": true
+  },
+  {
+   "state": "MD, MN, DE, LA",
+   "name": "Other state dashboards seen only in search summaries (Maryland Permitting Council prototype, MPCA permit tracker, DNREC dashboards, Louisiana DEQ demo)",
+   "url": "",
+   "shows": "Permit status/timelines",
+   "access": {},
+   "probe": {
+    "tested": false
+   },
+   "verdict": "not verified",
+   "unverified": true
+  }
+ ],
+ "state_actions": [
+  {
+   "state": "CA",
+   "date": "2025-06-30",
+   "citation": "SB 131 (Stats. 2025) and AB 130",
+   "what": "Budget trailer bills adding CEQA exemptions (infill housing, advanced manufacturing, others) and a limit to review of the disqualifying impact when a project narrowly misses an exemption.",
+   "topic": "environmental-review",
+   "source_url": "https://ww2.arb.ca.gov/2025-senate-bill-131-senate-committee-budget-and-fiscal-review-public-resources-chaptered",
+   "quote": "The bill also exempts from CEQA new agricultural employee housing projects, wildfire risk reduction projects, the State's climate adaptation strategy, day care centers, rural health clinics, food banks, advanced manufacturing facilities, high speed rail and passenger rail stations, certain community water system projects, and makes additional changes to existing CEQA exemptions.",
+   "date_note": "Signing date 2025-06-30 is from search summaries (DLA Piper, Pillsbury); the fetched ARB page does not state it."
+  },
+  {
+   "state": "OR",
+   "date": "2026",
+   "citation": "HB 4031 (2026 Regular Session), Chapter 12",
+   "what": "Exempts qualifying renewable energy facilities from needing an Energy Facility Siting Council site certificate if a local land use application is filed by Dec 31, 2028.",
+   "topic": "energy-siting",
+   "source_url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4031",
+   "quote": "Exempts an energy facility from needing a site certificate from the Energy Facility Siting Council if the energy facility produces power from a renewable energy source, qualifies for certain federal renewable energy tax credits and is placed in service on or before December 31, 2030, or a date allowed by exception and a local land use application for the facility is submitted [ construction begins ] on or before December 31, 2028."
+  },
+  {
+   "state": "DE",
+   "date": "2026-02-26",
+   "citation": "Executive Order 18 (Delaware Permitting Accelerator)",
+   "what": "Governor directs state agencies to implement a Permitting Accelerator for housing, energy and infrastructure permits; supplemented by an order dated 2026-06-26 (per search listing).",
+   "topic": "shot-clock",
+   "source_url": "https://governor.delaware.gov/executive-orders/executive-order-18",
+   "quote": "The following Delaware Permitting Accelerator is hereby implemented in accordance with the terms therein.",
+   "note": "The six-month cap is stated on the NGA page (https://www.nga.org/permitting) but I did not locate the clause in the EO text I fetched."
+  },
+  {
+   "state": "WA",
+   "date": "2026-04-01",
+   "citation": "E3SHB 1960, Ch. 260, Laws of 2026 (effective 2028-01-01)",
+   "what": "Creates a state and local excise tax on qualifying renewable facilities and a local grant program; counties must adopt or substantially adopt a Commerce model siting ordinance (due July 2028) to qualify.",
+   "topic": "energy-siting",
+   "source_url": "https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bill%20Reports/House/1960-S3.E%20HBR%20FBR%2026.htm",
+   "quote": "Commerce's model ordinance that a local government must have adopted or substantially adopted to be eligible for the Local Grant Program, must be developed by July 1, 2028, and address the siting, decommissioning, and provision of financial assurance for qualifying energy projects.",
+   "date_note": "Approval date 2026-04-01 and chapter number from search summary; fetched bill report confirms 'Effective: January 1, 2028'."
+  },
+  {
+   "state": "NY",
+   "date": "2026-07-14",
+   "citation": "Executive order (governor's release 2026-07-14); legislature's separate one-year bill passed June 2026, status unverified",
+   "what": "First statewide pause on new hyperscale data centers, via state environmental permits while a generic environmental impact statement is prepared (per search summary).",
+   "topic": "data-centers",
+   "source_url": "https://www.governor.ny.gov/news/video-audio-photos-rush-transcript-governor-hochul-launches-first-statewide-moratorium-new",
+   "quote": "That is why today I'll be signing the nation's first ever statewide moratorium on hyperscale data centers",
+   "note": "GEIS mechanism and one-year length are from search summary, not read in the fetched page."
+  },
+  {
+   "state": "MI",
+   "date": "2024-11-29",
+   "citation": "Public Act 233 of 2023 (effective 2024-11-29)",
+   "what": "MPSC can issue siting certificates for utility-scale wind, solar and storage, bypassing local zoning in some cases; implementing order in Case U-21547; challenged by townships and counties.",
+   "topic": "energy-siting",
+   "source_url": "https://www.michigan.gov/mpsc/regulatory/facility-siting/renewable-energy-and-storage-facility-siting",
+   "quote": "Public Act 233 of 2023 establishes a siting process at the Commission for utility scale wind, solar, and energy storage facilities under certain circumstances.",
+   "date_note": "Effective date from search summary."
+  },
+  {
+   "state": "VA",
+   "date": "2026",
+   "citation": "HB 711 and SB 443 (2026 Session)",
+   "what": "Statewide framework for local review of utility-scale solar; battery storage allowed with approved commercial solar without separate local land-use approval.",
+   "topic": "energy-siting",
+   "source_url": "https://www.bdlaw.com/climate-change-carbon-markets/publications/environmental-highlights-from-virginias-2026-legislative-session/",
+   "quote": "This bill standardizes the local review framework for certain utility-scale solar projects",
+   "quote_via": "WebFetch summarizer (curl returned 403); no signing dates or chapter numbers found. Bill-detail page lis.virginia.gov returned a 2.4 KB JS shell.",
+   "unverified": true
+  },
+  {
+   "state": "IL",
+   "date": "2026-01-08",
+   "citation": "Public Act 104-0458 (SB 25), Clean and Reliable Grid Affordability Act",
+   "what": "Omnibus energy law; lifts the moratorium on large nuclear plants, creates integrated resource planning and a 3,000 MW storage target. Siting/permitting provisions not read.",
+   "topic": "energy-siting",
+   "source_url": "https://ipa.illinois.gov/crga.html",
+   "quote": "The bill was signed into law as Public Act 104-0458 by Governor J.B. Pritzker on January 8, 2026, and took effect on June 1, 2026."
+  },
+  {
+   "state": "PA",
+   "date": "2023-11-01",
+   "citation": "DEP PAyback / Permit Decision Guarantee",
+   "what": "Refunds permit application fees when DEP misses set review timeframes; DEP reports zero overdue as of 2026-11-17.",
+   "topic": "shot-clock",
+   "source_url": "https://www.pa.gov/agencies/dep/programs-and-services/business",
+   "quote": "As of November 1, 2023, DEP has implemented PAyback, the Shapiro Administration's money-back guarantee program that refunds permit application fees if an agency doesn't act on an application in a set time frame."
+  },
+  {
+   "state": "NJ",
+   "date": "2026-10-28",
+   "citation": "Governor Sherrill release; Permitting Dashboard Pilot",
+   "what": "Public view of a permitting dashboard for pilot projects; DEP and DOT backlog cuts reported.",
+   "topic": "shot-clock",
+   "source_url": "https://www.nj.gov/governor/news/2026/20261028a.shtml",
+   "quote": "Governor Sherrill also unveiled the public view of the New Jersey Permitting Dashboard Pilot, giving residents a real-time look at how projects move through state review at Permits.NJ.gov."
+  },
+  {
+   "state": "UT",
+   "date": "2026",
+   "citation": "2026 session law limiting state incentives for solar on certain prime farmland (bill number not found)",
+   "what": "Only restrictive siting measure enacted in 2026 per Siting Solutions; scaled back from original proposal.",
+   "topic": "energy-siting",
+   "source_url": "https://solarquarter.com/2026/07/21/us-states-favor-clean-energy-siting-reforms-despite-surge-in-restrictive-bills-during-2026-report/",
+   "quote": "Utah became the only state to pass a restrictive measure during 2026.",
+   "unverified": true,
+   "quote_via": "secondary trade press"
+  },
+  {
+   "state": "AR, LA, MD, MT, OK, TX",
+   "date": "2025",
+   "citation": "Ten restrictive siting measures enacted in 2025 (individual bills not identified)",
+   "what": "Counterpoint to 2026: restrictive state renewable siting laws passed in six states in 2025.",
+   "topic": "energy-siting",
+   "source_url": "https://www.canarymedia.com/articles/clean-energy/state-legislatures-clean-energy-permitting",
+   "quote": "Last year, by contrast, 10 restrictive measures passed across Arkansas, Louisiana, Maryland, Montana, Oklahoma, and Texas.",
+   "unverified": true,
+   "quote_via": "Canary Media citing Siting Solutions Project; bill numbers needed from the tracker"
+  },
+  {
+   "state": "multi",
+   "date": "2025-2026",
+   "citation": "Quorum count of 486 state data center measures",
+   "what": "42 became law; moratorium bills in 11 states, none became law by Quorum's count (conflicts with the NY order above, which is executive).",
+   "topic": "data-centers",
+   "source_url": "https://www.quorum.us/policy-pulse/quorum-tracked-486-data-center-measures-in-2025-2026-only-42-became-law/",
+   "quote": "The most sweeping proposals went nowhere: moratorium bills appeared in 11 states, and none became law."
+  }
+ ],
+ "federal_law_state_hooks": [
+  {
+   "section_or_topic": "CWA Section 401 water quality certification (BAAJA Sec. 1202)",
+   "what_states_or_locals_do": "States and tribes as certifying authorities lose breadth: review confined to defined 'water quality requirements', denial only on clear and convincing evidence, federal agency sets the review clock, waiver if state does not act. Watch state 401 programs and denials.",
+   "source_url": "https://www.troutman.com/insights/baaja-blast-massive-permitting-reform-bill-becomes-law/",
+   "quote": "Section 1202 confines state Section 401 review to water quality requirements, a term now specifically defined under the statute."
+  },
+  {
+   "section_or_topic": "CWA Section 401 (CRS analysis; Senate-passed text)",
+   "what_states_or_locals_do": "CRS analysis of the Senate-passed version; check enrolled text for differences.",
+   "source_url": "https://www.everycrsreport.com/reports/R49492.html",
+   "quote": "Section 1202 would amend CWA Section 401 to narrow the scope of what certifying authorities (typically states) can consider in their water quality certification reviews and the scope of conditions they could include when granting certifications generally."
+  },
+  {
+   "section_or_topic": "Endangered Species Act delegation to states",
+   "what_states_or_locals_do": "Federal government may delegate the no-jeopardy duty to state agencies; states would need to opt in and staff it. Advocacy source (Earthjustice), not a neutral reading.",
+   "source_url": "https://earthjustice.org/feature/bipartisan-american-affordability-and-jobs-act-2026-impact-guide",
+   "quote": "It allows the federal government to delegate a core duty to state agencies: the duty to ensure that federal actions will not jeopardize species."
+  },
+  {
+   "section_or_topic": "FERC backstop transmission siting",
+   "what_states_or_locals_do": "Stronger FERC backstop can override state siting delays for multi-state lines; watch state siting-authority disputes. Advocacy source (Earthjustice, listed as a positive provision).",
+   "source_url": "https://earthjustice.org/feature/bipartisan-american-affordability-and-jobs-act-2026-impact-guide",
+   "quote": "Strengthens the Federal Energy Regulatory Commission's (FERC) backstop permitting authority, which could help resolve conflicts and delays arising from state permitting processes and speed up approval and construction timelines for large multi-state transmission lines."
+  },
+  {
+   "section_or_topic": "Permitting Council state partnerships (existing FAST-41 authority, not BAAJA)",
+   "what_states_or_locals_do": "States can opt in to FAST-41 for covered projects and sign MOUs: Alaska (Aug 2025), Idaho and Tennessee (Feb 2026) to align timetables and post state actions on the Federal Permitting Dashboard. Trackable list of signing states.",
+   "source_url": "https://www.permitting.gov/resources/states",
+   "quote": "In February 2026, The Permitting Council signed MOUs with the State of Idaho and the State of Tennessee."
+  },
+  {
+   "section_or_topic": "Digital permitting portal and public tracker",
+   "what_states_or_locals_do": "Federal portal due by December 1, 2028; states may later integrate. No state duty found.",
+   "source_url": "https://www.troutman.com/insights/baaja-blast-massive-permitting-reform-bill-becomes-law/",
+   "quote": "BAAJA also funds a unified digital permitting portal (due by December 1, 2028) and a public permitting tracker."
+  },
+  {
+   "section_or_topic": "Reliance on state environmental reviews for NEPA",
+   "what_states_or_locals_do": "Search summaries say agencies may rely on state and tribal reviews as a NEPA basis; I did not read statutory text or a fetchable analysis (Jenner and Akin pages returned 403).",
+   "source_url": "",
+   "quote": "",
+   "unverified": true
+  }
+ ],
+ "not_found": [
+  "No public status dashboard found for Indiana, Ohio, Arizona, Utah, Texas, Montana permit timelines in two searches (results returned other states).",
+  "Siting Solutions Project tracker URL: sitingsolutions.org and sitingsolutionsproject.org did not resolve; tracker not located.",
+  "No NCSL, Niskanen, IFP, Abundance Institute, R Street, Cicero, Pew or BPC state-by-state little-NEPA enumeration was found in the first searches; the CEI report explicitly excludes little-NEPA laws. A dedicated list of the ~16 state environmental policy acts was not located (needs a law-compendium source).",
+  "No Berkeley Lab local-restrictions dataset; LBNL has a 29-state permit-timeline dataset in a 2026 report (eta-publications.lbl.gov lspr_bp2_report) that was not fetched.",
+  "USA Today county-ban analysis not located.",
+  "DSIRE not probed (incentives, not siting).",
+  "Sabin 2026 edition cannot be cross-checked: 'nearly 900' (news) vs 897 rows in export agree."
+ ],
+ "dead_routes": [
+  {
+   "source": "https://ceqanet.lci.ca.gov/Search/* (and OutputFormat=CSV)",
+   "why": "403 JS security check to curl; home page only is open"
+  },
+  {
+   "source": "https://legiscan.com/legiscan",
+   "why": "Cloudflare challenge 403"
+  },
+  {
+   "source": "https://www.mass.gov/environmental-monitor",
+   "why": "403 'Not allowed' to curl"
+  },
+  {
+   "source": "https://permits.nj.gov/",
+   "why": "403 Incapsula bot block"
+  },
+  {
+   "source": "https://programs.com/resources/data-center-moratoriums-tracker/",
+   "why": "403"
+  },
+  {
+   "source": "https://www.bdlaw.com, akingump.com, jenner.com, blogs.law.columbia.edu, newsfromthestates.com, raponline.org",
+   "why": "403/Cloudflare to curl; some read via WebFetch"
+  },
+  {
+   "source": "https://data.ct.gov catalog and guessed portal.ct.gov CEPA URLs",
+   "why": "no dataset / 404"
+  },
+  {
+   "source": "https://health.hawaii.gov/oeqc/",
+   "why": "Site Under Maintenance; moved to planning.hawaii.gov/erp"
+  },
+  {
+   "source": "https://catalog.data.gov/api/3/action/package_show?id=<slug>",
+   "why": "404 for the 2025 NREL slugs; use the HTML page or data.openei.org file links"
+  }
+ ]
+}

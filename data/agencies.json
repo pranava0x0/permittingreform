@@ -1,5 +1,5 @@
 {
- "_about": "data/agencies.json lists, section by section, each action the passed text gives a federal actor: the agency the text names to lead it and the agencies it names in support, each with the words of the text that name them (a span the build finds exactly once in the section), and agencies the text does not name that have a stake in the action (`equities`, each with a reason).",
+ "_about": "data/agencies.json lists, section by section, each action the passed text gives a federal actor: the agency the text names to lead it and the agencies it names in support, each with the words of the text that name them (a span the build finds exactly once in the section), and agencies the text does not name that have a stake in the action (`equities`, each with a reason). A section may also list `state_dates`: dates the text sets for States rather than for a federal actor, each with what happens, the date, and a span of the text with its printed page and lines (checked against the print).",
  "text": "Senate-passed text of H.R. 2347 (SA 6883 as adopted November 18, 2026)",
  "sections": [
   {
@@ -182,6 +182,7 @@
     {
      "id": "1103-1",
      "action": "Change each agency's NEPA regulations, guidance, procedures and policies as needed to carry out the amended Act.",
+     "title": "Update NEPA rules and procedures",
      "kind": "rule",
      "deadline": "Not later than 180 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -1184,6 +1185,7 @@
     {
      "id": "1108-1",
      "action": "Send the Council a notice of every categorical exclusion the agency has, and whether each was agency-created, set by Congress or adopted from another agency.",
+     "title": "Report categorical exclusions to the Council",
      "kind": "report",
      "deadline": "Not later than 30 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -1399,6 +1401,7 @@
     {
      "id": "1121-1",
      "action": "Develop, publish and keep updating data standards for the authorization data that agencies collect, within 60 days.",
+     "title": "Publish permitting data standards",
      "kind": "data",
      "deadline": "Not later than 60 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -1435,6 +1438,7 @@
     {
      "id": "1121-2",
      "action": "Publish guidance on how every agency responsible for environmental reviews implements the data standards and the minimum functional requirements, within 120 days.",
+     "title": "Guidance on the data standards",
      "kind": "data",
      "deadline": "Not later than 120 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -1458,6 +1462,7 @@
     {
      "id": "1121-3",
      "action": "Compare existing systems with the standards, assess technology gaps, report estimated completion dates and submit an implementation plan to the Chairman, within 90 days.",
+     "title": "Plan to meet the data standards",
      "kind": "report",
      "deadline": "not later than 90 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -1487,6 +1492,7 @@
     {
      "id": "1121-4",
      "action": "Begin implementing the data standards and the minimum functional requirements within 180 days.",
+     "title": "Start using the data standards",
      "kind": "deadline",
      "deadline": "not later than 180 days after that date of enactment",
      "lead": [
@@ -1583,6 +1589,7 @@
     {
      "id": "1121-8",
      "action": "Develop and implement the ePermit unified interagency data system, to the maximum extent practicable, by December 1, 2028.",
+     "title": "Launch the ePermit system",
      "kind": "deadline",
      "deadline": "not later than December 1, 2028",
      "lead": [
@@ -1596,6 +1603,7 @@
     {
      "id": "1121-9",
      "action": "Oversee a pilot of the shared services, including the authorization portal, within 1 year.",
+     "title": "Pilot the shared permitting portal",
      "kind": "program",
      "deadline": "Not later than 1 year after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -2131,6 +2139,15 @@
       }
      ]
     }
+   ],
+   "state_dates": [
+    {
+     "what": "A certifying authority that has not issued regulations on what a certification application must contain must treat an application with the statutory items as complete; until then it may ask for more by a single written notice.",
+     "date": "2027-12-31",
+     "span": "Beginning on or after December 31, 2027, if a certifying authority fails to promulgate regulations",
+     "page": 115,
+     "lines": "12-14"
+    }
    ]
   },
   {
@@ -2470,6 +2487,7 @@
     {
      "id": "1304-1",
      "action": "Issue a proposed rule for a program under which States can assume ESA section 7 consultation, with a comment period of at least 60 days.",
+     "title": "Propose rule for State ESA consultation",
      "kind": "rule",
      "deadline": "Not later than 270 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -2854,6 +2872,7 @@
     {
      "id": "1308-1",
      "action": "Set up a Coastal State Fund that awards grants to coastal States for nature-based infrastructure, habitat restoration and protection, and related capacity building.",
+     "title": "Set up the Coastal State Fund",
      "kind": "program",
      "deadline": "Not later than 1 year after the date of enactment of this Act",
      "lead": [
@@ -3307,6 +3326,7 @@
     {
      "id": "1502-3",
      "action": "Issue or revise regulations to carry out the section within 180 days.",
+     "title": "Rules for uranium enrichment licensing",
      "kind": "rule",
      "deadline": "Not later than 180 days after the date of enactment of this Act",
      "lead": [
@@ -3378,6 +3398,7 @@
     {
      "id": "1601-1",
      "action": "Publish proposed revisions to the exceptional events rule that cut States' burden, clarify that prescribed fires qualify, and set the procedure for reviewing State petitions.",
+     "title": "Propose exceptional events rule changes",
      "kind": "rule",
      "deadline": "Not later than 270 days after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -3610,6 +3631,7 @@
     {
      "id": "1602-7",
      "action": "Review or audit the Administrator's use of brownfield funds, grants and loans, and State and Tribal grants, within 2 years and every 2 years after.",
+     "title": "Audit brownfield funds",
      "kind": "report",
      "deadline": "Not later than 2 years after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026, and every 2 years thereafter",
      "lead": [
@@ -3666,6 +3688,7 @@
     {
      "id": "1602-10",
      "action": "Report on the status of revolving loan funds capitalized with brownfield cleanup grants during fiscal years 2015 through 2025.",
+     "title": "Report on brownfield loan funds",
      "kind": "report",
      "deadline": "Not later than September 30, 2028",
      "lead": [
@@ -3691,6 +3714,7 @@
     {
      "id": "1602-11",
      "action": "Report to Congress on the technical assistance grant, the applicants chosen and how their later applications went.",
+     "title": "Report on the technical assistance grant",
      "kind": "report",
      "deadline": "Not later than September 30, 2030",
      "lead": [
@@ -3711,6 +3735,7 @@
     {
      "id": "1602-12",
      "action": "Send an updated report on the technical assistance grant.",
+     "title": "Update the technical assistance grant report",
      "kind": "report",
      "deadline": "Not later than September 30, 2032",
      "lead": [
@@ -3731,6 +3756,7 @@
     {
      "id": "1602-13",
      "action": "Report on whether a brownfield loan program would be feasible and useful, with recommended law changes if it would, after consulting other agencies, entities, owners and developers.",
+     "title": "Study a brownfield loan program",
      "kind": "report",
      "deadline": "Not later than 2 years after the date of enactment of this Act",
      "lead": [
@@ -3783,6 +3809,7 @@
     {
      "id": "1602-15",
      "action": "Write guidance to help Federal agencies issue authorizations and run environmental reviews faster for projects on brownfield sites, and update it periodically.",
+     "title": "Guidance on brownfield site permits",
      "kind": "program",
      "deadline": "Not later than 1 year after the date of enactment of this Act",
      "lead": [
@@ -4098,6 +4125,7 @@
     {
      "id": "2103-1",
      "action": "Study electric transmission capacity constraints and congestion every 3 years, in consultation with affected States and Indian Tribes.",
+     "title": "Study transmission congestion",
      "kind": "study",
      "deadline": "Not later than 1 year after the date of enactment of this section and every 3 years thereafter",
      "lead": [
@@ -4255,6 +4283,7 @@
     {
      "id": "2103-7",
      "action": "Issue a rule requiring each transmission planning region to set up a regional planning process, neighboring regions to set up joint interregional processes, and each region to submit both to FERC for approval, with rate treatments for planning and cost allocation. Existing FERC planning orders, including those published April 28, 2025, December 6, 2024 and June 11, 2024, count as compliance with the regional planning requirement and relieve FERC of the first of these requirements.",
+     "title": "Rule on regional transmission planning",
      "kind": "rule",
      "deadline": "Not later than 180 days after the date of enactment of this section",
      "lead": [
@@ -4303,6 +4332,7 @@
     {
      "id": "2103-9",
      "action": "Review each submitted planning process and approve it if it meets section 225(d), allocates costs under subsection (g), is just and reasonable and is in the public interest. Regions must submit processes within 2 years and run planning cycles at least every 4 years.",
+     "title": "Approve regional planning processes",
      "kind": "decision",
      "deadline": "not later than 2 years after the date of enactment of this section",
      "lead": [
@@ -4418,6 +4448,7 @@
     {
      "id": "2104-1",
      "action": "Issue a rule setting procedures by which State commissions can refer a public utility to FERC for an investigation of how it plans, develops and replaces local transmission facilities.",
+     "title": "Rule on State referrals of local transmission",
      "kind": "rule",
      "deadline": "Not later than 1 year after the date of enactment of this section",
      "lead": [
@@ -4520,6 +4551,7 @@
     {
      "id": "2106-1",
      "action": "Issue a rule requiring each Transmission Organization to file a consolidated generator interconnection and regional transmission planning process that studies 20 years of load and generation together, publishes planned interconnection sites and fixed per-megawatt fees, and runs a single streamlined study with financial security and withdrawal penalties.",
+     "title": "Rule on joint interconnection and planning",
      "kind": "rule",
      "deadline": "Not later than 18 months after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -4553,6 +4585,7 @@
     {
      "id": "2106-2",
      "action": "Review each consolidated process filed under the rule and approve it if it is just and reasonable and consistent with the rule. Organizations must file within 2 years and run the process at least every 2 years.",
+     "title": "Approve joint interconnection processes",
      "kind": "decision",
      "deadline": "not later than 2 years after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -4582,6 +4615,7 @@
     {
      "id": "2107-1",
      "action": "Revise the 1994 transmission pricing policy statement so that public utilities and transmitting utilities charge eligible computational load customers (data centers and similar loads) the embedded cost plus a reasonable assessment of the incremental cost of transmission service, credit incremental costs paid to the revenue requirement, and offer a lower price for non-firm service.",
+     "title": "Revise data center transmission pricing",
      "kind": "decision",
      "deadline": "Not later than 90 days after the date of enactment of this Act",
      "lead": [
@@ -4609,6 +4643,7 @@
     {
      "id": "2107-2",
      "action": "Issue a notice of proposed rulemaking requiring public utilities and transmitting utilities to set or revise transmission rates for data center customers under the revised policy statement, run standardized analyses of incremental cost and cost-reduction options, and reset rates for existing customers once the final rule issues.",
+     "title": "Propose data center transmission rates",
      "kind": "rule",
      "deadline": "Not later than 90 days after the date of enactment of this Act",
      "lead": [
@@ -4808,6 +4843,7 @@
     {
      "id": "2108-9",
      "action": "Run a program, in consultation with installer trade associations, State, local and Tribal permitting organizations and other stakeholders, to develop, expand and support a voluntary streamlined permitting and inspection process for distributed energy systems such as rooftop solar, home batteries, EV chargers and hydrogen vehicle refueling.",
+     "title": "Streamline permits for home energy systems",
      "kind": "program",
      "deadline": "Not later than 180 days after the date of enactment of this Act",
      "lead": [
@@ -4897,6 +4933,15 @@
       }
      ]
     }
+   ],
+   "state_dates": [
+    {
+     "what": "Transmission Organization rules that bar qualifying distributed energy aggregations from wholesale markets become unlawful.",
+     "date": "18 months after enactment (June 3, 2028)",
+     "span": "Effective on the date that is 18 months after the date of enactment of this section, the following",
+     "page": 295,
+     "lines": "17-19"
+    }
    ]
   },
   {
@@ -4936,6 +4981,7 @@
     {
      "id": "2109-3",
      "action": "Issue an order or rule to implement the section, including recurring utility evaluations, deployment schedules when the benefit-cost ratio exceeds 1, and reporting of deployment decisions to FERC.",
+     "title": "Rule on grid-enhancing technologies",
      "kind": "rule",
      "deadline": "Not later than 1 year after the date of enactment of this section",
      "lead": [
@@ -4986,6 +5032,7 @@
     {
      "id": "2110-1",
      "action": "Start a rulemaking to revise the pro forma Large Generator Interconnection Procedures so transmission providers share and use queue management practices with computing technology, including AI, machine learning and automation, to speed interconnection studies.",
+     "title": "Speed interconnection studies with automation",
      "kind": "rule",
      "deadline": "Not later than 1 year after the date of enactment of this Act",
      "lead": [
@@ -5104,6 +5151,7 @@
     {
      "id": "2111-6",
      "action": "Issue rules or orders as needed to carry out the grid data section, including at least one within a year.",
+     "title": "Rules on grid data access",
      "kind": "rule",
      "deadline": "not later than 1 year after the date of enactment of this section",
      "lead": [
@@ -5123,6 +5171,7 @@
     {
      "id": "2111-7",
      "action": "Publish a reference specification setting the data categories, formats or conversion standards, update frequencies and validation standards needed to fully automate interconnection studies without supplemental data requests.",
+     "title": "Publish an interconnection data specification",
      "kind": "data",
      "deadline": "Not later than 1 year after the date of enactment of this Act",
      "lead": [
@@ -5195,6 +5244,7 @@
     {
      "id": "2112-2",
      "action": "Develop an initial compensation plan in consultation with the OPM Director, subject to the Secretary of Energy's approval, then implement it within a further year.",
+     "title": "Pay plan for power marketing administrations",
      "kind": "program",
      "deadline": "Not later than 1 year after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -5431,6 +5481,7 @@
     {
      "id": "2117-1",
      "action": "Establish the Data Center Community Assistance Program to give State, local and Tribal governments, on request, objective and technically sound information, resources and technical assistance on energy, water, infrastructure and economic effects of data center development.",
+     "title": "Start the Data Center Community Assistance Program",
      "kind": "program",
      "deadline": "Not later than 180 days after the date of enactment of this Act, the Secretary shall establish a program",
      "lead": [
@@ -5474,6 +5525,7 @@
     {
      "id": "2117-2",
      "action": "Develop a public, plain-English Data Center Community Toolkit for nontechnical local officials, with model questions, definitions, cooling and rate-structure explainers, case studies and a guide to benefits and tradeoffs.",
+     "title": "Publish the Data Center Community Toolkit",
      "kind": "program",
      "deadline": "Not later than 180 days after the date of enactment of this Act, the Secretary shall develop a Data Center Community Toolkit",
      "lead": [
@@ -5843,6 +5895,7 @@
     {
      "id": "2213-5",
      "action": "Develop or adopt one or more NEPA categorical exclusions, with extraordinary-circumstance exceptions, for low-disturbance renewable energy activities such as small surface disturbances, rooftop and small solar, meteorological towers and geotechnical studies.",
+     "title": "Exclusions for small renewable energy work",
      "kind": "rule",
      "deadline": "Not later than 180 days after the date of enactment of this Act",
      "lead": [
@@ -5869,6 +5922,7 @@
     {
      "id": "2213-6",
      "action": "Promulgate renewable energy project review standards for the regional renewable energy coordination offices to adopt.",
+     "title": "Renewable energy review standards",
      "kind": "rule",
      "deadline": "Not later than 2 years after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -5897,6 +5951,7 @@
     {
      "id": "2214-1",
      "action": "Develop or adopt NEPA categorical exclusions, with extraordinary-circumstance exceptions, for transmission or distribution lines in an approved corridor, for repair, upgrade, reconductoring and grid-enhancing work on existing lines and substations in existing rights-of-way, and for battery storage on disturbed land.",
+     "title": "Exclusions for transmission and storage",
      "kind": "rule",
      "deadline": "Not later than 180 days after the date of enactment of this Act",
      "lead": [
@@ -6011,6 +6066,7 @@
     {
      "id": "2221-1",
      "action": "Develop a NEPA categorical exclusion for geothermal observation test projects (test, monitoring or calibration wells with under 10 acres of disturbance and no permanent roads), and apply the extraordinary-circumstance list in 43 CFR 46.215.",
+     "title": "Exclusion for geothermal test wells",
      "kind": "rule",
      "deadline": "Not later than 1 year after the date of enactment of this section",
      "lead": [
@@ -6408,6 +6464,7 @@
     {
      "id": "2227-2",
      "action": "Report within 5 years, after consulting the geothermal industry and stakeholders, on how cost recovery affected BLM's geothermal program, with recommendations to reauthorize or update it, and post the report on Interior's website.",
+     "title": "Report on geothermal cost recovery",
      "kind": "report",
      "deadline": "Not later than 5 years after the date of enactment of this Act",
      "lead": [
@@ -6433,6 +6490,7 @@
     {
      "id": "2228-1",
      "action": "Identify standard procedures and guidelines for geothermal leasing and permitting that the Bureau of Land Management's Gold Book does not already cover.",
+     "title": "Geothermal leasing and permitting procedures",
      "kind": "study",
      "deadline": "Not later than 1 year after the date of enactment of this Act",
      "lead": [
@@ -6535,6 +6593,7 @@
     {
      "id": "2231-1",
      "action": "Report to Congress on market barriers to developing and fairly paying conventional, storage, conduit and emerging hydropower, with recommendations, the mechanisms that would fix them and ownership models that would lower them.",
+     "title": "Report on hydropower market barriers",
      "kind": "report",
      "deadline": "Not later than 270 days after the date of enactment of this Act",
      "lead": [
@@ -6665,6 +6724,7 @@
     {
      "id": "2233-3",
      "action": "Issue a notice of proposed rulemaking on how to tell a substantial alteration, a non-substantial alteration and routine maintenance apart, building on the November 2025 Notice of Inquiry in Docket RM26-3-000.",
+     "title": "Propose rule on hydropower alterations",
      "kind": "rule",
      "deadline": "Not later than 90 days after the date of enactment of this Act",
      "lead": [
@@ -6785,6 +6845,7 @@
     {
      "id": "2234-4",
      "action": "Promulgate regulations implementing the micro hydrokinetic licensing section, including NEPA categorical exclusions for low-disturbance activities.",
+     "title": "Rules for micro hydrokinetic licensing",
      "kind": "rule",
      "deadline": "Not later than 180 days after the date of enactment of this section",
      "lead": [
@@ -6829,6 +6890,7 @@
     {
      "id": "2241-1",
      "action": "Set up a pay plan for FERC employees, outside the usual federal pay and classification rules, within 1 year, based on an annual survey of comparable public and private pay.",
+     "title": "Pay plan for FERC staff",
      "kind": "staffing",
      "deadline": "Not later than 1 year after the date of enactment of the Bipartisan American Affordability and Jobs Act of 2026",
      "lead": [
@@ -6969,6 +7031,7 @@
     {
      "id": "2252-1",
      "action": "Identify preferred routes on the outer Continental Shelf for transmission cables and sub-seabed infrastructure between offshore generation facilities and to onshore interconnection points, weighing existing rights-of-way, interconnection points and marine impacts.",
+     "title": "Pick offshore transmission routes",
      "kind": "study",
      "deadline": "Not later than 2 years after the date of enactment of this Act, the Secretary and the Secretary of Energy",
      "lead": [
@@ -7054,6 +7117,7 @@
     {
      "id": "2252-4",
      "action": "Issue a final rule under OCSLA section 5 on Federal authorizations for offshore transmission facilities, considering procedures to gather information on rights-of-way, ways to gauge interest in shared or meshed rights-of-way, competitive or noncompetitive issuance, and environmental review for independent and in-corridor projects.",
+     "title": "Final rule on offshore transmission",
      "kind": "rule",
      "deadline": "Not later than 2 years after the date of enactment of this Act, the Secretary, in coordination with other relevant Federal agencies",
      "lead": [

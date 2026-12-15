@@ -1,0 +1,430 @@
+{
+ "generated": "2026-12-13",
+ "sites": [
+  {
+   "name": "Just Security Litigation Tracker",
+   "url": "https://www.justsecurity.org/107087/tracker-litigation-legal-challenges-trump-administration/",
+   "kind": "policy / court-case tracker (1,015 cases at fetch, last updated Dec 12, 2026)",
+   "borrow": [
+    "Summary tiles above the list (cases shown, Plaintiff Wins, Government Wins, Pending and Other) double as filters: clicking a status count filters the table, clicking again clears it. Fits an obligations list where 'overdue / due soon / done' counts are the filter.",
+    "Faceted filter groups with counts beside every option (Issue hierarchy, Case Status, Court, State A.G. role), a 'Current Filters' readout and one Clear Filters button.",
+    "Each row has a primary line (case name, court, docket) plus Filed and Last Update dates; clicking expands the row in place to a summary and update history. Sort menu: Relevance, Newest Filed, Most Recent Update, Case Name; page size 25/50/100/All.",
+    "Search syntax documented under the box (quoted phrases, OR, -exclude, docket numbers matched ignoring leading zeros)."
+   ],
+   "avoid": [
+    "Dense multi-column table (Case, Filings, Filed, State A.G., Status, Last Update) is a desktop layout; do not copy it as-is for phones.",
+    "Page is ~600 KB of HTML with 26 inline SVGs; heavier than a static site should be."
+   ],
+   "mobile": "viewport meta present (width=device-width, initial-scale=1); 1 sticky rule, 1 overflow-x rule, 6 <details> elements and 1 <table> in the markup; breakpoints at 600/768/900/1024. How the table collapses on a phone is not visible from markup.",
+   "fonts": "CSS variables --jst-font (sans) and --jst-serif; Roboto fallback stack; resolved family not read",
+   "accent_colors": "about 3 in stylesheet (teal #115d72, red #e31c3d, near-black #04151f on grey #eff1f3)",
+   "needs_visual_check": true
+  },
+  {
+   "name": "IRA Tracker (Sabin Center + EDF)",
+   "url": "https://iratracker.org/actions/",
+   "kind": "policy implementation tracker (statute provisions by agency, plus a dated action feed)",
+   "borrow": [
+    "Three-part information architecture on one landing page: Database (provisions by agency, 16 agencies with a count each, 119 programs), Tracker (dated agency actions), Litigation. Maps closely to 'obligations by agency' plus 'news'.",
+    "Action feed rows carry a typed label ('Implementation of IRA' vs 'Rollback of IRA'), document type (Final Rule, Guidance, Notice), statute section numbers and a plain-language summary; each links to its own detail page.",
+    "Filters include 'Opportunities with Deadline' and a 'Current Filters' readout; provision filters split status 'at end of Biden administration' from 'current status', which is a clean way to show change over time."
+   ],
+   "avoid": [
+    "Filter row is a stack of five+ dropdowns; on a phone that would push the list below the fold.",
+    "No visible result count or pagination in the fetched markup.",
+    "Typo 'Eligibile' in filter label; counts not shown in filter options."
+   ],
+   "mobile": "viewport meta present; WordPress theme with breakpoints 600/767/782/1023/1200; no sticky or horizontal-scroll rules found; detail pages are separate URLs rather than drawers.",
+   "fonts": "Lato (sans) and Libre Baskerville (serif)",
+   "accent_colors": "1 (dark #302a2c text; red #dc3232 minor)",
+   "needs_visual_check": true
+  },
+  {
+   "name": "Clean Investment Monitor (Rhodium Group + MIT CEEPR)",
+   "url": "https://www.cleaninvestmentmonitor.org/us",
+   "kind": "investment / project pipeline tracker with headline numbers",
+   "borrow": [
+    "Headline-first page: two numbers ($231B past year, down 16%; $59B this quarter, down 22%) then sections for Manufacturing, Energy and Industry, Retail, each opening with a single figure and a pipeline figure ($44B, down 64%). A good model for a one-screen overview of obligations done vs late.",
+    "Three region tabs (Global, US, China) as the top nav, with cards (thumbnail + one sentence) as the entry to each.",
+    "Database facets named in the page: technology, investment type, state, funding status, time period; funding status (announced / under construction / operating) is the planned-vs-actual idea for projects."
+   ],
+   "avoid": [
+    "Interactive charts are not in the HTML (2 images only); data lives behind a separate database-access page, so the landing page itself is mostly text.",
+    "Newsletter form with four fields near the footer is not needed for a static tracker."
+   ],
+   "mobile": "viewport meta present; Webflow build with breakpoints 479/767/991; no sticky nav, no horizontal-scroll rules.",
+   "fonts": "Hanken Grotesk only",
+   "accent_colors": "2 (near-black #0a0a19 text; blues #0082f3 and #0078ad); navy #003c57",
+   "needs_visual_check": true
+  },
+  {
+   "name": "GOV.UK Design System: Complete multiple tasks (task list)",
+   "url": "https://design-system.service.gov.uk/patterns/complete-multiple-tasks/",
+   "kind": "service pattern for step/status lists",
+   "borrow": [
+    "Row = name + optional hint line on the left, status on the right; groups under subheadings. Statuses are tiny: plain black 'Completed' (no background, so attention goes to what is left), blue 'Incomplete', teal 'In progress', grey unlinked 'Cannot start yet', red only for errors.",
+    "Rule that red is reserved for errors, and 'start with the fewest statuses that work'; status text is short sentence-case adjectives.",
+    "Companion Tag component page (https://design-system.service.gov.uk/components/tag/) lists the colour set; useful for a status legend with 5-6 states."
+   ],
+   "avoid": [
+    "Pattern is for a user completing tasks, not for third-party items; no dates or deadlines in the row.",
+    "GOV.UK blue/yellow focus colours (#1d70b8, #ffdd00) tie the look to gov.uk."
+   ],
+   "mobile": "viewport meta includes viewport-fit=cover; pattern is single-column list; the page text gives no explicit mobile guidance.",
+   "fonts": "GDS Transport (arial fallback)",
+   "accent_colors": "1 core (blue #1d70b8) plus yellow focus #ffdd00 and tag colours",
+   "needs_visual_check": false
+  },
+  {
+   "name": "Our World in Data grapher page",
+   "url": "https://ourworldindata.org/grapher/co2-emissions-per-capita",
+   "kind": "data journalism chart page (state comparison via map/table tabs)",
+   "borrow": [
+    "One chart page with Chart / Map / Table tabs over the same data, each URL-addressable; metadata (unit, date range, last updated, next expected update) in a short list under the chart.",
+    "Collapsible sections ('What you should know', FAQs, data sources, how to cite) using 7 <details> elements; depth on demand without leaving the page.",
+    "Download block with CSV, JSON metadata and code samples; transparent about data provenance."
+   ],
+   "avoid": [
+    "Page is 106 KB HTML plus 42 inline SVGs and a JS chart engine; far heavier than a vanilla-JS static site.",
+    "Redirects slugs (co2-emissions-per-capita redirects to co-emissions-per-capita), so cite the final URL."
+   ],
+   "mobile": "viewport meta with minimum-scale=1; breakpoints 768/960/1281; 8 sticky rules, 7 overflow-x rules (tabs and tables scroll sideways).",
+   "fonts": "Lato (UI) and Playfair Display (headings)",
+   "accent_colors": "about 2 (navy #1d3d63 and blue #426591 on grey #f2f2f2); chart series colours separate",
+   "needs_visual_check": true
+  },
+  {
+   "name": "Federal Permitting Dashboard (permits.performance.gov)",
+   "url": "https://www.permits.performance.gov/",
+   "kind": "counter-example: official FAST-41 project dashboard (reached once; later fetches returned 403 Access Denied)",
+   "borrow": [
+    "Only the one successful fetch is the basis: Bootstrap 4 breakpoints (576/768/992/1200) and a Bootstrap status palette (green #28a745, red #dc3545, amber #ffc107, teal #17a2b8, blue #0079c0)."
+   ],
+   "avoid": [
+    "Do not copy the stock-Bootstrap colour set: five saturated status colours compete for attention.",
+    "Intermittent Akamai 'Access Denied' for non-browser clients; the official dashboard cannot be programmatically checked, which is a reason the new site should publish its own data files.",
+    "Page text was not captured, so claims on its list/timeline layout are not made here."
+   ],
+   "mobile": "viewport meta width=device-width, shrink-to-fit=no; 3 sticky rules and 5 overflow-x rules in the CSS.",
+   "fonts": "system stack (-apple-system, Segoe UI, Roboto) plus Font Awesome icons and slick carousel",
+   "accent_colors": "4-5 (blue, green, red, amber, teal)",
+   "needs_visual_check": true
+  },
+  {
+   "name": "Climate TRACE",
+   "url": "https://www.climatetrace.org/",
+   "kind": "data site: stats-first landing, sector tiles, ranked table",
+   "borrow": [
+    "Opening sequence: one headline sentence, four big counts (901M assets, 67 sectors, 9,000 cities), then nine sector tiles each with a count; the same shape could open the tracker with obligations, agencies, projects, states.",
+    "A sector selector drives one at-a-glance block with headline totals and a ranked 'Top 10 countries' table whose rows link into the explorer; a ranked top-10 with a link out avoids showing hundreds of rows on a phone.",
+    "Four use-case cards (Policy, Operations, Accountability, Finance) as audience routing."
+   ],
+   "avoid": [
+    "Landing page is 600 KB of HTML with 40 inline SVGs and an Ant Design runtime; heavy.",
+    "Viewport meta sets maximum-scale=1, user-scalable=no, which blocks pinch zoom (accessibility problem).",
+    "Brand palette uses 6+ saturated hues (purple, pink, olive, amber, orange, blue)."
+   ],
+   "mobile": "viewport meta present but disables zoom; 5 sticky rules, 3 overflow-x rules; breakpoints 700/767/768/860/1023.",
+   "fonts": "APK Protocol (custom, bold weight used heavily) with sans-serif fallback; Ant Design variables",
+   "accent_colors": "6+ (purple #9554ff, pink #e8516c, olive #779608, amber #fbba14, orange #ff6f42, blue #4380f5)",
+   "needs_visual_check": true
+  },
+  {
+   "name": "interconnection.fyi",
+   "url": "https://www.interconnection.fyi/projects",
+   "kind": "project pipeline tracker (54,731 queue projects, U.S. and Canada)",
+   "borrow": [
+    "Top-of-page status counts (Total 54,731; Active 11,590; Operational 9,647; Withdrawn 33,385) are the project-tracker analogue of the 'late / on time' summary.",
+    "Every facet (country, state, power market, status, year, energy type, project type, owner) is a plain link that maps to a URL query parameter, so each filtered view is bookmarkable and indexable with no JS app state.",
+    "Status vocabulary is five words (Active, Operational, Withdrawn, Suspended, Unknown) including an explicit Unknown."
+   ],
+   "avoid": [
+    "Facet lists are long link columns (26 energy types, 31 years, long owner list); on a phone these need a drawer or a select, not a stack.",
+    "Row layout and sorting could not be confirmed from the fetched text."
+   ],
+   "mobile": "viewport meta is bare width=device-width; Chakra UI / Next.js build; one breakpoint at 800px; 1 sticky rule; list-row behaviour on a phone not verified.",
+   "fonts": "Noto Sans (Next font) plus Chakra heading variable; system-ui fallback",
+   "accent_colors": "1 (neutral greys with pale blue #e8f4f9 highlight)",
+   "needs_visual_check": true
+  },
+  {
+   "name": "GitHub Status",
+   "url": "https://www.githubstatus.com/",
+   "kind": "software status page (Atlassian Statuspage)",
+   "borrow": [
+    "Top banner is one sentence ('All Systems Operational'), then component rows each with a name, current status and a 90-day strip of daily bars; a legend maps color to Operational / Degraded / Partial outage / Major outage / Maintenance, with hover text for 'no downtime' and 'no data exists'. A direct model for a per-agency on-time record.",
+    "Incident history grouped by date with a timestamped update timeline per incident, ending in a resolution note; a model for a per-project review-step log.",
+    "Subscribe via email, SMS, Slack, webhook, Atom feed in one control."
+   ],
+   "avoid": [
+    "Viewport sets maximum-scale=1 (zoom disabled).",
+    "Green-only 'good' state hides the problem on a quiet day; for a tracker where most items are late, invert the emphasis.",
+    "Subscription forms (SMS with OTP) are not needed on a static site."
+   ],
+   "mobile": "viewport meta with min and max scale 1.0; breakpoints 450/544/650/768/1012; 1 sticky rule, 1 overflow-x rule; uptime strip is SVG (10 inline SVGs).",
+   "fonts": "Atlassian Sans with Atlassian Mono for numbers; proxima-nova fallback",
+   "accent_colors": "4 status colors (green #2ecc71/#1d8048, red #9c3428, plus yellow/orange) on white; blue #3498db for links",
+   "needs_visual_check": true
+  },
+  {
+   "name": "Next Spaceflight launches",
+   "url": "https://nextspaceflight.com/launches/",
+   "kind": "scheduled-event list with countdowns and 'NET' uncertainty",
+   "borrow": [
+    "Stacked cards with a countdown timer, relative date words ('Today', 'Tomorrow', weekday) before calendar dates, and a 'NET' (no earlier than) marker for unconfirmed dates; direct fit for agency deadlines that slip.",
+    "'Upcoming / Previous' toggle as the top-level split and a single 'Add Filter' control instead of a visible filter bar.",
+    "Explicit placeholders ('Unknown Payload') where data is missing instead of blank cells."
+   ],
+   "avoid": [
+    "76 inline SVGs and image-per-card (rocket thumbnails) add weight; deadlines need no thumbnails.",
+    "Dark theme with purple #7d4bd6 and red #da3432 accents; not needed for a policy tracker."
+   ],
+   "mobile": "viewport meta width=device-width; Tailwind-style build with a single 1920px breakpoint; cards are a single-column stack (1 sticky rule).",
+   "fonts": "Inter (sans) with a mono font variable",
+   "accent_colors": "2-3 (purple #7d4bd6, red #da3432, blue #0076c9) on near-black #161618",
+   "needs_visual_check": true
+  },
+  {
+   "name": "State Climate Policy Dashboard (Climate XChange)",
+   "url": "https://www.climatepolicydashboard.org/",
+   "kind": "50-state map with status legend, state pages and a comparison tool",
+   "borrow": [
+    "Four-word status legend with a one-line definition each (Enacted, In-progress, Partially enacted, Not enacted); 'In-progress' is defined as passed and pending final approval of a plan or regulation. Definitions beside the legend stop readers guessing.",
+    "Three entry routes to the same data: map click to a state page (/states), policy-area tiles (/policies/electricity), and a State Comparison Tool at /states/state-comparison-tool; clean path-based URLs.",
+    "Search with an operator menu (any of these words / all / exact phrase)."
+   ],
+   "avoid": [
+    "Geographic map shades by count of policies; on a phone small northeastern states are hard to tap, which a tile grid fixes.",
+    "Map and filter details were not described in the fetched text; verify behaviour on a phone before borrowing."
+   ],
+   "mobile": "viewport meta present; one breakpoint at 600px; 1 sticky rule; map is inline SVG (11 SVGs) so touch behaviour needs a visual check.",
+   "fonts": "IBM Plex Sans body and IBM Plex Serif; display face via CSS variable",
+   "accent_colors": "about 4 status tints (green #c9e1bd, amber #f4daa6, coral #f9c9bf, grey-teal #c5d3d6) plus teal #007a92 for links",
+   "needs_visual_check": true
+  },
+  {
+   "name": "ACEEE State Energy Efficiency Scorecard 2025",
+   "url": "https://www.aceee.org/state-energy-efficiency-scorecard-2025/",
+   "kind": "50-state ranking (plain numbered list plus a map image)",
+   "borrow": [
+    "States as a single-column numbered list 1 to 51 (DC included) with shared ranks for ties (4, 4, 6); the simplest possible 50-state view that works at any width.",
+    "Row of links to prior editions (2022 back to 2006) as the only secondary nav; a clean way to expose history."
+   ],
+   "avoid": [
+    "Map is an image; the page text gives no per-state link or sort control, and no scores beside ranks, so a reader cannot see why a state ranks where it does."
+   ],
+   "mobile": "viewport meta includes viewport-fit=cover; Funnel Sans; breakpoints 596/740/900/1292; 74 inline SVGs; 1 table; single-column list likely stacks (not confirmed).",
+   "fonts": "Funnel Sans plus CSS variable heading/body/label faces",
+   "accent_colors": "1 (green #7dd0a3) on navy #1e2e47",
+   "needs_visual_check": true
+  },
+  {
+   "name": "Civic Tech Field Guide",
+   "url": "https://civictech.guide/",
+   "kind": "directory / landscape survey of tools (13,642+ entries)",
+   "borrow": [
+    "Three top-level groupings (The Tech, The People, Adjacent Fields) over a long list of categories, with counts stated up front (13,642+ entries, 723+ open source).",
+    "Entry card = image, title, short description, linking to /projects/<slug>; search over the whole knowledge base plus an open-source filter and 'By Issue' listing.",
+    "Includes a 'Graveyard' of discontinued projects, which is a useful status for a tools survey."
+   ],
+   "avoid": [
+    "Home page ships 63 inline SVGs and 259 KB of HTML; a tools survey of dozens of entries needs no category tree this deep."
+   ],
+   "mobile": "viewport meta present; breakpoints 639/767/1023; 2 sticky rules; 1 overflow-x rule.",
+   "fonts": "Space Grotesk (display) with CSS variables for UI, body and mono",
+   "accent_colors": "3 (indigo #1f1a73/#574fd9, mint #67f5c2, lavender #d1ceff) on near-black",
+   "needs_visual_check": true
+  },
+  {
+   "name": "CNCF Cloud Native Landscape",
+   "url": "https://landscape.cncf.io/",
+   "kind": "directory / landscape of tools (client-rendered; only title is in server HTML)",
+   "borrow": [
+    "Known as the reference for a categorized tool landscape with a grid/card mode and a filter sidebar; its Guide page (https://landscape.cncf.io/guide) documents the model. Those features are NOT confirmed from the fetched text (the HTML carries only the title), so treat them as to-verify."
+   ],
+   "avoid": [
+    "Content is rendered by JS and weighs ~600 KB HTML shell; a static tracker should serve plain HTML rows for crawlers and low-end phones."
+   ],
+   "mobile": "viewport meta present; Bootstrap 5 build with breakpoints 576/768/992/1200/1920; 17 sticky rules and 9 overflow-x rules (suggests sticky sidebar and scrolling regions); real phone behaviour unknown.",
+   "fonts": "Bootstrap system sans stack",
+   "accent_colors": "Bootstrap defaults (blue #0d6efd, green #198754, red #dc3545, amber #ffc107); landscape logos add colour",
+   "needs_visual_check": true
+  },
+  {
+   "name": "The Pudding home",
+   "url": "https://pudding.cool/",
+   "kind": "data journalism site noted for restraint",
+   "borrow": [
+    "Single-column feed, one story per row: date, thumbnail, bold lowercase title, one-sentence description; numbered entries (#230 down) and a 'Load More Stories' button instead of pagination.",
+    "One horizontal row of filter tags (All, Our Faves, Popular, Updating, Your Input, Video, Audio) as the only filter; a few tags, not facets.",
+    "Small sticker icons as nav (About, Subscribe, more) keep the header to one line."
+   ],
+   "avoid": [
+    "Playful illustrated icons and lowercase titles are brand voice; a policy tracker needs plain labels.",
+    "Promo interstitial cards (newsletter, merch) inside the feed."
+   ],
+   "mobile": "viewport meta present; breakpoints 400/600/720/960; 1 sticky rule; no horizontal scroll rules.",
+   "fonts": "Atlas Grotesk (sans) and Tiempos Text (serif), with a mono variable",
+   "accent_colors": "story-specific; site chrome is mostly black on white (about 1 accent)",
+   "needs_visual_check": true
+  },
+  {
+   "name": "DOE Building America's Clean Energy Future map",
+   "url": "https://www.energy.gov/invest",
+   "kind": "counter-example: federal investment map with mismatched update dates",
+   "borrow": [
+    "Headline triple ($230B+ announced, 920+ plants, 200,000+ potential jobs) and a downloadable CSV beside a methodology page and FAQ.",
+    "State Fact Sheets section: 50 states in one list, each a link."
+   ],
+   "avoid": [
+    "Two contradictory freshness stamps on one page ('Last update: 1-15-25' on the map, April 16, 2026 on announcements); one visible 'last updated' per dataset.",
+    "State fact sheets are PDFs dated Dec 2024; on a phone a PDF is a dead end.",
+    "Caveat that many listed facilities depend on financing is a footnote, not shown per project."
+   ],
+   "mobile": "viewport meta present; breakpoints 640/768/1024/1280; 2 sticky rules; map is a separate embed (not inspected).",
+   "fonts": "Merriweather (serif) and Figtree (sans) plus Roboto Mono",
+   "accent_colors": "1 (navy #21409a)",
+   "needs_visual_check": true
+  },
+  {
+   "name": "reginfo.gov Unified Agenda",
+   "url": "https://www.reginfo.gov/public/do/eAgendaMain",
+   "kind": "counter-example: official agency regulatory-action listings",
+   "borrow": [
+    "Agency selector with an 'All' option as the first control; only agencies with data are listed.",
+    "Search scoped by tabs (Agenda, Reg Review, ICR)."
+   ],
+   "avoid": [
+    "No viewport meta tag at all in the HTML, so phones render a zoomed-out desktop page.",
+    "Menu is a row of image icons with text labels; long agency list is one run-on block; some controls use JavaScript-only links.",
+    "Arial everywhere, #003399 blue; 6 <table> elements for layout."
+   ],
+   "mobile": "no viewport meta; no media queries found; not usable as a phone reference, which is the point.",
+   "fonts": "Arial",
+   "accent_colors": "1 (blue #003399)",
+   "needs_visual_check": false
+  }
+ ],
+ "patterns": [
+  {
+   "name": "Status task list",
+   "fits_section": "implementation",
+   "description": "A vertical list where each row has the item name (and an optional one-line hint) on the left and a short status on the right, grouped under subheadings. Keep the vocabulary to a handful of words; make 'done' plain text with no background so colour goes only to what is open, and reserve red for a real problem. Suits ~360 obligations grouped by agency.",
+   "example_url": "https://design-system.service.gov.uk/patterns/complete-multiple-tasks/"
+  },
+  {
+   "name": "Status pills with a defined legend",
+   "fits_section": "implementation",
+   "description": "Small coloured tags carrying one word each, with a legend that gives a one-line definition per status (for example 'In-progress: passed and pending final approval'). Use 4-6 statuses at most and keep tag text sentence case. The same pills serve obligations (on time / late / done) and projects (planned / under review / complete).",
+   "example_url": "https://www.climatepolicydashboard.org/"
+  },
+  {
+   "name": "Summary tiles that filter",
+   "fits_section": "implementation",
+   "description": "A row of count tiles above a list (cases shown, wins, losses, pending). Clicking a tile applies that status as a filter and clicking again clears it, so the headline numbers and the filter are one control. Works on a phone as a 2x2 grid.",
+   "example_url": "https://www.justsecurity.org/107087/tracker-litigation-legal-challenges-trump-administration/"
+  },
+  {
+   "name": "Dated step log (update timeline)",
+   "fits_section": "projects",
+   "description": "A reverse-chronological list of timestamped updates for one item, each short, ending in a resolution note. Draw each review step as a row with its planned date, actual date and a status word; no chart is needed for the first version and it reads in one column on a phone.",
+   "example_url": "https://www.githubstatus.com/"
+  },
+  {
+   "name": "Daily bar strip (planned vs actual, Gantt-lite)",
+   "fits_section": "projects",
+   "description": "A thin horizontal strip of fixed-width segments per item, coloured by state, with a legend and hover text for 'no data'. For projects, one segment per review step with a marker where the plan said it would end gives a planned-vs-actual view in about 24px of height. No verified live example of a planned-vs-actual bar was found; the status-page strip is the closest verified analogue.",
+   "example_url": "https://www.githubstatus.com/"
+  },
+  {
+   "name": "Deadline countdown with 'NET' marker",
+   "fits_section": "implementation",
+   "description": "Cards or rows sorted by date, with a countdown, relative date words ('Today', 'Tomorrow', weekday) before calendar dates, and a 'NET' (no earlier than) tag for dates that have not been confirmed. An Upcoming / Previous toggle splits the list. Fits agency deadlines that slip or are revised.",
+   "example_url": "https://nextspaceflight.com/launches/"
+  },
+  {
+   "name": "URL-addressable filters as plain links",
+   "fits_section": "projects",
+   "description": "Every facet value is an anchor that maps to a query string, so a filtered view is a shareable link and a crawlable page without app state. Pair with a visible summary count of the filtered set. On a phone, collapse the long facet lists behind one 'Filter' control (that drawer is not demonstrated by the example).",
+   "example_url": "https://www.interconnection.fyi/projects"
+  },
+  {
+   "name": "Current-filters readout with one Clear",
+   "fits_section": "projects",
+   "description": "A single line under the filter controls that names every active filter and offers one Clear button, plus counts beside each filter option. Prevents the common phone failure of a hidden active filter producing an empty list.",
+   "example_url": "https://iratracker.org/actions/"
+  },
+  {
+   "name": "Expand in place vs separate detail page",
+   "fits_section": "projects",
+   "description": "Two ways to give a row depth. Expand-in-place keeps a reader in the list and suits a short summary plus update history; a separate URL per item suits long records and sharing. A static site can do both: a details element in the row and a stable page per item that the row links to.",
+   "example_url": "https://www.justsecurity.org/107087/tracker-litigation-legal-challenges-trump-administration/"
+  },
+  {
+   "name": "Square tile-grid state map",
+   "fits_section": "states",
+   "description": "Each state is an equal square so small states carry the same visual weight as large ones; tile colour or number shows a count or status, a legend scales to the largest value, and on a phone only one map is shown at a time with the choice moved into a dropdown. Only a design write-up was fetched, not a production tracker, so tap behaviour is unverified.",
+   "example_url": "https://wmerrow.github.io/work/policy-tracker.html"
+  },
+  {
+   "name": "Map click to state page plus compare tool",
+   "fits_section": "states",
+   "description": "The map is the entry point; each state links to a path-based page (/states/...), and a separate compare page lays several states side by side. Pair with a plain list of the 50 states as the fallback and for phones.",
+   "example_url": "https://www.climatepolicydashboard.org/"
+  },
+  {
+   "name": "Chart / Map / Table tabs over one dataset",
+   "fits_section": "states",
+   "description": "The same numbers offered as three tabs, with unit, date range and last-updated in a short list under them and sources, FAQs and downloads in collapsible sections. Lets a phone reader take the table while a desktop reader takes the map.",
+   "example_url": "https://ourworldindata.org/grapher/co2-emissions-per-capita"
+  },
+  {
+   "name": "Headline numbers then ranked top 10",
+   "fits_section": "implementation",
+   "description": "A page that opens with 3-4 big counts, then category tiles each with a count, then a ranked top-10 table whose rows link to the full explorer. Keeps the first screen short and avoids rendering hundreds of rows on a phone.",
+   "example_url": "https://www.climatetrace.org/"
+  }
+ ],
+ "not_reachable": [
+  {
+   "name": "Jack Conness IRA investments page",
+   "url": "https://jackconness.com/ira-investments",
+   "why": "Reachable but stale: states 'Last Updated: 01/16/23', $47B / 32,000 jobs headline only, no list or filters in the fetched text. Not useful as a reference."
+  },
+  {
+   "name": "GovTrack",
+   "url": "https://www.govtrack.us/congress/bills/119/hr1",
+   "why": "HTTP 403 to both WebFetch and a browser-UA request"
+  },
+  {
+   "name": "Congress.gov",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Electricity Maps app",
+   "url": "https://app.electricitymaps.com/",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "LegiScan",
+   "url": "https://www.legiscan.com/",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "ClinicalTrials.gov",
+   "url": "https://clinicaltrials.gov/",
+   "why": "Returned a reCAPTCHA 'Checking your browser' page"
+  },
+  {
+   "name": "Lawfare litigation tracker",
+   "url": "https://www.lawfaremedia.org/projects-series/tracking-trump-administration-litigation",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "ProPublica Trump tracker series",
+   "url": "https://www.propublica.org/series/trump-tracker",
+   "why": "HTTP 404"
+  }
+ ]
+}

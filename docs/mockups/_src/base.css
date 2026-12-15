@@ -1,0 +1,49 @@
+/* Structure shared by the three directions: reset, the page shell and the navigation.
+   Each direction file that follows sets the tokens and draws every component. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light dark; scroll-padding-top: 68px; }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+i { font-style: normal; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 10; padding: 12px 16px; background: var(--surface); color: var(--ink); }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 8px 0 16px; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.brand { display: flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.bsub { font-weight: 400; color: var(--muted); font-size: 13px; }
+.more { margin-left: auto; position: relative; }
+.more summary { display: flex; align-items: center; justify-content: center; min-width: 56px; min-height: 44px; padding: 0 12px; cursor: pointer; list-style: none; font-size: 14px; color: var(--muted); border-radius: 8px; }
+.more summary::-webkit-details-marker { display: none; }
+.more .menu { position: absolute; right: 0; top: 50px; min-width: 200px; padding: 6px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / .18); }
+.more .menu a, .more .menu button { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; background: none; border: 0; border-radius: 8px; text-align: left; text-decoration: none; cursor: pointer; }
+
+/* One nav element: a bar fixed to the bottom on phones, part of the header from 768px. */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--rule); }
+.nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; font-size: 11px; line-height: 1.1; text-decoration: none; color: var(--muted); }
+.nav a[aria-current] { color: var(--nav-on); font-weight: 700; }
+.nav svg { width: 22px; height: 22px; }
+
+main { padding: 20px 16px 40px; margin: 0 auto; max-width: 720px; }
+.foot { padding: 24px 16px 96px; margin: 0 auto; max-width: 720px; color: var(--muted); font-size: 13px; }
+.foot p + p { margin-top: 8px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 768px) {
+  .top { height: 64px; padding: 0 24px; gap: 16px; }
+  .nav { position: static; display: flex; gap: 2px; padding: 0; margin-left: 16px; background: none; border: 0; }
+  .nav a { flex-direction: row; min-height: 44px; padding: 0 14px; font-size: 15px; border-radius: 8px; }
+  .nav svg { display: none; }
+  main { padding: 32px 24px 48px; }
+  .foot { padding: 24px 24px 48px; }
+}
+@media (min-width: 1100px) {
+  main, .foot { max-width: 1160px; }
+}

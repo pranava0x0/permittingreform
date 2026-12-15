@@ -1,8 +1,11 @@
 """The build: no dangling references, and the committed site data matches its sources."""
+import contextlib
 import html
+import io
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 from unittest.mock import patch
@@ -27,6 +30,21 @@ class Build(unittest.TestCase):
             with patch.object(build, "SITE", Path(tmp)):
                 _, _, errors = build.build()
             self.assertTrue(any("PDF differs" in e for e in errors))
+
+    def test_main_writes_the_generated_pages_into_its_own_site_dir(self):
+        # build.main once called pages.write without site=, so with SITE redirected the law page went to the
+        # redirect and Home, Agencies and the agency pages still went to the real site/.
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            shutil.copytree(ROOT / "site", site)
+            for rel in ("index.html", "agencies.html"):
+                (site / rel).unlink()
+            shutil.rmtree(site / "agencies")
+            with patch.object(build, "SITE", site), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(build.main(), 0)
+            self.assertTrue((site / "index.html").is_file())
+            self.assertTrue((site / "agencies.html").is_file())
+            self.assertTrue(any((site / "agencies").glob("*.html")))
 
     def test_changed_review_inputs_mark_saved_coverage_stale(self):
         with patch.object(billtext, "review_fingerprint", return_value="different-inputs"):
@@ -67,7 +85,7 @@ class Build(unittest.TestCase):
 
     def test_static_reader_pages_are_discoverable_and_sourced(self):
         sitemap = (ROOT / "site/sitemap.xml").read_text()
-        index = (ROOT / "site/index.html").read_text()
+        index = (ROOT / "site/law.html").read_text()
         for name in build.READER_PAGES:
             url = f"{build.SITE_URL}{name}.html"
             page = (ROOT / f"site/{name}.html").read_text()
@@ -561,7 +579,7 @@ class Positions(unittest.TestCase):
         full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
         issues = (ROOT / "site/issues.html").read_text(encoding="utf-8")
         votes = (ROOT / "site/votes.html").read_text(encoding="utf-8")
-        index = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        index = (ROOT / "site/law.html").read_text(encoding="utf-8")
         for rc in CORE["votes"]["roll_calls"]:
             self.assertIn(f"### Vote {rc['number']}, {rc['date']}", full)
             self.assertIn(f'id="vote-{rc["number"]}"', votes)
@@ -663,7 +681,7 @@ class House(unittest.TestCase):
         votes = (ROOT / "site/votes.html").read_text(encoding="utf-8")
         full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
         self.assertIn("votes.html#house", (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
-        self.assertIn('href="votes.html#house"', (ROOT / "site/index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="votes.html#house"', (ROOT / "site/law.html").read_text(encoding="utf-8"))
         checked = {r["where"]: r for r in check_quotes.web_quotes(CORE)}
         linked = set(__import__("check_links").collect(CORE)) if hasattr(__import__("check_links"), "collect") else None
         for m in h["members"]:

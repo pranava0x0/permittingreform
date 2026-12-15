@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""The generated pages: Home, Agencies (the deadline calendar and one page per agency) and the shared header
+that The law (site/law.html, the earlier single page) sits under. tools/build.py calls write(); run alone, this
+module rebuilds only these pages from data/agencies.json and data/projects/summary.json.
+
+  python3 tools/pages.py
+
+Every page is static HTML with a status worked out on the build day (tools/build.py BUILD_DAY; the Pages
+workflow rebuilds daily). Styles: site/shell.css (tokens, header, bottom bar) and site/signal.css (page parts).
+"""
+from __future__ import annotations
+
+import collections
+import datetime as dt
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agencies  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+PROJECTS = ROOT / "data/projects/summary.json"
+APP_JS = SITE / "app.js"
+LAW = "law.html"
+SOON_DAYS = 30
+HOME_ROWS = 3
+OPEN_GROUPS = 2  # date groups open on the Agencies page
+STRIP_FROM, STRIP_TO = (2026, 12), (2028, 12)
+MONTHS = agencies.MONTHS
+SITE_NAME = "Permitting Reform"
+ICONS = {
+    "Home": '<path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/>',
+    "Agencies": '<path d="M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+    "The law": '<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',
+}
+# Destinations in the bar. Projects and States join when their pages exist.
+NAV = (("index.html", "Home"), ("agencies.html", "Agencies"), (LAW, "The law"))
+STATUS_WORD = {"ok": "Met", "soon": "Due soon", "late": "Late", "idle": "Not due"}
+# A route the old single page served that now has a page of its own. Every other route stays in The law.
+MOVED = {"deadlines": "agencies.html", "agencies": "agencies.html#by-agency"}
+
+e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
+CURRENT, YEAR = ' aria-current="page"', ' class="yr"'
+
+
+# ---------------------------------------------------------------- dates
+
+def fmt(d: dt.date, long: bool = True) -> str:
+    m = MONTHS[d.month - 1]
+    return f"{m if long else m[:3]} {d.day}, {d.year}"
+
+
+def span_days(n: int) -> str:
+    n = abs(n)
+    return f"{n / 365:.1f} years" if n >= 365 else f"{n} day" + ("" if n == 1 else "s")
+
+
+def rel(d: dt.date, today: dt.date) -> str:
+    n = (d - today).days
+    if n in (0, 1, -1):
+        return ("today", "tomorrow", "yesterday")[n]
+    return f"in {span_days(n)}" if n > 0 else f"{span_days(n)} ago"
+
+
+def time_tag(d: dt.date, long: bool = True) -> str:
+    return f'<time datetime="{d.isoformat()}">{fmt(d, long)}</time>'
+
+
+def cal(d: dt.date) -> str:
+    return f'<time datetime="{d.isoformat()}">{fmt(d, False)}</time>'
+
+
+# ---------------------------------------------------------------- data
+
+def due_of(a: dict) -> str | None:
+    """The day an action is due: counted from enactment, or a calendar date in the text (as the law's Deadlines view reads it)."""
+    c = a.get("clock") or {}
+    return a.get("due") or (c.get("date") if c.get("type") == "date" else None)
+
+
+def load(today: dt.date, doc: dict | None = None) -> dict:
+    """Deadlines with a status on `today`, the registry, the agencies that lead an action, the dates for States."""
+    if doc is None:
+        errors: list[str] = []
+        doc = agencies.build(errors)
+        if errors or doc is None:
+            raise SystemExit("pages: agencies.build failed: " + "; ".join(errors[:3]))
+    reg = doc["registry"]
+    done = {k for k, v in doc["implementation"].get("status", {}).items() if v.get("status") == "done"}
+    deadlines, state_dates = [], []
+    for s in doc["sections"]:
+        for d in s.get("state_dates", []):
+            state_dates.append({**d, "section": s["section"], "heading": s["heading"], "day": dt.date.fromisoformat(d["on"])})
+        for a in s["actions"]:
+            due = due_of(a)
+            if not due:
+                continue
+            leads: list[str] = []
+            for x in a["lead"]:
+                key = reg[x["agency"]].get("parent", x["agency"])
+                if key not in leads:
+                    leads.append(key)
+            d = dt.date.fromisoformat(due)
+            left = (d - today).days
+            status = "ok" if a["id"] in done else "late" if left < 0 else "soon" if left <= SOON_DAYS else "idle"
+            deadlines.append({"id": a["id"], "section": s["section"], "title": a["title"], "action": a["action"],
+                              "due": d, "leads": leads, "status": status})
+    if not deadlines:
+        raise SystemExit("pages: no action has a due date; check data/implementation.json enacted")
+    deadlines.sort(key=lambda x: (x["due"], x["id"]))
+    state_dates.sort(key=lambda x: x["day"])
+    # A page for every agency (or parent) that leads a dated deadline. Any other agency, and a role ("Every agency",
+    # "The lead agency"), keeps its full view in The law, where its old address still lands.
+    lead_keys = sorted({k for d in deadlines for k in d["leads"] if reg[k].get("kind") != "role"})
+    return {"deadlines": deadlines, "registry": reg, "index": doc["index"], "lead_keys": lead_keys,
+            "state_dates": state_dates, "enacted": doc["implementation"]["enacted"]["date"]}
+
+
+def counts(deadlines: list[dict]) -> collections.Counter:
+    return collections.Counter(d["status"] for d in deadlines)
+
+
+def project_summary() -> dict:
+    s = json.loads(PROJECTS.read_text(encoding="utf-8"))
+    for key in ("projects", "projects open", "projects open by status", "law clock results", "as_of"):
+        if key not in s:
+            raise SystemExit(f"pages: data/projects/summary.json has no {key!r}; run make projects")
+    return s
+
+
+def law_routes(js: str | None = None) -> list[str]:
+    """The routes the law's router knows: the keys of TITLES in site/app.js."""
+    js = js if js is not None else APP_JS.read_text(encoding="utf-8")
+    m = re.search(r"const TITLES = \{([^}]*)\}", js)
+    if not m:
+        raise SystemExit("pages: no TITLES in site/app.js")
+    return re.findall(r"(\w+):", m[1])
+
+
+def redirect_script(pages: list[str]) -> str:
+    """Runs before first paint on Home: an old #/route address goes to its new page (see MOVED), else to The law."""
+    return ("<script>/* Old addresses: #/<route> */(function(){var h=location.hash;if(h.indexOf(\"#/\")!==0)return;"
+            "var p=h.slice(2).split(\"/\"),M=" + json.dumps(MOVED, separators=(",", ":")) + ",A=" + json.dumps(pages, separators=(",", ":")) + ";"
+            "location.replace(p[0]===\"agencies\"&&p[1]?(A.indexOf(p[1])>=0?\"agencies/\"+p[1]+\".html\":\"" + LAW + "\"+h)"
+            ":(Object.prototype.hasOwnProperty.call(M,p[0])&&M[p[0]])||\"" + LAW + "\"+h)})();</script>\n")
+
+
+# ---------------------------------------------------------------- shell
+
+THEME_SCRIPT = ('<script>(function(){var t=null;try{t=sessionStorage.getItem("pr-theme")}catch(x){}'
+                'if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";'
+                'document.documentElement.setAttribute("data-theme",t)})();</script>\n')
+
+
+def header(current: str, up: str = "") -> str:
+    """The shared header. On phones the nav is a bar fixed to the bottom; from 768px it sits in the header."""
+    links = "".join(
+        f'<a href="{up}{href}"{CURRENT if name == current else ""}>'
+        f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+        f"<span>{name}</span></a>" for href, name in NAV)
+    return (f'<header class="sh-top"><a class="sh-brand" href="{up}index.html"><span class="sh-mark" aria-hidden="true"></span>'
+            f'<span class="sh-name">{SITE_NAME}</span><span class="sh-sub">H.R. 2347</span></a>'
+            f'<nav class="sh-nav" aria-label="Sections">{links}</nav>'
+            f'<details class="sh-more"><summary>More</summary><div class="sh-menu">'
+            f'<a href="{up}{LAW}#/method">Method</a>'
+            f'<button type="button" id="theme-toggle" data-theme-toggle>Dark theme</button></div></details></header>')
+
+
+def page(*, site_url: str, path: str, title: str, description: str, body: str, current: str, body_class: str, as_of: str,
+         sources: list[str], v: dict[str, str], head_extra: str = "") -> str:
+    up = "../" * path.count("/")
+    url = site_url + ("" if path == "index.html" else path)
+    foot = "".join(f"<p>{s}</p>" for s in sources)
+    return f"""<!doctype html>
+<html lang="en" class="signal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{head_extra}<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{SITE_NAME}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{url}">
+<meta name="color-scheme" content="light dark">
+{THEME_SCRIPT}<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{up}shell.css?v={v['shell.css']}">
+<link rel="stylesheet" href="{up}signal.css?v={v['signal.css']}">
+</head>
+<body class="p-{body_class}">
+<a class="sh-skip" href="#main">Skip to content</a>
+{header(current, up)}
+<main id="main">
+{body}
+</main>
+<footer class="sh-foot">{foot}<p>Updated {fmt(dt.date.fromisoformat(as_of))}</p></footer>
+<script src="{up}shell.js?v={v['shell.js']}"></script>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------- parts
+
+def who(d: dict, reg: dict) -> str:
+    return ", ".join(reg[k]["short"] for k in d["leads"])
+
+
+def deadline_row(d: dict, reg: dict, today: dt.date, up: str = "") -> str:
+    return (f'<li class="row drow s-{d["status"]}" id="d-{e(d["id"])}">'
+            f'<span class="when">{cal(d["due"])}<span class="rel">{rel(d["due"], today)}</span></span>'
+            f'<span class="what"><span class="who">{e(who(d, reg))}</span>'
+            f'<a class="act" href="{up}{LAW}#/implementation/{e(d["section"])}">{e(d["title"])}</a></span>'
+            f'<span class="st">{STATUS_WORD[d["status"]]}</span></li>')
+
+
+def strip(deadlines: list[dict]) -> str:
+    """One column a month from the month of signing to December 2028, one dot a deadline."""
+    by_month: dict[tuple[int, int], list[dict]] = collections.defaultdict(list)
+    for d in deadlines:
+        by_month[(d["due"].year, d["due"].month)].append(d)
+    cols = []
+    y, m = STRIP_FROM
+    while (y, m) <= STRIP_TO:
+        marks = "".join(f'<i class="s-{d["status"]}"></i>' for d in by_month.get((y, m), []))
+        cols.append(f'<li{YEAR if m == 1 else ""}><span class="stack">{marks}</span><span class="ml">{MONTHS[m - 1][0]}</span></li>')
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    later = [d for d in deadlines if (d["due"].year, d["due"].month) > STRIP_TO]
+    label = "; ".join(f"{MONTHS[k[1] - 1]} {k[0]}: {len(v)}" for k, v in sorted(by_month.items()))
+    tail = f'<p class="strip-tail">{len(later)} more by {later[-1]["due"].year}</p>' if later else ""
+    return (f'<figure class="strip-fig"><ol class="strip" role="img" aria-label="Deadlines each month. {e(label)}">{"".join(cols)}</ol>'
+            f'<figcaption><span class="axis"><span>Dec 2026</span><span>2027</span><span>2028</span></span>{tail}</figcaption></figure>')
+
+
+def matrix(deadlines: list[dict]) -> str:
+    c = counts(deadlines)
+    label = f'{len(deadlines)} deadlines: {c["ok"]} met, {c["late"]} late, {c["soon"]} due within {SOON_DAYS} days, {c["idle"]} not due yet'
+    return f'<div class="matrix" role="img" aria-label="{e(label)}">' + "".join(f'<i class="s-{d["status"]}"></i>' for d in deadlines) + "</div>"
+
+
+def state_rows(data: dict, today: dt.date, up: str = "") -> str:
+    return "".join(
+        f'<li class="row drow srow"><span class="when">{cal(x["day"])}<span class="rel">{rel(x["day"], today)}</span></span>'
+        f'<span class="what"><span class="who">States</span><span class="act">{e(x["what"])}</span>'
+        f'<a class="sec" href="{up}{LAW}#/bill/sec/{e(x["section"])}">Sec. {e(x["section"])}</a></span></li>' for x in data["state_dates"])
+
+
+# ---------------------------------------------------------------- pages
+
+def home(data: dict, proj: dict, today: dt.date) -> str:
+    ds, reg = data["deadlines"], data["registry"]
+    c = counts(ds)
+    ahead = [d for d in ds if d["status"] != "ok" and d["due"] >= today]
+    nxt = ahead[0] if ahead else None
+    lede = (f'Next due <a href="agencies.html#d-{e(nxt["id"])}">{fmt(nxt["due"])}</a>, {rel(nxt["due"], today)}.' if nxt else "None due ahead.")
+    tiles = "".join(f'<a class="tile s-{k}" href="agencies.html"><b>{c[k]}</b><span>{w}</span></a>'
+                    for k, w in (("late", "late"), ("soon", "due soon"), ("idle", "not due")))
+    coming = "".join(deadline_row(d, reg, today) for d in ahead[:HOME_ROWS])
+    by = proj["projects open by status"]
+    law = proj["law clock results"]
+    dash = dt.date.fromisoformat(proj["as_of"]["dashboard"])
+    clock_tiles = "".join(f'<div class="tile s-{k}"><b>{law.get("law_2023:" + r, 0)}</b><span>{w}</span></div>'
+                          for k, r, w in (("ok", "met", "met"), ("late", "missed", "missed"), ("late", "overdue", "overdue"), ("idle", "running", "running")))
+    return f"""<section class="hero"><div class="hero-in"><h1><span class="big">{c["ok"]}<small> of {len(ds)}</small></span> deadlines met</h1>
+<p class="lede">{lede}</p></div>{matrix(ds)}</section>
+<section class="tiles" aria-label="Deadlines by status">{tiles}</section>
+<section class="block b-coming" aria-labelledby="h-coming"><h2 id="h-coming">Coming due</h2>
+<ol class="rows">{coming}</ol>
+<a class="all" href="agencies.html">All {len(ds)} deadlines</a></section>
+<section class="block b-strip" aria-labelledby="h-strip"><h2 id="h-strip">Every deadline</h2>
+{strip(ds)}</section>
+<section class="block b-projects" aria-labelledby="h-proj"><h2 id="h-proj">Projects in federal review</h2>
+<div class="tiles t-proj"><div class="tile"><b>{proj["projects open"]}</b><span>open</span></div>
+<div class="tile"><b>{by.get("In Progress", 0)}</b><span>in progress</span></div>
+<div class="tile s-idle"><b>{by.get("Paused", 0)}</b><span>paused</span></div></div>
+<h3 class="sub">Reviews held to the 2023 time limits</h3>
+<div class="tiles t-clock">{clock_tiles}</div>
+<p class="src">Permitting Dashboard, {fmt(dash)}</p></section>
+<section class="block b-actions" aria-labelledby="h-act"><h2 id="h-act">Agency actions</h2>
+<p class="empty">None recorded yet.</p></section>"""
+
+
+def agencies_page(data: dict, today: dt.date) -> str:
+    ds, reg = data["deadlines"], data["registry"]
+    groups: dict[dt.date, list[dict]] = collections.defaultdict(list)
+    for d in ds:
+        groups[d["due"]].append(d)
+    first_open = next((i for i, (due, _) in enumerate(sorted(groups.items())) if due >= today), 0)
+    by_date = []
+    for i, (due, g) in enumerate(sorted(groups.items())):
+        n = len(g)
+        by_date.append(
+            f'<details class="dgroup"{" open" if first_open <= i < first_open + OPEN_GROUPS else ""} id="g-{due.isoformat()}"><summary>'
+            f'<span class="gd">{time_tag(due)}</span><span class="rel">{rel(due, today)}</span>'
+            f'<span class="n">{n} deadline{"" if n == 1 else "s"}</span></summary>'
+            f'<ol class="rows">{"".join(deadline_row(d, reg, today) for d in g)}</ol></details>')
+    per: dict[str, list[dict]] = collections.defaultdict(list)
+    for d in ds:
+        for k in d["leads"]:
+            per[k].append(d)
+    by_agency = []
+    for k, g in sorted(per.items(), key=lambda kv: (-len(kv[1]), reg[kv[0]]["short"])):
+        # Once every deadline is met or past, there is no "next": the row names the last one and takes the colour of
+        # the worst status (a late deadline outranks a met one).
+        ahead = [d for d in g if d["status"] != "ok" and d["due"] >= today]
+        if ahead:
+            lead, when = ahead[0]["status"], f'next {time_tag(ahead[0]["due"], False)}'
+        else:
+            lead, when = ("late" if any(d["status"] == "late" for d in g) else "ok"), f'last due {time_tag(g[-1]["due"], False)}'
+        n = len(g)
+        tag = f'a href="agencies/{e(k)}.html"' if k in data["lead_keys"] else "div"
+        by_agency.append(
+            f'<li class="row arow s-{lead}"><{tag}>'
+            f'<span class="an">{e(reg[k]["short"])}</span><span class="af">{e(reg[k]["name"])}</span>'
+            f'<span class="n">{n} deadline{"" if n == 1 else "s"}, {when}</span></{tag.split()[0]}></li>')
+    return f"""<section class="phead"><h1>Agency deadlines</h1></section>
+<div class="seg" role="group" aria-label="Arrange deadlines"><a href="#by-date" aria-current="true">By date</a><a href="#by-agency">By agency</a></div>
+<section class="block by-date" id="by-date" aria-label="By date">
+{strip(ds)}
+<div class="groups">{"".join(by_date)}</div>
+<h2 class="states-h" id="states">Dates for States</h2>
+<ol class="rows">{state_rows(data, today)}</ol></section>
+<section class="block by-agency" id="by-agency" aria-label="By agency">
+<ol class="rows">{"".join(by_agency)}</ol>
+<a class="all" href="{LAW}#/agencies">Every agency and action</a></section>"""
+
+
+def agency_page(k: str, data: dict, today: dt.date) -> str:
+    reg, ds = data["registry"], data["deadlines"]
+    mine = [d for d in ds if k in d["leads"]]
+    ahead = [d for d in mine if d["status"] != "ok" and d["due"] >= today]
+    n_lead = len(data["index"][k]["lead"])
+    parts = [f'<p class="crumb"><a href="../agencies.html#by-agency">Agencies</a></p>',
+             f'<section class="phead"><h1>{e(reg[k]["name"])}</h1></section>']
+    if ahead:
+        nx = ahead[0]
+        parts.append(f'<section class="nextcard"><h2>{e(nx["title"])}</h2>'
+                     f'<p class="nc-when">Due {time_tag(nx["due"])} <span class="rel">{rel(nx["due"], today)}</span></p>'
+                     f'<p class="nc-by"><a href="../{LAW}#/implementation/{e(nx["section"])}">Sec. {e(nx["section"])}</a></p></section>')
+    rest = [d for d in mine if not ahead or d is not ahead[0]]
+    if rest:
+        parts.append(f'<section class="block" aria-labelledby="h-more"><h2 id="h-more">{"More deadlines" if ahead else "Deadlines"}</h2>'
+                     f'<ol class="rows">{"".join(deadline_row(d, reg, today, "../") for d in rest)}</ol></section>')
+    parts.append(f'<a class="all" href="../{LAW}#/agencies/{e(k)}">All {n_lead} action{"" if n_lead == 1 else "s"}</a>')
+    return "\n".join(parts)
+
+
+# ---------------------------------------------------------------- write
+
+def asset_versions(site: Path) -> dict[str, str]:
+    import hashlib
+    return {name: hashlib.sha256((site / name).read_bytes()).hexdigest()[:8] for name in ("shell.css", "signal.css", "shell.js")}
+
+
+def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -> list[str]:
+    """Writes Home, Agencies and one page per agency. Returns the paths written, relative to site/."""
+    site = site or SITE
+    data = load(today)
+    proj = project_summary()
+    v = asset_versions(site)
+    dash_as_of = fmt(dt.date.fromisoformat(proj["as_of"]["dashboard"]))
+    law_src = '<a href="{up}law.html#/method">Passed text of H.R. 2347, Public Law 119-155</a>'
+    written = []
+
+    def put(path: str, **kw) -> None:
+        up = "../" * path.count("/")
+        out = page(site_url=site_url, path=path, as_of=as_of, v=v, sources=[law_src.format(up=up)] + kw.pop("extra_sources", []), **kw)
+        target = site / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists() or target.read_text(encoding="utf-8") != out:
+            target.write_text(out, encoding="utf-8")
+        written.append(path)
+
+    c = counts(data["deadlines"])
+    put("index.html", title=f"{SITE_NAME}: is the permitting law on schedule?",
+        description=f'{c["ok"]} of {len(data["deadlines"])} deadlines the 2026 permitting law (H.R. 2347) sets for federal agencies are met. '
+                    f'{proj["projects open"]} projects are open in federal environmental review.',
+        body=home(data, proj, today), current="Home", body_class="index",
+        extra_sources=[f"Permitting Dashboard, {dash_as_of}"], head_extra=redirect_script(data["lead_keys"]))
+    put("agencies.html", title=f"Agency deadlines · {SITE_NAME}",
+        description="Every deadline H.R. 2347 sets for a federal agency, by date and by agency, with what is due and whether it is met.",
+        body=agencies_page(data, today), current="Agencies", body_class="agencies")
+    for k in data["lead_keys"]:
+        name = data["registry"][k]["name"]
+        put(f"agencies/{k}.html", title=f"{name} · {SITE_NAME}",
+            description=f"What H.R. 2347 orders {name} to do and by when.",
+            body=agency_page(k, data, today), current="Agencies", body_class="agency")
+    keep = {f"agencies/{k}.html" for k in data["lead_keys"]}
+    for old in (site / "agencies").glob("*.html"):
+        if f"agencies/{old.name}" not in keep:
+            old.unlink()
+    return written
+
+
+def main() -> int:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build  # noqa: E402  (BUILD_DAY and DATA_AS_OF)
+    written = write(dt.date.fromisoformat(build.BUILD_DAY), build.DATA_AS_OF, build.SITE_URL)
+    print(f"pages: {len(written)} pages -> site/ (index.html, agencies.html, {len(written) - 2} agency pages)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

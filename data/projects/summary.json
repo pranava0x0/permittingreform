@@ -1,0 +1,71 @@
+{
+ "as_of": {
+  "dashboard": "2026-12-12",
+  "fr_notices": "2026-12-14"
+ },
+ "crosswalk proposed": 107,
+ "events": 16306,
+ "fetched_at": {
+  "dashboard": "2026-12-14T01:29:14Z",
+  "fr_notices": "2026-12-14T01:29:37Z"
+ },
+ "file bytes": {
+  "clocks.json": 870314,
+  "crosswalk.json": 29074,
+  "events.json": 3690940,
+  "notices.json": 503133,
+  "processes.json": 1705460,
+  "projects.json": 1196465
+ },
+ "law clock results": {
+  "law_2023:ended": 17,
+  "law_2023:met": 198,
+  "law_2023:missed": 76,
+  "law_2023:overdue": 90,
+  "law_2023:running": 77
+ },
+ "notices": 841,
+ "notices joined to a project by exact id": 0,
+ "processes": 5564,
+ "projects": 1779,
+ "projects open": 582,
+ "projects open by status": {
+  "In Progress": 464,
+  "Paused": 99,
+  "Planned": 19
+ },
+ "projects_with_events": 1709,
+ "record of decision clocks": {},
+ "reviews (Dashboard EA and EIS)": 1743,
+ "reviews by law basis": {
+  "law_2023": 458,
+  "none": 1285
+ },
+ "reviews open": 306,
+ "source stats": {
+  "dashboard": {
+   "conflicting project_lat": 1,
+   "conflicting project_lon": 1,
+   "events flagged actual_after_data_date": 3,
+   "events flagged implausible_date": 6,
+   "milestones marked not applicable but dated (kept)": 304,
+   "milestones with no date (dropped)": 8867,
+   "rows without an action": 49
+  },
+  "fr_notices": {
+   "EIS numbers listed twice (kept first)": 2,
+   "amended EIS numbers filed before the window": 4,
+   "amended entries": 61,
+   "classified epa_weekly_eis_list": 173,
+   "classified final_eis_and_rod": 12,
+   "classified noa_draft_eis": 120,
+   "classified noa_final_eis": 131,
+   "classified notice_of_intent": 235,
+   "classified notice_withdrawn": 30,
+   "classified record_of_decision": 140,
+   "classified unclassified": 653,
+   "weekly entries": 757,
+   "weekly entries unparsed": 0
+  }
+ }
+}

@@ -83,6 +83,36 @@ The official text is the Government Publishing Office print `BILLS-119hr2347eas`
 - The Implementation map is `data/agencies.json`, written by `python3 tools/agencies.py merge` from `data/research/agencies-2026-12-01/part-*.json` and `deep.json`. Edit the parts, never the merged file. Every lead and support span must sit once in its section of the passed text; `python3 tools/agencies.py check` runs the build's checks alone.
 - The Implementation CSV and Excel files (`site/data/implementation.csv`, `.xlsx`) carry judgment columns kept out of the site: key action, recommended supporting agencies, DOE lead office, supporting offices and reason, and open questions (from `data/research/recommend-2026-12-03/questions-*.json`, contract in `QUESTIONS-CONTRACT.md`). `python3 tools/recommend.py merge` writes `data/recommendations.json` from the agencies with a stake, the closer reading (`deep*.json`) and `data/research/recommend-2026-12-03/`; rerun it after any agencies merge. The build fails if an action has no row, a DOE office is off the list in `tools/recommend.py`, or an action with no supporting agency gives no reason.
 
+## Projects
+
+`make projects` fetches every project source, normalizes it and writes `data/projects/`: `projects`, `processes`, `events`, `notices`, `clocks`, `crosswalk` and `summary.json`. The raw responses it parses are committed, gzipped, under `data/projects/raw/<source>/` with an `index.json` giving each URL's fetch time and sha256 (about 1.9 MB). A run reads that snapshot and downloads only what it lacks, so a fresh checkout rebuilds `data/projects/` with no network: `make projects OFFLINE=1` refuses to download at all. `make projects SOURCE=dashboard` fetches one source and rebuilds the others from the snapshot. `make projects REFRESH=1` fetches again; after the outputs are written the run rewrites the snapshot with exactly the responses it read and drops the rest, so commit `data/projects/raw/` in the same commit as the records. `tests/test_projects.py` rebuilds from the committed snapshot into a temp directory and fails unless every file matches `data/projects/` byte for byte. `data/cache/sources/` is no longer read or written. `make projects-status` reads `data/cache/projects/status.json` from another terminal and exits 2 if the run died. Each fetcher prints the records it examined and fails on zero. Commit `data/projects/` with the code that wrote it; `tests/test_projects.py` checks that every id in it resolves. The files hold one record per line and come to about 7.6 MB; events leave out template names, empty dates and source labels to stay near that.
+
+Which statutory limit a clock applies is recorded in `docs/redesign-plan.md` under "Do the section 1106 limits bind reviews already under way?" and coded in `tools/project_clock.py`.
+
+### Permitting Dashboard
+
+`tools/sources/dashboard.py` reads `data.permits.performance.gov/resource/mcm3-xbid.json` (Socrata) in pages of 5,000 ordered by `:id`, after a `count(*)` query. It fails unless the rows fetched equal that count, which catches a dataset rebuilt between pages; rerun with `REFRESH=1`.
+
+1. Pass `$select`, `$where`, `$order` and `$limit` as separate parameters; one joined string fails with `query.compiler.malformed`.
+2. A Socrata error is a JSON object, a data page is an array. The check treats any object as an error, whatever the HTTP status.
+3. Each action carries its whole milestone template. Rows with no date are dropped and counted (`milestones with no date` in `summary.json`).
+4. Dates before 1970 and actual dates after the data date are flagged on the event and never start or end a clock.
+5. Ids for other sources (Federal Register document numbers, BLM NEPA numbers, Corps file numbers) are read from the reference fields into `source_ids`. A notice joins a project only on one of these or on a confirmed crosswalk row.
+
+### Federal Register notices
+
+`tools/sources/fr_notices.py` runs four phrase searches on the Federal Register API from 2023-06-03: notices of intent, notices of availability, records of decision, and EPA's weekly "Environmental Impact Statements; Notice of Availability". It fetches the full text of each weekly EPA notice.
+
+1. The API has no NEPA filter. A phrase hit is classified by its title; one that is not a review notice is counted as `unclassified` and dropped.
+2. The API reports errors in `errors` or `message`, sometimes with HTTP 200. The check reads both, and a page with a count and no results fails.
+3. The weekly list wraps titles across lines and puts commas inside them. The parser reads agency and state as the second and third fields, and the title up to "Comment Period Ends", "Review Period Ends" or "Contact". The run fails if more than 5% of entries do not parse; the rest are listed in `summary.json`.
+4. An "Amended Notice" entry updates the comment date of an EIS number filed earlier. A number first seen in an amendment is marked `first_seen_in_amendment`.
+5. Each EIS filing gets its own number, so a draft and its final do not share one. Filings join a project only through a confirmed crosswalk row.
+
+### Crosswalk
+
+`data/projects/crosswalk.json` proposes title matches (token overlap of 0.6 or more, same state when both are known) between Dashboard EIS projects and Federal Register records. Set `status` to `confirmed` or `rejected` by hand; a re-run keeps it and joins confirmed pairs.
+
 ## Gates
 
 `make check` before every commit. `make links`, `make quotes` and `make infer` after any data change. `make check` fails while a claim lacks a bill passage, so run `make infer` first.

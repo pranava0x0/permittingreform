@@ -1,0 +1,76 @@
+/* The shared header and nav, loaded by every page, The law (law.html) included. Tokens start with --sg- and
+   classes with sh-, so nothing here collides with the law page's own styles.css. */
+html { color-scheme: light dark; }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+:root {
+  --sg-dot-ok: #7cf0b3;
+  --sg-dot-soon: #ffd166;
+  --sg-dot-late: #ff9a8f;
+  --sg-sans: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --sg-bg: light-dark(#f3f4fb, #0c0d16);
+  --sg-surface: light-dark(#ffffff, #171928);
+  --sg-ink: light-dark(#14152b, #f1f1fa);
+  --sg-muted: light-dark(#575a75, #a6a9c4);
+  --sg-rule: light-dark(#e1e3f0, #2b2e45);
+  --sg-accent: light-dark(#3a2fe0, #aaa3ff);
+  --sg-hero: light-dark(#3a2fe0, #2c25ad);
+  --sg-hero-ink: #ffffff;
+  --sg-hero-soft: #dddaff;
+  --sg-ok: light-dark(#0a6a3e, #6fdca6);
+  --sg-soon: light-dark(#8a5200, #f5c165);
+  --sg-late: light-dark(#b3261e, #ff9a8f);
+  --sg-idle: light-dark(#575a75, #a6a9c4);
+  --sg-ok-bg: light-dark(#e0f5e9, #12301f);
+  --sg-soon-bg: light-dark(#fff0d1, #3a2a08);
+  --sg-late-bg: light-dark(#fde4e1, #3d1512);
+  --sg-idle-bg: light-dark(#eaecf6, #23253a);
+  --sg-accent-bg: light-dark(#e8e6ff, #25224f);
+  --sg-shadow: 0 1px 2px rgb(20 21 43 / .06), 0 4px 14px rgb(20 21 43 / .05);
+}
+.sh-skip { position: absolute; left: -999px; top: 8px; z-index: 30; padding: 12px 16px; background: var(--sg-surface); color: var(--sg-ink); }
+.sh-skip:focus { left: 8px; }
+
+.sh-top { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 8px 0 16px; background: var(--sg-bg); color: var(--sg-ink); font: 16px/1.5 var(--sg-sans); }
+html:not(.signal) .sh-top { position: relative; } /* The law pins its own tabs. */
+.sh-top a, .sh-top button { color: inherit; font: inherit; }
+.sh-top :focus-visible { outline: 2px solid var(--sg-accent); outline-offset: 2px; }
+.sh-brand { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; text-decoration: none; white-space: nowrap; }
+.sh-mark { flex: none; width: 22px; height: 22px; border-radius: 7px; box-shadow: inset 0 0 0 6px var(--sg-accent), inset 0 0 0 22px var(--sg-surface); }
+.sh-name { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.sh-sub { font-size: 13px; color: var(--sg-muted); }
+.sh-more { margin-left: auto; position: relative; }
+.sh-more summary { display: flex; align-items: center; justify-content: center; min-width: 56px; min-height: 44px; padding: 0 12px; cursor: pointer; list-style: none; font-size: 14px; color: var(--sg-muted); border-radius: 8px; }
+.sh-more summary::-webkit-details-marker { display: none; }
+.sh-menu { position: absolute; right: 0; top: 50px; min-width: 200px; padding: 6px; background: var(--sg-surface); border: 1px solid var(--sg-rule); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / .18); }
+.sh-menu a, .sh-menu button { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; background: none; border: 0; border-radius: 8px; text-align: left; text-decoration: none; cursor: pointer; }
+/* The theme button needs script; the head script sets data-theme whenever script runs, so without it the button is hidden. */
+html:not([data-theme]) [data-theme-toggle] { display: none; }
+.sh-menu a:hover, .sh-menu button:hover { background: var(--sg-idle-bg); }
+
+/* One nav: a bar fixed to the bottom on phones, part of the header from 768px. --sh-nav-h is the room
+   it takes; the body pads by it and the law page's step dock (styles.css) sits above it. */
+:root { --sh-nav-h: calc(58px + env(safe-area-inset-bottom)); }
+.sh-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 26; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--sg-surface); box-shadow: 0 -1px 0 var(--sg-rule); }
+.sh-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; font-size: 11px; line-height: 1.1; text-decoration: none; color: var(--sg-muted); }
+.sh-nav a[aria-current] { color: var(--sg-accent); font-weight: 700; }
+.sh-nav svg { box-sizing: content-box; width: 22px; height: 22px; padding: 3px 14px; border-radius: 999px; }
+.sh-nav a[aria-current] svg { background: var(--sg-accent-bg); }
+body { padding-bottom: calc(var(--sh-nav-h) + 2px); }
+
+.sh-foot { padding: 24px 16px 32px; margin: 0 auto; max-width: 720px; color: var(--sg-muted); font: 13px/1.5 var(--sg-sans); }
+.sh-foot p + p { margin-top: 8px; }
+.sh-foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+
+@media (min-width: 768px) {
+  .sh-top { height: 64px; padding: 0 24px; gap: 16px; }
+  .sh-nav { position: static; display: flex; gap: 2px; padding: 0; margin-left: 16px; background: none; box-shadow: none; }
+  .sh-nav a { flex-direction: row; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 600; border-radius: 999px; }
+  .sh-nav a[aria-current] { background: var(--sg-accent-bg); }
+  .sh-nav svg { display: none; }
+  :root { --sh-nav-h: 0px; }
+  body { padding-bottom: 0; }
+  .sh-foot { padding: 24px 24px 48px; }
+}
+@media (min-width: 1100px) { .sh-foot { max-width: 1160px; } }
+@media print { .sh-top, .sh-foot { display: none; } body { padding-bottom: 0; } }

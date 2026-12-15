@@ -42,20 +42,23 @@ function serve() {
 
 /* route, selector that only exists once that page's own content has rendered */
 const ROUTES = [
-  ['overview', '#/overview', '.provisions li'],
-  ['bill index', '#/bill', '.view-bill h1'],
-  ['section 1101', '#/bill/sec/1101', '.view-bill .sec-meta, .view-bill .sec-links'],
-  ['compare', '#/compare', '.view-compare h1'],
-  ['amendments', '#/amendments', '.view-amendments h1'],
-  ['positions', '#/positions', '.view-positions h1'],
-  ['votes', '#/votes', '.view-votes h1'],
-  ['people', '#/people', '.view-people h1'],
-  ['data centers', '#/datacenters', '.view-datacenters h1'],
-  ['communities', '#/communities', '.view-communities h1'],
-  ['speed', '#/speed', '.view-speed h1'],
-  ['timeline', '#/timeline', '.view-timeline h1'],
-  ['coverage', '#/media', '.view-media h1'],
-  ['method', '#/method', '.view-method h1'],
+  ['home', 'index.html', '.hero h1'],
+  ['agencies', 'agencies.html', '.dgroup'],
+  ['agency (DOE)', 'agencies/doe.html', '.nextcard'],
+  ['overview', 'law.html#/overview', '.provisions li'],
+  ['bill index', 'law.html#/bill', '.view-bill h1'],
+  ['section 1101', 'law.html#/bill/sec/1101', '.view-bill .sec-meta, .view-bill .sec-links'],
+  ['compare', 'law.html#/compare', '.view-compare h1'],
+  ['amendments', 'law.html#/amendments', '.view-amendments h1'],
+  ['positions', 'law.html#/positions', '.view-positions h1'],
+  ['votes', 'law.html#/votes', '.view-votes h1'],
+  ['people', 'law.html#/people', '.view-people h1'],
+  ['data centers', 'law.html#/datacenters', '.view-datacenters h1'],
+  ['communities', 'law.html#/communities', '.view-communities h1'],
+  ['speed', 'law.html#/speed', '.view-speed h1'],
+  ['timeline', 'law.html#/timeline', '.view-timeline h1'],
+  ['coverage', 'law.html#/media', '.view-media h1'],
+  ['method', 'law.html#/method', '.view-method h1'],
 ];
 
 async function measure(browser, base, hash, sel, throttle) {
