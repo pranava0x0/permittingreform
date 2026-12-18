@@ -53,6 +53,36 @@ class MatchTests(unittest.TestCase):
 
 
 class ParseTests(unittest.TestCase):
+    def test_text_is_matched_as_a_reader_sees_it(self):
+        """Feeds write the law's name with character references, odd dashes and invisible characters."""
+        cases = [
+            ("<p>Under Public&nbsp;Law 119-155.</p>", "Public Law 119-155"),
+            ("Public Law 119&#8211;155", "Public Law 119\u2013155"),
+            ("Public Law 119&ndash;155", "Public Law 119\u2013155"),
+            ("Public Law 119\u2011155", "Public Law 119\u2011155"),
+            ("Public Law 119&#x2014;155", "Public Law 119\u2014155"),
+            ("&lt;p&gt;Pub.&amp;nbsp;L. 119-155&lt;/p&gt;", "Pub. L. 119-155"),
+            ("H.R.&#160;2347", "H.R. 2347"),
+            ("S.&nbsp;5848", "S. 5848"),
+            ("Bipartisan American Afford\u00adability and Jobs&nbsp;Act", "Bipartisan American Affordability and Jobs Act"),
+            ("BA\u200bAJA&rsquo;s deadlines", "BAAJA"),
+            ("Jobs &amp; <b>BAAJA</b>", "BAAJA"),
+        ]
+        for raw, phrase in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(R.match(R._clean(raw)), phrase)
+        for raw in ("Public Law 119&#8211;156", "H.R.&nbsp;23470", "AT&amp;T news"):
+            with self.subTest(raw=raw):
+                self.assertIsNone(R.match(R._clean(raw)))
+        self.assertEqual(R._clean("AT&amp;T  <i>news</i>"), "AT&T news")
+
+    def test_a_description_with_references_is_a_lead(self):
+        rss = ('<rss version="2.0"><channel><item><title>Agency update</title><link>https://agency.example/a</link>'
+               '<description><![CDATA[<p>Under Public&nbsp;Law 119&#8211;155.</p>]]></description></item></channel></rss>')
+        row = {"id": "src", "agency": "Example Agency", "kind": "rss", "url": "https://agency.example/feed"}
+        leads, examined, matched = R.collect_source(row, lambda url: (200, rss.encode()), "2026-12-18T00:00:00Z")
+        self.assertEqual((examined, matched), (1, 1))
+
     def test_rss(self):
         items = R.parse_feed(fixture("rss.xml"))
         self.assertEqual(len(items), 3)

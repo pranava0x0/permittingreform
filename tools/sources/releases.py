@@ -20,6 +20,7 @@ import argparse
 import datetime
 import email.utils
 import hashlib
+import html
 import json
 import logging
 import re
@@ -49,7 +50,7 @@ BROWSER_NOTE = "browser: read in Chrome during a refresh"
 
 # --- matching ---------------------------------------------------------------------------
 
-_DASH = "[-–]"
+_DASH = "[-\u2010\u2011\u2012\u2013\u2014\u2212]"  # hyphen, non-breaking hyphen, figure, en and em dash, minus
 PATTERNS = [
     re.compile(r"(?:Public\s+Law|Pub\.\s*L\.|P\.\s*L\.)\s*(?:No\.\s*)?119" + _DASH + r"155(?!\d)", re.I),
     re.compile(r"(?<![\w.])H\.\s?R\.\s?2347(?!\d)"),
@@ -71,8 +72,15 @@ def match(text: str) -> Optional[str]:
 
 # --- parsing ----------------------------------------------------------------------------
 
+_INVISIBLE = re.compile("[\u00ad\u200b-\u200d\u2060\ufeff]")  # soft hyphen, zero-width characters
+
+
 def _clean(text: Optional[str]) -> str:
-    text = re.sub(r"<[^>]+>", " ", text or "")
+    """Feed text as a reader sees it: character references decoded (&nbsp;, &#8211;), tags and
+    invisible characters gone, whitespace collapsed. References are decoded before the tags are
+    stripped, for a feed that escapes its markup twice, and again after, for the ones inside it."""
+    text = re.sub(r"<[^>]+>", " ", html.unescape(text or ""))
+    text = _INVISIBLE.sub("", html.unescape(text))
     return re.sub(r"\s+", " ", text).strip()
 
 
