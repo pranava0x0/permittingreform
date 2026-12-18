@@ -27,6 +27,7 @@ import datetime
 import email.utils
 import hashlib
 import html
+import html.entities
 import json
 import logging
 import re
@@ -36,7 +37,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Callable, Optional
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import govfetch  # noqa: E402
@@ -103,55 +104,113 @@ def _day(value: Optional[str]) -> Optional[str]:
         return value
 
 
-def _text(node: Optional[ET.Element], *tags: str) -> str:
-    for tag in tags:
-        child = node.find(tag) if node is not None else None
-        if child is not None and (child.text or "").strip():
-            return child.text.strip()
+def _split(tag: str) -> tuple:
+    """(namespace, local name) of an ElementTree tag."""
+    return tuple(tag[1:].split("}", 1)) if tag.startswith("{") else ("", tag)
+
+
+def _kids(node: ET.Element, name: str, own: bool) -> list:
+    """Children called `name`. `own` keeps those in the parent's namespace (an RSS item's own
+    <link>, not an <atom:link> beside it); otherwise any other namespace (dc:date, content:encoded)."""
+    home = _split(node.tag)[0]
+    return [c for c in node if isinstance(c.tag, str) and _split(c.tag)[1] == name and (_split(c.tag)[0] == home) == own]
+
+
+def _words(node: ET.Element, *names: str, own: bool = True) -> str:
+    """The text of the first non-empty child among `names`, nested markup included (Atom
+    type="xhtml" puts the words in child elements)."""
+    for name in names:
+        for child in _kids(node, name, own):
+            text = "".join(child.itertext()).strip()
+            if text:
+                return text
     return ""
 
 
-def _body(node: ET.Element, tag: str) -> str:
-    """The full text an item carries beside its summary (RSS content:encoded, Atom content), nested
-    XHTML included. It is searched for the law's name and never stored: a feed whose summary is
-    generic can still name the law in the body."""
-    child = node.find(tag)
-    return _clean("".join(child.itertext())) if child is not None else ""
+def _http(url: str, base: Optional[str]) -> str:
+    """`url` made absolute against the feed's own address; empty unless it is a web address."""
+    url = urljoin(base or "", url.strip()) if url.strip() else ""
+    return url if url.startswith(("http://", "https://")) else ""
 
 
-def parse_feed(xml_text: str) -> list:
-    """Items of an RSS 2.0 or Atom feed: dicts with title, url, published, description, body.
-    Raises SourceError when the text is not XML or is not a feed."""
+def _rss_url(item: ET.Element, base: Optional[str]) -> str:
+    for link in _kids(item, "link", True):
+        url = _http("".join(link.itertext()), base)
+        if url:
+            return url
+    for guid in _kids(item, "guid", True):  # a guid is a link unless the feed says it is not
+        if guid.get("isPermaLink", "true").lower() != "false" or (guid.text or "").strip().startswith("http"):
+            url = _http(guid.text or "", base)
+            if url:
+                return url
+    for link in _kids(item, "link", False):  # an Atom link inside an RSS item
+        if link.get("rel", "alternate") == "alternate" and _http(link.get("href", ""), base):
+            return _http(link.get("href", ""), base)
+    return ""
+
+
+def _atom_url(entry: ET.Element, base: Optional[str]) -> str:
+    links = [n for n in _kids(entry, "link", True) if n.get("href")]
+    for wanted in (lambda n: n.get("rel", "alternate") == "alternate", lambda n: n.get("rel") not in ("self", "enclosure", "edit")):
+        for node in links:
+            if wanted(node) and _http(node.get("href", ""), base):
+                return _http(node.get("href", ""), base)
+    return _http(_words(entry, "id"), base)
+
+
+_XML_ENTITIES = {"amp", "lt", "gt", "quot", "apos"}
+_NAMED = re.compile(rb"&([A-Za-z][A-Za-z0-9]*);")
+
+
+def _numeric(found: "re.Match") -> bytes:
+    name = found.group(1).decode("ascii")
+    code = html.entities.name2codepoint.get(name)
+    return found.group(0) if name in _XML_ENTITIES or code is None else b"&#%d;" % code
+
+
+def _root(xml: object) -> ET.Element:
+    """The parsed document. Bytes are read in the encoding the document declares. HTML entity names
+    a feed uses without declaring them (&nbsp;, &ndash;) would stop an XML parser, so they are
+    rewritten as numeric references first; inside CDATA that is the same text once cleaned."""
+    if isinstance(xml, str):  # already decoded: the encoding its declaration names no longer applies
+        xml = re.sub(r"""^(\s*<\?xml[^>]*?)\sencoding=["'][^"']*["']""", r"\1", xml.lstrip("\ufeff")).encode("utf-8")
+    data = bytes(xml)
     try:
-        root = ET.fromstring(govfetch.strip_xml_namespaces(xml_text.lstrip("﻿")))
-    except ET.ParseError as exc:
+        return ET.fromstring(_NAMED.sub(_numeric, data.lstrip(b" \t\r\n")))
+    except (ET.ParseError, LookupError, ValueError) as exc:
         raise SourceError(f"not XML: {exc}") from None
+
+
+def parse_feed(xml: object, base: Optional[str] = None) -> list:
+    """Items of an RSS (0.9x, 1.0, 2.0) or Atom feed, given as bytes or text: dicts with title, url,
+    published, description, body. `base` is the feed's address, for relative links. `body` is the
+    full text an item carries beside its summary (content:encoded, Atom content); it is searched
+    for the law's name and never stored. Raises SourceError when the input is not XML or not a feed."""
+    root = _root(xml)
+    kind = _split(root.tag)[1]
     items = []
-    if root.tag == "rss" or root.find("channel") is not None:
-        for item in root.iter("item"):
+    if kind in ("rss", "RDF") or _kids(root, "channel", True) or _kids(root, "channel", False):
+        for item in (n for n in root.iter() if isinstance(n.tag, str) and _split(n.tag)[1] == "item"):
+            full = _clean(_words(item, "encoded", own=False))
             items.append({
-                "title": _clean(_text(item, "title")),
-                "url": _text(item, "link", "guid"),
-                "published": _day(_text(item, "pubDate", "date")),
-                "description": _clean(_text(item, "description", "encoded")),
-                "body": _body(item, "encoded"),
+                "title": _clean(_words(item, "title")),
+                "url": _rss_url(item, base),
+                "published": _day(_words(item, "pubDate") or _words(item, "date", own=False)),
+                "description": _clean(_words(item, "description")) or full,
+                "body": full,
             })
-    elif root.tag == "feed":
-        for entry in root.iter("entry"):
-            link = ""
-            for node in entry.findall("link"):
-                if node.get("rel", "alternate") == "alternate" and node.get("href"):
-                    link = node.get("href", "")
-                    break
+    elif kind == "feed":
+        for entry in _kids(root, "entry", True):
+            full = _clean(_words(entry, "content"))
             items.append({
-                "title": _clean(_text(entry, "title")),
-                "url": link or _text(entry, "id"),
-                "published": _day(_text(entry, "published", "updated")),
-                "description": _clean(_text(entry, "summary", "content")),
-                "body": _body(entry, "content"),
+                "title": _clean(_words(entry, "title")),
+                "url": _atom_url(entry, base),
+                "published": _day(_words(entry, "published", "updated")),
+                "description": _clean(_words(entry, "summary")) or full,
+                "body": full,
             })
     else:
-        raise SourceError(f"XML root <{root.tag}> is neither RSS nor Atom")
+        raise SourceError(f"XML root <{kind}> is neither RSS nor Atom")
     return items
 
 
@@ -200,7 +259,7 @@ def classify(kind: str, status: Optional[int], body: bytes) -> tuple:
             payload = json.loads(text)
             check_fr(payload)
             return "ok", int(payload["count"])
-        items = parse_feed(text)
+        items = parse_feed(body)
     except (SourceError, ValueError):
         return ("wall" if govfetch.looks_like_wall(text) else "parse_error"), None
     return ("ok", len(items)) if items else ("no_items", 0)
@@ -342,7 +401,7 @@ def collect_source(row: dict, get: Callable[[str], tuple], fetched: str, today: 
         if result != "ok":
             raise SourceError(f"{result} (status {status})")
         bodies[row["url"]] = body
-        pairs = [(dict(item, response=row["url"]), None) for item in parse_feed(body.decode("utf-8", "replace"))]
+        pairs = [(dict(item, response=row["url"]), None) for item in parse_feed(body, row["url"])]
     else:
         # Phrase searches find full-text citations. The last two weeks are read too, so an API
         # that answers but returns nothing for every phrase still shows a nonzero examined count.
@@ -353,7 +412,9 @@ def collect_source(row: dict, get: Callable[[str], tuple], fetched: str, today: 
     leads = []
     for item, term in pairs:
         phrase = phrase_for(item, term)
-        if phrase and item["url"]:
+        if phrase and not item["url"]:
+            raise SourceError(f"an item names the law ({phrase}) but has no link: {item['title'][:80]!r}")
+        if phrase:
             leads.append((make_lead(row, item, phrase, fetched), item["response"]))
     kept, _ = merge_leads([], [lead for lead, _ in leads])
     if raw is not None:
@@ -376,9 +437,9 @@ def replay(leads: list, snapshot: Snapshot, rows: list) -> list:
             problems.append(f"{lead['id']}: source {lead['source']} is not in the registry")
             continue
         url = key.rsplit(" @ ", 1)[0]
-        text = snapshot.get(key).decode("utf-8", "replace")
+        stored = snapshot.get(key)
         api = by_id[lead["source"]]["kind"] == "api"
-        items = parse_fr(json.loads(text)) if api else parse_feed(text)
+        items = parse_fr(json.loads(stored.decode("utf-8"))) if api else parse_feed(stored, url)
         term = (parse_qs(urlsplit(url).query).get("conditions[term]") or [None])[0] if api else None
         found = [item for item in items if item["url"] == lead["url"]]
         if not found:

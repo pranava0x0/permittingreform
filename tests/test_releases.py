@@ -103,6 +103,89 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(items[1]["published"], "2026-12-12")  # falls back to updated
         self.assertEqual(items[1]["description"], "Nothing here.")
 
+    LAW = "Under Public Law 119-155."
+
+    def one(self, xml, base=None) -> dict:
+        items = R.parse_feed(xml, base)
+        self.assertEqual(len(items), 1)
+        return items[0]
+
+    def test_feed_variants_that_name_the_law(self):
+        """One entry, generic title, the law named where each variant puts it."""
+        atom = "<feed xmlns={q}http://www.w3.org/2005/Atom{q}><entry><title>Update</title><link href='https://a.example/1'/>{inner}</entry></feed>"
+        xhtml = "<div xmlns='http://www.w3.org/1999/xhtml'><p>Under <b>Public Law</b> 119-155.</p></div>"
+        rss = ("<rss version='2.0' xmlns:content='http://purl.org/rss/1.0/modules/content/' xmlns:atom='http://www.w3.org/2005/Atom' "
+               "xmlns:dc='http://purl.org/dc/elements/1.1/'><channel><item>{inner}</item></channel></rss>")
+        head = "<title>Update</title><link>https://a.example/1</link>"
+        cases = {
+            "atom summary, xhtml": atom.format(q='"', inner=f"<summary type='xhtml'>{xhtml}</summary>"),
+            "atom content, xhtml": atom.format(q='"', inner=f"<summary>News.</summary><content type='xhtml'>{xhtml}</content>"),
+            "atom namespace in single quotes": atom.format(q="'", inner=f"<summary>{self.LAW}</summary>"),
+            "atom with a prefix": "<a:feed xmlns:a='http://www.w3.org/2005/Atom'><a:entry><a:title>Update</a:title>"
+                                  f"<a:link href='https://a.example/1'/><a:summary>{self.LAW}</a:summary></a:entry></a:feed>",
+            "atom title, html": atom.format(q='"', inner="").replace(
+                "<title>Update</title>", "<title type='html'>Under &lt;b&gt;Public Law&lt;/b&gt; 119-155</title>"),
+            "rss description": rss.format(inner=f"{head}<description>{self.LAW}</description>"),
+            "rss description with markup in it": rss.format(inner=f"{head}<description><p>Under <b>Public Law</b> 119-155.</p></description>"),
+            "rss content:encoded only": rss.format(inner=f"{head}<content:encoded><![CDATA[<p>{self.LAW}</p>]]></content:encoded>"),
+            "rss with an undeclared entity": rss.format(inner=f"{head}<description>Under Public&nbsp;Law 119&ndash;155.</description>"),
+            "rss 1.0": "<rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#' xmlns='http://purl.org/rss/1.0/'>"
+                       f"<channel><title>c</title></channel><item>{head}<description>{self.LAW}</description></item></rdf:RDF>",
+            "leading blank line": "\n\n" + rss.format(inner=f"{head}<description>{self.LAW}</description>"),
+        }
+        for name, xml in cases.items():
+            for form in (xml, xml.encode("utf-8")):
+                with self.subTest(name=name, form=type(form).__name__):
+                    item = self.one(form)
+                    self.assertTrue(R.phrase_for(item, None), item)
+                    self.assertEqual(item["url"], "https://a.example/1")
+
+    def test_a_declared_encoding_is_honoured(self):
+        xml = ("<?xml version='1.0' encoding='ISO-8859-1'?><rss version='2.0'><channel><item><title>Café notice</title>"
+               "<link>https://a.example/1</link></item></channel></rss>")
+        self.assertEqual(self.one(xml.encode("latin-1"))["title"], "Café notice")
+        self.assertEqual(self.one(xml)["title"], "Café notice")
+        self.assertEqual(self.one(xml.replace("ISO-8859-1", "utf-16").encode("utf-16"))["title"], "Café notice")
+
+    def test_an_items_link_is_its_own_and_absolute(self):
+        rss = ("<rss version='2.0' xmlns:atom='http://www.w3.org/2005/Atom'><channel><atom:link href='https://a.example/feed' rel='self'/>"
+               "<item><title>t</title>{inner}</item></channel></rss>")
+        base = "https://a.example/news/feed.xml"
+        cases = [
+            ("<atom:link rel='self' href='https://a.example/self'/><link>https://a.example/1</link>", "https://a.example/1"),
+            ("<link>/press/1</link>", "https://a.example/press/1"),
+            ("<link> https://a.example/1 </link>", "https://a.example/1"),
+            ("<guid>https://a.example/g</guid>", "https://a.example/g"),
+            ("<guid isPermaLink='false'>https://a.example/g</guid>", "https://a.example/g"),
+            ("<guid isPermaLink='false'>tag:a.example,2026:1</guid>", ""),
+            ("<link></link><atom:link href='/press/2'/>", "https://a.example/press/2"),
+            ("<link>javascript:void(0)</link>", ""),
+        ]
+        for inner, want in cases:
+            with self.subTest(inner=inner):
+                self.assertEqual(self.one(rss.format(inner=inner), base)["url"], want)
+        atom = "<feed xmlns='http://www.w3.org/2005/Atom'><entry><title>t</title>{inner}</entry></feed>"
+        for inner, want in [("<link rel='self' href='/self'/><link rel='alternate' href='/1'/>", "https://a.example/1"),
+                            ("<link rel='related' href='/r'/>", "https://a.example/r"),
+                            ("<link rel='self' href='/self'/><id>https://a.example/id</id>", "https://a.example/id"),
+                            ("<link rel='self' href='/self'/><id>urn:uuid:1</id>", "")]:
+            with self.subTest(inner=inner):
+                self.assertEqual(self.one(atom.format(inner=inner), base)["url"], want)
+
+    def test_a_namespaced_title_or_date_does_not_stand_in_for_the_items_own(self):
+        rss = ("<rss version='2.0' xmlns:media='http://search.yahoo.com/mrss/' xmlns:dc='http://purl.org/dc/elements/1.1/'><channel><item>"
+               "<media:title>Photo: BAAJA signing</media:title><title>Weekly update</title><link>https://a.example/1</link>"
+               "<media:description>BAAJA</media:description><description>News.</description><dc:date>2026-12-10T00:00:00Z</dc:date>"
+               "</item></channel></rss>")
+        item = self.one(rss)
+        self.assertEqual((item["title"], item["description"], item["published"]), ("Weekly update", "News.", "2026-12-10"))
+
+    def test_an_item_that_names_the_law_but_has_no_link_is_an_error(self):
+        rss = "<rss version='2.0'><channel><item><title>Guidance under Public Law 119-155</title></item></channel></rss>"
+        row = {"id": "src", "agency": "Example Agency", "kind": "rss", "url": "https://agency.example/feed"}
+        with self.assertRaises(SourceError):
+            R.collect_source(row, lambda url: (200, rss.encode()), "2026-12-18T00:00:00Z")
+
     def test_non_feed_xml_and_html_raise(self):
         with self.assertRaises(SourceError):
             R.parse_feed("<html><body>hello</body></html>")
