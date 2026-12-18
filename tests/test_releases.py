@@ -434,5 +434,74 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(set(probe), set(row["probe"]))
 
 
+class TriageTests(unittest.TestCase):
+    """A lead reaches the site data only after a person marks it read."""
+
+    LEAD = {"id": R.lead_id("https://www.doe.gov/articles/baaja-guidance"), "source": "doe", "agency": "DOE",
+            "url": "https://www.doe.gov/articles/baaja-guidance", "title": "BAAJA guidance",
+            "published": "2027-01-05", "fetched": "2027-01-06T00:00:00Z", "matched": "BAAJA"}
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.leads = self.dir / "leads.jsonl"
+        self.triage = self.dir / "triage.json"
+        self.data = self.dir / "data"
+        self.data.mkdir()
+        R.append_leads(self.leads, [self.LEAD])
+
+    def site(self, *urls):
+        (self.data / "timeline.json").write_text(json.dumps({"events": [{"source": {"url": u}} for u in urls]}))
+
+    def gate(self) -> int:
+        return R.cmd_gate(self.leads, self.triage, self.data)
+
+    def test_norm_url_ignores_scheme_www_case_slash_and_fragment(self):
+        self.assertEqual(R.norm_url("http://WWW.doe.gov/articles/x/#top"), R.norm_url("https://doe.gov/articles/x"))
+        self.assertNotEqual(R.norm_url("https://doe.gov/a?id=1"), R.norm_url("https://doe.gov/a?id=2"))
+
+    def test_site_urls_finds_urls_under_any_key(self):
+        (self.data / "a.json").write_text(json.dumps({"x": [{"media_url": "https://a.gov/1"}], "y": "not a url"}))
+        self.assertEqual(R.site_urls(self.data), {"a.gov/1"})
+
+    def test_an_unread_lead_on_the_site_fails_the_gate(self):
+        self.site("http://doe.gov/articles/baaja-guidance/")
+        self.assertEqual(self.gate(), 1)
+
+    def test_a_dismissed_lead_on_the_site_fails_the_gate(self):
+        self.site(self.LEAD["url"])
+        R.cmd_mark(self.LEAD["id"], "dismissed", "a hiring notice", self.leads, self.triage)
+        self.assertEqual(self.gate(), 1)
+
+    def test_a_read_lead_on_the_site_passes(self):
+        self.site(self.LEAD["url"])
+        self.assertEqual(R.cmd_mark(self.LEAD["id"], "read", "DOE names its lead for section 1201", self.leads,
+                                    self.triage, today="2027-01-06"), 0)
+        self.assertEqual(self.gate(), 0)
+        self.assertEqual(R.read_triage(self.triage)[self.LEAD["id"]],
+                         {"state": "read", "date": "2027-01-06", "note": "DOE names its lead for section 1201"})
+
+    def test_an_unread_lead_off_the_site_passes_and_is_pending(self):
+        self.site("https://congress.gov/bill/119th-congress/house-bill/2347")
+        self.assertEqual(self.gate(), 0)
+        self.assertEqual(R.unread(R.read_leads(self.leads), R.read_triage(self.triage)), [self.LEAD])
+
+    def test_mark_refuses_an_unknown_lead_and_an_empty_note(self):
+        self.assertEqual(R.cmd_mark("000000000000", "read", "note", self.leads, self.triage), 1)
+        self.assertEqual(R.cmd_mark(self.LEAD["id"], "read", "  ", self.leads, self.triage), 1)
+        self.assertFalse(self.triage.exists())
+
+    def test_gate_reports_bad_marks(self):
+        self.site("https://congress.gov/x")
+        R.write_triage({"ffffffffffff": {"state": "maybe", "note": ""}}, self.triage)
+        problems = R.gate(R.read_leads(self.leads), R.read_triage(self.triage), R.site_urls(self.data))
+        self.assertEqual(len(problems), 3, problems)
+
+    def test_no_site_urls_is_an_error_not_a_pass(self):
+        self.assertEqual(self.gate(), 2)
+
+    def test_the_committed_data_passes_the_gate(self):
+        self.assertEqual(R.cmd_gate(), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

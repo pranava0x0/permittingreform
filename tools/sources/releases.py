@@ -3,6 +3,9 @@
     python3 tools/sources/releases.py probe [--write]
     python3 tools/sources/releases.py collect
     python3 tools/sources/releases.py replay
+    python3 tools/sources/releases.py pending
+    python3 tools/sources/releases.py mark LEAD_ID --read|--dismiss --note "..."
+    python3 tools/sources/releases.py gate
 
 `probe` fetches every scriptable row in data/sources/registry.json and prints one line per
 source. A response counts as good only when it parses to items (RSS or Atom) or to the JSON
@@ -19,6 +22,11 @@ The response a lead was read from (the feed, or the Federal Register API page) i
 gzipped, under data/research/releases/raw/, and the lead names it. `replay` reads those bytes
 with no network and fails unless every lead comes out of its response again, field for field,
 with its original fetch time. Responses that produced no lead are not kept.
+
+A person marks each lead read or dismissed in data/research/releases/triage.json (`mark`), with a
+note saying what the page says or why it is not about the law. `pending` lists the leads nobody
+has marked. `gate` runs in `make check`: it fails when a lead's page appears anywhere in the site
+data (data/*.json) without a `read` mark, so an unread lead cannot reach the site.
 """
 from __future__ import annotations
 
@@ -525,6 +533,129 @@ def cmd_replay(path: Optional[Path] = None, raw: Optional[Path] = None, rows: Op
     return 1 if problems else 0
 
 
+# --- triage: a person marks each lead read or dismissed --------------------------------
+
+STATES = ("read", "dismissed")
+_URL = re.compile(r"^https?://", re.I)
+
+
+def triage_path() -> Path:
+    return ROOT / "data/research/releases/triage.json"
+
+
+def read_triage(path: Optional[Path] = None) -> dict:
+    path = path or triage_path()
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))["leads"]
+
+
+def write_triage(entries: dict, path: Optional[Path] = None) -> None:
+    path = path or triage_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    doc = {"_about": "One entry per lead in leads.jsonl that a person has opened: read (the page is about "
+                     "the law; the note says what it says) or dismissed (the note says why not). A lead's "
+                     "page reaches the site data only with a read entry; `releases.py gate` checks it.",
+           "leads": dict(sorted(entries.items()))}
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def norm_url(url: str) -> str:
+    """A page's address with the parts that vary between a feed and a citation removed: scheme,
+    `www.`, case in the host, a trailing slash, the fragment."""
+    parts = urlsplit(url.strip())
+    host = parts.netloc.lower().removeprefix("www.")
+    query = f"?{parts.query}" if parts.query else ""
+    return f"{host}{parts.path.rstrip('/')}{query}"
+
+
+def site_urls(data_dir: Optional[Path] = None) -> set:
+    """Every http(s) string in the data the site is built from (data/*.json), under any key."""
+    found: set = set()
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+        elif isinstance(node, str) and _URL.match(node):
+            found.add(norm_url(node))
+
+    for path in sorted((data_dir or ROOT / "data").glob("*.json")):
+        walk(json.loads(path.read_text(encoding="utf-8")))
+    return found
+
+
+def unread(leads: list, triage: dict) -> list:
+    return [lead for lead in leads if lead["id"] not in triage]
+
+
+def gate(leads: list, triage: dict, urls: set) -> list:
+    """Problems: a lead's page in the site data without a read mark, a mark for no lead, a mark
+    with an unknown state or no note."""
+    problems = []
+    ids = {lead["id"] for lead in leads}
+    for lead_id_, entry in sorted(triage.items()):
+        if lead_id_ not in ids:
+            problems.append(f"triage {lead_id_}: no lead with this id in leads.jsonl")
+        if entry.get("state") not in STATES:
+            problems.append(f"triage {lead_id_}: state {entry.get('state')!r} is not one of {', '.join(STATES)}")
+        if not (entry.get("note") or "").strip():
+            problems.append(f"triage {lead_id_}: no note")
+    for lead in leads:
+        if norm_url(lead["url"]) not in urls:
+            continue
+        state = (triage.get(lead["id"]) or {}).get("state")
+        if state != "read":
+            problems.append(f"lead {lead['id']} is in the site data but is {state or 'unread'}: {lead['url']}")
+    return problems
+
+
+def cmd_pending(path: Optional[Path] = None, triage: Optional[Path] = None) -> int:
+    leads = read_leads(path or leads_path())
+    marks = read_triage(triage)
+    todo = unread(leads, marks)
+    for lead in todo:
+        print(f"{lead['id']}  {lead.get('published') or '?':<10}  {lead['agency']}: {lead['title']}")
+        print(f"{'':14}matched {lead['matched']!r}  {lead['url']}")
+    print(f"{len(todo)} unread of {len(leads)} lead(s)")
+    return 0
+
+
+def cmd_mark(lead_id_: str, state: str, note: str, path: Optional[Path] = None, triage: Optional[Path] = None,
+             today: Optional[str] = None) -> int:
+    leads = {lead["id"]: lead for lead in read_leads(path or leads_path())}
+    if lead_id_ not in leads:
+        print(f"no lead {lead_id_} in leads.jsonl", file=sys.stderr)
+        return 1
+    if not note.strip():
+        print("a note is required: what the page says, or why it is not about the law", file=sys.stderr)
+        return 1
+    marks = read_triage(triage)
+    marks[lead_id_] = {"state": state, "date": today or datetime.date.today().isoformat(), "note": note.strip()}
+    write_triage(marks, triage)
+    print(f"{lead_id_} marked {state}: {leads[lead_id_]['title']}")
+    return 0
+
+
+def cmd_gate(path: Optional[Path] = None, triage: Optional[Path] = None, data_dir: Optional[Path] = None) -> int:
+    leads = read_leads(path or leads_path())
+    marks = read_triage(triage)
+    urls = site_urls(data_dir)
+    if not urls:
+        print("releases gate: no URLs found in the site data; nothing was checked", file=sys.stderr)
+        return 2
+    problems = gate(leads, marks, urls)
+    counts = {s: sum(1 for e in marks.values() if e.get("state") == s) for s in STATES}
+    print(f"releases gate: {len(urls)} site URLs, {len(leads)} lead(s) ({counts['read']} read, "
+          f"{counts['dismissed']} dismissed, {len(unread(leads, marks))} unread); {len(problems)} problem(s)")
+    for line in problems:
+        print(f"  {line}", file=sys.stderr)
+    return 1 if problems else 0
+
+
 def main(argv: Optional[list] = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -533,8 +664,18 @@ def main(argv: Optional[list] = None) -> int:
     probe.add_argument("--write", action="store_true", help="record the results in the registry")
     sub.add_parser("collect", help="append leads that name the law to the leads file")
     sub.add_parser("replay", help="re-derive every lead from its stored response, offline")
+    sub.add_parser("pending", help="list leads nobody has marked read or dismissed")
+    mark = sub.add_parser("mark", help="record that a person read or dismissed a lead")
+    mark.add_argument("lead_id")
+    state = mark.add_mutually_exclusive_group(required=True)
+    state.add_argument("--read", dest="state", action="store_const", const="read")
+    state.add_argument("--dismiss", dest="state", action="store_const", const="dismissed")
+    mark.add_argument("--note", required=True, help="what the page says, or why it is not about the law")
+    sub.add_parser("gate", help="fail when a lead not marked read appears in the site data")
     args = parser.parse_args(argv)
-    return {"probe": lambda: cmd_probe(args.write), "collect": cmd_collect, "replay": cmd_replay}[args.command]()
+    return {"probe": lambda: cmd_probe(args.write), "collect": cmd_collect, "replay": cmd_replay,
+            "pending": cmd_pending, "mark": lambda: cmd_mark(args.lead_id, args.state, args.note),
+            "gate": cmd_gate}[args.command]()
 
 
 if __name__ == "__main__":
