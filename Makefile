@@ -2,7 +2,7 @@
 PY := python3
 PROSE := .test-artifacts/prose.md
 
-.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status
+.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status probe-sources releases
 
 check: build test data quotes-bill claims prose design
 	@echo "make check: all gates green"
@@ -81,3 +81,12 @@ projects:
 # Is a `make projects` run moving? Reads data/cache/projects/status.json; exits 2 if the run died.
 projects-status:
 	$(PY) tools/projects.py --status
+
+# Network: is each agency newsroom and feed in data/sources/registry.json still readable by a script?
+# WRITE=1 records the results. Exits non-zero when a source that answered last time has stopped.
+probe-sources:
+	$(PY) tools/sources/releases.py probe $(if $(WRITE),--write,)
+
+# Network: items in those sources that name the law, appended to data/research/releases/leads.jsonl.
+releases:
+	$(PY) tools/sources/releases.py collect

@@ -1,0 +1,168 @@
+{
+  "sources": [
+    {
+      "id": "permitting-council",
+      "agency": "Permitting Council",
+      "kind": "rss",
+      "url": "https://www.permitting.gov/newsroom/press-releases/feed",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 200,
+        "result": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "gao",
+      "agency": "GAO",
+      "kind": "rss",
+      "url": "https://www.gao.gov/rss/reports.xml",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 200,
+        "result": "ok",
+        "items": 25
+      }
+    },
+    {
+      "id": "federal-register",
+      "agency": "Federal Register",
+      "kind": "api",
+      "url": "https://www.federalregister.gov/api/v1/documents.json",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 200,
+        "result": "ok",
+        "items": 0
+      }
+    },
+    {
+      "id": "nrc",
+      "agency": "NRC",
+      "kind": "rss",
+      "url": "https://www.nrc.gov/public-involve/rss?feed=news",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 200,
+        "result": "ok",
+        "items": 171
+      },
+      "note": "Found on nrc.gov/public-involve/rss-feeds; the guessed reading-rm path is 404."
+    },
+    {
+      "id": "doe",
+      "agency": "DOE",
+      "kind": "rss",
+      "url": "https://www.energy.gov/newsroom/rss.xml",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 200,
+        "result": "ok",
+        "items": 10
+      }
+    },
+    {
+      "id": "fws",
+      "agency": "Fish and Wildlife Service",
+      "kind": "rss",
+      "url": "https://www.fws.gov/rss.xml",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 200,
+        "result": "ok",
+        "items": 10
+      },
+      "note": "All-site feed, not only press releases."
+    },
+    {
+      "id": "white-house",
+      "agency": "White House",
+      "kind": "rss",
+      "url": "https://www.whitehouse.gov/news/feed/",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 200,
+        "result": "ok",
+        "items": 30
+      }
+    },
+    {
+      "id": "ferc",
+      "agency": "FERC",
+      "kind": "browser",
+      "url": "https://www.ferc.gov/news-events/news/rss.xml",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 403,
+        "result": "http_error",
+        "items": null
+      },
+      "note": "Refuses scripts."
+    },
+    {
+      "id": "usda",
+      "agency": "USDA",
+      "kind": "browser",
+      "url": "https://www.usda.gov/rss/latest-releases.xml",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 403,
+        "result": "http_error",
+        "items": null
+      },
+      "note": "Refuses scripts."
+    },
+    {
+      "id": "dot",
+      "agency": "DOT",
+      "kind": "browser",
+      "url": "https://www.transportation.gov/rss/press-releases",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 403,
+        "result": "http_error",
+        "items": null
+      },
+      "note": "Refuses scripts; a second path also answered 403."
+    },
+    {
+      "id": "epa",
+      "agency": "EPA",
+      "kind": "browser",
+      "url": "https://www.epa.gov/newsreleases/search/rss",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 202,
+        "result": "wall",
+        "items": null
+      },
+      "note": "Bot challenge: HTTP 202 with an empty body."
+    },
+    {
+      "id": "interior",
+      "agency": "Interior",
+      "kind": "browser",
+      "url": "https://www.doi.gov/news",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 200,
+        "result": "parse_error",
+        "items": null
+      },
+      "note": "News page is HTML with no feed link; four guessed feed paths were 404."
+    },
+    {
+      "id": "blm",
+      "agency": "BLM",
+      "kind": "browser",
+      "url": "https://www.blm.gov/news",
+      "probe": {
+        "date": "2026-12-18",
+        "status": 200,
+        "result": "wall",
+        "items": null
+      },
+      "note": "A 2.6 KB stub page; four guessed feed paths were 404."
+    }
+  ]
+}
