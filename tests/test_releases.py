@@ -215,6 +215,62 @@ class CollectTests(unittest.TestCase):
             self.assertEqual(leads[0]["matched"], phrase)
             self.assertNotIn("body", leads[0])
 
+    def run_collect(self, tmp: str, rows: list, get) -> tuple:
+        import contextlib, io
+        path, raw = Path(tmp) / "leads.jsonl", Path(tmp) / "raw"
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            code = R.cmd_collect(get, path=path, raw=raw, rows=rows)
+        return code, path, raw
+
+    def replay(self, path: Path, raw: Path, rows: list) -> list:
+        return R.replay(R.read_leads(path), R.Snapshot(raw), rows)
+
+    def test_leads_replay_offline_from_the_stored_responses(self):
+        """A feed lead, a Federal Register lead named in its abstract and one found only by the
+        API's full-text search all come out of the committed bytes again, fetch time included."""
+        rows = [{"id": "feed", "agency": "Example Agency", "kind": "rss", "url": "https://agency.example/feed"},
+                {"id": "fr", "agency": "Federal Register", "kind": "api", "url": R.FR_API}]
+
+        def get(url):
+            return 200, (fixture("rss.xml") if url == rows[0]["url"] else fixture("fr.json")).encode()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            code, path, raw = self.run_collect(tmp, rows, get)
+            leads = R.read_leads(path)
+            self.assertEqual(code, 0)
+            self.assertEqual({lead["source"] for lead in leads}, {"feed", "fr"})
+            self.assertTrue(any(lead["matched"].startswith("full text: ") for lead in leads))
+            self.assertTrue(all(lead["response"].endswith(" @ " + lead["fetched"]) for lead in leads))
+            self.assertEqual(self.replay(path, raw, rows), [])
+            stored = len(list(raw.glob("*.gz")))
+            self.assertEqual(stored, len({lead["response"] for lead in leads}))
+            # A second run finds nothing new and leaves the stored responses alone.
+            self.run_collect(tmp, rows, get)
+            self.assertEqual(len(list(raw.glob("*.gz"))), stored)
+            self.assertEqual(self.replay(path, raw, rows), [])
+
+    def test_replay_fails_on_a_lead_its_response_does_not_give(self):
+        rows = [{"id": "feed", "agency": "Example Agency", "kind": "rss", "url": "https://agency.example/feed"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            _, path, raw = self.run_collect(tmp, rows, lambda url: (200, fixture("rss.xml").encode()))
+            leads = R.read_leads(path)
+            for change in ({"title": "Edited"}, {"matched": "S. 5848"}, {"url": "https://agency.example/other"},
+                           {"response": "https://agency.example/feed @ 2020-01-01T00:00:00Z"}, {"source": "gone"}):
+                with self.subTest(change=change):
+                    self.assertEqual(len(R.replay([dict(leads[0], **change)] + leads[1:], R.Snapshot(raw), rows)), 1)
+            lead = dict(leads[0])
+            del lead["response"]
+            self.assertEqual(len(R.replay([lead], R.Snapshot(raw), rows)), 1)
+            # A stored body that was altered is refused, not parsed.
+            import gzip
+            name = R.Snapshot.name_for(leads[0]["response"])
+            (raw / name).write_bytes(gzip.compress(b"<rss><channel/></rss>"))
+            with self.assertRaises(SourceError):
+                self.replay(path, raw, rows)
+
+    def test_the_committed_leads_replay(self):
+        self.assertEqual(R.replay(R.read_leads(R.leads_path()), R.Snapshot(R.raw_dir()), R.load_registry()), [])
+
     def test_a_failing_source_raises_instead_of_reporting_zero(self):
         row = {"id": "src", "agency": "Example Agency", "kind": "rss", "url": "https://agency.example/feed"}
         for response in ((200, fixture("empty_feed.xml").encode()), (200, fixture("wall.html").encode()), (403, b"")):

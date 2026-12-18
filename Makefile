@@ -2,7 +2,7 @@
 PY := python3
 PROSE := .test-artifacts/prose.md
 
-.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status probe-sources releases
+.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status probe-sources releases replay-releases
 
 check: build test data quotes-bill claims prose design
 	@echo "make check: all gates green"
@@ -90,3 +90,7 @@ probe-sources:
 # Network: items in those sources that name the law, appended to data/research/releases/leads.jsonl.
 releases:
 	$(PY) tools/sources/releases.py collect
+
+# Offline: every lead re-derived from the response stored beside it in data/research/releases/raw/.
+replay-releases:
+	$(PY) tools/sources/releases.py replay

@@ -2,6 +2,7 @@
 
     python3 tools/sources/releases.py probe [--write]
     python3 tools/sources/releases.py collect
+    python3 tools/sources/releases.py replay
 
 `probe` fetches every scriptable row in data/sources/registry.json and prints one line per
 source. A response counts as good only when it parses to items (RSS or Atom) or to the JSON
@@ -13,6 +14,11 @@ recorded probe now fails.
 data/research/releases/leads.jsonl. A lead is something to read, not site content: it reaches
 the site only through the quote path (copy a verbatim quote, then integrate_research.py and
 make quotes). A source that examined 0 items is an error, never "nothing new".
+
+The response a lead was read from (the feed, or the Federal Register API page) is committed,
+gzipped, under data/research/releases/raw/, and the lead names it. `replay` reads those bytes
+with no network and fails unless every lead comes out of its response again, field for field,
+with its original fetch time. Responses that produced no lead are not kept.
 """
 from __future__ import annotations
 
@@ -30,11 +36,11 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Callable, Optional
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import govfetch  # noqa: E402
-from sources.common import LIMITER, ROOT, USER_AGENT, SourceError  # noqa: E402
+from sources.common import LIMITER, ROOT, USER_AGENT, Snapshot, SourceError  # noqa: E402
 
 LOG = logging.getLogger("releases")
 TIMEOUT = 30
@@ -206,10 +212,25 @@ def lead_id(url: str) -> str:
     return hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
 
 
+def response_key(url: str, fetched: str) -> str:
+    """What a stored response is filed under: a feed URL returns different bytes on different days."""
+    return f"{url} @ {fetched}"
+
+
 def make_lead(row: dict, item: dict, phrase: str, fetched: str) -> dict:
-    return {"id": lead_id(item["url"]), "source": row["id"], "agency": item.get("agency") or row["agency"],
+    lead = {"id": lead_id(item["url"]), "source": row["id"], "agency": item.get("agency") or row["agency"],
             "url": item["url"], "title": item["title"], "published": item["published"],
             "fetched": fetched, "matched": phrase}
+    if item.get("response"):
+        lead["response"] = response_key(item["response"], fetched)
+    return lead
+
+
+def phrase_for(item: dict, term: Optional[str]) -> Optional[str]:
+    """How an item names the law: in its own text, or, for a Federal Register phrase search, in
+    the document body the API searched (`term`)."""
+    phrase = match(f"{item['title']} {item['description']} {item.get('body', '')}")
+    return f"full text: {term}" if phrase is None and term else phrase
 
 
 def merge_leads(existing: list, new: list) -> tuple:
@@ -250,6 +271,10 @@ def leads_path() -> Path:
     return ROOT / "data/research/releases/leads.jsonl"
 
 
+def raw_dir() -> Path:
+    return ROOT / "data/research/releases/raw"
+
+
 def load_registry(path: Optional[Path] = None) -> list:
     return json.loads((path or registry_path()).read_text(encoding="utf-8"))["sources"]
 
@@ -287,45 +312,84 @@ def probe_row(row: dict, get: Callable[[str], tuple] = http_get, today: Optional
     return {"date": today or datetime.date.today().isoformat(), "status": status, "result": result, "items": items}
 
 
-def fr_items(get: Callable[[str], tuple], term: Optional[str], since: str) -> list:
-    """Every item for one Federal Register query, paging until the last page."""
+def fr_items(get: Callable[[str], tuple], term: Optional[str], since: str, bodies: Optional[dict] = None) -> list:
+    """Every item for one Federal Register query, paging until the last page. Each item names the
+    page it came from; `bodies`, when given, receives that page's bytes by URL."""
     out, page = [], 1
     while True:
-        status, body = get(fr_url(term, page, since=since))
+        url = fr_url(term, page, since=since)
+        status, body = get(url)
         result, _ = classify("api", status, body)
         if result != "ok":
             raise SourceError(f"federal register {term or 'recent'}: {result} (status {status})")
         payload = json.loads(body.decode("utf-8"))
-        out.extend(parse_fr(payload))
+        if bodies is not None:
+            bodies[url] = body
+        out.extend(dict(item, response=url) for item in parse_fr(payload))
         if page >= (payload.get("total_pages") or 1) or not payload["results"]:
             return out
         page += 1
 
 
-def collect_source(row: dict, get: Callable[[str], tuple], fetched: str, today: Optional[datetime.date] = None) -> tuple:
-    """(leads, examined, matched). Raises SourceError when the source cannot be read."""
+def collect_source(row: dict, get: Callable[[str], tuple], fetched: str, today: Optional[datetime.date] = None,
+                   raw: Optional[dict] = None) -> tuple:
+    """(leads, examined, matched). Raises SourceError when the source cannot be read. `raw`, when
+    given, receives the bytes of each response a lead was read from, by the lead's `response`."""
+    bodies: dict = {}
     if row["kind"] == "rss":
         status, body = get(row["url"])
         result, _ = classify("rss", status, body)
         if result != "ok":
             raise SourceError(f"{result} (status {status})")
-        pairs = [(item, None) for item in parse_feed(body.decode("utf-8", "replace"))]
+        bodies[row["url"]] = body
+        pairs = [(dict(item, response=row["url"]), None) for item in parse_feed(body.decode("utf-8", "replace"))]
     else:
         # Phrase searches find full-text citations. The last two weeks are read too, so an API
         # that answers but returns nothing for every phrase still shows a nonzero examined count.
         since = ((today or datetime.date.today()) - datetime.timedelta(days=FR_RECENT_DAYS)).isoformat()
-        pairs = [(item, term) for term in FR_TERMS for item in fr_items(get, term, FR_SINCE)]
-        pairs += [(item, None) for item in fr_items(get, None, since)]
+        pairs = [(item, term) for term in FR_TERMS for item in fr_items(get, term, FR_SINCE, bodies)]
+        pairs += [(item, None) for item in fr_items(get, None, since, bodies)]
     examined = {item["url"] for item, _ in pairs}
     leads = []
     for item, term in pairs:
-        phrase = match(f"{item['title']} {item['description']} {item.get('body', '')}")
-        if phrase is None and term:
-            phrase = f"full text: {term}"  # the API matched the quoted phrase in the document body
+        phrase = phrase_for(item, term)
         if phrase and item["url"]:
-            leads.append(make_lead(row, item, phrase, fetched))
-    leads, _ = merge_leads([], leads)
-    return leads, len(examined), len(leads)
+            leads.append((make_lead(row, item, phrase, fetched), item["response"]))
+    kept, _ = merge_leads([], [lead for lead, _ in leads])
+    if raw is not None:
+        ids = {id(lead) for lead in kept}
+        raw.update({lead["response"]: bodies[url] for lead, url in leads if id(lead) in ids})
+    return kept, len(examined), len(kept)
+
+
+def replay(leads: list, snapshot: Snapshot, rows: list) -> list:
+    """Problems found re-deriving each lead from its stored response, with no network. Empty when
+    every lead comes out again exactly as recorded."""
+    by_id = {row["id"]: row for row in rows}
+    problems = []
+    for lead in leads:
+        key = lead.get("response")
+        if not key or not snapshot.has(key):
+            problems.append(f"{lead['id']}: no stored response ({key})")
+            continue
+        if lead["source"] not in by_id:
+            problems.append(f"{lead['id']}: source {lead['source']} is not in the registry")
+            continue
+        url = key.rsplit(" @ ", 1)[0]
+        text = snapshot.get(key).decode("utf-8", "replace")
+        api = by_id[lead["source"]]["kind"] == "api"
+        items = parse_fr(json.loads(text)) if api else parse_feed(text)
+        term = (parse_qs(urlsplit(url).query).get("conditions[term]") or [None])[0] if api else None
+        found = [item for item in items if item["url"] == lead["url"]]
+        if not found:
+            problems.append(f"{lead['id']}: {lead['url']} is not in its stored response")
+            continue
+        phrase = phrase_for(found[0], term.strip('"') if term else None)
+        again = make_lead(by_id[lead["source"]], dict(found[0], response=url), phrase or "", lead["fetched"])
+        if again != lead:
+            diff = sorted(k for k in set(again) | set(lead) if again.get(k) != lead.get(k))
+            problems.append(f"{lead['id']}: stored response gives a different {', '.join(diff)}")
+    return problems
 
 
 # --- commands ---------------------------------------------------------------------------
@@ -354,17 +418,18 @@ def cmd_probe(write: bool, get: Callable[[str], tuple] = http_get) -> int:
     return 0
 
 
-def cmd_collect(get: Callable[[str], tuple] = http_get) -> int:
+def cmd_collect(get: Callable[[str], tuple] = http_get, path: Optional[Path] = None, raw: Optional[Path] = None,
+                rows: Optional[list] = None) -> int:
     fetched = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    path = leads_path()
+    path = path or leads_path()
     existing = read_leads(path)
-    failed, all_new, totals = [], [], [0, 0, 0]
+    failed, all_new, totals, bodies = [], [], [0, 0, 0], {}
     print(f"{'source':<20} {'examined':>8} {'matched':>8} {'new':>5}")
-    for row in load_registry():
+    for row in rows if rows is not None else load_registry():
         if row["kind"] == "browser":
             continue
         try:
-            leads, examined, matched = collect_source(row, get, fetched)
+            leads, examined, matched = collect_source(row, get, fetched, raw=bodies)
         except SourceError as exc:
             print(f"{row['id']:<20} ERROR: {exc}")
             failed.append(row["id"])
@@ -376,12 +441,27 @@ def cmd_collect(get: Callable[[str], tuple] = http_get) -> int:
         if examined == 0:
             print(f"{row['id']:<20} ERROR: examined 0 items")
             failed.append(row["id"])
+    # The responses go to disk before the leads that cite them, so a lead never lacks its evidence.
+    snapshot = Snapshot(raw or raw_dir())
+    keys = {lead["response"] for lead in all_new}
+    if keys:
+        snapshot.write({k: (bodies[k], {"fetched": fetched, "sha256": hashlib.sha256(bodies[k]).hexdigest(),
+                                        "bytes": len(bodies[k])}) for k in keys}, set(snapshot.manifest()) | keys)
     append_leads(path, all_new)
     print(f"{'total':<20} {totals[0]:>8} {totals[1]:>8} {totals[2]:>5}")
     if failed:
         print(f"FAILED: {', '.join(failed)}", file=sys.stderr)
         return 1
     return 0
+
+
+def cmd_replay(path: Optional[Path] = None, raw: Optional[Path] = None, rows: Optional[list] = None) -> int:
+    leads = read_leads(path or leads_path())
+    problems = replay(leads, Snapshot(raw or raw_dir()), rows if rows is not None else load_registry())
+    print(f"replayed {len(leads)} lead(s) from stored responses, {len(problems)} problem(s)")
+    for line in problems:
+        print(f"  {line}", file=sys.stderr)
+    return 1 if problems else 0
 
 
 def main(argv: Optional[list] = None) -> int:
@@ -391,8 +471,9 @@ def main(argv: Optional[list] = None) -> int:
     probe = sub.add_parser("probe", help="fetch every scriptable source and print a table")
     probe.add_argument("--write", action="store_true", help="record the results in the registry")
     sub.add_parser("collect", help="append leads that name the law to the leads file")
+    sub.add_parser("replay", help="re-derive every lead from its stored response, offline")
     args = parser.parse_args(argv)
-    return cmd_probe(args.write) if args.command == "probe" else cmd_collect()
+    return {"probe": lambda: cmd_probe(args.write), "collect": cmd_collect, "replay": cmd_replay}[args.command]()
 
 
 if __name__ == "__main__":
