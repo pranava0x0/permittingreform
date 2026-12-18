@@ -167,6 +167,24 @@ class CollectTests(unittest.TestCase):
         self.assertEqual((examined, matched), (3, 2))
         self.assertEqual({lead["matched"] for lead in leads}, {"Public Law 119-155", "BAAJA"})
 
+    def test_the_law_named_only_in_the_full_content_is_a_lead(self):
+        """A feed can carry a generic summary and name the law in content:encoded (RSS) or content (Atom)."""
+        rss = ('<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>'
+               '<item><title>Agency update</title><link>https://agency.example/a</link><description>Weekly news.</description>'
+               '<content:encoded><![CDATA[<p>Issued under Public Law 119-155.</p>]]></content:encoded></item>'
+               '<item><title>Other</title><link>https://agency.example/b</link><description>Nothing.</description>'
+               '<content:encoded><![CDATA[<p>Still nothing.</p>]]></content:encoded></item></channel></rss>')
+        atom = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Agency update</title>'
+                '<link href="https://agency.example/c"/><summary>Weekly news.</summary>'
+                '<content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Under <b>H.R. 2347</b>.</p></div></content>'
+                '</entry></feed>')
+        for xml, n, phrase in ((rss, 2, "Public Law 119-155"), (atom, 1, "H.R. 2347")):
+            row = {"id": "src", "agency": "Example Agency", "kind": "rss", "url": "https://agency.example/feed"}
+            leads, examined, matched = R.collect_source(row, lambda url: (200, xml.encode()), "2026-12-18T00:00:00Z")
+            self.assertEqual((examined, matched), (n, 1))
+            self.assertEqual(leads[0]["matched"], phrase)
+            self.assertNotIn("body", leads[0])
+
     def test_a_failing_source_raises_instead_of_reporting_zero(self):
         row = {"id": "src", "agency": "Example Agency", "kind": "rss", "url": "https://agency.example/feed"}
         for response in ((200, fixture("empty_feed.xml").encode()), (200, fixture("wall.html").encode()), (403, b"")):

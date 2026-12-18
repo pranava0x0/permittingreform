@@ -97,8 +97,16 @@ def _text(node: Optional[ET.Element], *tags: str) -> str:
     return ""
 
 
+def _body(node: ET.Element, tag: str) -> str:
+    """The full text an item carries beside its summary (RSS content:encoded, Atom content), nested
+    XHTML included. It is searched for the law's name and never stored: a feed whose summary is
+    generic can still name the law in the body."""
+    child = node.find(tag)
+    return _clean("".join(child.itertext())) if child is not None else ""
+
+
 def parse_feed(xml_text: str) -> list:
-    """Items of an RSS 2.0 or Atom feed: dicts with title, url, published, description.
+    """Items of an RSS 2.0 or Atom feed: dicts with title, url, published, description, body.
     Raises SourceError when the text is not XML or is not a feed."""
     try:
         root = ET.fromstring(govfetch.strip_xml_namespaces(xml_text.lstrip("﻿")))
@@ -112,6 +120,7 @@ def parse_feed(xml_text: str) -> list:
                 "url": _text(item, "link", "guid"),
                 "published": _day(_text(item, "pubDate", "date")),
                 "description": _clean(_text(item, "description", "encoded")),
+                "body": _body(item, "encoded"),
             })
     elif root.tag == "feed":
         for entry in root.iter("entry"):
@@ -125,6 +134,7 @@ def parse_feed(xml_text: str) -> list:
                 "url": link or _text(entry, "id"),
                 "published": _day(_text(entry, "published", "updated")),
                 "description": _clean(_text(entry, "summary", "content")),
+                "body": _body(entry, "content"),
             })
     else:
         raise SourceError(f"XML root <{root.tag}> is neither RSS nor Atom")
@@ -301,7 +311,7 @@ def collect_source(row: dict, get: Callable[[str], tuple], fetched: str, today: 
     examined = {item["url"] for item, _ in pairs}
     leads = []
     for item, term in pairs:
-        phrase = match(f"{item['title']} {item['description']}")
+        phrase = match(f"{item['title']} {item['description']} {item.get('body', '')}")
         if phrase is None and term:
             phrase = f"full text: {term}"  # the API matched the quoted phrase in the document body
         if phrase and item["url"]:
