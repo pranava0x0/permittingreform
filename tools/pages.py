@@ -29,6 +29,7 @@ TIMELINE = ROOT / "data/timeline.json"
 DRAFT = ROOT / "data/bill/sections.json"
 PASSED = ROOT / "data/bill/passed_sections.json"
 TAKES = ROOT / "data/takes.json"
+DIFF = ROOT / "data/bill/substitute_diff.json"
 APP_JS = SITE / "app.js"
 LAW = "law.html"
 SOON_DAYS = 30
@@ -398,8 +399,11 @@ def agency_page(k: str, data: dict, today: dt.date) -> str:
 
 def section_extras(errors: list[str] | None = None) -> dict:
     """What a section page shows beside its obligations, all read against the signed text: S. 5848's changes, the
-    first page in the signed PDF, how many outside readings name the section, and whether the September 30 draft
-    (where the summaries and quoted passages still live) has a section of that number."""
+    first page in the signed PDF, and the September 30 draft's number for the same provision (where the summaries,
+    quoted passages and outside readings still live). The draft was renumbered on the way to the signed text
+    (draft 2243 is signed 2242; draft 2115 is signed 2118), so the number comes from the section-by-section
+    comparison in substitute_diff.json, whose numbering a test holds to the signed text. A section with no draft
+    counterpart is absent from the map."""
     errs: list[str] = [] if errors is None else errors
     bill = s5848.build(errs)
     if errs or bill is None:
@@ -411,7 +415,8 @@ def section_extras(errors: list[str] | None = None) -> dict:
             changes[n].append(c)
     return {"s5848": changes, "s5848_verb": bill["verb"], "takes": takes,
             "page": {s["number"]: s["page_start"] for s in json.loads(PASSED.read_text(encoding="utf-8"))["sections"]},
-            "draft": {s["number"] for s in json.loads(DRAFT.read_text(encoding="utf-8"))["sections"]}}
+            "draft": {r["new"]["n"]: r["old"]["n"] for r in json.loads(DIFF.read_text(encoding="utf-8"))["rows"]
+                      if r.get("old") and r.get("new")}}
 
 
 def action_row(a: dict, reg: dict) -> str:
@@ -438,9 +443,11 @@ def section_page(i: int, data: dict, extra: dict, today: dt.date) -> str:
     for c in extra["s5848"].get(n, []):
         parts.append(f'<section class="note"><h2>S. 5848 {e(extra["s5848_verb"])} this section</h2><p>{e(c["note"])}</p></section>')
     links = [f'<a href="../passed.pdf#page={extra["page"][n]}">Signed text, page {extra["page"][n]}</a>']
-    if n in extra["draft"]:
-        k = extra["takes"].get(n, 0)
-        links.append(f'<a href="../{LAW}#/bill/sec/{e(n)}">September 30 draft: summary and passages'
+    old = extra["draft"].get(n)
+    if old:
+        k = extra["takes"].get(old, 0)
+        was = "" if old == n else f" (there, Sec. {old})"
+        links.append(f'<a href="../{LAW}#/bill/sec/{e(old)}">September 30 draft{was}: summary and passages'
                      + (f', {k} outside reading{"" if k == 1 else "s"}' if k else "") + "</a>")
     parts.append(f'<nav class="chips" aria-label="Read more">{"".join(links)}</nav>')
     step = "".join(f'<a href="{e(secs[j]["n"])}.html" rel="{r}" aria-label="{"Previous" if r == "prev" else "Next"} section, {e(secs[j]["n"])}">'
@@ -459,7 +466,7 @@ def dated_row(d: dict, reg: dict, today: dt.date) -> str:
             f'<span class="st">{STATUS_WORD[d["status"]]}</span></li>')
 
 
-def section_index(data: dict) -> str:
+def section_index(data: dict, today: dt.date) -> str:
     groups: dict[str, list[dict]] = {}
     for s in data["sections"]:
         groups.setdefault(s["title"], []).append(s)
@@ -470,7 +477,8 @@ def section_index(data: dict) -> str:
         for s in secs:
             k = len(s["dated"])
             n_act = k + len(s["other"])
-            tail = (f'{k} deadline{"" if k == 1 else "s"}, next {cal(s["dated"][0]["due"])}' if k
+            ahead = [d["due"] for d in s["dated"] if d["status"] != "ok" and d["due"] >= today]
+            tail = (f'{k} deadline{"" if k == 1 else "s"}' + (f', next {cal(min(ahead))}' if ahead else "") if k
                     else f'{n_act} action{"" if n_act == 1 else "s"}' if n_act else "")
             rows.append(f'<li class="srowx"><a href="{e(s["n"])}.html"><span class="an">Sec. {e(s["n"])}</span>'
                         f'<span class="af">{e(s["heading"])}</span>' + (f'<span class="n">{tail}</span>' if tail else "") + "</a></li>")
@@ -527,7 +535,7 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
     extra = section_extras()
     put("law/index.html", title=f"The law, by section · {SITE_NAME}",
         description=f'The {len(data["sections"])} sections of Public Law 119-155 (H.R. 2347), each with what it orders agencies to do and by when.',
-        body=section_index(data), current="The law", body_class="sections")
+        body=section_index(data, today), current="The law", body_class="sections")
     for i, s in enumerate(data["sections"]):
         put(f'law/{s["n"]}.html', title=f'Sec. {s["n"]}. {s["heading"]} · {SITE_NAME}',
             description=f'What section {s["n"]} of the 2026 permitting law (H.R. 2347) orders agencies to do, and by when.',

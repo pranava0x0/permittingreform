@@ -169,6 +169,26 @@ class Sections(unittest.TestCase):
         self.assertIn("September 30 draft", self.page("1110"))
         self.assertIn('href="../passed.pdf#page=', self.page("1501"))
 
+    def test_the_draft_link_follows_the_provision_not_the_number(self):
+        """Draft 2243 (FERC personnel safety) is signed 2242; draft 2242 was dropped. Draft 2115 is signed 2118,
+        and signed 2115 is new."""
+        self.assertIn('#/bill/sec/2243"', self.page("2242"))
+        self.assertNotIn("#/bill/sec/2242", self.page("2242"))
+        self.assertIn('#/bill/sec/2115"', self.page("2118"))
+        self.assertNotIn("September 30 draft", self.page("2115"))
+
+    def test_the_draft_map_is_numbered_like_the_signed_text(self):
+        """The map is read off the November 7 substitute; it is only right while that numbering is the law's."""
+        diff = json.loads(pages.DIFF.read_text(encoding="utf-8"))["rows"]
+        signed = {s["n"]: s["heading"] for s in self.data["sections"]}
+        self.assertEqual({r["new"]["n"] for r in diff if r.get("new")}, set(signed))
+        squash = lambda h: "".join(c for c in h.lower() if c.isalnum())
+        for r in diff:
+            if r.get("new"):
+                self.assertEqual(squash(r["new"]["h"]), squash(signed[r["new"]["n"]]), r["new"]["n"])
+        draft = {s["number"] for s in json.loads(pages.DRAFT.read_text(encoding="utf-8"))["sections"]}
+        self.assertLessEqual(set(self.extra["draft"].values()), draft)
+
     def test_s5848_shows_on_the_sections_it_changes_and_no_others(self):
         changed = set(self.extra["s5848"])
         self.assertIn("1110", changed)
@@ -179,9 +199,20 @@ class Sections(unittest.TestCase):
         self.assertIn('class="empty"', self.page("1101"))
 
     def test_the_list_names_every_section_once(self):
-        html = pages.section_index(self.data)
+        html = pages.section_index(self.data, self.today)
         for s in self.data["sections"]:
             self.assertEqual(html.count(f'href="{s["n"]}.html"'), 1, s["n"])
+
+    def test_the_list_says_next_only_for_a_deadline_still_ahead(self):
+        sec = lambda *ds: {"sections": [{"n": "9", "heading": "H", "title": "TITLE I X", "none": None, "dated": list(ds), "other": []}]}
+        import re
+        text = lambda d, day: re.sub(r"<[^>]+>", "", pages.section_index(d, day))
+        a, b = deadline(1, D(2027, 1, 2), "late"), deadline(2, D(2027, 6, 1), "idle")
+        self.assertIn("2 deadlines, next Jun 1, 2027", text(sec(a, b), D(2027, 1, 3)))
+        self.assertIn("2 deadlines, next Jan 2, 2027", text(sec(dict(a, status="soon"), b), D(2026, 12, 18)))
+        gone = text(sec(a, dict(b, status="ok")), D(2027, 1, 3))
+        self.assertIn("2 deadlines", gone)
+        self.assertNotIn("next", gone)
 
 
 if __name__ == "__main__":
