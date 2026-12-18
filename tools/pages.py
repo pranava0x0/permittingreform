@@ -429,7 +429,7 @@ def section_page(i: int, data: dict, extra: dict, today: dt.date) -> str:
     secs, reg = data["sections"], data["registry"]
     s = secs[i]
     n = s["n"]
-    parts = ['<p class="crumb"><a href="index.html">The law, by section</a></p>',
+    parts = ['<p class="crumb"><a href="index.html">Sections of the law</a></p>',
              f'<section class="phead"><h1>Sec. {e(n)}. {e(s["heading"])}</h1></section>']
     if s["dated"]:
         parts.append(f'<section class="block" aria-label="Deadlines"><ol class="rows">{"".join(dated_row(d, reg, today) for d in s["dated"])}</ol></section>')
@@ -450,9 +450,8 @@ def section_page(i: int, data: dict, extra: dict, today: dt.date) -> str:
         links.append(f'<a href="../{LAW}#/bill/sec/{e(old)}">September 30 draft{was}: summary and passages'
                      + (f', {k} outside reading{"" if k == 1 else "s"}' if k else "") + "</a>")
     parts.append(f'<nav class="chips" aria-label="Read more">{"".join(links)}</nav>')
-    step = "".join(f'<a href="{e(secs[j]["n"])}.html" rel="{r}" aria-label="{"Previous" if r == "prev" else "Next"} section, {e(secs[j]["n"])}">'
-                   + (f'{w} Sec. {e(secs[j]["n"])}</a>' if r == "prev" else f'Sec. {e(secs[j]["n"])} {w}</a>')
-                   for j, r, w in ((i - 1, "prev", "←"), (i + 1, "next", "→")) if 0 <= j < len(secs))
+    step = "".join(f'<a href="{e(secs[j]["n"])}.html" rel="{r}">{w}: Sec. {e(secs[j]["n"])}</a>'
+                   for j, r, w in ((i - 1, "prev", "Previous"), (i + 1, "next", "Next")) if 0 <= j < len(secs))
     parts.append(f'<nav class="chips step" aria-label="Sections">{step}</nav>')
     return "\n".join(parts)
 
@@ -470,7 +469,7 @@ def section_index(data: dict, today: dt.date) -> str:
     groups: dict[str, list[dict]] = {}
     for s in data["sections"]:
         groups.setdefault(s["title"], []).append(s)
-    out = ['<section class="phead"><h1>The law, by section</h1></section>']
+    out = ['<section class="phead"><h1>Sections of the law</h1></section>']
     for title, secs in groups.items():
         nd = sum(len(s["dated"]) for s in secs)
         rows = []
@@ -533,7 +532,7 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
             description=f"What H.R. 2347 orders {name} to do and by when.",
             body=agency_page(k, data, today), current="Agencies", body_class="agency")
     extra = section_extras()
-    put("law/index.html", title=f"The law, by section · {SITE_NAME}",
+    put("law/index.html", title=f"Sections of the law · {SITE_NAME}",
         description=f'The {len(data["sections"])} sections of Public Law 119-155 (H.R. 2347), each with what it orders agencies to do and by when.',
         body=section_index(data, today), current="The law", body_class="sections")
     for i, s in enumerate(data["sections"]):
