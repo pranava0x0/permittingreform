@@ -10,7 +10,7 @@ Serves site/ on a free local port and loads each page in headless Chromium at 37
 sideways overflow (the document, every element, and each nav or row container's own scrollWidth),
 touch targets under 44 px (links inside a sentence are exempt, WCAG 2.5.8), axe-core color-contrast
 results, and whether the page's first answer ends above the bottom bar without a scroll (Home: the
-count tiles; Agencies: the first row of the open date group; an agency: its next-deadline card).
+next deadline in the hero; Agencies: the first row of the open date group; an agency: its next-deadline card).
 law.html is checked for overflow, the shared header's targets and contrast only; law.html#/bill/sec/1106 also
 checks that its fixed step dock clears the bottom bar (no fixed element may overlap the fixed nav).
 
@@ -80,7 +80,7 @@ PROBE = """(onlyShell) => {
     }
   }
   const fold = Math.round(vh - (nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().height : 0));
-  const ANSWER = { 'p-index': '.tiles', 'p-agencies': '.dgroup[open] .drow', 'p-agency': '.nextcard' };
+  const ANSWER = { 'p-index': '.hero .lede', 'p-agencies': '.dgroup[open] .drow', 'p-agency': '.nextcard' };
   const sel = ANSWER[document.body.className];
   const ael = sel ? document.querySelector(sel) : null;
   const answer = ael ? Math.round(ael.getBoundingClientRect().bottom + scrollY) : null;

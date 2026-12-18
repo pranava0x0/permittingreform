@@ -24,10 +24,12 @@ import agencies  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PROJECTS = ROOT / "data/projects/summary.json"
+TIMELINE = ROOT / "data/timeline.json"
 APP_JS = SITE / "app.js"
 LAW = "law.html"
 SOON_DAYS = 30
-HOME_ROWS = 3
+HOME_ROWS = 2  # after the hero's own deadline
+LATEST_ROWS = 3
 OPEN_GROUPS = 2  # date groups open on the Agencies page
 STRIP_FROM, STRIP_TO = (2026, 12), (2028, 12)
 MONTHS = agencies.MONTHS
@@ -64,6 +66,11 @@ def rel(d: dt.date, today: dt.date) -> str:
     if n in (0, 1, -1):
         return ("today", "tomorrow", "yesterday")[n]
     return f"in {span_days(n)}" if n > 0 else f"{span_days(n)} ago"
+
+
+def rel_tag(d: dt.date, today: dt.date) -> str:
+    """How far off, as of the build day. site/shell.js works it out again on the reader's day from data-rel."""
+    return f'<span class="rel" data-rel="{d.isoformat()}">{rel(d, today)}</span>'
 
 
 def time_tag(d: dt.date, long: bool = True) -> str:
@@ -211,7 +218,7 @@ def who(d: dict, reg: dict) -> str:
 
 def deadline_row(d: dict, reg: dict, today: dt.date, up: str = "") -> str:
     return (f'<li class="row drow s-{d["status"]}" id="d-{e(d["id"])}">'
-            f'<span class="when">{cal(d["due"])}<span class="rel">{rel(d["due"], today)}</span></span>'
+            f'<span class="when">{cal(d["due"])}{rel_tag(d["due"], today)}</span>'
             f'<span class="what"><span class="who">{e(who(d, reg))}</span>'
             f'<a class="act" href="{up}{LAW}#/implementation/{e(d["section"])}">{e(d["title"])}</a></span>'
             f'<span class="st">{STATUS_WORD[d["status"]]}</span></li>')
@@ -235,41 +242,72 @@ def strip(deadlines: list[dict]) -> str:
             f'<figcaption><span class="axis"><span>Dec 2026</span><span>2027</span><span>2028</span></span>{tail}</figcaption></figure>')
 
 
-def matrix(deadlines: list[dict]) -> str:
-    c = counts(deadlines)
-    label = f'{len(deadlines)} deadlines: {c["ok"]} met, {c["late"]} late, {c["soon"]} due within {SOON_DAYS} days, {c["idle"]} not due yet'
-    return f'<div class="matrix" role="img" aria-label="{e(label)}">' + "".join(f'<i class="s-{d["status"]}"></i>' for d in deadlines) + "</div>"
+def tally(deadlines: list[dict], today: dt.date) -> str:
+    """The count line under the hero. Met is counted against deadlines that have come due, never against all of them."""
+    due = [d for d in deadlines if d["status"] == "ok" or d["due"] < today]
+    n = f'{len(deadlines)} deadlines in the law'
+    if not due:
+        return f"{n} · 0 due yet"
+    return f'{n} · {sum(d["status"] == "ok" for d in due)} of {len(due)} due so far met'
+
+
+def latest(today: dt.date, path: Path | None = None) -> list[dict]:
+    """The newest timeline events dated on or before `today`, newest first (a later entry in the file wins a tie)."""
+    events = json.loads((path or TIMELINE).read_text(encoding="utf-8"))["events"]
+    past = [(x["date"], i, x) for i, x in enumerate(events) if x["date"] <= today.isoformat()]
+    if not past:
+        raise SystemExit("pages: data/timeline.json has no event on or before the build day")
+    return [x for _, _, x in sorted(past, key=lambda r: r[:2], reverse=True)[:LATEST_ROWS]]
+
+
+def latest_rows(events: list[dict]) -> str:
+    out = []
+    for x in events:
+        d = dt.date.fromisoformat(x["date"])
+        out.append(f'<li class="nrow"><time datetime="{x["date"]}">{MONTHS[d.month - 1][:3]} {d.day}</time>'
+                   f'<a class="act" href="{LAW}#/timeline/{x["date"][:7]}/{e(x["id"])}">{e(x["title"])}</a></li>')
+    return "".join(out)
 
 
 def state_rows(data: dict, today: dt.date, up: str = "") -> str:
     return "".join(
-        f'<li class="row drow srow"><span class="when">{cal(x["day"])}<span class="rel">{rel(x["day"], today)}</span></span>'
+        f'<li class="row drow srow"><span class="when">{cal(x["day"])}{rel_tag(x["day"], today)}</span>'
         f'<span class="what"><span class="who">States</span><span class="act">{e(x["what"])}</span>'
         f'<a class="sec" href="{up}{LAW}#/bill/sec/{e(x["section"])}">Sec. {e(x["section"])}</a></span></li>' for x in data["state_dates"])
 
 
 # ---------------------------------------------------------------- pages
 
-def home(data: dict, proj: dict, today: dt.date) -> str:
+def home(data: dict, proj: dict, today: dt.date, news: list[dict]) -> str:
     ds, reg = data["deadlines"], data["registry"]
     c = counts(ds)
     ahead = [d for d in ds if d["status"] != "ok" and d["due"] >= today]
-    nxt = ahead[0] if ahead else None
-    lede = (f'Next due <a href="agencies.html#d-{e(nxt["id"])}">{fmt(nxt["due"])}</a>, {rel(nxt["due"], today)}.' if nxt else "None due ahead.")
-    tiles = "".join(f'<a class="tile s-{k}" href="agencies.html"><b>{c[k]}</b><span>{w}</span></a>'
-                    for k, w in (("late", "late"), ("soon", "due soon"), ("idle", "not due")))
-    coming = "".join(deadline_row(d, reg, today) for d in ahead[:HOME_ROWS])
+    if ahead:
+        day = ahead[0]["due"]
+        first = [d for d in ahead if d["due"] == day]
+        what = (f'<a href="agencies.html#d-{e(first[0]["id"])}">{e(first[0]["title"])}</a>, {e(who(first[0], reg))}' if len(first) == 1
+                else f'<a href="agencies.html#g-{day.isoformat()}">{len(first)} deadlines</a> that day')
+        head = f'<h1>Due {cal(day)}, {rel_tag(day, today)}</h1>\n<p class="lede">{what}</p>'
+        after = [d for d in ahead if d["due"] > day][:HOME_ROWS]
+    else:
+        head, after = '<h1>No deadline ahead</h1>', []
+    late = (f'<section class="tiles" aria-label="Late"><a class="tile s-late" href="agencies.html"><b>{c["late"]}</b><span>late</span></a></section>\n'
+            if c["late"] else "")
+    coming = (f'<section class="block b-coming" aria-labelledby="h-coming"><h2 id="h-coming">After that</h2>\n'
+              f'<ol class="rows">{"".join(deadline_row(d, reg, today) for d in after)}</ol>\n'
+              f'<a class="all" href="agencies.html">All deadlines</a></section>' if after
+              else '<section class="block b-coming"><a class="all" href="agencies.html">All deadlines</a></section>')
     by = proj["projects open by status"]
     law = proj["law clock results"]
     dash = dt.date.fromisoformat(proj["as_of"]["dashboard"])
     clock_tiles = "".join(f'<div class="tile s-{k}"><b>{law.get("law_2023:" + r, 0)}</b><span>{w}</span></div>'
                           for k, r, w in (("ok", "met", "met"), ("late", "missed", "missed"), ("late", "overdue", "overdue"), ("idle", "running", "running")))
-    return f"""<section class="hero"><div class="hero-in"><h1><span class="big">{c["ok"]}<small> of {len(ds)}</small></span> deadlines met</h1>
-<p class="lede">{lede}</p></div>{matrix(ds)}</section>
-<section class="tiles" aria-label="Deadlines by status">{tiles}</section>
-<section class="block b-coming" aria-labelledby="h-coming"><h2 id="h-coming">Coming due</h2>
-<ol class="rows">{coming}</ol>
-<a class="all" href="agencies.html">All {len(ds)} deadlines</a></section>
+    return f"""<section class="hero"><div class="hero-in">{head}</div>{strip(ds)}</section>
+<p class="tally">{tally(ds, today)}</p>
+{late}{coming}
+<section class="block b-latest" aria-labelledby="h-latest"><h2 id="h-latest">Latest</h2>
+<ol class="rows">{latest_rows(news)}</ol>
+<a class="all" href="{LAW}#/timeline">Full timeline</a></section>
 <section class="block b-projects" aria-labelledby="h-proj"><h2 id="h-proj">Projects in federal review</h2>
 <div class="tiles t-proj"><div class="tile"><b>{proj["projects open"]}</b><span>open</span></div>
 <div class="tile"><b>{by.get("In Progress", 0)}</b><span>in progress</span></div>
@@ -290,7 +328,7 @@ def agencies_page(data: dict, today: dt.date) -> str:
         n = len(g)
         by_date.append(
             f'<details class="dgroup"{" open" if first_open <= i < first_open + OPEN_GROUPS else ""} id="g-{due.isoformat()}"><summary>'
-            f'<span class="gd">{time_tag(due)}</span><span class="rel">{rel(due, today)}</span>'
+            f'<span class="gd">{time_tag(due)}</span>{rel_tag(due, today)}'
             f'<span class="n">{n} deadline{"" if n == 1 else "s"}</span></summary>'
             f'<ol class="rows">{"".join(deadline_row(d, reg, today) for d in g)}</ol></details>')
     per: dict[str, list[dict]] = collections.defaultdict(list)
@@ -337,7 +375,7 @@ def agency_page(k: str, data: dict, today: dt.date) -> str:
     if ahead:
         nx = ahead[0]
         parts.append(f'<section class="nextcard"><h2>{e(nx["title"])}</h2>'
-                     f'<p class="nc-when">Due {time_tag(nx["due"])} <span class="rel">{rel(nx["due"], today)}</span></p>'
+                     f'<p class="nc-when">Due {time_tag(nx["due"])} {rel_tag(nx["due"], today)}</p>'
                      f'<p class="nc-by"><a href="../{LAW}#/implementation/{e(nx["section"])}">Sec. {e(nx["section"])}</a></p></section>')
     rest = [d for d in mine if not ahead or d is not ahead[0]]
     if rest:
@@ -373,11 +411,12 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
             target.write_text(out, encoding="utf-8")
         written.append(path)
 
-    c = counts(data["deadlines"])
+    ahead = [d for d in data["deadlines"] if d["status"] != "ok" and d["due"] >= today]
     put("index.html", title=f"{SITE_NAME}: is the permitting law on schedule?",
-        description=f'{c["ok"]} of {len(data["deadlines"])} deadlines the 2026 permitting law (H.R. 2347) sets for federal agencies are met. '
-                    f'{proj["projects open"]} projects are open in federal environmental review.',
-        body=home(data, proj, today), current="Home", body_class="index",
+        description=f'The 2026 permitting law (H.R. 2347) sets {len(data["deadlines"])} deadlines for federal agencies'
+                    + (f', the next on {fmt(ahead[0]["due"])}. ' if ahead else ". ")
+                    + f'{proj["projects open"]} projects are open in federal environmental review.',
+        body=home(data, proj, today, latest(today)), current="Home", body_class="index",
         extra_sources=[f"Permitting Dashboard, {dash_as_of}"], head_extra=redirect_script(data["lead_keys"]))
     put("agencies.html", title=f"Agency deadlines · {SITE_NAME}",
         description="Every deadline H.R. 2347 sets for a federal agency, by date and by agency, with what is due and whether it is met.",

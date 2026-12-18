@@ -1,0 +1,126 @@
+"""Home, as tools/pages.py writes it: what the hero leads with, when met and late counts show, and the
+day counts site/shell.js works out again in the browser."""
+import datetime as dt
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import pages  # noqa: E402
+
+D = dt.date
+
+
+def deadline(i: int, due: D, status: str) -> dict:
+    return {"id": f"9{i}-1", "section": f"9{i}", "title": f"Action {i}", "action": "x", "due": due, "leads": ["ceq"], "status": status}
+
+
+def data(*rows: dict) -> dict:
+    return {"deadlines": sorted(rows, key=lambda r: r["due"]), "registry": {"ceq": {"short": "CEQ", "name": "Council"}}}
+
+
+PROJ = {"projects open": 1, "projects open by status": {}, "law clock results": {}, "as_of": {"dashboard": "2026-12-12"}}
+NEWS = [{"id": "e1", "date": "2026-12-09", "title": "House passes S. 5848"}]
+
+
+class Tally(unittest.TestCase):
+    def test_nothing_is_graded_before_a_deadline_comes_due(self):
+        rows = [deadline(1, D(2027, 1, 2), "soon"), deadline(2, D(2027, 6, 1), "idle")]
+        self.assertEqual(pages.tally(rows, D(2026, 12, 18)), "2 deadlines in the law · 0 due yet")
+
+    def test_met_is_counted_against_deadlines_already_due(self):
+        rows = [deadline(1, D(2027, 1, 2), "ok"), deadline(2, D(2027, 2, 1), "late"), deadline(3, D(2027, 6, 1), "idle")]
+        self.assertEqual(pages.tally(rows, D(2027, 3, 1)), "3 deadlines in the law · 1 of 2 due so far met")
+
+    def test_a_deadline_met_early_counts_as_due(self):
+        rows = [deadline(1, D(2027, 6, 1), "ok"), deadline(2, D(2027, 7, 1), "idle")]
+        self.assertIn("1 of 1 due so far met", pages.tally(rows, D(2027, 3, 1)))
+
+
+class Home(unittest.TestCase):
+    def home(self, today: D, *rows: dict) -> str:
+        return pages.home(data(*rows), PROJ, today, NEWS)
+
+    def test_hero_leads_with_the_next_deadline_and_its_action(self):
+        out = self.home(D(2026, 12, 18), deadline(1, D(2027, 1, 2), "soon"), deadline(2, D(2027, 2, 1), "idle"))
+        hero = out[:out.index("</section>")]
+        self.assertIn('<h1>Due <time datetime="2027-01-02">Jan 2, 2027</time>', hero)
+        self.assertIn('data-rel="2027-01-02">in 15 days<', hero)
+        self.assertIn('href="agencies.html#d-91-1">Action 1</a>', hero)
+        self.assertNotIn("met", hero)
+
+    def test_the_heros_deadline_is_not_repeated_below_it(self):
+        out = self.home(D(2026, 12, 18), deadline(1, D(2027, 1, 2), "soon"), deadline(2, D(2027, 2, 1), "idle"))
+        below = out[out.index("</section>"):]
+        self.assertNotIn("Action 1", below)
+        self.assertIn("Action 2", below)
+
+    def test_several_deadlines_on_the_next_day_link_to_that_day(self):
+        out = self.home(D(2026, 12, 18), deadline(1, D(2027, 6, 1), "idle"), deadline(2, D(2027, 6, 1), "idle"))
+        self.assertIn('href="agencies.html#g-2027-06-01">2 deadlines</a>', out)
+
+    def test_the_late_tile_shows_only_when_something_is_late(self):
+        on_time = self.home(D(2026, 12, 18), deadline(1, D(2027, 1, 2), "soon"))
+        self.assertNotIn("tile s-late\" href", on_time)
+        late = self.home(D(2027, 1, 5), deadline(1, D(2027, 1, 2), "late"), deadline(2, D(2027, 2, 1), "soon"))
+        self.assertIn('<a class="tile s-late" href="agencies.html"><b>1</b><span>late</span></a>', late)
+        self.assertIn("0 of 1 due so far met", late)
+
+    def test_a_met_deadline_is_skipped_as_the_next_one(self):
+        out = self.home(D(2026, 12, 18), deadline(1, D(2027, 1, 2), "ok"), deadline(2, D(2027, 2, 1), "idle"))
+        self.assertIn('<h1>Due <time datetime="2027-02-01">', out)
+
+    def test_no_deadline_ahead_still_renders(self):
+        out = self.home(D(2033, 1, 1), deadline(1, D(2027, 1, 2), "ok"))
+        self.assertIn("No deadline ahead", out)
+
+    def test_the_committed_home_leads_with_a_date(self):
+        html = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        self.assertRegex(html, r'<section class="hero"><div class="hero-in"><h1>Due <time ')
+        self.assertNotIn("deadlines met", html)
+        self.assertNotIn('class="matrix"', html)
+
+
+class Latest(unittest.TestCase):
+    def test_newest_first_and_nothing_from_the_future(self):
+        got = pages.latest(D(2026, 12, 5))
+        dates = [x["date"] for x in got]
+        self.assertEqual(dates, sorted(dates, reverse=True))
+        self.assertLessEqual(len(got), pages.LATEST_ROWS)
+        self.assertTrue(all(d <= "2026-12-05" for d in dates))
+        events = json.loads(pages.TIMELINE.read_text(encoding="utf-8"))["events"]
+        self.assertEqual(got[0]["date"], max(x["date"] for x in events if x["date"] <= "2026-12-05"))
+
+    def test_rows_link_into_the_timeline(self):
+        self.assertIn('href="law.html#/timeline/2026-12/e1">House passes S. 5848</a>', pages.latest_rows(NEWS))
+
+    def test_no_event_yet_fails_loudly(self):
+        with self.assertRaises(SystemExit):
+            pages.latest(D(1990, 1, 1))
+
+
+class BrowserDays(unittest.TestCase):
+    def test_shell_js_words_a_span_the_way_the_build_does(self):
+        # Two copies of one rule (pages.rel and relDays in site/shell.js): every day count from 3 years back to 9 ahead.
+        ns = list(range(-1100, 3300))
+        js = ("const {relDays} = require(process.argv[1]); "
+              "process.stdout.write(JSON.stringify(JSON.parse(process.argv[2]).map(relDays)))")
+        got = json.loads(subprocess.run(["node", "-e", js, str(ROOT / "site/shell.js"), json.dumps(ns)],
+                                        check=True, capture_output=True, text=True, timeout=60).stdout)
+        today = D(2026, 12, 18)
+        want = [pages.rel(today + dt.timedelta(days=n), today) for n in ns]
+        self.assertEqual(len(got), len(ns))
+        self.assertEqual([g for g, w in zip(got, want) if g != w], [])
+
+    def test_every_day_count_on_a_page_carries_its_date(self):
+        for path in ["index.html", "agencies.html", *sorted(p.relative_to(ROOT / "site").as_posix() for p in (ROOT / "site/agencies").glob("*.html"))]:
+            html = (ROOT / "site" / path).read_text(encoding="utf-8")
+            self.assertGreater(html.count('class="rel" data-rel="'), 0, path)
+            self.assertEqual(html.count('class="rel"'), html.count('class="rel" data-rel="'), path)
+
+
+if __name__ == "__main__":
+    unittest.main()
