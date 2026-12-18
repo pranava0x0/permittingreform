@@ -20,17 +20,22 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agencies  # noqa: E402
+import s5848  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PROJECTS = ROOT / "data/projects/summary.json"
 TIMELINE = ROOT / "data/timeline.json"
+DRAFT = ROOT / "data/bill/sections.json"
+PASSED = ROOT / "data/bill/passed_sections.json"
+TAKES = ROOT / "data/takes.json"
 APP_JS = SITE / "app.js"
 LAW = "law.html"
 SOON_DAYS = 30
 HOME_ROWS = 2  # after the hero's own deadline
 LATEST_ROWS = 3
 OPEN_GROUPS = 2  # date groups open on the Agencies page
+OPEN_ACTIONS = 4  # a section with no deadline shows this many undated actions without a tap
 STRIP_FROM, STRIP_TO = (2026, 12), (2028, 12)
 MONTHS = agencies.MONTHS
 SITE_NAME = "Permitting Reform"
@@ -44,6 +49,8 @@ NAV = (("index.html", "Home"), ("agencies.html", "Agencies"), (LAW, "The law"))
 STATUS_WORD = {"ok": "Met", "soon": "Due soon", "late": "Late", "idle": "Not due"}
 # A route the old single page served that now has a page of its own. Every other route stays in The law.
 MOVED = {"deadlines": "agencies.html", "agencies": "agencies.html#by-agency"}
+SMALL = re.compile(r"(?<=\s)(Of|And|The|For|In|To|From)\b")
+SEC = "law/{n}.html"  # one page per section of the signed text
 
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 CURRENT, YEAR = ' aria-current="page"', ' class="yr"'
@@ -118,12 +125,16 @@ def load(today: dt.date, doc: dict | None = None) -> dict:
                               "due": d, "leads": leads, "status": status})
     if not deadlines:
         raise SystemExit("pages: no action has a due date; check data/implementation.json enacted")
+    dated = {d["id"]: d for d in deadlines}
+    sections = [{"n": s["section"], "heading": s["heading"], "title": s.get("title", ""), "none": s.get("none"),
+                 "dated": sorted((dated[a["id"]] for a in s["actions"] if a["id"] in dated), key=lambda x: (x["due"], x["id"])),
+                 "other": [a for a in s["actions"] if a["id"] not in dated]} for s in doc["sections"]]
     deadlines.sort(key=lambda x: (x["due"], x["id"]))
     state_dates.sort(key=lambda x: x["day"])
     # A page for every agency (or parent) that leads a dated deadline. Any other agency, and a role ("Every agency",
     # "The lead agency"), keeps its full view in The law, where its old address still lands.
     lead_keys = sorted({k for d in deadlines for k in d["leads"] if reg[k].get("kind") != "role"})
-    return {"deadlines": deadlines, "registry": reg, "index": doc["index"], "lead_keys": lead_keys,
+    return {"sections": sections, "deadlines": deadlines, "registry": reg, "index": doc["index"], "lead_keys": lead_keys,
             "state_dates": state_dates, "enacted": doc["implementation"]["enacted"]["date"]}
 
 
@@ -220,7 +231,7 @@ def deadline_row(d: dict, reg: dict, today: dt.date, up: str = "") -> str:
     return (f'<li class="row drow s-{d["status"]}" id="d-{e(d["id"])}">'
             f'<span class="when">{cal(d["due"])}{rel_tag(d["due"], today)}</span>'
             f'<span class="what"><span class="who">{e(who(d, reg))}</span>'
-            f'<a class="act" href="{up}{LAW}#/implementation/{e(d["section"])}">{e(d["title"])}</a></span>'
+            f'<a class="act" href="{up}{SEC.format(n=e(d["section"]))}#d-{e(d["id"])}">{e(d["title"])}</a></span>'
             f'<span class="st">{STATUS_WORD[d["status"]]}</span></li>')
 
 
@@ -273,7 +284,7 @@ def state_rows(data: dict, today: dt.date, up: str = "") -> str:
     return "".join(
         f'<li class="row drow srow"><span class="when">{cal(x["day"])}{rel_tag(x["day"], today)}</span>'
         f'<span class="what"><span class="who">States</span><span class="act">{e(x["what"])}</span>'
-        f'<a class="sec" href="{up}{LAW}#/bill/sec/{e(x["section"])}">Sec. {e(x["section"])}</a></span></li>' for x in data["state_dates"])
+        f'<a class="sec" href="{up}{SEC.format(n=e(x["section"]))}">Sec. {e(x["section"])}</a></span></li>' for x in data["state_dates"])
 
 
 # ---------------------------------------------------------------- pages
@@ -354,7 +365,7 @@ def agencies_page(data: dict, today: dt.date) -> str:
     chips = "".join(f'<a href="agencies/{e(k)}.html">{e(reg[k]["short"])}</a>'
                     for k in sorted(data["lead_keys"], key=lambda k: (-len(per[k]), reg[k]["short"])))
     return f"""<section class="phead"><h1>Agency deadlines</h1></section>
-<nav class="chips" aria-label="Agencies">{chips}<a href="{LAW}#/agencies">Every agency</a></nav>
+<nav class="chips" aria-label="Agencies">{chips}<a href="{LAW}#/agencies">Every agency</a><a href="law/index.html">By section</a></nav>
 <section class="block by-date" id="by-date" aria-label="By date">
 {strip(ds)}
 <div class="groups">{"".join(by_date)}</div>
@@ -376,13 +387,100 @@ def agency_page(k: str, data: dict, today: dt.date) -> str:
         nx = ahead[0]
         parts.append(f'<section class="nextcard"><h2>{e(nx["title"])}</h2>'
                      f'<p class="nc-when">Due {time_tag(nx["due"])} {rel_tag(nx["due"], today)}</p>'
-                     f'<p class="nc-by"><a href="../{LAW}#/implementation/{e(nx["section"])}">Sec. {e(nx["section"])}</a></p></section>')
+                     f'<p class="nc-by"><a href="../{SEC.format(n=e(nx["section"]))}#d-{e(nx["id"])}">Sec. {e(nx["section"])}</a></p></section>')
     rest = [d for d in mine if not ahead or d is not ahead[0]]
     if rest:
         parts.append(f'<section class="block" aria-labelledby="h-more"><h2 id="h-more">{"More deadlines" if ahead else "Deadlines"}</h2>'
                      f'<ol class="rows">{"".join(deadline_row(d, reg, today, "../") for d in rest)}</ol></section>')
     parts.append(f'<a class="all" href="../{LAW}#/agencies/{e(k)}">All {n_lead} action{"" if n_lead == 1 else "s"}</a>')
     return "\n".join(parts)
+
+
+def section_extras(errors: list[str] | None = None) -> dict:
+    """What a section page shows beside its obligations, all read against the signed text: S. 5848's changes, the
+    first page in the signed PDF, how many outside readings name the section, and whether the September 30 draft
+    (where the summaries and quoted passages still live) has a section of that number."""
+    errs: list[str] = [] if errors is None else errors
+    bill = s5848.build(errs)
+    if errs or bill is None:
+        raise SystemExit("pages: s5848.build failed: " + "; ".join(errs[:3]))
+    takes = collections.Counter(n for x in json.loads(TAKES.read_text(encoding="utf-8"))["takes"] for n in x["sections"])
+    changes: dict[str, list[dict]] = collections.defaultdict(list)
+    for c in bill["changes"]:
+        for n in c["sections"]:
+            changes[n].append(c)
+    return {"s5848": changes, "s5848_verb": bill["verb"], "takes": takes,
+            "page": {s["number"]: s["page_start"] for s in json.loads(PASSED.read_text(encoding="utf-8"))["sections"]},
+            "draft": {s["number"] for s in json.loads(DRAFT.read_text(encoding="utf-8"))["sections"]}}
+
+
+def action_row(a: dict, reg: dict) -> str:
+    lead = ", ".join(dict.fromkeys(reg[x["agency"]]["short"] for x in a["lead"]))
+    when = f'<span class="oclock">{e(a["deadline"])}</span>' if a.get("deadline") else ""
+    return f'<li class="orow" id="d-{e(a["id"])}"><span class="who">{e(lead)}</span><span class="otext">{e(a["action"])}</span>{when}</li>'
+
+
+def section_page(i: int, data: dict, extra: dict, today: dt.date) -> str:
+    secs, reg = data["sections"], data["registry"]
+    s = secs[i]
+    n = s["n"]
+    parts = ['<p class="crumb"><a href="index.html">The law, by section</a></p>',
+             f'<section class="phead"><h1>Sec. {e(n)}. {e(s["heading"])}</h1></section>']
+    if s["dated"]:
+        parts.append(f'<section class="block" aria-label="Deadlines"><ol class="rows">{"".join(dated_row(d, reg, today) for d in s["dated"])}</ol></section>')
+    if s["other"]:
+        k = len(s["other"])
+        label = f'{k} {"more " if s["dated"] else ""}action{"" if k == 1 else "s"} with no calendar date'
+        parts.append(f'<details class="dgroup ogroup"{"" if s["dated"] or k > OPEN_ACTIONS else " open"}><summary><span class="gd">{label}</span></summary>'
+                     f'<ol class="orows">{"".join(action_row(a, reg) for a in s["other"])}</ol></details>')
+    if not s["dated"] and not s["other"]:
+        parts.append(f'<p class="empty">{e(s["none"] or "This section orders no agency to act.")}</p>')
+    for c in extra["s5848"].get(n, []):
+        parts.append(f'<section class="note"><h2>S. 5848 {e(extra["s5848_verb"])} this section</h2><p>{e(c["note"])}</p></section>')
+    links = [f'<a href="../passed.pdf#page={extra["page"][n]}">Signed text, page {extra["page"][n]}</a>']
+    if n in extra["draft"]:
+        k = extra["takes"].get(n, 0)
+        links.append(f'<a href="../{LAW}#/bill/sec/{e(n)}">September 30 draft: summary and passages'
+                     + (f', {k} outside reading{"" if k == 1 else "s"}' if k else "") + "</a>")
+    parts.append(f'<nav class="chips" aria-label="Read more">{"".join(links)}</nav>')
+    step = "".join(f'<a href="{e(secs[j]["n"])}.html" rel="{r}" aria-label="{"Previous" if r == "prev" else "Next"} section, {e(secs[j]["n"])}">'
+                   + (f'{w} Sec. {e(secs[j]["n"])}</a>' if r == "prev" else f'Sec. {e(secs[j]["n"])} {w}</a>')
+                   for j, r, w in ((i - 1, "prev", "←"), (i + 1, "next", "→")) if 0 <= j < len(secs))
+    parts.append(f'<nav class="chips step" aria-label="Sections">{step}</nav>')
+    return "\n".join(parts)
+
+
+def dated_row(d: dict, reg: dict, today: dt.date) -> str:
+    """A deadline on its own section's page: the full action, since this is the page a deadline row opens."""
+    return (f'<li class="row drow s-{d["status"]}" id="d-{e(d["id"])}">'
+            f'<span class="when">{cal(d["due"])}{rel_tag(d["due"], today)}</span>'
+            f'<span class="what"><span class="who">{e(who(d, reg))}</span>'
+            f'<span class="act">{e(d["title"])}</span><span class="otext">{e(d["action"])}</span></span>'
+            f'<span class="st">{STATUS_WORD[d["status"]]}</span></li>')
+
+
+def section_index(data: dict) -> str:
+    groups: dict[str, list[dict]] = {}
+    for s in data["sections"]:
+        groups.setdefault(s["title"], []).append(s)
+    out = ['<section class="phead"><h1>The law, by section</h1></section>']
+    for title, secs in groups.items():
+        nd = sum(len(s["dated"]) for s in secs)
+        rows = []
+        for s in secs:
+            k = len(s["dated"])
+            n_act = k + len(s["other"])
+            tail = (f'{k} deadline{"" if k == 1 else "s"}, next {cal(s["dated"][0]["due"])}' if k
+                    else f'{n_act} action{"" if n_act == 1 else "s"}' if n_act else "")
+            rows.append(f'<li class="srowx"><a href="{e(s["n"])}.html"><span class="an">Sec. {e(s["n"])}</span>'
+                        f'<span class="af">{e(s["heading"])}</span>' + (f'<span class="n">{tail}</span>' if tail else "") + "</a></li>")
+        m = re.match(r"(TITLE|DIVISION) (\S+) (.+)", title)
+        label = f"{m[1].title()} {m[2]}: {SMALL.sub(lambda w: w[0].lower(), m[3].title())}" if m else title
+        out.append(f'<details class="dgroup"><summary><span class="gd">{e(label)}</span>'
+                   f'<span class="rel">{len(secs)} sections</span>'
+                   + (f'<span class="n">{nd} deadline{"" if nd == 1 else "s"}</span>' if nd else "") + "</summary>"
+                   f'<ol class="orows">{"".join(rows)}</ol></details>')
+    return "\n".join(out)
 
 
 # ---------------------------------------------------------------- write
@@ -426,6 +524,18 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
         put(f"agencies/{k}.html", title=f"{name} · {SITE_NAME}",
             description=f"What H.R. 2347 orders {name} to do and by when.",
             body=agency_page(k, data, today), current="Agencies", body_class="agency")
+    extra = section_extras()
+    put("law/index.html", title=f"The law, by section · {SITE_NAME}",
+        description=f'The {len(data["sections"])} sections of Public Law 119-155 (H.R. 2347), each with what it orders agencies to do and by when.',
+        body=section_index(data), current="The law", body_class="sections")
+    for i, s in enumerate(data["sections"]):
+        put(f'law/{s["n"]}.html', title=f'Sec. {s["n"]}. {s["heading"]} · {SITE_NAME}',
+            description=f'What section {s["n"]} of the 2026 permitting law (H.R. 2347) orders agencies to do, and by when.',
+            body=section_page(i, data, extra, today), current="The law", body_class="section")
+    wanted = {f'law/{s["n"]}.html' for s in data["sections"]} | {"law/index.html"}
+    for old in (site / "law").glob("*.html"):
+        if f"law/{old.name}" not in wanted:
+            old.unlink()
     keep = {f"agencies/{k}.html" for k in data["lead_keys"]}
     for old in (site / "agencies").glob("*.html"):
         if f"agencies/{old.name}" not in keep:
@@ -437,7 +547,8 @@ def main() -> int:
     sys.path.insert(0, str(ROOT / "tools"))
     import build  # noqa: E402  (BUILD_DAY and DATA_AS_OF)
     written = write(dt.date.fromisoformat(build.BUILD_DAY), build.DATA_AS_OF, build.SITE_URL)
-    print(f"pages: {len(written)} pages -> site/ (index.html, agencies.html, {len(written) - 2} agency pages)")
+    n_law = sum(p.startswith("law/") for p in written)
+    print(f"pages: {len(written)} pages -> site/ (index.html, agencies.html, {len(written) - 2 - n_law} agency pages, {n_law} law pages)")
     return 0
 
 

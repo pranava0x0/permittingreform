@@ -109,6 +109,8 @@ It also prints visible words and page height in screens. Every UI change reports
 | Agencies | 188 | 1.9 | 1 | Next deadlines by date |
 | Projects | 194 | 2.4 | 1 | Each project's next step |
 | Project | 255 | 2.9 | 2 | Next step and its date |
+| The law, by section | 60 | 1.6 | 2 | Titles, each with its deadline count (2026-12-18) |
+| Section | 47 to 418 | 1.0 to 2.3 | 1 from a deadline row | What agencies must do, dated first (2026-12-18) |
 
 Measured 2026-12-14. A page that grows past its row needs a reason in the commit.
 

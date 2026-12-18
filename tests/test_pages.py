@@ -116,10 +116,72 @@ class BrowserDays(unittest.TestCase):
         self.assertEqual([g for g, w in zip(got, want) if g != w], [])
 
     def test_every_day_count_on_a_page_carries_its_date(self):
-        for path in ["index.html", "agencies.html", *sorted(p.relative_to(ROOT / "site").as_posix() for p in (ROOT / "site/agencies").glob("*.html"))]:
+        for path in ["index.html", "agencies.html", *sorted(p.relative_to(ROOT / "site").as_posix() for p in (ROOT / "site/agencies").glob("*.html")), "law/1108.html"]:
             html = (ROOT / "site" / path).read_text(encoding="utf-8")
             self.assertGreater(html.count('class="rel" data-rel="'), 0, path)
             self.assertEqual(html.count('class="rel"'), html.count('class="rel" data-rel="'), path)
+
+
+class Sections(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.today = D(2026, 12, 18)
+        cls.data = pages.load(cls.today)
+        cls.extra = pages.section_extras()
+
+    def page(self, n: str) -> str:
+        i = next(k for k, s in enumerate(self.data["sections"]) if s["n"] == n)
+        return pages.section_page(i, self.data, self.extra, self.today)
+
+    def test_every_section_of_the_signed_text_has_a_committed_page(self):
+        signed = {s["number"] for s in json.loads(pages.PASSED.read_text(encoding="utf-8"))["sections"]}
+        on_disk = {p.stem for p in (ROOT / "site/law").glob("*.html")} - {"index"}
+        self.assertEqual(on_disk, signed)
+        self.assertGreater(len(signed), 80)
+
+    def test_every_action_in_the_map_is_on_its_sections_page(self):
+        import agencies
+        errors: list[str] = []
+        doc = agencies.build(errors)
+        self.assertEqual(errors, [])
+        seen = 0
+        for s in doc["sections"]:
+            html = (ROOT / "site/law" / f'{s["section"]}.html').read_text(encoding="utf-8")
+            for a in s["actions"]:
+                self.assertEqual(html.count(f'id="d-{a["id"]}"'), 1, a["id"])
+                seen += 1
+        self.assertEqual(seen, sum(len(s["actions"]) for s in doc["sections"]))
+        self.assertGreater(seen, 300)
+
+    def test_a_deadline_link_lands_on_a_row_that_exists(self):
+        import re
+        checked = 0
+        for path in ["index.html", "agencies.html", *(f"agencies/{p.name}" for p in (ROOT / "site/agencies").glob("*.html"))]:
+            html = (ROOT / "site" / path).read_text(encoding="utf-8")
+            for n, anchor in re.findall(r'href="(?:\.\./)?law/(\w+)\.html#(d-[\w-]+)"', html):
+                self.assertIn(f'id="{anchor}"', (ROOT / "site/law" / f"{n}.html").read_text(encoding="utf-8"), f"{path} -> {n}#{anchor}")
+                checked += 1
+            self.assertNotIn("#/implementation/", html, path)
+        self.assertGreater(checked, 90)
+
+    def test_a_section_only_in_the_signed_text_does_not_link_to_the_draft(self):
+        self.assertNotIn("September 30 draft", self.page("1501"))
+        self.assertIn("September 30 draft", self.page("1110"))
+        self.assertIn('href="../passed.pdf#page=', self.page("1501"))
+
+    def test_s5848_shows_on_the_sections_it_changes_and_no_others(self):
+        changed = set(self.extra["s5848"])
+        self.assertIn("1110", changed)
+        for s in self.data["sections"]:
+            self.assertEqual("S. 5848" in self.page(s["n"]), s["n"] in changed, s["n"])
+
+    def test_a_section_that_orders_nothing_says_so(self):
+        self.assertIn('class="empty"', self.page("1101"))
+
+    def test_the_list_names_every_section_once(self):
+        html = pages.section_index(self.data)
+        for s in self.data["sections"]:
+            self.assertEqual(html.count(f'href="{s["n"]}.html"'), 1, s["n"])
 
 
 if __name__ == "__main__":
