@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const args = process.argv.slice(2);
 const WRITE = args.includes('--write');
-const base = (args.find((a) => !a.startsWith('--')) || 'http://127.0.0.1:8766/') + 'law.html';
+const base = (args.find((a) => !a.startsWith('--')) || 'http://127.0.0.1:8766/') + 'tracker.html';
 const BASELINE = path.join(__dirname, '..', 'tests', 'reader_paths.json');
 const SLACK = 0.25;
 const H = 812;

@@ -106,7 +106,7 @@ Flows to repeat:
 1. Home: the hero says how many of 46 deadlines are met and links the next due date; the count tiles end above the bottom bar. The date link opens Agencies at that date's row.
 2. Agencies: By date shows the date groups with the first group open; By agency lists the agencies with their next date. `agencies.html#by-agency` opens By agency. At 1280 px both columns show and the switch is not needed.
 3. An agency page (`agencies/doe.html`): the next-deadline card is the first thing under the name; "Agencies" goes back.
-4. Old addresses on Home: `#/deadlines` → `agencies.html`, `#/agencies` → `agencies.html#by-agency`, `#/agencies/doe` → `agencies/doe.html`, every other route (`#/implementation`, `#/votes`, `#/method`) → `law.html#/<route>`. `tests/redirects.test.cjs` covers every route in `make test`; this pass also checked them in the browser pane.
+4. Old addresses on Home: `#/deadlines` → `agencies.html`, `#/agencies` → `agencies.html#by-agency`, `#/agencies/doe` → `agencies/doe.html`, every other route (`#/implementation`, `#/votes`, `#/method`) → `law.html#/<route>`. `tests/redirects.test.cjs` covers every route in `make test`; this pass also checked them in the browser pane. Since 2026-12-18 Home and `law.html` carry the same script: `#/overview`, `#/bill` and `#/implementation` → `law.html`, `#/implementation/1108` → `law/1108.html`, `#/bill/sec/2243` (draft numbering) → `law/2242.html`, `#/timeline` → `history.html`, and every other route → `tracker.html#/<route>`.
 
 | Page | 375 px | 768 px | 1280 px |
 |---|---|---|---|

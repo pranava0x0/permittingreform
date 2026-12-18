@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const root = process.env.UAT_BASE || 'http://127.0.0.1:8766/';
-const base = root + 'law.html';
+const base = root + 'tracker.html';
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const results = [], errors = [];

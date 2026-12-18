@@ -95,7 +95,7 @@ class Latest(unittest.TestCase):
         self.assertEqual(got[0]["date"], max(x["date"] for x in events if x["date"] <= "2026-12-05"))
 
     def test_rows_link_into_the_timeline(self):
-        self.assertIn('href="law.html#/timeline/2026-12/e1">House passes S. 5848</a>', pages.latest_rows(NEWS))
+        self.assertIn('href="tracker.html#/timeline/2026-12/e1">House passes S. 5848</a>', pages.latest_rows(NEWS))
 
     def test_no_event_yet_fails_loudly(self):
         with self.assertRaises(SystemExit):
@@ -135,7 +135,7 @@ class Sections(unittest.TestCase):
 
     def test_every_section_of_the_signed_text_has_a_committed_page(self):
         signed = {s["number"] for s in json.loads(pages.PASSED.read_text(encoding="utf-8"))["sections"]}
-        on_disk = {p.stem for p in (ROOT / "site/law").glob("*.html")} - {"index"}
+        on_disk = {p.stem for p in (ROOT / "site/law").glob("*.html")}
         self.assertEqual(on_disk, signed)
         self.assertGreater(len(signed), 80)
 
@@ -201,7 +201,7 @@ class Sections(unittest.TestCase):
     def test_the_list_names_every_section_once(self):
         html = pages.section_index(self.data, self.today)
         for s in self.data["sections"]:
-            self.assertEqual(html.count(f'href="{s["n"]}.html"'), 1, s["n"])
+            self.assertEqual(html.count(f'href="law/{s["n"]}.html"'), 1, s["n"])
 
     def test_the_list_says_next_only_for_a_deadline_still_ahead(self):
         sec = lambda *ds: {"sections": [{"n": "9", "heading": "H", "title": "TITLE I X", "none": None, "dated": list(ds), "other": []}]}
@@ -213,6 +213,57 @@ class Sections(unittest.TestCase):
         gone = text(sec(a, dict(b, status="ok")), D(2027, 1, 3))
         self.assertIn("2 deadlines", gone)
         self.assertNotIn("next", gone)
+
+    def test_the_landing_page_opens_every_section_and_names_the_law(self):
+        html = (ROOT / "site/law.html").read_text(encoding="utf-8")
+        for s in self.data["sections"]:
+            self.assertIn(f'href="law/{s["n"]}.html"', html, s["n"])
+            self.assertIn('<a href="../law.html">The law</a>', self.page(s["n"]))
+        self.assertIn("Public Law 119-155", html)
+        self.assertIn('<script>/* Old addresses', html)
+        self.assertNotIn('class="tabs"', html)
+
+    def test_the_landing_page_lists_the_sections_s5848_changes(self):
+        html = pages.law_page(self.data, self.extra, self.today)
+        for n in self.extra["s5848"]:
+            self.assertIn(f'<a href="law/{n}.html">{n}</a>', html)
+        quiet = dict(self.extra, s5848={})
+        self.assertNotIn("S. 5848", pages.law_page(self.data, quiet, self.today))
+
+    def test_titles_sit_under_their_division_since_numbering_restarts(self):
+        html = pages.section_index(self.data, self.today, self.extra["division"])
+        self.assertEqual(html.count('class="div-h"'), 3)
+        self.assertEqual(html.count("Title I: "), 2)
+        self.assertNotIn(">1 sections<", html)
+        self.assertNotIn('class="gd"></span>', html)
+
+
+class History(unittest.TestCase):
+    def test_milestones_from_the_bills_release_newest_first(self):
+        rows = pages.history_events()
+        dates = [x["date"] for x in rows]
+        self.assertEqual(dates, sorted(dates, reverse=True))
+        self.assertGreaterEqual(min(dates), pages.HISTORY_FROM)
+        self.assertTrue(all(x["milestone"] for x in rows))
+        self.assertIn("2026-12-03-signed-into-law", {x["id"] for x in rows})
+
+    def test_rows_open_their_event_in_the_tracker(self):
+        html = pages.history_page([{"id": "e1", "date": "2026-12-03", "title": "Signed"}])
+        self.assertIn('href="tracker.html#/timeline/2026-12/e1">Signed</a>', html)
+
+    def test_no_milestone_fails_loudly(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "t.json"
+            f.write_text(json.dumps({"events": [{"id": "a", "date": "2026-01-01", "title": "t", "milestone": True}]}))
+            with self.assertRaises(SystemExit):
+                pages.history_events(f)
+
+    def test_history_sits_under_more_on_every_generated_page(self):
+        for rel in ("index.html", "agencies.html", "law.html", "history.html", "law/1106.html", "tracker.html"):
+            html = (ROOT / "site" / rel).read_text(encoding="utf-8")
+            menu = html[html.index('<details class="sh-more">'):]
+            self.assertRegex(menu[:menu.index("</details>")], r'href="(\.\./)?history\.html">History</a>', rel)
 
 
 if __name__ == "__main__":

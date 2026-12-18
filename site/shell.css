@@ -1,5 +1,5 @@
-/* The shared header and nav, loaded by every page, The law (law.html) included. Tokens start with --sg- and
-   classes with sh-, so nothing here collides with the law page's own styles.css. */
+/* The shared header and nav, loaded by every page, the interactive tracker (tracker.html) included. Tokens start with --sg- and
+   classes with sh-, so nothing here collides with the tracker's own styles.css. */
 html { color-scheme: light dark; }
 html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
