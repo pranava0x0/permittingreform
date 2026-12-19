@@ -51,7 +51,7 @@ html:not([data-theme]) [data-theme-toggle] { display: none; }
 /* One nav: a bar fixed to the bottom on phones, part of the header from 768px. --sh-nav-h is the room
    it takes; the body pads by it and the law page's step dock (styles.css) sits above it. */
 :root { --sh-nav-h: calc(58px + env(safe-area-inset-bottom)); }
-.sh-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 26; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--sg-surface); box-shadow: 0 -1px 0 var(--sg-rule); }
+.sh-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 26; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--sg-surface); box-shadow: 0 -1px 0 var(--sg-rule); }
 .sh-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; font-size: 11px; line-height: 1.1; text-decoration: none; color: var(--sg-muted); }
 .sh-nav a[aria-current] { color: var(--sg-accent); font-weight: 700; }
 .sh-nav svg { box-sizing: content-box; width: 22px; height: 22px; padding: 3px 14px; border-radius: 999px; }

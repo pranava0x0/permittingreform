@@ -264,104 +264,104 @@
   "words": 132
  },
  "index/1280/dark": {
-  "answer": 588,
+  "answer": 231,
   "clipped": [],
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 54,
+   "passes": 82,
    "violations": []
   },
   "covered": [],
-  "docH": 1254,
+  "docH": 1176,
   "docW": 1280,
   "fold": 800,
   "nSmall": 0,
-  "screens": 1.6,
+  "screens": 1.5,
   "small": [],
   "theme": "dark",
   "vh": 800,
   "vw": 1280,
   "wide": [],
-  "words": 129
+  "words": 188
  },
  "index/1280/light": {
-  "answer": 588,
+  "answer": 231,
   "clipped": [],
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 54,
+   "passes": 82,
    "violations": []
   },
   "covered": [],
-  "docH": 1254,
+  "docH": 1176,
   "docW": 1280,
   "fold": 800,
   "nSmall": 0,
-  "screens": 1.6,
+  "screens": 1.5,
   "small": [],
   "theme": "light",
   "vh": 800,
   "vw": 1280,
   "wide": [],
-  "words": 129
+  "words": 188
  },
  "index/375/dark": {
-  "answer": 427,
+  "answer": 152,
   "clipped": [],
   "console_errors": [],
   "contrast": {
-   "incomplete": 0,
-   "passes": 54,
+   "incomplete": 1,
+   "passes": 81,
    "violations": []
   },
   "covered": [],
-  "docH": 1427,
+  "docH": 1593,
   "docW": 375,
   "fold": 754,
   "nSmall": 0,
-  "screens": 1.8,
+  "screens": 2.0,
   "small": [],
   "theme": "dark",
   "vh": 812,
   "vw": 375,
   "wide": [],
-  "words": 129
+  "words": 188
  },
  "index/375/light": {
-  "answer": 427,
+  "answer": 152,
   "clipped": [],
   "console_errors": [],
   "contrast": {
-   "incomplete": 0,
-   "passes": 54,
+   "incomplete": 1,
+   "passes": 81,
    "violations": []
   },
   "covered": [],
-  "docH": 1427,
+  "docH": 1593,
   "docW": 375,
   "fold": 754,
   "nSmall": 0,
-  "screens": 1.8,
+  "screens": 2.0,
   "small": [],
   "theme": "light",
   "vh": 812,
   "vw": 375,
   "wide": [],
-  "words": 129
+  "words": 188
  },
  "index/768/dark": {
-  "answer": 564,
+  "answer": 286,
   "clipped": [],
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 54,
+   "passes": 82,
    "violations": []
   },
   "covered": [],
-  "docH": 1544,
+  "docH": 1556,
   "docW": 768,
   "fold": 1024,
   "nSmall": 0,
@@ -371,19 +371,19 @@
   "vh": 1024,
   "vw": 768,
   "wide": [],
-  "words": 129
+  "words": 188
  },
  "index/768/light": {
-  "answer": 564,
+  "answer": 286,
   "clipped": [],
   "console_errors": [],
   "contrast": {
    "incomplete": 0,
-   "passes": 54,
+   "passes": 82,
    "violations": []
   },
   "covered": [],
-  "docH": 1544,
+  "docH": 1556,
   "docW": 768,
   "fold": 1024,
   "nSmall": 0,
@@ -393,7 +393,7 @@
   "vh": 1024,
   "vw": 768,
   "wide": [],
-  "words": 129
+  "words": 188
  },
  "law-section/1280/dark": {
   "answer": "n/a",
@@ -662,31 +662,169 @@
  "paths/1280/dark": {
   "agency_card_above_fold": true,
   "agency_deadline_taps": 2,
-  "next_deadline_taps": 0
+  "next_deadline_taps": 0,
+  "project_steps_taps": 2
  },
  "paths/1280/light": {
   "agency_card_above_fold": true,
   "agency_deadline_taps": 2,
-  "next_deadline_taps": 0
+  "next_deadline_taps": 0,
+  "project_steps_taps": 2
  },
  "paths/375/dark": {
   "agency_card_above_fold": true,
   "agency_deadline_taps": 2,
-  "next_deadline_taps": 0
+  "next_deadline_taps": 0,
+  "project_steps_taps": 2
  },
  "paths/375/light": {
   "agency_card_above_fold": true,
   "agency_deadline_taps": 2,
-  "next_deadline_taps": 0
+  "next_deadline_taps": 0,
+  "project_steps_taps": 2
  },
  "paths/768/dark": {
   "agency_card_above_fold": true,
   "agency_deadline_taps": 2,
-  "next_deadline_taps": 0
+  "next_deadline_taps": 0,
+  "project_steps_taps": 2
  },
  "paths/768/light": {
   "agency_card_above_fold": true,
   "agency_deadline_taps": 2,
-  "next_deadline_taps": 0
+  "next_deadline_taps": 0,
+  "project_steps_taps": 2
+ },
+ "projects/1280/dark": {
+  "answer": 399,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 1,
+   "passes": 132,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 2460,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 3.1,
+  "small": [],
+  "theme": "dark",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 398
+ },
+ "projects/1280/light": {
+  "answer": 399,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 1,
+   "passes": 132,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 2460,
+  "docW": 1280,
+  "fold": 800,
+  "nSmall": 0,
+  "screens": 3.1,
+  "small": [],
+  "theme": "light",
+  "vh": 800,
+  "vw": 1280,
+  "wide": [],
+  "words": 398
+ },
+ "projects/375/dark": {
+  "answer": 461,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 3,
+   "passes": 128,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 3490,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 4.3,
+  "small": [],
+  "theme": "dark",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 393
+ },
+ "projects/375/light": {
+  "answer": 461,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 3,
+   "passes": 128,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 3490,
+  "docW": 375,
+  "fold": 754,
+  "nSmall": 0,
+  "screens": 4.3,
+  "small": [],
+  "theme": "light",
+  "vh": 812,
+  "vw": 375,
+  "wide": [],
+  "words": 393
+ },
+ "projects/768/dark": {
+  "answer": 464,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 1,
+   "passes": 132,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 2645,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 2.6,
+  "small": [],
+  "theme": "dark",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 398
+ },
+ "projects/768/light": {
+  "answer": 464,
+  "clipped": [],
+  "console_errors": [],
+  "contrast": {
+   "incomplete": 1,
+   "passes": 132,
+   "violations": []
+  },
+  "covered": [],
+  "docH": 2645,
+  "docW": 768,
+  "fold": 1024,
+  "nSmall": 0,
+  "screens": 2.6,
+  "small": [],
+  "theme": "light",
+  "vh": 1024,
+  "vw": 768,
+  "wide": [],
+  "words": 398
  }
 }
