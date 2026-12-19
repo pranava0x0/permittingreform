@@ -1,6 +1,6 @@
 /* The generated pages: the theme button, opening the date group a link points into, and "in N days" on the
    reader's day (the pages carry the build day's wording; tools/pages.py rel() is the same rule).
-   The law (law.html) runs its own theme button in app.js and does not load this file. */
+   The interactive tracker (tracker.html) runs its own theme button in app.js and does not load this file. */
 function relDays(n) {
   "use strict";
   if (n === 0) return "today";

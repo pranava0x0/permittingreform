@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
 
 CSS = (ROOT / "site/styles.css").read_text(encoding="utf-8")
-HTML = (ROOT / "site/law.html").read_text(encoding="utf-8")
+HTML = (ROOT / "site/tracker.html").read_text(encoding="utf-8")
 JS = (ROOT / "site/app.js").read_text(encoding="utf-8")
 HEX = re.compile(r"#[0-9A-Fa-f]{3,8}\b")
 
@@ -111,8 +111,8 @@ class Page(unittest.TestCase):
         self.assertNotRegex(JS, r'status\.points\[\d+\]\.source')
 
     def test_canonical_url_matches_the_build_setting(self):
-        # The law page lives at law.html; Home (written by tools/pages.py) holds the site's own address.
-        self.assertIn(f'<link rel="canonical" href="{build.SITE_URL}law.html">', HTML)
+        # The interactive tracker lives at tracker.html; Home (written by tools/pages.py) holds the site's own address.
+        self.assertIn(f'<link rel="canonical" href="{build.SITE_URL}tracker.html">', HTML)
         home = (ROOT / "site/index.html").read_text(encoding="utf-8")
         self.assertIn(f'<link rel="canonical" href="{build.SITE_URL}">', home)
         self.assertIn(f'<link rel="canonical" href="{build.SITE_URL}agencies.html">', (ROOT / "site/agencies.html").read_text(encoding="utf-8"))
@@ -172,7 +172,7 @@ class Page(unittest.TestCase):
         self.assertIn('tab === "positions" && parts[1] === "votes") { location.replace("#/votes")', JS)
 
     def test_votes_sit_in_the_bill_group_and_have_a_text_edition(self):
-        index = (ROOT / "site/law.html").read_text(encoding="utf-8")
+        index = (ROOT / "site/tracker.html").read_text(encoding="utf-8")
         self.assertIn('["amendments","Amendments"],["votes","Votes"],["compare","Compare bills"]', index)
         self.assertNotIn("votesBlock", JS)
         votes = (ROOT / "site/votes.html").read_text(encoding="utf-8")
@@ -252,5 +252,5 @@ class GeneratedPages(unittest.TestCase):
         shell = (ROOT / "site/shell.css").read_text(encoding="utf-8")
         self.assertIn('setAttribute("data-theme"', pages.THEME_SCRIPT)
         self.assertRegex(shell, r"html:not\(\[data-theme\]\) \[data-theme-toggle\] \{ display: none; \}")
-        for rel in ("index.html", "agencies.html", "law.html"):
+        for rel in ("index.html", "agencies.html", "law.html", "history.html", "tracker.html"):
             self.assertIn("data-theme-toggle", (ROOT / "site" / rel).read_text(encoding="utf-8"), rel)

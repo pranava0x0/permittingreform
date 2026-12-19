@@ -101,6 +101,8 @@ a.act:hover { text-decoration: underline; }
 .p-agencies:has(#by-agency:target) .by-date { display: none; }
 .p-agencies:has(#by-agency:target) .by-agency { display: block; }
 .states-h { margin-top: 28px; }
+.div-h { margin: 16px 0 0; font-size: 15px; color: var(--sg-muted); }
+.div-h:first-child { margin-top: 0; }
 .groups { margin-top: 10px; display: grid; gap: 8px; }
 .dgroup { background: var(--sg-surface); border-radius: 16px; box-shadow: var(--sg-shadow); }
 .dgroup summary { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; min-height: 60px; padding: 10px 44px 10px 16px; cursor: pointer; list-style: none; }

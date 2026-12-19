@@ -10,7 +10,7 @@
    CLICK_ROUTES=positions,overview limits the run to those routes; CLICK_WIDTHS=375 to one width. */
 const { chromium } = require('playwright');
 const fs = require('node:fs');
-const base = (process.env.UAT_BASE || 'http://127.0.0.1:8766/') + 'law.html';
+const base = (process.env.UAT_BASE || 'http://127.0.0.1:8766/') + 'tracker.html';
 const RED_MS = 20000;   /* the hard limit: anything slower is a ship blocker */
 const SLOW_MS = 1000;   /* reported, not failed */
 const out = process.env.CLICKS_OUT || '.test-artifacts/clicks.json';

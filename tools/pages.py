@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The generated pages: Home, Agencies (the deadline calendar and one page per agency) and the shared header
-that The law (site/law.html, the earlier single page) sits under. tools/build.py calls write(); run alone, this
+"""The generated pages: Home, Agencies (the deadline calendar and one page per agency), The law (its landing page
+and one page per section), History, and the shared header that the earlier single page (site/tracker.html) sits under. tools/build.py calls write(); run alone, this
 module rebuilds only these pages from data/agencies.json and data/projects/summary.json.
 
   python3 tools/pages.py
@@ -26,12 +26,16 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PROJECTS = ROOT / "data/projects/summary.json"
 TIMELINE = ROOT / "data/timeline.json"
+OVERVIEW = ROOT / "data/overview.json"
 DRAFT = ROOT / "data/bill/sections.json"
 PASSED = ROOT / "data/bill/passed_sections.json"
 TAKES = ROOT / "data/takes.json"
 DIFF = ROOT / "data/bill/substitute_diff.json"
 APP_JS = SITE / "app.js"
-LAW = "law.html"
+LAW = "law.html"  # the law's landing page
+APP = "tracker.html"  # the earlier single page; its #/<route> views live on behind the redirects
+HISTORY = "history.html"
+HISTORY_FROM = "2026-09-30"  # the bill's release: History lists the milestones from here on
 SOON_DAYS = 30
 HOME_ROWS = 2  # after the hero's own deadline
 LATEST_ROWS = 3
@@ -49,7 +53,10 @@ ICONS = {
 NAV = (("index.html", "Home"), ("agencies.html", "Agencies"), (LAW, "The law"))
 STATUS_WORD = {"ok": "Met", "soon": "Due soon", "late": "Late", "idle": "Not due"}
 # A route the old single page served that now has a page of its own. Every other route stays in The law.
-MOVED = {"deadlines": "agencies.html", "agencies": "agencies.html#by-agency"}
+# A bare old route (#/<route>, nothing after it) whose view has a page of its own now. Every other route opens the
+# same view in tracker.html, except the deep routes redirect() names (agencies, implementation and bill sections).
+MOVED = {"deadlines": "agencies.html", "agencies": "agencies.html#by-agency", "overview": LAW, "bill": LAW,
+         "implementation": LAW, "timeline": HISTORY}
 SMALL = re.compile(r"(?<=\s)(Of|And|The|For|In|To|From)\b")
 SEC = "law/{n}.html"  # one page per section of the signed text
 
@@ -160,12 +167,24 @@ def law_routes(js: str | None = None) -> list[str]:
     return re.findall(r"(\w+):", m[1])
 
 
-def redirect_script(pages: list[str]) -> str:
-    """Runs before first paint on Home: an old #/route address goes to its new page (see MOVED), else to The law."""
+def redirect_script(pages: list[str], sections: list[str], draft: dict[str, str]) -> str:
+    """Runs before first paint on Home and on The law: an old #/<route> address (the single page answered them at
+    index.html and then at law.html) goes to the page that holds its view now.
+
+    agencies/<key> opens the agency's page; implementation/<n> the signed section's page; bill/sec/<n> (a section of
+    the September 30 draft, with no passage anchor after it) the signed section that carries that provision, through
+    the same draft map the section pages link back with. A bare route in MOVED opens its page. Anything else opens
+    the same view in tracker.html, so a deep link keeps its whole address."""
+    data = ",".join(f"{k}={json.dumps(v, separators=(',', ':'))}" for k, v in
+                    (("M", MOVED), ("A", pages), ("S", sections), ("D", draft), ("T", APP)))
     return ("<script>/* Old addresses: #/<route> */(function(){var h=location.hash;if(h.indexOf(\"#/\")!==0)return;"
-            "var p=h.slice(2).split(\"/\"),M=" + json.dumps(MOVED, separators=(",", ":")) + ",A=" + json.dumps(pages, separators=(",", ":")) + ";"
-            "location.replace(p[0]===\"agencies\"&&p[1]?(A.indexOf(p[1])>=0?\"agencies/\"+p[1]+\".html\":\"" + LAW + "\"+h)"
-            ":(Object.prototype.hasOwnProperty.call(M,p[0])&&M[p[0]])||\"" + LAW + "\"+h)})();</script>\n")
+            "var p=h.slice(2).split(\"/\")," + data + ",o=function(m,k){return Object.prototype.hasOwnProperty.call(m,k)},"
+            "ag=function(k){return A.indexOf(k)>=0?\"agencies/\"+k+\".html\":T+\"#/agencies/\"+k},go;"
+            "if(p[0]===\"agencies\"&&p[1])go=ag(p[1]);"
+            "else if(p[0]===\"implementation\"&&p[1])go=/^\\d+$/.test(p[1])?(S.indexOf(p[1])>=0?\"law/\"+p[1]+\".html\":T+h):ag(p[1]);"
+            "else if(p[0]===\"bill\"&&p[1]===\"sec\"&&p.length===3&&o(D,p[2]))go=\"law/\"+D[p[2]]+\".html\";"
+            "else if(p.length===1&&o(M,p[0]))go=M[p[0]];"
+            "else go=T+h;location.replace(go)})();</script>\n")
 
 
 # ---------------------------------------------------------------- shell
@@ -185,7 +204,7 @@ def header(current: str, up: str = "") -> str:
             f'<span class="sh-name">{SITE_NAME}</span><span class="sh-sub">H.R. 2347</span></a>'
             f'<nav class="sh-nav" aria-label="Sections">{links}</nav>'
             f'<details class="sh-more"><summary>More</summary><div class="sh-menu">'
-            f'<a href="{up}{LAW}#/method">Method</a>'
+            f'<a href="{up}{HISTORY}">History</a><a href="{up}{APP}#/method">Method</a>'
             f'<button type="button" id="theme-toggle" data-theme-toggle>Dark theme</button></div></details></header>')
 
 
@@ -277,7 +296,7 @@ def latest_rows(events: list[dict]) -> str:
     for x in events:
         d = dt.date.fromisoformat(x["date"])
         out.append(f'<li class="nrow"><time datetime="{x["date"]}">{MONTHS[d.month - 1][:3]} {d.day}</time>'
-                   f'<a class="act" href="{LAW}#/timeline/{x["date"][:7]}/{e(x["id"])}">{e(x["title"])}</a></li>')
+                   f'<a class="act" href="{APP}#/timeline/{x["date"][:7]}/{e(x["id"])}">{e(x["title"])}</a></li>')
     return "".join(out)
 
 
@@ -319,7 +338,7 @@ def home(data: dict, proj: dict, today: dt.date, news: list[dict]) -> str:
 {late}{coming}
 <section class="block b-latest" aria-labelledby="h-latest"><h2 id="h-latest">Latest</h2>
 <ol class="rows">{latest_rows(news)}</ol>
-<a class="all" href="{LAW}#/timeline">Full timeline</a></section>
+<a class="all" href="{HISTORY}">History</a></section>
 <section class="block b-projects" aria-labelledby="h-proj"><h2 id="h-proj">Projects in federal review</h2>
 <div class="tiles t-proj"><div class="tile"><b>{proj["projects open"]}</b><span>open</span></div>
 <div class="tile"><b>{by.get("In Progress", 0)}</b><span>in progress</span></div>
@@ -366,7 +385,7 @@ def agencies_page(data: dict, today: dt.date) -> str:
     chips = "".join(f'<a href="agencies/{e(k)}.html">{e(reg[k]["short"])}</a>'
                     for k in sorted(data["lead_keys"], key=lambda k: (-len(per[k]), reg[k]["short"])))
     return f"""<section class="phead"><h1>Agency deadlines</h1></section>
-<nav class="chips" aria-label="Agencies">{chips}<a href="{LAW}#/agencies">Every agency</a><a href="law/index.html">By section</a></nav>
+<nav class="chips" aria-label="Agencies">{chips}<a href="{APP}#/agencies">Every agency</a><a href="{LAW}">By section</a></nav>
 <section class="block by-date" id="by-date" aria-label="By date">
 {strip(ds)}
 <div class="groups">{"".join(by_date)}</div>
@@ -374,7 +393,7 @@ def agencies_page(data: dict, today: dt.date) -> str:
 <ol class="rows">{state_rows(data, today)}</ol></section>
 <section class="block by-agency" id="by-agency" aria-label="By agency">
 <ol class="rows">{"".join(by_agency)}</ol>
-<a class="all" href="{LAW}#/agencies">Every agency and action</a></section>"""
+<a class="all" href="{APP}#/agencies">Every agency and action</a></section>"""
 
 
 def agency_page(k: str, data: dict, today: dt.date) -> str:
@@ -393,7 +412,7 @@ def agency_page(k: str, data: dict, today: dt.date) -> str:
     if rest:
         parts.append(f'<section class="block" aria-labelledby="h-more"><h2 id="h-more">{"More deadlines" if ahead else "Deadlines"}</h2>'
                      f'<ol class="rows">{"".join(deadline_row(d, reg, today, "../") for d in rest)}</ol></section>')
-    parts.append(f'<a class="all" href="../{LAW}#/agencies/{e(k)}">All {n_lead} action{"" if n_lead == 1 else "s"}</a>')
+    parts.append(f'<a class="all" href="../{APP}#/agencies/{e(k)}">All {n_lead} action{"" if n_lead == 1 else "s"}</a>')
     return "\n".join(parts)
 
 
@@ -408,15 +427,19 @@ def section_extras(errors: list[str] | None = None) -> dict:
     bill = s5848.build(errs)
     if errs or bill is None:
         raise SystemExit("pages: s5848.build failed: " + "; ".join(errs[:3]))
+    passed = json.loads(PASSED.read_text(encoding="utf-8"))["sections"]
     takes = collections.Counter(n for x in json.loads(TAKES.read_text(encoding="utf-8"))["takes"] for n in x["sections"])
     changes: dict[str, list[dict]] = collections.defaultdict(list)
     for c in bill["changes"]:
         for n in c["sections"]:
             changes[n].append(c)
-    return {"s5848": changes, "s5848_verb": bill["verb"], "takes": takes,
-            "page": {s["number"]: s["page_start"] for s in json.loads(PASSED.read_text(encoding="utf-8"))["sections"]},
+    return {"s5848": changes, "s5848_verb": bill["verb"], "s5848_status": bill["status_text"], "takes": takes,
+            "page": {s["number"]: s["page_start"] for s in passed},
+            "division": {s["number"]: (s["division"], s["division_heading"]) for s in passed},
             "draft": {r["new"]["n"]: r["old"]["n"] for r in json.loads(DIFF.read_text(encoding="utf-8"))["rows"]
-                      if r.get("old") and r.get("new")}}
+                      if r.get("old") and r.get("new")},
+            "draft_route": {r["old"]["n"]: r["new"]["n"] for r in json.loads(DIFF.read_text(encoding="utf-8"))["rows"]
+                            if r.get("old") and r.get("new")}}
 
 
 def action_row(a: dict, reg: dict) -> str:
@@ -429,7 +452,7 @@ def section_page(i: int, data: dict, extra: dict, today: dt.date) -> str:
     secs, reg = data["sections"], data["registry"]
     s = secs[i]
     n = s["n"]
-    parts = ['<p class="crumb"><a href="index.html">Sections of the law</a></p>',
+    parts = [f'<p class="crumb"><a href="../{LAW}">The law</a></p>',
              f'<section class="phead"><h1>Sec. {e(n)}. {e(s["heading"])}</h1></section>']
     if s["dated"]:
         parts.append(f'<section class="block" aria-label="Deadlines"><ol class="rows">{"".join(dated_row(d, reg, today) for d in s["dated"])}</ol></section>')
@@ -447,7 +470,7 @@ def section_page(i: int, data: dict, extra: dict, today: dt.date) -> str:
     if old:
         k = extra["takes"].get(old, 0)
         was = "" if old == n else f" (there, Sec. {old})"
-        links.append(f'<a href="../{LAW}#/bill/sec/{e(old)}">September 30 draft{was}: summary and passages'
+        links.append(f'<a href="../{APP}#/bill/sec/{e(old)}">September 30 draft{was}: summary and passages'
                      + (f', {k} outside reading{"" if k == 1 else "s"}' if k else "") + "</a>")
     parts.append(f'<nav class="chips" aria-label="Read more">{"".join(links)}</nav>')
     step = "".join(f'<a href="{e(secs[j]["n"])}.html" rel="{r}">{w}: Sec. {e(secs[j]["n"])}</a>'
@@ -465,12 +488,26 @@ def dated_row(d: dict, reg: dict, today: dt.date) -> str:
             f'<span class="st">{STATUS_WORD[d["status"]]}</span></li>')
 
 
-def section_index(data: dict, today: dt.date) -> str:
-    groups: dict[str, list[dict]] = {}
+def plain(words: str) -> str:
+    """An all-caps heading from the text in title case, short words lower ("Act of 1969", not "Act Of 1969")."""
+    return SMALL.sub(lambda w: w[0].lower(), words.title())
+
+
+def section_index(data: dict, today: dt.date, divisions: dict[str, tuple[str, str]] | None = None) -> str:
+    """The law's titles, each a fold listing its sections with their deadline count and the next date still ahead.
+    With `divisions` (section -> division and its heading), each division opens with its own heading, since titles
+    restart at I in each one."""
+    groups: dict[tuple[str, str], list[dict]] = {}
     for s in data["sections"]:
-        groups.setdefault(s["title"], []).append(s)
-    out = ['<section class="phead"><h1>Sections of the law</h1></section>']
-    for title, secs in groups.items():
+        div = (divisions or {}).get(s["n"], ("", ""))
+        groups.setdefault((div, s["title"]), []).append(s)
+    out, last = [], None
+    for (div, title), secs in groups.items():
+        if div[0] and div != last:
+            m = re.match(r"DIVISION (\S+)", div[0])
+            name = plain(re.sub(r"^COMMITTEE ON ", "", div[1]))
+            out.append(f'<h2 class="div-h">{e(name)} (Division {m[1] if m else e(div[0])})</h2>')
+        last = div
         nd = sum(len(s["dated"]) for s in secs)
         rows = []
         for s in secs:
@@ -479,15 +516,59 @@ def section_index(data: dict, today: dt.date) -> str:
             ahead = [d["due"] for d in s["dated"] if d["status"] != "ok" and d["due"] >= today]
             tail = (f'{k} deadline{"" if k == 1 else "s"}' + (f', next {cal(min(ahead))}' if ahead else "") if k
                     else f'{n_act} action{"" if n_act == 1 else "s"}' if n_act else "")
-            rows.append(f'<li class="srowx"><a href="{e(s["n"])}.html"><span class="an">Sec. {e(s["n"])}</span>'
+            rows.append(f'<li class="srowx"><a href="{SEC.format(n=e(s["n"]))}"><span class="an">Sec. {e(s["n"])}</span>'
                         f'<span class="af">{e(s["heading"])}</span>' + (f'<span class="n">{tail}</span>' if tail else "") + "</a></li>")
         m = re.match(r"(TITLE|DIVISION) (\S+) (.+)", title)
-        label = f"{m[1].title()} {m[2]}: {SMALL.sub(lambda w: w[0].lower(), m[3].title())}" if m else title
+        label = f"{m[1].title()} {m[2]}: {plain(m[3])}" if m else title or (plain(div[1]) if div[1] else "Other sections")
         out.append(f'<details class="dgroup"><summary><span class="gd">{e(label)}</span>'
-                   f'<span class="rel">{len(secs)} sections</span>'
+                   f'<span class="rel">{len(secs)} section{"" if len(secs) == 1 else "s"}</span>'
                    + (f'<span class="n">{nd} deadline{"" if nd == 1 else "s"}</span>' if nd else "") + "</summary>"
                    f'<ol class="orows">{"".join(rows)}</ol></details>')
     return "\n".join(out)
+
+
+def law_page(data: dict, extra: dict, today: dt.date, overview: dict | None = None) -> str:
+    """The law's landing page: what it is, S. 5848's pending changes, then the titles, each opening its sections."""
+    ov = overview if overview is not None else json.loads(OVERVIEW.read_text(encoding="utf-8"))
+    law = ov["law"]
+    secs = data["sections"]
+    with_dates = sum(bool(s["dated"]) for s in secs)
+    changed = [s["n"] for s in secs if s["n"] in extra["s5848"]]
+    note = ""
+    if changed:
+        links = ", ".join(f'<a href="{SEC.format(n=e(n))}">{e(n)}</a>' for n in changed)
+        note = (f'<section class="note" aria-labelledby="h-s5848"><h2 id="h-s5848">S. 5848</h2><p>{e(extra["s5848_status"])}</p>'
+                f'<p>Sections it {e(extra["s5848_verb"])}: {links}.</p></section>')
+    more = "".join(f'<a href="{href}">{w}</a>' for href, w in (
+        (f"{APP}#/bill", "September 30 draft"), (f"{APP}#/datacenters", "Key issues"), (f"{APP}#/compare", "Compare bills"),
+        (HISTORY, "History"), ("data/implementation.csv", "Every action (CSV)")))
+    return f"""<section class="phead"><h1>The law</h1>
+<p class="lede">{e(law["text"])} <a href="{e(law["source"]["url"])}">{e(law["source"]["label"])}</a></p></section>
+<p class="tally">{len(secs)} sections · {len(data["deadlines"])} deadlines in {with_dates} of them</p>
+{note}
+<section class="block" aria-label="Sections by title"><div class="groups">{section_index(data, today, extra["division"])}</div></section>
+<nav class="chips" aria-label="More on the law">{more}</nav>"""
+
+
+def history_events(path: Path | None = None) -> list[dict]:
+    """The milestones on the law's path, from the bill's release on, newest first (the timeline file runs oldest first)."""
+    events = json.loads((path or TIMELINE).read_text(encoding="utf-8"))["events"]
+    rows = [x for x in events if x.get("milestone") and x["date"] >= HISTORY_FROM]
+    if not rows:
+        raise SystemExit(f"pages: data/timeline.json has no milestone on or after {HISTORY_FROM}")
+    return list(reversed(rows))
+
+
+def history_page(events: list[dict]) -> str:
+    rows = "".join(f'<li class="nrow"><time datetime="{x["date"]}">{cal(dt.date.fromisoformat(x["date"]))}</time>'
+                   f'<a class="act" href="{APP}#/timeline/{x["date"][:7]}/{e(x["id"])}">{e(x["title"])}</a></li>' for x in events)
+    more = "".join(f'<a href="{href}">{w}</a>' for href, w in (
+        (f"{APP}#/timeline", "Full timeline"), (f"{APP}#/votes", "Votes"), (f"{APP}#/amendments", "Amendments"),
+        (f"{APP}#/media", "Coverage")))
+    return f"""<section class="phead"><h1>History</h1>
+<p class="lede">How H.R. 2347 became law, from the Senate text of September 30 to the signing.</p></section>
+<section class="block" aria-label="Milestones"><ol class="rows">{rows}</ol></section>
+<nav class="chips" aria-label="More history">{more}</nav>"""
 
 
 # ---------------------------------------------------------------- write
@@ -498,13 +579,14 @@ def asset_versions(site: Path) -> dict[str, str]:
 
 
 def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -> list[str]:
-    """Writes Home, Agencies and one page per agency. Returns the paths written, relative to site/."""
+    """Writes Home, Agencies, one page per agency, The law, one page per section and History. Returns the paths
+    written, relative to site/."""
     site = site or SITE
     data = load(today)
     proj = project_summary()
     v = asset_versions(site)
     dash_as_of = fmt(dt.date.fromisoformat(proj["as_of"]["dashboard"]))
-    law_src = '<a href="{up}law.html#/method">Passed text of H.R. 2347, Public Law 119-155</a>'
+    law_src = '<a href="{up}' + APP + '#/method">Passed text of H.R. 2347, Public Law 119-155</a>'
     written = []
 
     def put(path: str, **kw) -> None:
@@ -516,13 +598,15 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
             target.write_text(out, encoding="utf-8")
         written.append(path)
 
+    extra = section_extras()
+    old_routes = redirect_script(data["lead_keys"], [s["n"] for s in data["sections"]], extra["draft_route"])
     ahead = [d for d in data["deadlines"] if d["status"] != "ok" and d["due"] >= today]
     put("index.html", title=f"{SITE_NAME}: is the permitting law on schedule?",
         description=f'The 2026 permitting law (H.R. 2347) sets {len(data["deadlines"])} deadlines for federal agencies'
                     + (f', the next on {fmt(ahead[0]["due"])}. ' if ahead else ". ")
                     + f'{proj["projects open"]} projects are open in federal environmental review.',
         body=home(data, proj, today, latest(today)), current="Home", body_class="index",
-        extra_sources=[f"Permitting Dashboard, {dash_as_of}"], head_extra=redirect_script(data["lead_keys"]))
+        extra_sources=[f"Permitting Dashboard, {dash_as_of}"], head_extra=old_routes)
     put("agencies.html", title=f"Agency deadlines · {SITE_NAME}",
         description="Every deadline H.R. 2347 sets for a federal agency, by date and by agency, with what is due and whether it is met.",
         body=agencies_page(data, today), current="Agencies", body_class="agencies")
@@ -531,15 +615,16 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
         put(f"agencies/{k}.html", title=f"{name} · {SITE_NAME}",
             description=f"What H.R. 2347 orders {name} to do and by when.",
             body=agency_page(k, data, today), current="Agencies", body_class="agency")
-    extra = section_extras()
-    put("law/index.html", title=f"Sections of the law · {SITE_NAME}",
+    put(LAW, title=f"The law · {SITE_NAME}",
         description=f'The {len(data["sections"])} sections of Public Law 119-155 (H.R. 2347), each with what it orders agencies to do and by when.',
-        body=section_index(data, today), current="The law", body_class="sections")
+        body=law_page(data, extra, today), current="The law", body_class="law", head_extra=old_routes)
     for i, s in enumerate(data["sections"]):
         put(f'law/{s["n"]}.html', title=f'Sec. {s["n"]}. {s["heading"]} · {SITE_NAME}',
             description=f'What section {s["n"]} of the 2026 permitting law (H.R. 2347) orders agencies to do, and by when.',
             body=section_page(i, data, extra, today), current="The law", body_class="section")
-    wanted = {f'law/{s["n"]}.html' for s in data["sections"]} | {"law/index.html"}
+    put(HISTORY, title=f"History · {SITE_NAME}", description="How H.R. 2347 became law: the Senate and House votes, from the bill's release to the signing.",
+        body=history_page(history_events()), current="", body_class="history")
+    wanted = {f'law/{s["n"]}.html' for s in data["sections"]}
     for old in (site / "law").glob("*.html"):
         if f"law/{old.name}" not in wanted:
             old.unlink()
@@ -555,7 +640,8 @@ def main() -> int:
     import build  # noqa: E402  (BUILD_DAY and DATA_AS_OF)
     written = write(dt.date.fromisoformat(build.BUILD_DAY), build.DATA_AS_OF, build.SITE_URL)
     n_law = sum(p.startswith("law/") for p in written)
-    print(f"pages: {len(written)} pages -> site/ (index.html, agencies.html, {len(written) - 2 - n_law} agency pages, {n_law} law pages)")
+    print(f"pages: {len(written)} pages -> site/ (index.html, agencies.html, {len(written) - 4 - n_law} agency pages, law.html, "
+          f"{n_law} section pages, history.html)")
     return 0
 
 

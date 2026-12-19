@@ -93,7 +93,7 @@ class Build(unittest.TestCase):
 
     def test_static_reader_pages_are_discoverable_and_sourced(self):
         sitemap = (ROOT / "site/sitemap.xml").read_text()
-        index = (ROOT / "site/law.html").read_text()
+        index = (ROOT / "site/tracker.html").read_text()
         for name in build.READER_PAGES:
             url = f"{build.SITE_URL}{name}.html"
             page = (ROOT / f"site/{name}.html").read_text()
@@ -587,7 +587,7 @@ class Positions(unittest.TestCase):
         full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
         issues = (ROOT / "site/issues.html").read_text(encoding="utf-8")
         votes = (ROOT / "site/votes.html").read_text(encoding="utf-8")
-        index = (ROOT / "site/law.html").read_text(encoding="utf-8")
+        index = (ROOT / "site/tracker.html").read_text(encoding="utf-8")
         for rc in CORE["votes"]["roll_calls"]:
             self.assertIn(f"### Vote {rc['number']}, {rc['date']}", full)
             self.assertIn(f'id="vote-{rc["number"]}"', votes)
@@ -689,7 +689,7 @@ class House(unittest.TestCase):
         votes = (ROOT / "site/votes.html").read_text(encoding="utf-8")
         full = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
         self.assertIn("votes.html#house", (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
-        self.assertIn('href="votes.html#house"', (ROOT / "site/law.html").read_text(encoding="utf-8"))
+        self.assertIn('href="votes.html#house"', (ROOT / "site/tracker.html").read_text(encoding="utf-8"))
         checked = {r["where"]: r for r in check_quotes.web_quotes(CORE)}
         linked = set(__import__("check_links").collect(CORE)) if hasattr(__import__("check_links"), "collect") else None
         for m in h["members"]:
