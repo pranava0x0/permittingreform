@@ -2,9 +2,9 @@
 PY := python3
 PROSE := .test-artifacts/prose.md
 
-.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status probe-sources releases replay-releases
+.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status probe-sources releases replay-releases releases-pending releases-gate
 
-check: build test data quotes-bill claims prose design
+check: build test data quotes-bill claims releases-gate prose design
 	@echo "make check: all gates green"
 
 build:
@@ -94,3 +94,11 @@ releases:
 # Offline: every lead re-derived from the response stored beside it in data/research/releases/raw/.
 replay-releases:
 	$(PY) tools/sources/releases.py replay
+
+# Leads nobody has marked read or dismissed yet (mark one with tools/sources/releases.py mark).
+releases-pending:
+	$(PY) tools/sources/releases.py pending
+
+# Fails when a lead's page is in the site data without a read mark in triage.json.
+releases-gate:
+	$(PY) tools/sources/releases.py gate
