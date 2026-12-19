@@ -473,9 +473,8 @@ def section_page(i: int, data: dict, extra: dict, today: dt.date) -> str:
         links.append(f'<a href="../{APP}#/bill/sec/{e(old)}">September 30 draft{was}: summary and passages'
                      + (f', {k} outside reading{"" if k == 1 else "s"}' if k else "") + "</a>")
     parts.append(f'<nav class="chips" aria-label="Read more">{"".join(links)}</nav>')
-    step = "".join(f'<a href="{e(secs[j]["n"])}.html" rel="{r}" aria-label="{"Previous" if r == "prev" else "Next"} section, {e(secs[j]["n"])}">'
-                   + (f'{w} Sec. {e(secs[j]["n"])}</a>' if r == "prev" else f'Sec. {e(secs[j]["n"])} {w}</a>')
-                   for j, r, w in ((i - 1, "prev", "←"), (i + 1, "next", "→")) if 0 <= j < len(secs))
+    step = "".join(f'<a href="{e(secs[j]["n"])}.html" rel="{r}">{w}: Sec. {e(secs[j]["n"])}</a>'
+                   for j, r, w in ((i - 1, "prev", "Previous"), (i + 1, "next", "Next")) if 0 <= j < len(secs))
     parts.append(f'<nav class="chips step" aria-label="Sections">{step}</nav>')
     return "\n".join(parts)
 
