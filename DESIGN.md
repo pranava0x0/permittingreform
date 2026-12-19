@@ -29,7 +29,6 @@ Each token is one `light-dark()` value. One shadow: `0 1px 2px rgb(20 21 43 / .0
 
 | Element | Size | Weight |
 |---|---|---|
-| Hero number | 84px, 132px from 768 | 800 |
 | Page title | 28px, 40px from 768 | 800 |
 | Section heading | 20px | 800 |
 | Row title | 17px | 800 |
@@ -39,7 +38,9 @@ Each token is one `light-dark()` value. One shadow: `0 1px 2px rgb(20 21 43 / .0
 
 ## Hero
 
-Home opens with it, and a page has at most one. On phones it runs edge to edge with 28px bottom corners; from 768 it is a 28px card in two columns. It holds the count as the page title ("0 of 42 deadlines met", the number at hero size), one line with the next due date as a link, and a matrix of one dot per deadline coloured by status. The matrix carries the same counts as an `aria-label`.
+Home opens with it, and a page has at most one. On phones it runs edge to edge with 28px bottom corners; from 768 it is a 28px card in two columns. It holds the next deadline as the page title at 24px ("Due Jan 2, 2027, in 15 days"; 32px from 768), the action and agency as a link, and the month strip with one dot per deadline. The owner's rule, 2026-12-18: the date is not a poster, and the hero ends by 320px on a phone.
+
+Met and late counts wait for a deadline to come due. One line under the hero reads "46 deadlines in the law · 0 due yet", then "1 of 2 due so far met": met is counted against deadlines already due. A red tile shows only while something is late. "In 15 days" is worded on the build day and again in the browser (`site/shell.js`), so a missed nightly build does not leave it stale.
 
 The project page's next-step card uses the same indigo at 22px radius: the step name as its heading, "Due January 14, 2027" with how far off, then the agency.
 
@@ -104,10 +105,12 @@ It also prints visible words and page height in screens. Every UI change reports
 
 | Page at 375px | Words | Screens | Taps from Home | First answer |
 |---|---|---|---|---|
-| Home | 258 | 2.7 | 0 | Deadlines met, next due date |
+| Home | 159 | 1.9 | 0 | Next deadline and what is due (2026-12-18) |
 | Agencies | 188 | 1.9 | 1 | Next deadlines by date |
 | Projects | 194 | 2.4 | 1 | Each project's next step |
 | Project | 255 | 2.9 | 2 | Next step and its date |
+| The law, by section | 60 | 1.6 | 2 | Titles, each with its deadline count (2026-12-18) |
+| Section | 47 to 418 | 1.0 to 2.3 | 1 from a deadline row | What agencies must do, dated first (2026-12-18) |
 
 Measured 2026-12-14. A page that grows past its row needs a reason in the commit.
 
