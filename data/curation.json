@@ -2051,6 +2051,18 @@
   "2026-10-19-hochman-x-nhpa-thread": {
    "reason": "The X post returned HTTP 404 on 2026-12-04 from the oEmbed endpoint (another post answered 200 the same minute), and Wayback holds no capture; the post is gone, so the record has no source to link.",
    "drop": true
+  },
+  "2026-11-18-x-aidanrmackenzie-baaja-is-not-a-blank-check-in-fact-it-does-not-give": {
+   "reason": "The X post returned HTTP 404 on 2026-12-18 from x.com and from the oEmbed endpoint (another post answered 200 the same minute); the post is gone, so the item has no source to link.",
+   "drop": true
+  },
+  "2026-11-17-x-aidanrmackenzie-senator-merkley-s-sign-is-false-baaja-do": {
+   "reason": "The X post returned HTTP 404 on 2026-12-18 from x.com and from the oEmbed endpoint (another post answered 200 the same minute); the post is gone, so the item has no source to link.",
+   "drop": true
+  },
+  "2026-10-22-aidanrmackenzie-x-certainty-thread": {
+   "reason": "The X post returned HTTP 404 on 2026-12-18 from x.com and from the oEmbed endpoint (another post answered 200 the same minute); the post is gone, so the item has no source to link.",
+   "drop": true
   }
  }
 }

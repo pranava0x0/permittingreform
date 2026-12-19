@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-19",
  "bill": {
   "total": 174,
   "verified": 174
@@ -21,7 +21,7 @@
    "url": "https://media.cadc.uscourts.gov/opinions/docs/2024/11/23-1067-2084381.pdf",
    "result": "verified",
    "share": 1.0,
-   "note": "timeout: The read operation timed out"
+   "note": ""
   },
   {
    "where": "timeline.2025-01-20-eo-14154-unleashing-american-energy",
@@ -471,7 +471,7 @@
    "url": "https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=2802",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "read with curl"
   },
   {
    "where": "people.jared-huffman",
@@ -514,9 +514,9 @@
    "text": "Tonight’s vote marks a major step forward. I applaud my colleagues on both sides of the aisle for coming together to advance meaningful permitting reforms",
    "speaker": "Alan Armstrong",
    "url": "https://www.armstrong.senate.gov/senator-armstrong-praises-senate-vote-to-advance-landmark-bipartisan-permitting-reform-legislation/",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "people.hakeem-jeffries",
@@ -1131,6 +1131,483 @@
    "note": ""
   },
   {
+   "where": "media.2026-12-18-x-ceaorg-congress-has-taken-a-critical-step-to-help-energy-infrastruc",
+   "text": "Congress has taken a critical step to help energy infrastructure development, and the Bipartisan American Affordability and Jobs Act (BAAJA) is now law.",
+   "speaker": "Consumer Energy Alliance",
+   "url": "https://x.com/CEAorg/status/2133756136184553592",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-18-x-apta_transit-big-news-for-publictransit-congress-has-passed-the-bipartisa",
+   "text": "a permitting reform bill that sets enforceable deadlines for environmental reviews to help get transit projects built faster",
+   "speaker": "American Public Transportation Association",
+   "url": "https://x.com/APTA_Transit/status/2133955617618276436",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-18-x-apta_transit-1",
+   "text": "a permitting reform bill that sets enforceable deadlines for environmental reviews",
+   "speaker": "American Public Transportation Association",
+   "url": "https://x.com/APTA_Transit/status/2133955617618276436",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-18-the-seattle-times-feds-invoke-baaja-in-bid-to-dismiss-lummi-nation-b",
+   "text": "We predicted BAAJA would endanger Native sites,",
+   "speaker": "Greg Werkheiser, attorney for Lummi Nation",
+   "url": "https://www.seattletimes.com/seattle-news/politics/feds-cite-new-law-in-bid-to-dismiss-lummi-nation-burial-grounds-claims/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-18-seattletimes-1",
+   "text": "BAAJA’s changes to the environmental policy and historic preservation acts, including restrictions on interventions by judges and increased deference to federal agencies, “further support dismissal” of the relevant Lummi claims.",
+   "speaker": "US Department of Justice, in a notice of supplemental authority as reported by The Seattle Times",
+   "url": "https://www.seattletimes.com/seattle-news/politics/feds-cite-new-law-in-bid-to-dismiss-lummi-nation-burial-grounds-claims/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-17-x-sencapito-a-double-win-for-west-virginia-with-baaja-now-law-broadband",
+   "text": "With BAAJA now law, broadband infrastructure will be deployed without unnecessary federal hurdles that have delayed these key improvements in the past.",
+   "speaker": "Sen. Shelley Moore Capito",
+   "url": "https://x.com/SenCapito/status/2133583381493395580",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-17-x-ips_dc-the-bipartisan-american-affordability-and-jobs-act-baaja-isn",
+   "text": "The next Congress must repeal BAAJA.",
+   "speaker": "Institute for Policy Studies",
+   "url": "https://x.com/IPS_DC/status/2133579358774177817",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-17-x-ferc-the-bipartisan-american-affordability-and-jobs-act-is-now-la",
+   "text": "The Bipartisan American Affordability and Jobs Act is now law, and @FERC is working to implement it.",
+   "speaker": "FERC (@FERC)",
+   "url": "https://x.com/FERC/status/2133610948472565807",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-17-x-ferc-ferc-chairman-lauraswettferc-has-appointed-a-baaja-czar-to-l",
+   "text": "@FERC Chairman @LauraSwettFERC has appointed a BAAJA Czar to lead FERC’s implementation of the landmark Bipartisan American Affordability and Jobs Act.",
+   "speaker": "FERC (@FERC)",
+   "url": "https://x.com/FERC/status/2133582282132959459",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-17-x-ferc-baaja-implementation-is-well-underway-ferc-took-its-first-ac",
+   "text": "Announcing Technical Conference to break down market barriers to hydropower development set for January 22.",
+   "speaker": "FERC (@FERC)",
+   "url": "https://x.com/FERC/status/2133631244768252186",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-12-17-x-ferc-baaja-implementation-is-well-underway-ferc-took-its-first-ac.2231",
+   "text": "Announcing Technical Conference to break down market barriers to hydropower development set for January 22.",
+   "speaker": "",
+   "url": "https://x.com/FERC/status/2133631244768252186",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-17-semafor-via-yahoo-news-trump-s-golf-course-fails-baaja-s-first-courtroom",
+   "text": "The sheer breadth of BAAJA is kind of a double-edged sword,",
+   "speaker": "Paul Freeman, partner at the law firm Sheppard",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-golf-course-fails-baaja-123135857.html",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-17-yahoo-1",
+   "text": "BAAJA is clear that potential violations of the National Environmental Policy Act (NEPA) can no longer justify project injunctions.",
+   "speaker": "Tim McDonnell, Semafor",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-golf-course-fails-baaja-123135857.html",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-17-yahoo-2",
+   "text": "In a filing this week by environmental groups suing to block a highway project in West Virginia, Transportation Department lawyers argued that BAAJA prevents the judge from issuing an injunction.",
+   "speaker": "Tim McDonnell, Semafor",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-golf-course-fails-baaja-123135857.html",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-17-holland-knight-ferc-names-baaja-implementation-special-advisor-an",
+   "text": "Chairman Swett stated that BAAJA represents a clear congressional mandate for FERC to accelerate its work and advance significant energy policy priorities.",
+   "speaker": "Holland & Knight, summarizing FERC Chairman Laura Swett",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/12/ferc-names-baaja-implementation-special-advisor",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-17-hklaw-1",
+   "text": "Section 2101 removes the requirement that the U.S. Department of Energy first designate a national interest electric transmission corridor before FERC can exercise its backstop siting authority under Section 216 of the Federal Power Act.",
+   "speaker": "Holland & Knight",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/12/ferc-names-baaja-implementation-special-advisor",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-17-hklaw-2",
+   "text": "Section 2106 gives FERC 18 months to issue a rule requiring transmission organizations to consolidate generator interconnection and regional transmission planning.",
+   "speaker": "Holland & Knight",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/12/ferc-names-baaja-implementation-special-advisor",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-12-17-holland-knight-ferc-names-baaja-implementation-special-advisor-an.2101",
+   "text": "Section 2101 removes the requirement that the U.S. Department of Energy first designate a national interest electric transmission corridor before FERC can exercise its backstop siting authority under Section 216 of the Federal Power Act.",
+   "speaker": "",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/12/ferc-names-baaja-implementation-special-advisor",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-12-17-holland-knight-ferc-names-baaja-implementation-special-advisor-an.2103",
+   "text": "Section 2103 gives FERC 180 days from enactment to implement new planning requirements.",
+   "speaker": "",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/12/ferc-names-baaja-implementation-special-advisor",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-12-17-holland-knight-ferc-names-baaja-implementation-special-advisor-an.2106",
+   "text": "Section 2106 gives FERC 18 months to issue a rule requiring transmission organizations to consolidate generator interconnection and regional transmission planning.",
+   "speaker": "",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/12/ferc-names-baaja-implementation-special-advisor",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-17-congressional-record-shaheen-vote-explanation",
+   "text": "I was necessarily absent, but had I been present, I would have voted yes on rollcall vote No. 258, Calendar No. 453 (H.R. 2347, legislative vehicle for the Bipartisan American Affordability and Jobs Act).",
+   "speaker": "Sen. Jeanne Shaheen (D-N.H.), Congressional Record",
+   "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-17/html/CREC-2026-12-17-pt1-PgS6686.htm",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-16-x-siegelscribe-trump-s-permitcouncil-says-it-finished-permitting-for-royal",
+   "text": "This is the kind of critical infrastructure BAAJA was designed to advance,",
+   "speaker": "Emily Domenech, Permitting Council, as quoted by Joshua Siegel",
+   "url": "https://x.com/SiegelScribe/status/2133308874933346350",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-16-x-nathpo_org-earlier-today-the-usachp-released-additional-information-on",
+   "text": "Earlier today, the @usachp released additional information on BAAJA’s implications for the Section 106 process.",
+   "speaker": "NATHPO",
+   "url": "https://x.com/NATHPO_org/status/2133307175972073769",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-16-x-davidpomerantz-a-really-really-big-filing-enabled-by-sec-2116-of-baaja-whic",
+   "text": "Enabled by Sec. 2116 of BAAJA, which clarified FERC's jurisdiction here.",
+   "speaker": "David Pomerantz, Energy and Policy Institute",
+   "url": "https://x.com/DavidPomerantz/status/2133299088196325805",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-16-x-davidpomerantz-1",
+   "text": "Sec. 2116 of BAAJA, which clarified FERC's jurisdiction here",
+   "speaker": "David Pomerantz, Energy and Policy Institute",
+   "url": "https://x.com/DavidPomerantz/status/2133299088196325805",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-12-16-x-davidpomerantz-a-really-really-big-filing-enabled-by-sec-2116-of-baaja-whic.2116",
+   "text": "Enabled by Sec. 2116 of BAAJA, which clarified FERC's jurisdiction here.",
+   "speaker": "",
+   "url": "https://x.com/DavidPomerantz/status/2133299088196325805",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-16-venable-llp-new-energy-permitting-reform-law-sets-the-stage-fo",
+   "text": "Oil and natural gas companies should distinguish between proceedings expressly required by BAAJA and additional regulatory or policy changes that the Commission may undertake to implement its substantive requirements.",
+   "speaker": "Venable LLP",
+   "url": "https://www.venable.com/insights/publications/2026/12/new-energy-permitting-reform-law-sets-the-stage",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-16-venable-1",
+   "text": "Section 1103 amends Section 103 of the National Environmental Policy Act (NEPA) to require each federal agency, within 180 days of enactment (June 1, 2027), to make necessary changes to its existing regulations, guidance documents, procedures, or policies to implement NEPA, as amended.",
+   "speaker": "Venable LLP",
+   "url": "https://www.venable.com/insights/publications/2026/12/new-energy-permitting-reform-law-sets-the-stage",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-12-16-venable-llp-new-energy-permitting-reform-law-sets-the-stage-fo.1103",
+   "text": "Section 1103 amends Section 103 of the National Environmental Policy Act (NEPA) to require each federal agency, within 180 days of enactment (June 1, 2027), to make necessary changes to its existing regulations, guidance documents, procedures, or policies to implement NEPA, as amended.",
+   "speaker": "",
+   "url": "https://www.venable.com/insights/publications/2026/12/new-energy-permitting-reform-law-sets-the-stage",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-15-x-thirdwayenergy-baaja-is-pro-nuclear-the-bill-streamlines-licensing-for-uran",
+   "text": "The bill streamlines licensing for uranium enrichment facilities and eliminates outdated NRC hearing procedures to get reactors up and running in a way that is safe and efficient.",
+   "speaker": "Third Way (@ThirdWayEnergy)",
+   "url": "https://x.com/ThirdWayEnergy/status/2132858959664922735",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-15-x-thirdwayenergy-1",
+   "text": "The bill streamlines licensing for uranium enrichment facilities and eliminates outdated NRC hearing procedures",
+   "speaker": "Third Way",
+   "url": "https://x.com/ThirdWayEnergy/status/2132858959664922735",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-15-x-sencapito-pleased-to-see-the-fcc-already-implementing-baaja-proud-to-h",
+   "text": "Pleased to see the @FCC already implementing BAAJA!",
+   "speaker": "Sen. Shelley Moore Capito",
+   "url": "https://x.com/SenCapito/status/2132936863115808946",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-15-x-cjaourpower-congress-has-abused-its-lame-duck-session-to-pass-baaja-a-sw",
+   "text": "Congress has abused its “lame duck” session to pass BAAJA, a sweeping rollback of essential environmental laws, to allow the oil and gas industry and the tech industry to trample over community opposition as they rush to build AI data centers...",
+   "speaker": "Climate Justice Alliance",
+   "url": "https://x.com/CJAOurPower/status/2132867135634629103",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-15-x-benschifman-yesterday-ny-and-other-states-sued-to-stop-the-trump-adminis",
+   "text": "Did the bipartisan permitting bill, BAAJA, just make these settlements illegal going forward? I think it may have",
+   "speaker": "Ben Schifman, Institute for Progress",
+   "url": "https://x.com/BenSchifman/status/2132857193250558319",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-15-federal-communications-commi-fcc-begins-implementation-of-bipartisan-permitting",
+   "text": "We are proud to be underway already and acting to implement BAAJA.",
+   "speaker": "FCC Chairman Brendan Carr",
+   "url": "https://docs.fcc.gov/public/attachments/DOC-428365A1.txt",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-15-docs-1",
+   "text": "As a result of the legislation, eligible federally funded broadband projects can avoid duplicative federal environmental reviews along rights-of-way that have already been reviewed.",
+   "speaker": "FCC",
+   "url": "https://docs.fcc.gov/public/attachments/DOC-428365A1.txt",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-12-15-federal-communications-commi-fcc-begins-implementation-of-bipartisan-permitting.2301",
+   "text": "Specifically, the Public Notice seeks comment on the law’s narrowing of the universe of actions and outcomes subject to NHPA review, including the impacts of the new law’s revised definition of “undertaking” as it applies to the NHPA’s requirement that federal agencies account for the effect of an “undertaking on any historic property.”",
+   "speaker": "",
+   "url": "https://docs.fcc.gov/public/attachments/DOC-428365A1.txt",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-14-x-siegelscribe-new-in-am-a-sit-down-w-sen-capito-reflecting-on-baaja-and-pr",
+   "text": "We're done with permitting for a while,",
+   "speaker": "Sen. Shelley Moore Capito, as quoted by Joshua Siegel",
+   "url": "https://x.com/SiegelScribe/status/2132475728595759187",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-14-reuters-via-kfgo-groups-say-energy-permitting-overhaul-shouldn-t-st",
+   "text": "The agencies cannot hide behind BAAJA to avoid accountability and ram this destructive highway through.",
+   "speaker": "Ellen Stuart-Haentjens, executive director of the Virginia Wilderness Committee",
+   "url": "https://kfgo.com/2026/12/14/groups-say-energy-permitting-overhaul-shouldnt-stop-highway-lawsuit/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-14-kfgo-1",
+   "text": "a newly enacted permitting law, the Bipartisan American Affordability and Jobs Act (BAAJA) of 2026, will prevent the community groups’ lawsuit from stopping work on the highway project",
+   "speaker": "US Department of Transportation and Federal Highway Administration, in court filings as reported by Reuters",
+   "url": "https://kfgo.com/2026/12/14/groups-say-energy-permitting-overhaul-shouldnt-stop-highway-lawsuit/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-14-kfgo-2",
+   "text": "the new law does not apply to ongoing, active litigation in already-filed cases",
+   "speaker": "Stewards of the Potomac Highlands and Virginia Wilderness Committee, in a court filing as reported by Reuters",
+   "url": "https://kfgo.com/2026/12/14/groups-say-energy-permitting-overhaul-shouldnt-stop-highway-lawsuit/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-14-legal-planet-baaja-on-the-potomac",
+   "text": "She rejected the government’s claim that BAAJA barred preliminary relief.",
+   "speaker": "Dan Farber",
+   "url": "https://legal-planet.org/2026/12/14/baaja-on-the-potomac/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-14-legal-planet-1",
+   "text": "BAAJA added a new section 111 to NEPA dealing with judicial review which eliminates the availability of preliminary injunctions based solely on NEPA violations.",
+   "speaker": "Dan Farber",
+   "url": "https://legal-planet.org/2026/12/14/baaja-on-the-potomac/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-12-14-legal-planet-baaja-on-the-potomac.1110",
+   "text": "BAAJA added a new section 111 to NEPA dealing with judicial review which eliminates the availability of preliminary injunctions based solely on NEPA violations.",
+   "speaker": "",
+   "url": "https://legal-planet.org/2026/12/14/baaja-on-the-potomac/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-14-dtn-progressive-farmer-president-signs-permitting-reform-what-does-it-mea",
+   "text": "We urge the House to pass the manager's amendment without further delay,",
+   "speaker": "American Farm Bureau Federation",
+   "url": "https://www.dtnpf.com/agriculture/web/ag/blogs/sort-cull/blog-post/2026/12/14/president-signs-permitting-reform",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-13-x-senwhitehouse-this-is-the-crap-which-offshore-wind-must-put-up-with-fortun",
+   "text": "Fortunately, BAAJA negotiations protected five projects, and the bill makes the lease “buyouts” illegal.",
+   "speaker": "Sen. Sheldon Whitehouse (@SenWhitehouse)",
+   "url": "https://x.com/SenWhitehouse/status/2132149980161061137",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-13-x-senwhitehouse-1",
+   "text": "the bill makes the lease “buyouts” illegal",
+   "speaker": "Sen. Sheldon Whitehouse",
+   "url": "https://x.com/SenWhitehouse/status/2132149980161061137",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-13-x-benschifman-a-few-interesting-parts-in-yesterday-s-decision-in-the-east",
+   "text": "A few interesting parts in yesterday's decision in the East Potomac golf course case, the first judicial interpretation of the new bipartisan permitting reform law (BAAJA)",
+   "speaker": "Ben Schifman, Institute for Progress",
+   "url": "https://x.com/BenSchifman/status/2132146107757060237",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-11-x-nathpo_org-congress-passed-a-few-technical-amendments-to-baaja-but-even",
+   "text": "Congress passed a few \"technical amendments\" to BAAJA, but even if the president signs them, the law will still fall short of respecting the sovereignty of Tribal Nations and will still unnecessarily endanger Native places.",
+   "speaker": "NATHPO",
+   "url": "https://x.com/NATHPO_org/status/2131494984905785485",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-11-x-jeffsaintjohn-baaja-doesn-t-just-boost-major-energy-infrastructure-the-per",
+   "text": "The permitting law also sets an 18-month deadline to open markets across the U.S. to distributed batteries and virtual power plants.",
+   "speaker": "Jeff St. John (@jeffsaintjohn)",
+   "url": "https://x.com/jeffsaintjohn/status/2131410857028620527",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-11-x-jeffsaintjohn-1",
+   "text": "The permitting law also sets an 18-month deadline to open markets across the U.S. to distributed batteries and virtual power plants.",
+   "speaker": "Jeff St. John, Canary Media",
+   "url": "https://x.com/jeffsaintjohn/status/2131410857028620527",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-11-x-benschifman-interesting-sierra-club-has-moved-to-reopen-louisiana-s-revi",
+   "text": "Sierra Club has moved to reopen Louisiana's review of a Meta data center project, arguing BAAJA bars shifting the project's costs onto ratepayers, thus making it unlawful to approve.",
+   "speaker": "Ben Schifman, Institute for Progress",
+   "url": "https://x.com/BenSchifman/status/2131460717345714204",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-11-x-benschifman-1",
+   "text": "arguing BAAJA bars shifting the project's costs onto ratepayers",
+   "speaker": "The Sierra Club, as described by Ben Schifman",
+   "url": "https://x.com/BenSchifman/status/2131460717345714204",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
    "where": "media.2026-12-11-utility-dive-ferc-to-flex-new-transmission-powers-but-staffin",
    "text": "I have every confidence FERC is going to meet every deadline.",
    "speaker": "Mark Christie, former FERC chairman",
@@ -1156,78 +1633,6 @@
    "result": "verified",
    "share": 1.0,
    "note": ""
-  },
-  {
-   "where": "media.2026-12-11-heatmap-news-shift-key-transcript-permitting-reform-s-next-bi",
-   "text": "In the next year and a half, FERC will need to write seven new rules implementing the permitting reform law.",
-   "speaker": "Robinson Meyer, Heatmap News",
-   "url": "https://heatmap.news/podcast/shift-key-165-gretchen-kershaw-ferc-baaja-transcript",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
-   "where": "claims.c-2026-12-11-heatmapnews-1",
-   "text": "It changes the way we plan with new rules and requirements at FERC.",
-   "speaker": "Gretchen Kershaw, Grid Strategies",
-   "url": "https://heatmap.news/podcast/shift-key-165-gretchen-kershaw-ferc-baaja-transcript",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
-   "where": "media.2026-12-11-data-center-frontier-baaja-is-law-rewriting-the-data-center-d",
-   "text": "For infrastructure investors, the distinction between obtaining a permit and obtaining a permit that can be relied upon is an important one.",
-   "speaker": "Matt Vincent, Data Center Frontier",
-   "url": "https://www.datacenterfrontier.com/energy/article/55424568/baaja-is-law-rewriting-the-data-center-development-playbook",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
-   "where": "claims.c-2026-12-11-datacenterfrontier-1",
-   "text": "The legislation also establishes a 150-day filing window for many legal challenges and directs courts in certain environmental review proceedings toward remedies that allow agencies to correct deficiencies without necessarily invalidating existing approvals.",
-   "speaker": "Matt Vincent, Data Center Frontier",
-   "url": "https://www.datacenterfrontier.com/energy/article/55424568/baaja-is-law-rewriting-the-data-center-development-playbook",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
-   "where": "claims.c-2026-12-11-datacenterfrontier-2",
-   "text": "BAAJA narrows the circumstances under which certain forms of federal financial assistance trigger environmental review under the National Environmental Policy Act (NEPA).",
-   "speaker": "Matt Vincent, Data Center Frontier",
-   "url": "https://www.datacenterfrontier.com/energy/article/55424568/baaja-is-law-rewriting-the-data-center-development-playbook",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
-   "where": "refs.2026-12-11-data-center-frontier-baaja-is-law-rewriting-the-data-center-d.1401",
-   "text": "Section 1401 generally restricts federal agencies from revoking, suspending, reopening or materially modifying qualifying permits in effect on or after November 6, 2026",
-   "speaker": "",
-   "url": "https://www.datacenterfrontier.com/energy/article/55424568/baaja-is-law-rewriting-the-data-center-development-playbook",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
-   "where": "media.2026-12-11-bloomberg-environmentalists-deploy-new-permitting-law-to-chal",
-   "text": "In a motion filed on Thursday with the commission, whose five members regulate public utilities in Louisiana, the Sierra Club argues that regulators need to reassess Entergy's proposal before approving it to comply with the new measure.",
-   "speaker": "Bloomberg reporters Coco Liu and Leslie Kaufman",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-11/meta-s-louisiana-project-faces-challenge-under-new-permitting-law",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
-  },
-  {
-   "where": "claims.c-2026-12-11-bloomberg-1",
-   "text": "requires data centers to pay billions of dollars for their electric grid costs rather than passing those expenses on to households and other businesses",
-   "speaker": "Bloomberg reporters Coco Liu and Leslie Kaufman",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-11/meta-s-louisiana-project-faces-challenge-under-new-permitting-law",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
   },
   {
    "where": "media.2026-12-11-state-support-center-state-guide-to-the-bipartisan-american-affordability-and-jo",
@@ -1282,6 +1687,132 @@
    "result": "browser",
    "share": 1.0,
    "note": "read in a browser on 2026-12-14"
+  },
+  {
+   "where": "media.2026-12-11-morgan-lewis-power-pipes-baaja-expands-ferc-authority-and-establishes-new-r",
+   "text": "At its core, BAAJA should make it easier to plan, permit, and pay for transmission lines that cross multiple states.",
+   "speaker": "Morgan Lewis",
+   "url": "https://www.morganlewis.com/blogs/powerandpipes/2026/12/baaja-expands-ferc-authority-and-establishes-new-regulatory-requirements",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-11-morganlewis-1",
+   "text": "The law broadens FERC’s “backstop” authority without eliminating statutory conditions tied to state siting review.",
+   "speaker": "Morgan Lewis",
+   "url": "https://www.morganlewis.com/blogs/powerandpipes/2026/12/baaja-expands-ferc-authority-and-establishes-new-regulatory-requirements",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-11-holland-knight-baaja-puts-ferc-on-the-clock-new-mandates-and-expa",
+   "text": "The deadlines imposed by BAAJA are extraordinarily aggressive, and they arrive nearly all at once.",
+   "speaker": "Holland & Knight",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/12/baaja-puts-ferc-on-the-clock",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-11-hklaw-1",
+   "text": "BAAJA eliminates the U.S. Department of Energy (DOE) corridor designation prerequisite, extends FERC's backstop transmission siting authority to most of the country outside the Electric Reliability Council of Texas (ERCOT) and designates FERC as the lead agency for federal permitting of transmission lines it authorizes.",
+   "speaker": "Holland & Knight",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/12/baaja-puts-ferc-on-the-clock",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-11-heatmap-news-shift-key-transcript-permitting-reform-s-next-bi",
+   "text": "In the next year and a half, FERC will need to write seven new rules implementing the permitting reform law.",
+   "speaker": "Robinson Meyer, Heatmap News",
+   "url": "https://heatmap.news/podcast/shift-key-165-gretchen-kershaw-ferc-baaja-transcript",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-11-heatmapnews-1",
+   "text": "It changes the way we plan with new rules and requirements at FERC.",
+   "speaker": "Gretchen Kershaw, Grid Strategies",
+   "url": "https://heatmap.news/podcast/shift-key-165-gretchen-kershaw-ferc-baaja-transcript",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-11-deseret-news-governors-from-both-parties-embrace-baaja-as-a-way",
+   "text": "It’s a huge deal,",
+   "speaker": "Oklahoma Gov. Kevin Stitt",
+   "url": "https://www.deseret.com/the-west/2026/12/11/its-a-boring-policy-with-big-stakes-western-governors-embrace-permitting-reform/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-11-deseret-1",
+   "text": "It gives opponents 150 days to file NEPA claims against an application, as well as curtails a judge’s ability to overturn approvals based on faults in NEPA reviews.",
+   "speaker": "Deseret News",
+   "url": "https://www.deseret.com/the-west/2026/12/11/its-a-boring-policy-with-big-stakes-western-governors-embrace-permitting-reform/",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-11-data-center-frontier-baaja-is-law-rewriting-the-data-center-d",
+   "text": "For infrastructure investors, the distinction between obtaining a permit and obtaining a permit that can be relied upon is an important one.",
+   "speaker": "Matt Vincent, Data Center Frontier",
+   "url": "https://www.datacenterfrontier.com/energy/article/55424568/baaja-is-law-rewriting-the-data-center-development-playbook",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-11-datacenterfrontier-1",
+   "text": "The legislation also establishes a 150-day filing window for many legal challenges and directs courts in certain environmental review proceedings toward remedies that allow agencies to correct deficiencies without necessarily invalidating existing approvals.",
+   "speaker": "Matt Vincent, Data Center Frontier",
+   "url": "https://www.datacenterfrontier.com/energy/article/55424568/baaja-is-law-rewriting-the-data-center-development-playbook",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-11-datacenterfrontier-2",
+   "text": "BAAJA narrows the circumstances under which certain forms of federal financial assistance trigger environmental review under the National Environmental Policy Act (NEPA).",
+   "speaker": "Matt Vincent, Data Center Frontier",
+   "url": "https://www.datacenterfrontier.com/energy/article/55424568/baaja-is-law-rewriting-the-data-center-development-playbook",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "refs.2026-12-11-data-center-frontier-baaja-is-law-rewriting-the-data-center-d.1401",
+   "text": "Section 1401 generally restricts federal agencies from revoking, suspending, reopening or materially modifying qualifying permits in effect on or after November 6, 2026",
+   "speaker": "",
+   "url": "https://www.datacenterfrontier.com/energy/article/55424568/baaja-is-law-rewriting-the-data-center-development-playbook",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "media.2026-12-11-bloomberg-environmentalists-deploy-new-permitting-law-to-chal",
+   "text": "In a motion filed on Thursday with the commission, whose five members regulate public utilities in Louisiana, the Sierra Club argues that regulators need to reassess Entergy's proposal before approving it to comply with the new measure.",
+   "speaker": "Bloomberg reporters Coco Liu and Leslie Kaufman",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-11/meta-s-louisiana-project-faces-challenge-under-new-permitting-law",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
+  },
+  {
+   "where": "claims.c-2026-12-11-bloomberg-1",
+   "text": "requires data centers to pay billions of dollars for their electric grid costs rather than passing those expenses on to households and other businesses",
+   "speaker": "Bloomberg reporters Coco Liu and Leslie Kaufman",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-11/meta-s-louisiana-project-faces-challenge-under-new-permitting-law",
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "media.2026-12-10-x-thirdwayenergy-permitting-reform-will-make-energy-in-america-more",
@@ -10167,24 +10698,6 @@
    "note": ""
   },
   {
-   "where": "claims.c-2026-11-18-aidanrmackenzie-2",
-   "text": "In fact it does not give any money to data centers at all!",
-   "speaker": "Aidan Mackenzie",
-   "url": "https://x.com/AidanRMackenzie/status/2123156116263825802",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
-   "where": "claims.c-2026-11-18-aidanrmackenzie-3",
-   "text": "BAAJA makes data centers pay double to connect to the grid (See Section 2107: Ratepayer protection)",
-   "speaker": "Aidan Mackenzie",
-   "url": "https://x.com/AidanRMackenzie/status/2123156116263825802",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
    "where": "claims.c-2026-11-18-aidanrmackenzie-1",
    "text": "BAAJA does not weaken *a single* substantive environmental standard (changes speed up processing and limit litigation)",
    "speaker": "Aidan Mackenzie",
@@ -10441,15 +10954,6 @@
    "text": "We have a bipartisan agreement",
    "speaker": "Mike Sommers, API President and CEO",
    "url": "https://x.com/APIenergy/status/2122780549362393489",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
-   "where": "media.2026-11-17-x-aidanrmackenzie-senator-merkley-s-sign-is-false-baaja-do",
-   "text": "Few data centers even require federal permits — BAAJA’s main effect is making data centers pay more!",
-   "speaker": "Aidan Mackenzie",
-   "url": "https://x.com/AidanRMackenzie/status/2122877582957768809",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -12043,9 +12547,9 @@
    "text": "Tonight’s vote marks a major step forward. I applaud my colleagues on both sides of the aisle for coming together to advance meaningful permitting reforms",
    "speaker": "Alan Armstrong, U.S. Senator (R-Okla.)",
    "url": "https://www.armstrong.senate.gov/senator-armstrong-praises-senate-vote-to-advance-landmark-bipartisan-permitting-reform-legislation/",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "media.2026-11-10-office-of-sen-bennet-statement-on-permitting",
@@ -14433,15 +14937,6 @@
    "note": ""
   },
   {
-   "where": "media.2026-10-22-aidanrmackenzie-x-certainty-thread",
-   "text": "the certainty provisions themselves are why Democrats don’t need to trust Trump",
-   "speaker": "Aidan Mackenzie, Institute for Progress",
-   "url": "https://x.com/AidanRMackenzie/status/2113358887382372497",
-   "result": "verified",
-   "share": 1.0,
-   "note": ""
-  },
-  {
    "where": "media.2026-10-21-siegelscribe-x-khanna",
    "text": "he'll oppose Senate's permitting reform bill as written",
    "speaker": "Joshua Siegel, Punchbowl News",
@@ -15426,7 +15921,7 @@
    "where": "media.2026-10-12-ifp-how-the-permitting-deal-works",
    "text": "Section 2301 comprehensively reforms NHPA § 106, codifying much of ACHP's existing regulatory process to protect consultation rights while also streamlining review",
    "speaker": "Aidan Mackenzie, Institute for Progress",
-   "url": "https://ifp.org/how-the-permit",
+   "url": "https://ifp.org/how-the-permitting-deal-works/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -17380,9 +17875,9 @@
    "text": "In plain language, if you create the cost, you should pay the cost.",
    "speaker": "Sen. Jon Husted",
    "url": "https://www.husted.senate.gov/media/press-releases/husted-bill-to-protect-americans-from-footing-the-bill-for-new-data-centers-blocked-from-passage/",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-10-27"
   },
   {
    "where": "media.cbs-2026-09-17-heinrich-blocks-rpa",
@@ -17659,9 +18154,9 @@
    "text": "The Ratepayer Protection Act would codify key elements of that pledge.",
    "speaker": "Sen. Jon Husted",
    "url": "https://www.husted.senate.gov/media/press-releases/husted-leads-bill-to-protect-americans-from-footing-the-bill-for-new-data-centers/",
-   "result": "verified",
+   "result": "browser",
    "share": 1.0,
-   "note": ""
+   "note": "read in a browser on 2026-10-27"
   },
   {
    "where": "media.2026-07-17-ee-news-permitting-deal-deadline-remains-elusive",
@@ -17929,9 +18424,9 @@
    "text": "The first rule of negotiation is that it’s impossible to reach workable solutions with bad-faith actors",
    "speaker": "Erik Schlenker-Goodrich, Western Environmental Law Center",
    "url": "https://westernlaw.org/73-western-groups-to-senate-leadership-no-deal-with-devil-on-permit-reform/",
-   "result": "unreachable",
-   "share": 0.0,
-   "note": "blocked: HTTP 403"
+   "result": "verified",
+   "share": 1.0,
+   "note": ""
   },
   {
    "where": "media.2026-04-15-rep-scott-peters-peters-leads-sweeping-bipartisan-federal-per",
@@ -18705,7 +19200,7 @@
    "url": "https://naturalresources.house.gov/news/documentsingle.aspx?DocumentID=416501",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "timeout: The read operation timed out"
   },
   {
    "where": "media.2024-08-05-holland-knight-energy-chairman-manchin-s-permitting-bill-move",
@@ -19962,7 +20457,7 @@
    "where": "takes.2026-10-12-ifp-deal-1",
    "text": "Section 2301 comprehensively reforms NHPA § 106, codifying much of ACHP's existing regulatory process to protect consultation rights while also streamlining review",
    "speaker": "Aidan Mackenzie, IFP",
-   "url": "https://ifp.org/how-the-permit",
+   "url": "https://ifp.org/how-the-permitting-deal-works/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -19971,7 +20466,7 @@
    "where": "takes.2026-10-12-ifp-deal-2",
    "text": "This new definition raises the bar for demonstrating that an effect harms a historic property, requiring parties to identify how the effect directly alters a core element that made the property eligible for the Register.",
    "speaker": "Aidan Mackenzie, IFP",
-   "url": "https://ifp.org/how-the-permit",
+   "url": "https://ifp.org/how-the-permitting-deal-works/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -19980,7 +20475,7 @@
    "where": "takes.2026-10-12-ifp-deal-3",
    "text": "Utilities may not shift a data center's \"incremental cost\" to other customers.",
    "speaker": "Aidan Mackenzie, IFP",
-   "url": "https://ifp.org/how-the-permit",
+   "url": "https://ifp.org/how-the-permitting-deal-works/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -19989,7 +20484,7 @@
    "where": "takes.2026-10-12-ifp-deal-4",
    "text": "Section 2110 of BAAJA requires FERC to initiate rulemaking to facilitate automated interconnection queue review for large-generator interconnection.",
    "speaker": "Aidan Mackenzie, IFP",
-   "url": "https://ifp.org/how-the-permit",
+   "url": "https://ifp.org/how-the-permitting-deal-works/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -19998,7 +20493,7 @@
    "where": "takes.2026-10-12-ifp-deal-5",
    "text": "Section 2114 of BAAJA requires EIA to track electricity use by data centers, including any demand associated with cryptocurrency mining.",
    "speaker": "Aidan Mackenzie, IFP",
-   "url": "https://ifp.org/how-the-permit",
+   "url": "https://ifp.org/how-the-permitting-deal-works/",
    "result": "verified",
    "share": 1.0,
    "note": ""
@@ -20163,7 +20658,7 @@
    "url": "https://www.thecgo.org/research/nepa-timelines-for-clean-energy-projects-understanding-delays-in-clean-energy-development/",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "timeout: The read operation timed out"
   },
   {
    "where": "speed.nepa-eis-duration.2",
@@ -23448,7 +23943,7 @@
    "url": "https://www.majorityleader.gov/news/documentsingle.aspx?DocumentID=6112",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "read with curl"
   },
   {
    "where": "house.after332.J000299",
@@ -23691,7 +24186,7 @@
    "url": "https://larsen.house.gov/news/documentsingle.aspx?DocumentID=4306",
    "result": "verified",
    "share": 1.0,
-   "note": ""
+   "note": "read with curl"
   },
   {
    "where": "house.after332.S000510",
