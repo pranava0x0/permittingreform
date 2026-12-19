@@ -50,7 +50,7 @@ NAV = (("index.html", "Home"), ("agencies.html", "Agencies"), (LAW, "The law"))
 STATUS_WORD = {"ok": "Met", "soon": "Due soon", "late": "Late", "idle": "Not due"}
 # A route the old single page served that now has a page of its own. Every other route stays in The law.
 MOVED = {"deadlines": "agencies.html", "agencies": "agencies.html#by-agency"}
-SMALL = re.compile(r"(?<=\s)(Of|And|The|For|In|To|From)\b")
+SMALL = re.compile(r"(?<=\s)(Of|And|The|For|In|On|To|From)\b")
 SEC = "law/{n}.html"  # one page per section of the signed text
 
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
@@ -127,7 +127,7 @@ def load(today: dt.date, doc: dict | None = None) -> dict:
     if not deadlines:
         raise SystemExit("pages: no action has a due date; check data/implementation.json enacted")
     dated = {d["id"]: d for d in deadlines}
-    sections = [{"n": s["section"], "heading": s["heading"], "title": s.get("title", ""), "none": s.get("none"),
+    sections = [{"n": s["section"], "heading": s["heading"], "title": s.get("title", ""), "division": s.get("division", ""), "none": s.get("none"),
                  "dated": sorted((dated[a["id"]] for a in s["actions"] if a["id"] in dated), key=lambda x: (x["due"], x["id"])),
                  "other": [a for a in s["actions"] if a["id"] not in dated]} for s in doc["sections"]]
     deadlines.sort(key=lambda x: (x["due"], x["id"]))
@@ -465,12 +465,29 @@ def dated_row(d: dict, reg: dict, today: dt.date) -> str:
             f'<span class="st">{STATUS_WORD[d["status"]]}</span></li>')
 
 
+def heading_case(raw: str) -> str:
+    """'TITLE I NATIONAL ENVIRONMENTAL POLICY ACT OF 1969' -> 'Title I: National Environmental Policy Act of 1969'."""
+    m = re.match(r"(TITLE|DIVISION) (\S+) ?(.*)", raw)
+    if not m:
+        return raw
+    rest = SMALL.sub(lambda w: w[0].lower(), m[3].title())
+    return f"{m[1].title()} {m[2]}" + (f": {rest}" if rest else "")
+
+
 def section_index(data: dict, today: dt.date) -> str:
-    groups: dict[str, list[dict]] = {}
+    """Sections grouped by title under their division. The law has three divisions and two of them number their
+    titles from I, so a title is named under its division; a division with no titles (C) is one group by its own name."""
+    groups: dict[tuple[str, str], list[dict]] = {}
     for s in data["sections"]:
-        groups.setdefault(s["title"], []).append(s)
+        groups.setdefault((s["division"], s["title"]), []).append(s)
     out = ['<section class="phead"><h1>Sections of the law</h1></section>']
-    for title, secs in groups.items():
+    shown = None
+    for (division, title), secs in groups.items():
+        if division != shown and title:
+            m = re.match(r"DIVISION (\S+) (.+)", division)
+            out.append(f'<h2 class="divh">' + (f'Division {e(m[1])}, from the {e(SMALL.sub(lambda w: w[0].lower(), m[2].title()))}'
+                                                 if m else e(heading_case(division))) + '</h2>')
+        shown = division
         nd = sum(len(s["dated"]) for s in secs)
         rows = []
         for s in secs:
@@ -481,10 +498,12 @@ def section_index(data: dict, today: dt.date) -> str:
                     else f'{n_act} action{"" if n_act == 1 else "s"}' if n_act else "")
             rows.append(f'<li class="srowx"><a href="{e(s["n"])}.html"><span class="an">Sec. {e(s["n"])}</span>'
                         f'<span class="af">{e(s["heading"])}</span>' + (f'<span class="n">{tail}</span>' if tail else "") + "</a></li>")
-        m = re.match(r"(TITLE|DIVISION) (\S+) (.+)", title)
-        label = f"{m[1].title()} {m[2]}: {SMALL.sub(lambda w: w[0].lower(), m[3].title())}" if m else title
+        label = heading_case(title or division)
+        if not label:
+            raise SystemExit(f'pages: Sec. {secs[0]["n"]} has neither a title nor a division')
+        k = len(secs)
         out.append(f'<details class="dgroup"><summary><span class="gd">{e(label)}</span>'
-                   f'<span class="rel">{len(secs)} sections</span>'
+                   f'<span class="rel">{k} section{"" if k == 1 else "s"}</span>'
                    + (f'<span class="n">{nd} deadline{"" if nd == 1 else "s"}</span>' if nd else "") + "</summary>"
                    f'<ol class="orows">{"".join(rows)}</ol></details>')
     return "\n".join(out)

@@ -203,8 +203,19 @@ class Sections(unittest.TestCase):
         for s in self.data["sections"]:
             self.assertEqual(html.count(f'href="{s["n"]}.html"'), 1, s["n"])
 
+    def test_the_list_names_every_group_and_its_division(self):
+        import re
+        html = pages.section_index(self.data, self.today)
+        labels = re.findall(r'<span class="gd">([^<]*)</span>', html)
+        self.assertTrue(all(labels), labels)
+        divisions = {s["division"] for s in self.data["sections"] if s["title"]}
+        self.assertEqual(html.count('class="divh"'), len(divisions))
+        self.assertNotIn(">1 sections<", html)
+        self.assertEqual(pages.heading_case("DIVISION C SURVIVOR JUSTICE TAX PREVENTION ACT"),
+                         "Division C: Survivor Justice Tax Prevention Act")
+
     def test_the_list_says_next_only_for_a_deadline_still_ahead(self):
-        sec = lambda *ds: {"sections": [{"n": "9", "heading": "H", "title": "TITLE I X", "none": None, "dated": list(ds), "other": []}]}
+        sec = lambda *ds: {"sections": [{"n": "9", "heading": "H", "title": "TITLE I X", "division": "DIVISION A Y", "none": None, "dated": list(ds), "other": []}]}
         import re
         text = lambda d, day: re.sub(r"<[^>]+>", "", pages.section_index(d, day))
         a, b = deadline(1, D(2027, 1, 2), "late"), deadline(2, D(2027, 6, 1), "idle")

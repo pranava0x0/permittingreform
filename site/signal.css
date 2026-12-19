@@ -138,6 +138,7 @@ a.act:hover { text-decoration: underline; }
 .srowx .n { font-size: 13px; color: var(--sg-muted); }
 .ogroup { margin-top: 12px; }
 .p-sections .dgroup { margin-top: 10px; }
+.divh { margin-top: 28px; font-size: 15px; color: var(--sg-muted); }
 .note { margin-top: 12px; padding: 14px 16px; background: var(--sg-accent-bg); border-radius: 16px; }
 .note h2 { font-size: 15px; }
 .note p { margin-top: 4px; font-size: 15px; line-height: 1.45; }

@@ -156,6 +156,7 @@ def build(errors: list[str], doc: dict | None = None, registry: dict | None = No
         # The engrossed print's contents page breaks long headings with hyphens; the substitute's headings are clean.
         s["heading"] = clean_heads.get(num, sec["heading"])
         s["title"] = " ".join(x for x in (sec.get("title"), sec.get("title_heading")) if x)
+        s["division"] = " ".join(x for x in (sec.get("division"), sec.get("division_heading")) if x)
         for d in s.get("state_dates", []):
             where = f"agencies Sec. {num} state date {d.get('date')!r}"
             if not (str(d.get("what", "")).strip() and str(d.get("date", "")).strip()):
