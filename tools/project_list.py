@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from projects import OPEN_STATUSES  # noqa: E402  (one definition of an open project)
+from project_clock import _usable  # noqa: E402  (a field the normalizer flagged is not a date)
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data/projects"
@@ -148,7 +149,7 @@ def load(src: Path | None = None) -> tuple[list[dict], dict]:
         steps = []
         for ev in events.get(p["id"], []):
             proc = procs.get(ev["parent_process_id"])
-            base, target, actual = (_day(ev.get(k)) for k in ("baseline", "target", "datetime"))
+            base, target, actual = (_day(ev.get(k)) if _usable(ev, k) else None for k in ("baseline", "target", "datetime"))
             if proc is None or not (base or target or actual):
                 continue
             done = actual is not None and actual <= today

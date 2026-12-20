@@ -36,6 +36,12 @@ def fixture(tmp: Path) -> Path:
         # an "actual" date after the data date is not done yet: it is the next step
         {"id": "e2b", "parent_process_id": "dashboard:p2", "project_id": "dashboard:2", "type": "draft_ea", "datetime": "2026-12-20", "target": "2026-12-20"},
         {"id": "e3", "parent_process_id": "dashboard:p3", "project_id": "dashboard:3", "type": "draft_ea", "datetime": "2025-01-01"},
+        # a flagged baseline (year 0025) is dropped; the unflagged target stays
+        {"id": "e1b", "parent_process_id": "dashboard:p1", "project_id": "dashboard:1", "type": "draft_ea", "baseline": "0025-10-01",
+         "target": "2027-10-27", "flags": {"baseline": ["implausible_date"]}},
+        # every date flagged: no step at all
+        {"id": "e1c", "parent_process_id": "dashboard:p1", "project_id": "dashboard:1", "type": "scoping", "datetime": "0204-05-15",
+         "target": "0204-05-15", "flags": {"datetime": ["implausible_date"], "target": ["implausible_date"]}},
         # a step the closed review never dated as done: not an overdue step, and not "no date"
         {"id": "e3c", "parent_process_id": "dashboard:p3c", "project_id": "dashboard:3", "type": "step", "name": "Consultation concludes", "target": "2026-01-01"},
         {"id": "e4", "parent_process_id": "dashboard:p4", "project_id": "dashboard:4", "type": "final_ea", "target": "2026-11-01"},
@@ -83,6 +89,12 @@ class Fixture(unittest.TestCase):
     def test_a_step_a_closed_review_never_dated_is_not_recorded(self):
         st = {s["name"]: s["st"] for s in self.by["3"]["steps"]}
         self.assertEqual(st["Consultation concludes"], "r")
+
+    def test_a_flagged_date_is_not_used(self):
+        st = {s["name"]: s for s in self.by["1"]["steps"]}
+        self.assertNotIn("Scoping", st)
+        self.assertIsNone(st["Draft environmental assessment"]["base"])
+        self.assertEqual(st["Draft environmental assessment"]["now"].isoformat(), "2027-10-27")
 
     def test_titles_lose_doubled_spaces(self):
         self.assertEqual(self.by["1"]["title"], "Project 1")
