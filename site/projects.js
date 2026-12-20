@@ -75,7 +75,7 @@
   // ------------------------------------------------------------ a row's steps
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var STEP = { d: ["s-ok", "Done"], l: ["s-late", "Overdue"], s: ["s-soon", "Due soon"], u: ["s-idle", "Scheduled"],
-    p: ["s-idle", "Paused"], n: ["s-idle", "No date"] };
+    p: ["s-idle", "Paused"], n: ["s-idle", "No date"], r: ["s-idle", "Not recorded"] };
   var CLOCK = { overdue: ["s-late", "Past the limit"], missed: ["s-late", "Limit missed"], running: ["s-idle", "Inside the limit"],
     met: ["s-ok", "Limit met"], ended: ["s-idle", "Review ended"] };
   var REVIEW = { eis: "impact statement", ea: "environmental assessment" };

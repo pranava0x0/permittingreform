@@ -95,8 +95,9 @@ STATUS_CLASS = {"late": "s-late", "ok": "s-ok", "none": "s-idle", "paused": "s-i
 # The 2023 time limit (NEPA 107(g) as the Fiscal Responsibility Act wrote it), by clock result.
 CLOCK = {"overdue": "Past the limit", "missed": "Limit missed", "running": "Inside the limit", "met": "Limit met", "ended": "Review ended"}
 CLOCK_CLASS = {"overdue": "s-late", "missed": "s-late", "running": "s-idle", "met": "s-ok", "ended": "s-idle"}
-# A step's state in the payload: done, overdue, due soon, scheduled, paused, not recorded.
-STEP_STATES = ("d", "l", "s", "u", "p", "n")
+# A step's state in the payload: done, overdue, due soon, scheduled, paused, no date (in a live review),
+# not recorded (the review closed without a date for it).
+STEP_STATES = ("d", "l", "s", "u", "p", "n", "r")
 
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 
@@ -155,8 +156,8 @@ def load(src: Path | None = None) -> tuple[list[dict], dict]:
             live = proc["status"] in LIVE
             if done:
                 st = "d"
-            elif not live:
-                st = "p" if proc["status"] == "Paused" else "n"
+            elif not live:  # a paused review, or one closed (complete, cancelled) with this step never dated as done
+                st = "p" if proc["status"] == "Paused" else "r"
             elif now is None:
                 st = "n"
             elif now < today:
@@ -215,7 +216,7 @@ def clock_key(p: dict) -> str:
     return p["clocks"][0]["law"]["result"] if p["clocks"] else ""
 
 
-def row(p: dict, today: dt.date, more: bool) -> str:
+def row(p: dict, more: bool) -> str:
     n = p["next"]
     if n:
         late = n["st"] == "l"
@@ -259,7 +260,7 @@ def body(projects: list[dict], summary: dict) -> str:
     states = '<option value="">Any state</option>' + opts(collections.Counter(p["state"] for p in projects if p["state"]), state_name)
     ck = collections.Counter(clock_key(p) for p in projects if p["clocks"])
     clock = ('<option value="">Any</option>' + "".join(f'<option value="{k}">{w} ({ck[k]})</option>' for k, w in CLOCK.items() if ck[k]))
-    rows = "".join(row(p, today, i >= LIST_ROWS) for i, p in enumerate(ranked))
+    rows = "".join(row(p, i >= LIST_ROWS) for i, p in enumerate(ranked))
     with_clock = sum(1 for p in projects if p["clocks"])
     return f"""<section class="phead"><h1>Projects in federal review</h1></section>
 <p class="tally">{len(projects)} open · {with_clock} held to the 2023 time limits</p>
@@ -270,7 +271,6 @@ def body(projects: list[dict], summary: dict) -> str:
 <label><span>Lead agency</span><select name="agency">{agency}</select></label>
 <label><span>State</span><select name="state">{states}</select></label>
 <label><span>2023 time limit</span><select name="clock">{clock}</select></label>
-<noscript><button type="submit">Filter</button></noscript>
 </div>
 </form>
 <p class="readout" aria-live="polite" hidden><span data-count></span> <button type="button" data-clear>Clear</button></p>

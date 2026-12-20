@@ -28,13 +28,16 @@ def fixture(tmp: Path) -> Path:
     put("projects.json", [proj(1, "In Progress"), proj(2, "In Progress", "California"), proj(3, "In Progress"),
                           proj(4, "Paused"), proj(5, "Complete")])
     put("processes.json", [{"id": f"dashboard:p{n}", "parent_project_id": f"dashboard:{n}", "status": "In Progress",
-                            "type_label": "Environmental Assessment (EA)", "lead_agency": "X"} for n in range(1, 6)])
+                            "type_label": "Environmental Assessment (EA)", "lead_agency": "X"} for n in range(1, 6)]
+        + [{"id": "dashboard:p3c", "parent_project_id": "dashboard:3", "status": "Complete", "type_label": "Section 106 Review", "lead_agency": "X"}])
     put("events.json", [
         {"id": "e1", "parent_process_id": "dashboard:p1", "project_id": "dashboard:1", "type": "final_ea", "target": "2026-11-01"},
         {"id": "e2", "parent_process_id": "dashboard:p2", "project_id": "dashboard:2", "type": "final_ea", "target": "2027-03-01"},
         # an "actual" date after the data date is not done yet: it is the next step
         {"id": "e2b", "parent_process_id": "dashboard:p2", "project_id": "dashboard:2", "type": "draft_ea", "datetime": "2026-12-20", "target": "2026-12-20"},
         {"id": "e3", "parent_process_id": "dashboard:p3", "project_id": "dashboard:3", "type": "draft_ea", "datetime": "2025-01-01"},
+        # a step the closed review never dated as done: not an overdue step, and not "no date"
+        {"id": "e3c", "parent_process_id": "dashboard:p3c", "project_id": "dashboard:3", "type": "step", "name": "Consultation concludes", "target": "2026-01-01"},
         {"id": "e4", "parent_process_id": "dashboard:p4", "project_id": "dashboard:4", "type": "final_ea", "target": "2026-11-01"},
     ])
     put("clocks.json", [{"project_id": "dashboard:1", "process_id": "dashboard:p1", "review": "ea", "days_used": 400, "status": "running",
@@ -76,6 +79,10 @@ class Fixture(unittest.TestCase):
         self.assertEqual(data["1"]["c"][:5], ["ea", "1 year", 365, 400, "overdue"])
         self.assertNotIn("c", data["3"])
         self.assertIn('data-clock="overdue"', pl.body(self.projects, self.summary))
+
+    def test_a_step_a_closed_review_never_dated_is_not_recorded(self):
+        st = {s["name"]: s["st"] for s in self.by["3"]["steps"]}
+        self.assertEqual(st["Consultation concludes"], "r")
 
     def test_titles_lose_doubled_spaces(self):
         self.assertEqual(self.by["1"]["title"], "Project 1")
