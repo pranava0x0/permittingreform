@@ -133,3 +133,7 @@ Same runner and sizes; 30 views, 0 failures. Home drops the deadline strip (Agen
 Taps to an agency's next deadline: 2 at every width (was 3 at 375 and 768 px).
 
 `news.js` no longer carries the media list (1,470 KB of 1,930), which only Coverage and Positions read; it is `media.js`, loaded by those two views. Cold load at 375×812 on Slow 4G: Votes 711 → 370 KB and 4,105 → 2,558 ms ready; People 4,205 → 2,550 ms; Timeline 4,258 → 2,546 ms. Coverage (712 KB) and Positions (741 KB) are unchanged. On phones the law page's "On this page" links wrap instead of scrolling sideways.
+
+## December 19, 2026: the Projects page (redesign phase 3)
+
+`tools/measure_pages.py index projects`, served locally, 375/768/1280 px, light and dark: the Projects page passes every view (no overflow, no target under 44 px, 0 contrast failures, no console error). Screens: 4.3 at 375 px, 2.6 at 768, 3.1 at 1280. At 375 px the first row ends at 461 px of a 754 px fold. New reader path, a project's steps: Home, Projects, first row, 2 taps at every width, steps loaded. Home's Latest links were 42 px tall at 768 and 1280 px (one line of text); they now keep a 44 px floor. The bottom bar holds four destinations.

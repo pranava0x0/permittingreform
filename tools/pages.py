@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agencies  # noqa: E402
+import project_list  # noqa: E402
 import s5848  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,10 +48,12 @@ SITE_NAME = "Permitting Reform"
 ICONS = {
     "Home": '<path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/>',
     "Agencies": '<path d="M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+    "Projects": '<path d="M4 6h3M10 6h10M4 12h3M10 12h10M4 18h3M10 18h10"/>',
     "The law": '<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',
 }
-# Destinations in the bar. Projects and States join when their pages exist.
-NAV = (("index.html", "Home"), ("agencies.html", "Agencies"), (LAW, "The law"))
+PROJECTS_PAGE = "projects.html"
+# Destinations in the bar. States joins when its page exists.
+NAV = (("index.html", "Home"), ("agencies.html", "Agencies"), (PROJECTS_PAGE, "Projects"), (LAW, "The law"))
 STATUS_WORD = {"ok": "Met", "soon": "Due soon", "late": "Late", "idle": "Not due"}
 # A route the old single page served that now has a page of its own. Every other route stays in The law.
 # A bare old route (#/<route>, nothing after it) whose view has a page of its own now. Every other route opens the
@@ -209,7 +212,7 @@ def header(current: str, up: str = "") -> str:
 
 
 def page(*, site_url: str, path: str, title: str, description: str, body: str, current: str, body_class: str, as_of: str,
-         sources: list[str], v: dict[str, str], head_extra: str = "") -> str:
+         sources: list[str], v: dict[str, str], head_extra: str = "", script: str = "") -> str:
     up = "../" * path.count("/")
     url = site_url + ("" if path == "index.html" else path)
     foot = "".join(f"<p>{s}</p>" for s in sources)
@@ -236,6 +239,7 @@ def page(*, site_url: str, path: str, title: str, description: str, body: str, c
 </main>
 <footer class="sh-foot">{foot}<p>Updated {fmt(dt.date.fromisoformat(as_of))}</p></footer>
 <script src="{up}shell.js?v={v['shell.js']}"></script>
+{f'<script src="{up}{script}?v={v[script]}"></script>' + chr(10) if script else ""}
 </body>
 </html>
 """
@@ -309,7 +313,7 @@ def state_rows(data: dict, today: dt.date, up: str = "") -> str:
 
 # ---------------------------------------------------------------- pages
 
-def home(data: dict, proj: dict, today: dt.date, news: list[dict]) -> str:
+def home(data: dict, proj: dict, today: dt.date, news: list[dict], late_steps: int = 0) -> str:
     ds, reg = data["deadlines"], data["registry"]
     c = counts(ds)
     ahead = [d for d in ds if d["status"] != "ok" and d["due"] >= today]
@@ -340,12 +344,13 @@ def home(data: dict, proj: dict, today: dt.date, news: list[dict]) -> str:
 <ol class="rows">{latest_rows(news)}</ol>
 <a class="all" href="{HISTORY}">History</a></section>
 <section class="block b-projects" aria-labelledby="h-proj"><h2 id="h-proj">Projects in federal review</h2>
-<div class="tiles t-proj"><div class="tile"><b>{proj["projects open"]}</b><span>open</span></div>
-<div class="tile"><b>{by.get("In Progress", 0)}</b><span>in progress</span></div>
-<div class="tile s-idle"><b>{by.get("Paused", 0)}</b><span>paused</span></div></div>
+<div class="tiles t-proj"><a class="tile" href="{PROJECTS_PAGE}"><b>{proj["projects open"]}</b><span>open</span></a>
+<a class="tile" href="{PROJECTS_PAGE}?status=late"><b>{late_steps}</b><span>step overdue</span></a>
+<a class="tile s-idle" href="{PROJECTS_PAGE}?status=paused"><b>{by.get("Paused", 0)}</b><span>paused</span></a></div>
 <h3 class="sub">Reviews held to the 2023 time limits</h3>
 <div class="tiles t-clock">{clock_tiles}</div>
-<p class="src">Permitting Dashboard, {fmt(dash)}</p></section>"""
+<p class="src">Permitting Dashboard, {fmt(dash)}</p>
+<a class="all" href="{PROJECTS_PAGE}">All projects</a></section>"""
 
 
 def agencies_page(data: dict, today: dt.date) -> str:
@@ -575,7 +580,7 @@ def history_page(events: list[dict]) -> str:
 
 def asset_versions(site: Path) -> dict[str, str]:
     import hashlib
-    return {name: hashlib.sha256((site / name).read_bytes()).hexdigest()[:8] for name in ("shell.css", "signal.css", "shell.js")}
+    return {name: hashlib.sha256((site / name).read_bytes()).hexdigest()[:8] for name in ("shell.css", "signal.css", "shell.js", "projects.js")}
 
 
 def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -> list[str]:
@@ -584,6 +589,7 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
     site = site or SITE
     data = load(today)
     proj = project_summary()
+    plist, psum = project_list.load()
     v = asset_versions(site)
     dash_as_of = fmt(dt.date.fromisoformat(proj["as_of"]["dashboard"]))
     law_src = '<a href="{up}' + APP + '#/method">Passed text of H.R. 2347, Public Law 119-155</a>'
@@ -605,7 +611,7 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
         description=f'The 2026 permitting law (H.R. 2347) sets {len(data["deadlines"])} deadlines for federal agencies'
                     + (f', the next on {fmt(ahead[0]["due"])}. ' if ahead else ". ")
                     + f'{proj["projects open"]} projects are open in federal environmental review.',
-        body=home(data, proj, today, latest(today)), current="Home", body_class="index",
+        body=home(data, proj, today, latest(today), sum(p["status"] == "late" for p in plist)), current="Home", body_class="index",
         extra_sources=[f"Permitting Dashboard, {dash_as_of}"], head_extra=old_routes)
     put("agencies.html", title=f"Agency deadlines · {SITE_NAME}",
         description="Every deadline H.R. 2347 sets for a federal agency, by date and by agency, with what is due and whether it is met.",
@@ -615,6 +621,13 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
         put(f"agencies/{k}.html", title=f"{name} · {SITE_NAME}",
             description=f"What H.R. 2347 orders {name} to do and by when.",
             body=agency_page(k, data, today), current="Agencies", body_class="agency")
+    put(PROJECTS_PAGE, title=f"Projects in federal review · {SITE_NAME}",
+        description=f"The {len(plist)} projects open in federal environmental review, each with its next step, the steps "
+                    "the lead agency reports and the 2023 time limit where one applies. Filter by agency, state and status.",
+        body=project_list.body(plist, psum), current="Projects", body_class="projects", script="projects.js",
+        head_extra='<script>document.documentElement.classList.add("js")</script>\n',
+        extra_sources=[f"Permitting Dashboard, {dash_as_of}"])
+    project_list.write_payload(plist, psum, site)
     put(LAW, title=f"The law · {SITE_NAME}",
         description=f'The {len(data["sections"])} sections of Public Law 119-155 (H.R. 2347), each with what it orders agencies to do and by when.',
         body=law_page(data, extra, today), current="The law", body_class="law", head_extra=old_routes)
@@ -640,7 +653,7 @@ def main() -> int:
     import build  # noqa: E402  (BUILD_DAY and DATA_AS_OF)
     written = write(dt.date.fromisoformat(build.BUILD_DAY), build.DATA_AS_OF, build.SITE_URL)
     n_law = sum(p.startswith("law/") for p in written)
-    print(f"pages: {len(written)} pages -> site/ (index.html, agencies.html, {len(written) - 4 - n_law} agency pages, law.html, "
+    print(f"pages: {len(written)} pages -> site/ (index.html, agencies.html, {len(written) - 5 - n_law} agency pages, projects.html, law.html, "
           f"{n_law} section pages, history.html)")
     return 0
 
