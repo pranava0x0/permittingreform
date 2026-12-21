@@ -119,7 +119,7 @@ class Build(unittest.TestCase):
             self.assertIn(f'<meta property="og:url" content="{url}">', page)
             record = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))
             self.assertEqual((record["@type"], record["url"], record["dateModified"]), ("WebPage", url, CORE["meta"]["as_of"]))
-            self.assertEqual(record["about"]["legislationIdentifier"], "S. 5653")
+            self.assertEqual(record["about"]["legislationIdentifier"], "Public Law 119-155")
 
     def test_full_export_keeps_every_community_quote_citation(self):
         full = build.llms_full(CORE, PARAS)
