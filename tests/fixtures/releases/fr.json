@@ -1,0 +1,23 @@
+{
+  "count": 2,
+  "description": "Documents matching the query",
+  "total_pages": 1,
+  "results": [
+    {
+      "document_number": "2026-90001",
+      "title": "Implementation of the Bipartisan American Affordability and Jobs Act of 2026",
+      "abstract": "This notice implements section 101 of Public Law 119-155.",
+      "publication_date": "2026-12-15",
+      "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-90001/example-one",
+      "agencies": [{"name": "Council on Environmental Quality", "raw_name": "COUNCIL ON ENVIRONMENTAL QUALITY"}]
+    },
+    {
+      "document_number": "2026-90002",
+      "title": "Information collection renewal",
+      "abstract": null,
+      "publication_date": "2026-12-14",
+      "html_url": "https://www.federalregister.gov/documents/2026/12/14/2026-90002/example-two",
+      "agencies": []
+    }
+  ]
+}

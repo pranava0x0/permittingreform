@@ -228,7 +228,16 @@ Open items:
 5. A cold `make projects` run has not been compared with a warm one; a Federal Register 429 stopped the second download. The partial cache is `data/cache/sources.cold-partial`.
 6. The web quote check gets HTTP 403 for 5 quotes on three sites (armstrong.senate.gov, bloomberg.com, westernlaw.org). The scripted browser (`tools/browser_quotes.py`) got a 403 or a human check on all three; they need a hand read in the logged-in browser, then `make quotes`. The 2026-12-14 check results are committed as they came out, so the site says 5 quotes sit on pages that would not open.
 
-Next: code review of phase 2, then phase 3 (Projects and project pages). Confirming crosswalk rows can happen any time; set `status` to `confirmed` or `rejected` and rerun `make projects`.
+Phase 3 output (2026-12-19): `site/projects.html`, written by `tools/project_list.py` through `tools/pages.py`. One page, not one per project, as the 2026-12-14 review recommended.
+
+- The 582 open projects are rows that open in place to their reviews, dated steps and the 2023 clock.
+- The steps load from `site/data/projects-open.json` (519 KB) on the first open, so the page stays 406 KB of HTML, about 42 KB gzipped.
+- Status is read on the Dashboard data date: 152 with a step overdue, 206 on schedule, 106 with no dated step ahead, 99 paused, 19 planned.
+- 282 projects carry a 2023 clock. A project shows one clock: its open review first.
+- Filters (status, lead agency, state, 2023 time limit, search) live in the URL, and `#p-<id>` opens one project.
+- At 375 px the first row sits above the fold, and a project's steps are 2 taps from Home (`tools/measure_pages.py`).
+
+Next: phase 4 (more federal sources). Confirming crosswalk rows can happen any time; set `status` to `confirmed` or `rejected` and rerun `make projects`.
 
 ## Backlog from this research
 

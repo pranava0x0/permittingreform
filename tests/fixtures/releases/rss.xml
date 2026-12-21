@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Example Agency Press Releases</title>
+    <link>https://agency.example/news</link>
+    <item>
+      <title>Agency issues guidance under Public Law 119-155</title>
+      <link>https://agency.example/news/guidance</link>
+      <pubDate>Tue, 15 Dec 2026 14:00:00 GMT</pubDate>
+      <description><![CDATA[<p>New <b>guidance</b> for project sponsors.</p>]]></description>
+    </item>
+    <item>
+      <title>Agency announces a grant round</title>
+      <link>https://agency.example/news/grants</link>
+      <dc:date>2026-12-10T09:00:00Z</dc:date>
+      <description>Applications open in January. The BAAJA deadline table is linked.</description>
+    </item>
+    <item>
+      <title>Agency talks about permitting reform</title>
+      <link>https://agency.example/news/talk</link>
+      <pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate>
+      <description>Remarks on permitting reform and section 106.</description>
+    </item>
+  </channel>
+</rss>

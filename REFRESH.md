@@ -32,6 +32,15 @@ The Amendments view compares `site/substitute.pdf` with the September 30 text. T
 3. `python3 tools/integrate_research.py && python3 tools/build.py`
 4. `make links && make quotes`, then set `DATA_AS_OF` in `tools/build.py` and repeat integration and build. Both the research datasets and the site use that date.
 
+## Agency releases
+
+Sources are listed in `data/sources/registry.json`; `tools/sources/releases.py` reads the ones a script can reach.
+
+1. `make probe-sources` rechecks every source and prints one line each. It exits non-zero when a source that answered last time has stopped. `make probe-sources WRITE=1` records the results.
+2. `make releases` keeps items that name the law (Public Law 119-155, H.R. 2347, S. 5848, the Act's name, BAAJA) and appends them to `data/research/releases/leads.jsonl`. It prints items examined, matched and new for each source. Zero examined is an error. The feed or API page each new lead was read from is stored gzipped in `data/research/releases/raw/`; commit it with the leads file. `make replay-releases` re-derives every lead from those bytes with no network, and the test suite does the same.
+3. A lead is not coverage. `make releases-pending` lists the leads nobody has marked. Open each page and mark it: `python3 tools/sources/releases.py mark ID --read --note "what the page says"`, or `--dismiss --note "why it is not about the law"`. Marks go in `data/research/releases/triage.json`. For a read lead, copy a verbatim quote and add it through Research above. `make check` runs `make releases-gate`, which fails when a lead's page is in `data/*.json` without a read mark. An agency action that meets a deadline goes in `data/implementation.json` `status` with its source; the deadline then shows Met.
+4. Rows of kind `browser` (FERC, USDA, DOT, EPA, Interior, BLM on 2026-12-18) refuse scripts. Read their newsrooms in Chrome during the refresh. The Federal Register search covers their formal notices.
+
 ## Outside readings
 
 `data/takes.json` holds readings of what a section would do, from named industry groups, advocates, law firms, scholars and analysts. Each take quotes its source verbatim, names its sections, and may name the bill `passage` it argues over (a verbatim span the build locates and cites). `claim` is this site's one-sentence paraphrase of their reading, so it goes through the prose lint.

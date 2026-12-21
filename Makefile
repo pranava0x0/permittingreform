@@ -2,9 +2,9 @@
 PY := python3
 PROSE := .test-artifacts/prose.md
 
-.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status
+.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status probe-sources releases replay-releases releases-pending releases-gate
 
-check: build test data quotes-bill claims prose design
+check: build test data quotes-bill claims releases-gate prose design
 	@echo "make check: all gates green"
 
 build:
@@ -48,10 +48,10 @@ infer:
 prose:
 	@mkdir -p .test-artifacts
 	$(PY) tools/check_data.py --dump-prose $(PROSE) > /dev/null
-	$(PY) tools/slop_writing.py --no-review --fail-on WARN site/index.html site/agencies.html site/agencies site/law.html site/app.js site/shell.js site/search.js README.md REFRESH.md docs $(PROSE)
+	$(PY) tools/slop_writing.py --no-review --fail-on WARN site/index.html site/agencies.html site/agencies site/projects.html site/law.html site/history.html site/tracker.html site/app.js site/shell.js site/projects.js site/search.js README.md REFRESH.md docs $(PROSE)
 
 design:
-	$(PY) tools/slop_design.py --no-review --fail-on WARN site/styles.css site/shell.css site/signal.css site/index.html site/agencies.html site/law.html
+	$(PY) tools/slop_design.py --no-review --fail-on WARN site/styles.css site/shell.css site/signal.css site/index.html site/agencies.html site/projects.html site/law.html site/history.html site/tracker.html $(wildcard site/law/*.html)
 
 serve:
 	$(PY) -m http.server 8766 --bind 127.0.0.1 --directory site
@@ -81,3 +81,24 @@ projects:
 # Is a `make projects` run moving? Reads data/cache/projects/status.json; exits 2 if the run died.
 projects-status:
 	$(PY) tools/projects.py --status
+
+# Network: is each agency newsroom and feed in data/sources/registry.json still readable by a script?
+# WRITE=1 records the results. Exits non-zero when a source that answered last time has stopped.
+probe-sources:
+	$(PY) tools/sources/releases.py probe $(if $(WRITE),--write,)
+
+# Network: items in those sources that name the law, appended to data/research/releases/leads.jsonl.
+releases:
+	$(PY) tools/sources/releases.py collect
+
+# Offline: every lead re-derived from the response stored beside it in data/research/releases/raw/.
+replay-releases:
+	$(PY) tools/sources/releases.py replay
+
+# Leads nobody has marked read or dismissed yet (mark one with tools/sources/releases.py mark).
+releases-pending:
+	$(PY) tools/sources/releases.py pending
+
+# Fails when a lead's page is in the site data without a read mark in triage.json.
+releases-gate:
+	$(PY) tools/sources/releases.py gate

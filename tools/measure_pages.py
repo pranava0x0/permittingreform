@@ -10,13 +10,15 @@ Serves site/ on a free local port and loads each page in headless Chromium at 37
 sideways overflow (the document, every element, and each nav or row container's own scrollWidth),
 touch targets under 44 px (links inside a sentence are exempt, WCAG 2.5.8), axe-core color-contrast
 results, and whether the page's first answer ends above the bottom bar without a scroll (Home: the
-count tiles; Agencies: the first row of the open date group; an agency: its next-deadline card).
-law.html is checked for overflow, the shared header's targets and contrast only; law.html#/bill/sec/1106 also
+next deadline in the hero; Agencies: the first row of the open date group; an agency: its next-deadline card).
+tracker.html (the earlier single page) is checked for overflow, the shared header's targets and contrast only;
+tracker.html#/bill/sec/1106 also
 checks that its fixed step dock clears the bottom bar (no fixed element may overlap the fixed nav).
 
-It then walks two reader paths by clicking, at each width and theme, and counts taps:
+It then walks three reader paths by clicking, at each width and theme, and counts taps:
   next deadline:            Home, with the date in the hero above the fold (0 taps)
   an agency's next deadline: Home -> Agencies -> the agency (a link under the heading, or the By agency column)
+  a project's steps:        Home -> Projects -> the first row, open in place with its steps loaded
 Screenshots go to .test-artifacts/pages/ (not committed); numbers go to docs/measurements-pages.json.
 Needs Python Playwright with Chromium, and axe-core (AXE_PATH, or any axe.min.js under ~/.npm).
 Exit 0 when every view passes, 1 when any fails, 2 when nothing was examined.
@@ -37,9 +39,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SHOTS = ROOT / ".test-artifacts/pages"
 OUT = ROOT / "docs/measurements-pages.json"
-PAGES = {"index": "index.html", "agencies": "agencies.html", "agency": "agencies/doe.html", "law": "law.html",
-         "law-section": "law.html#/bill/sec/1106"}
-WAIT = {"law-section": ".step-dock"}  # a hash route renders after load
+PAGES = {"index": "index.html", "agencies": "agencies.html", "agency": "agencies/doe.html", "projects": "projects.html", "law": "law.html",
+         "section": "law/1106.html", "history": "history.html", "tracker": "tracker.html",
+         "tracker-section": "tracker.html#/bill/sec/1106"}
+WAIT = {"tracker-section": ".step-dock"}  # a hash route renders after load
 SIZES = ((375, 812), (768, 1024), (1280, 800))
 THEMES = ("light", "dark")
 AGENCY = "Department of Energy"
@@ -54,7 +57,7 @@ PROBE = """(onlyShell) => {
       wide.push(el.tagName.toLowerCase() + '.' + el.className + ' ' + Math.round(r.left) + '..' + Math.round(r.right));
   }
   // A container that scrolls its own children never shows up as document overflow.
-  // On the law page only the shared header and nav are this redesign's; its own scrolling rows (.jumps) predate it.
+  // On the tracker only the shared header and nav are this redesign's; its own scrolling rows (.jumps) predate it.
   const clipped = [];
   for (const el of document.querySelectorAll(onlyShell ? '.sh-nav, .sh-top' : 'nav, .sh-nav, .sh-top, .tiles, .seg, .chips, .filters, .dlist, .drow'))
     if (el.checkVisibility() && el.scrollWidth > el.clientWidth + 1) clipped.push(el.tagName.toLowerCase() + '.' + el.className + ' ' + el.scrollWidth + '>' + el.clientWidth);
@@ -80,7 +83,7 @@ PROBE = """(onlyShell) => {
     }
   }
   const fold = Math.round(vh - (nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().height : 0));
-  const ANSWER = { 'p-index': '.tiles', 'p-agencies': '.dgroup[open] .drow', 'p-agency': '.nextcard' };
+  const ANSWER = { 'p-index': '.hero .lede', 'p-agencies': '.dgroup[open] .drow', 'p-agency': '.nextcard', 'p-projects': '.prow summary', 'p-law': '.groups .dgroup summary' };
   const sel = ANSWER[document.body.className];
   const ael = sel ? document.querySelector(sel) : null;
   const answer = ael ? Math.round(ael.getBoundingClientRect().bottom + scrollY) : null;
@@ -144,8 +147,20 @@ def walk_paths(page, base: str) -> dict:
     taps += 1
     page.wait_for_url("**/agencies/doe.html")
     agency_card = page.evaluate(ABOVE_FOLD, ".nextcard")
+    page.goto(base)
+    ptaps = 0
+    page.locator(".sh-nav a", has_text="Projects").first.click()
+    ptaps += 1
+    page.wait_for_url("**/projects.html*")
+    page.locator(".prow summary").first.click()
+    ptaps += 1
+    try:
+        page.wait_for_selector(".prow details[open] .pbody[data-filled] .pstep", timeout=5000)
+        steps = True
+    except Exception:  # noqa: BLE001  (a timeout is the failure being measured)
+        steps = False
     return {"next_deadline_taps": 0 if home_deadline else None, "agency_deadline_taps": taps if agency_card else None,
-            "agency_card_above_fold": agency_card}
+            "agency_card_above_fold": agency_card, "project_steps_taps": ptaps if steps else None}
 
 
 def main() -> int:
@@ -170,7 +185,7 @@ def main() -> int:
                     for name in names:
                         url = base + PAGES[name]
                         if "#" in url:
-                            page.goto("about:blank")  # law.html -> law.html#/... is same-document and returns no response
+                            page.goto("about:blank")  # tracker.html -> tracker.html#/... is same-document and returns no response
                         resp = page.goto(url)
                         if not resp or resp.status != 200 or "Permitting Reform" not in page.title():
                             raise SystemExit(f"{url}: not the expected page ({resp.status if resp else 'no response'}, {page.title()!r})")
@@ -184,7 +199,7 @@ def main() -> int:
                         page.screenshot(path=str(SHOTS / f"{name}-{w}-{theme}-full.png"), full_page=True)
                         if shots_only:
                             continue
-                        m = page.evaluate(PROBE, name.startswith("law"))
+                        m = page.evaluate(PROBE, name.startswith("tracker"))
                         page.add_script_tag(content=axe)
                         m["contrast"] = page.evaluate(AXE_RUN)
                         m["screens"] = round(m["docH"] / m["vh"], 1)
@@ -204,10 +219,10 @@ def main() -> int:
                     if not shots_only:
                         p = walk_paths(page, base)
                         results[f"paths/{w}/{theme}"] = p
-                        bad = p["next_deadline_taps"] is None or p["agency_deadline_taps"] is None
+                        bad = p["next_deadline_taps"] is None or p["agency_deadline_taps"] is None or p["project_steps_taps"] is None
                         failures += bad
                         print(f"{'FAIL' if bad else 'ok  '} paths/{w}/{theme:14} next deadline {p['next_deadline_taps']} taps  "
-                              f"{AGENCY}'s next deadline {p['agency_deadline_taps']} taps")
+                              f"{AGENCY}'s next deadline {p['agency_deadline_taps']} taps  a project's steps {p['project_steps_taps']} taps")
                     ctx.close()
             browser.close()
     finally:
