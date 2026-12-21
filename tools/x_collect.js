@@ -21,7 +21,7 @@
  * is marked all: true or its text matches TOPIC.
  */
 (function () {
-  const TOPIC = /permit|BAAJA|affordability and jobs|NEPA|section 106|\b106\b|NHPA|historic preserv|THPO|tribal|tribes|sacred|data cent|transmission|interconnect|capito|whitehouse|heinrich|mike lee|SPEED Act|judicial review|statute of limitations|cloture|H\.?R\.? ?2347|clean energy|wind and solar|offshore wind|grid|ratepayer|endangered species|ESA\b|FERC|pipeline|geothermal|nuclear/i;
+  const TOPIC = /permit|BAAJA|affordability and jobs|NEPA|section 106|\b106\b|NHPA|historic preserv|THPO|tribal|tribes|sacred|data cent|transmission|interconnect|capito|whitehouse|heinrich|mike lee|SPEED Act|judicial review|statute of limitations|cloture|H\.?R\.? ?2347|5848|clean energy|wind and solar|offshore wind|grid|ratepayer|endangered species|ESA\b|FERC|pipeline|geothermal|nuclear/i;
   const KEY = "xs:results";
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
@@ -34,34 +34,37 @@
     try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { /* quota: results still in memory */ }
   }
 
+  // X dropped its data-testid attributes and the <time> element in December 2026
+  // (REFRESH.md, 2026-12-21): a post is an <article>, its own link is the short
+  // "/handle/status/<id>" link with a date as its text, its time comes from the
+  // status id, and its text and any quoted post's text are the [lang] blocks.
+  const statusTime = (id) => new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString();
   function parse(art) {
-    const time = art.querySelector("time[datetime]");
-    const link = time && time.closest("a[href*='/status/']");
+    const links = Array.from(art.querySelectorAll("a[href*='/status/']"))
+      .filter((a) => /^\/[^/]+\/status\/\d+$/.test(bare(a.getAttribute("href"))));
+    const link = links.find((a) => a.innerText.trim() && a.innerText.trim().length < 20) || links[0];
     if (!link) return null;
-    const url = "https://x.com" + bare(link.getAttribute("href")).replace(/\/(photo|analytics)\/.*$/, "");
-    const names = art.querySelector("[data-testid='User-Name']");
-    const texts = art.querySelectorAll("[data-testid='tweetText']");
-    const quoteBox = art.querySelector("div[role='link'] [data-testid='tweetText']");
-    const main = Array.from(texts).find((t) => t !== quoteBox);
-    const card = art.querySelector("[data-testid='card.wrapper']");
-    const cardLink = card && card.querySelector("a[href]");
-    const imgs = Array.from(art.querySelectorAll("img[src*='pbs.twimg.com/media']"))
-      .filter((i) => !(quoteBox && quoteBox.closest("div[role='link']").contains(i)))
-      .map((i) => ({ alt: clean(i.alt) === "Image" ? "" : clean(i.alt), src: bare(i.src) + ".jpg" }));
+    const path = bare(link.getAttribute("href"));
+    const id = path.split("/status/")[1];
+    const handle = path.split("/")[1];
+    const texts = Array.from(art.querySelectorAll("[lang]"));
+    const main = texts[0];
+    const quoted = texts[1];
+    const head = clean(art.innerText.split("\n").slice(0, 3).join(" "));
     return {
-      url,
-      id: url.split("/status/")[1],
-      handle: url.split("/")[3],
-      name: names ? clean(names.innerText.split("\n")[0]) : "",
-      at: time.getAttribute("datetime"),
+      url: "https://x.com" + path,
+      id,
+      handle,
+      name: clean((art.querySelector("a[href='/" + handle + "']") || {}).innerText || ""),
+      at: statusTime(id),
       text: main ? clean(main.innerText) : "",
-      truncated: Boolean(art.querySelector("[data-testid='tweet-text-show-more-link']")),
-      links: main ? Array.from(main.querySelectorAll("a[href^='https://t.co']")).map((a) => ({ tco: a.href, shown: clean(a.innerText) })) : [],
-      quoted: quoteBox ? clean(quoteBox.innerText) : "",
-      card: card ? { title: clean(card.innerText).slice(0, 300), tco: cardLink ? bare(cardLink.href) : "" } : null,
-      images: imgs,
-      video: Boolean(art.querySelector("[data-testid='videoPlayer'], [data-testid='videoComponent']")),
-      repost: clean((art.querySelector("[data-testid='socialContext']") || {}).innerText || ""),
+      truncated: /Show more/.test(art.innerText),
+      links: main ? Array.from(main.querySelectorAll("a[href^='https://t.co']")).map((a) => ({ tco: a.href, shown: clean(a.innerText), title: a.getAttribute("title") || "" })) : [],
+      quoted: quoted ? clean(quoted.innerText) : "",
+      card: null,
+      images: Array.from(art.querySelectorAll("img[src*='pbs.twimg.com/media']")).map((i) => ({ alt: clean(i.alt) === "Image" ? "" : clean(i.alt), src: bare(i.src) + ".jpg" })),
+      video: Boolean(art.querySelector("video")),
+      repost: /reposted/i.test(head) ? head : "",
     };
   }
 
@@ -73,7 +76,7 @@
   async function waitArticles(ms) {
     const end = Date.now() + ms;
     while (Date.now() < end) {
-      if (document.querySelector("article[data-testid='tweet']")) return true;
+      if (document.querySelector("article")) return true;
       await sleep(300);
     }
     return false;
@@ -84,12 +87,12 @@
   async function collect(target, opts, results) {
     const t = typeof target === "string" ? { path: target } : target;
     go(t.path);
-    await sleep(1500);
-    if (!(await waitArticles(12000))) { state.log.push(t.path + ": no posts"); return; }
+    await sleep(3000);
+    if (!(await waitArticles(15000))) { state.log.push(t.path + ": no posts"); return; }
     const isStatus = /\/status\//.test(t.path);
     let older = 0, kept = 0, seen = 0;
     for (let i = 0; i < (t.scrolls || opts.scrolls || 8); i++) {
-      document.querySelectorAll("article[data-testid='tweet']").forEach((art) => {
+      document.querySelectorAll("article").forEach((art) => {
         const p = parse(art);
         if (!p) return;
         seen++;
@@ -97,7 +100,7 @@
         // activity; a pinned post ("Pinned" in the same slot) does not.
         if (p.at.slice(0, 10) < opts.since) { if (!/repost/i.test(p.repost)) older++; return; }
         if (opts.held.has(p.id) || results[p.id]) return;
-        if (!(t.all || isStatus || TOPIC.test(p.text + " " + p.quoted + " " + ((p.card && p.card.title) || "")))) return;
+        if (!(t.all || isStatus || TOPIC.test(p.text + " " + p.quoted + " " + (p.links.map((l) => l.title).join(" "))))) return;
         p.from = t.path;
         results[p.id] = p;
         kept++;

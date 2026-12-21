@@ -53,7 +53,7 @@ SITE_URL = "https://pranava0x0.github.io/permittingreform/"
 REPO_URL = "https://github.com/pranava0x0/permittingreform"
 PDF_NAME = "bill.pdf"
 # The date the datasets were last captured and checked. Bump on a data refresh, not on a rebuild.
-DATA_AS_OF = "2026-12-18"
+DATA_AS_OF = "2026-12-21"
 # The day a build is for. The latest step is the newest timeline milestone on or before that day, and a
 # `next` whose day has passed is left out of every output: core data, llms.txt, llms-full.txt and the
 # no-script pages. A committed build is dated to DATA_AS_OF, so it stays deterministic and ci can prove
@@ -1452,11 +1452,11 @@ def llms_full(core: dict, paras: dict) -> str:
 LAZY_BUNDLES = ("bill", "news", "media", "takes", "amend", "agencies")
 READER_PAGES = {
     "comparisons": ("Data center and digital permitting bills compared", "Compare BAAJA with data center siting and disclosure proposals, current E-NEPA law and the House and Senate ePermit bills."),
-    "issues": ("Key issues in permitting reform", "What S. 5653 would change, the bill sections behind each provision, and how supporters and critics read them."),
+    "issues": ("Key issues in permitting reform", "What the law changes, the sections behind each provision, and how supporters and critics read them."),
     "votes": ("Votes on the permitting bill", "How every House member voted on final passage of H.R. 2347, with members' statements, and every Senate roll call on the bill with how each senator voted."),
-    "implementation": ("Implementing the permitting bill", "Each action the Senate-passed text gives a federal agency, the agency it names to lead, the agencies it names in support, and which others have a stake."),
+    "implementation": ("Implementing the permitting law", "Each action the law gives a federal agency, the agency it names to lead, the agencies it names in support, and which others have a stake."),
     "timeline": ("Permitting reform timeline", "Dated legislative, legal and agency events, with source records for each event."),
-    "coverage": ("Permitting reform news and coverage", "Reporting, analysis and statements about the permitting bill, with publication dates and links to the originals."),
+    "coverage": ("Permitting reform news and coverage", "Reporting, analysis and statements about the permitting law and the bill before it, with publication dates and links to the originals."),
 }
 
 
@@ -1468,11 +1468,11 @@ def static_head(core: dict, page: str, title: str, description: str) -> str:
               "dateModified": core["meta"]["as_of"], "inLanguage": "en",
               "isPartOf": {"@type": "WebSite", "name": "Permitting Reform", "url": SITE_URL},
               "about": {"@type": "Legislation", "name": "Bipartisan American Affordability and Jobs Act of 2026",
-                        "legislationIdentifier": "S. 5653", "legislationJurisdiction": "US"}}
+                        "legislationIdentifier": "Public Law 119-155", "legislationJurisdiction": "US"}}
     return "".join([
         '<!doctype html><html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n',
-        f'<title>{esc(title)} · BAAJA (S. 5653)</title><meta name="description" content="{esc(description)}">\n',
+        f'<title>{esc(title)} · BAAJA (Public Law 119-155)</title><meta name="description" content="{esc(description)}">\n',
         f'<link rel="canonical" href="{url}"><link rel="stylesheet" href="styles.css">\n',
         '<meta property="og:type" content="article"><meta property="og:site_name" content="Permitting Reform">',
         f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">',
