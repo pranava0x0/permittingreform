@@ -1,0 +1,10 @@
+{
+  "_about": "One entry per lead in leads.jsonl that a person has opened: read (the page is about the law; the note says what it says) or dismissed (the note says why not). A lead's page reaches the site data only with a read entry; `releases.py gate` checks it.",
+  "leads": {
+    "9728b6a915a2": {
+      "state": "read",
+      "date": "2026-12-22",
+      "note": "FERC notice, read in full on govinfo: a January 22, 2027 technical conference on market barriers to hydropower, convened under section 2231(b) to inform the draft report to Congress. Added to coverage and as the status of action 2231-1."
+    }
+  }
+}
