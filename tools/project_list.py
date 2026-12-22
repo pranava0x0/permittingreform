@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data/projects"
 JSON_PATH = "data/projects-open.json"  # under site/
 SOON_DAYS = 30
-LIST_ROWS = 20  # rows shown before "Show all", when no filter is set
+LIST_ROWS = 12  # rows shown before "Show all", when no filter is set
 LIVE = ("In Progress", "Planned")  # a review in one of these can have a step due or overdue
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
@@ -264,7 +264,7 @@ def body(projects: list[dict], summary: dict) -> str:
     rows = "".join(row(p, i >= LIST_ROWS) for i, p in enumerate(ranked))
     with_clock = sum(1 for p in projects if p["clocks"])
     return f"""<section class="phead"><h1>Projects in federal review</h1></section>
-<p class="tally">{len(projects)} open · {with_clock} held to the 2023 time limits</p>
+<p class="tally">{with_clock} held to the 2023 time limits</p>
 <nav class="chips fchips" aria-label="Filter by status">{chip_html}</nav>
 <form class="filters" role="search" aria-label="Filter projects" action="projects.html">
 <label class="f-q"><span class="vh">Search projects</span><input type="search" name="q" placeholder="Search projects" autocomplete="off"></label>

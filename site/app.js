@@ -265,6 +265,19 @@
         : el("button", { type: "button", class: "chip", onclick: () => location.reload() }, "Reload the page")));
   }
 
+  /* The first `n` rows of a long list, then one button for the rest. Focus moves to the first row it adds. */
+  function firstRows(list, n, row, attrs, what) {
+    const host = el("ul", attrs, list.slice(0, n).map(row));
+    if (list.length <= n) return host;
+    return [host, el("button", { type: "button", class: "chip show-rest", onclick: (ev) => {
+      append(host, list.slice(n).map(row));
+      ev.currentTarget.remove();
+      const first = host.children[n];
+      first.setAttribute("tabindex", "-1");
+      first.focus({ preventScroll: true });
+    } }, "Show all " + list.length + " " + what)];
+  }
+
   const foldOpen = new Set();
   function foldBlock(block) {
     const heading = block.querySelector("h2");
@@ -496,7 +509,7 @@
       topics.map((t) => chip(D.topics[t], billTopic === t, () => { billTopic = t; route(); }, counts[t])),
       null);
 
-    const fold = PHONE.matches && billTopic === "all";
+    const fold = billTopic === "all";
     const body = list.length ? structureGroups(list).map((g) => el(fold ? "details" : "section", { class: "index-group" },
       fold ? el("summary", null, el("h2", null, groupLabel(g), el("span", { class: "chip-count" }, g.sections.length))) : el("h2", null, groupLabel(g)),
       el("ul", { class: "index" }, g.sections.map((s) => el("li", null,
@@ -539,9 +552,9 @@
   function versusBlock(s) {
     const rows = [["Current law", s.vs.current], ["SPEED Act", s.vs.speed], ["EPRA 2024", s.vs.epra]].filter((r) => r[1]);
     if (!rows.length) return null;
-    return el("section", { class: "sec-part machine", "aria-labelledby": "h-vs" },
+    return foldBlock(el("section", { class: "sec-part machine", "aria-labelledby": "h-vs" },
       el("h2", { id: "h-vs" }, "Earlier versions", el("span", { class: "credit-inline" }, "AI-written")),
-      el("dl", { class: "versus" }, rows.map((r) => [el("dt", null, r[0]), el("dd", null, paras(r[1]))])));
+      el("dl", { class: "versus" }, rows.map((r) => [el("dt", null, r[0]), el("dd", null, paras(r[1]))]))));
   }
 
   /* Comparison rows whose BAAJA cell cites section n, as direct links. */
@@ -624,6 +637,16 @@
     return [list, more];
   }
 
+  /* The full text runs to 30 phone screens, so it opens on a tap, from a cite or from a search hit. Opened by
+     hand, it stays open from section to section; opened by a link, it does not carry over. */
+  let textOpen = false;
+  function textFold(s, host, linked) {
+    return el("details", { class: "section-fold sec-part text-fold", open: linked || textOpen },
+      el("summary", { onclick: (ev) => { textOpen = !ev.currentTarget.parentNode.open; } },
+        el("h2", { id: "h-full" }, "Full text"), el("span", { class: "row-count" }, num(s.words) + " words")),
+      el("section", { "aria-labelledby": "h-full" }, host));
+  }
+
   function renderSection(n, anchor, query) {
     const s = byNum[n];
     if (!s) return [el("div", { class: "notice" }, el("p", null, "No section " + n + "."), el("p", null, el("a", { href: "#/bill" }, "All sections")))];
@@ -652,9 +675,7 @@
         s.quotes.map(quoteBlock)) : null,
       takesBlock(s),
       versusBlock(s),
-      el("section", { class: "sec-part", "aria-labelledby": "h-full" },
-        el("h2", { id: "h-full" }, "Full text"),
-        textHost),
+      textFold(s, textHost, Boolean((anchor && anchor !== "readings") || query)),
       el("nav", { class: "pager", "aria-label": "Neighboring sections" },
         prev ? el("a", { href: secHref(prev.n), rel: "prev" }, "Previous: Sec. " + prev.n + ". " + prev.h) : el("span"),
         next ? el("a", { href: secHref(next.n), rel: "next" }, "Next: Sec. " + next.n + ". " + next.h) : el("span")));
@@ -850,6 +871,7 @@
 
     const versions = versionList(c.versions);
 
+    const foldGroups = !groupId && !PHONE.matches;
     const tables = groups.map((g) => el("section", { class: "block" },
       el("h2", null, g.label),
       el("div", { class: "table-wrap" }, el("table", { class: "compare" },
@@ -859,23 +881,25 @@
           keys.map((k) => el("td", { class: phoneClass("main", k), "data-label": versionLabel(k) }, compareCell(r[k]), k === "senate" ? subNote(r[k]) : null))),
           r.note ? el("tr", { class: "row-note" + (cmpOpen.has(r.id) ? " open" : "") },
             el("td", { colspan: keys.length + 1 }, el("strong", null, r.note.label + ". "), el("span", { class: "cell-text" }, r.note.text),
-              el("span", { class: "cell-cite" }, r.note.sources.map((src, i) => [i ? " · " : null, citeNode(src)])))) : null]))))));
+              el("span", { class: "cell-cite" }, r.note.sources.map((src, i) => [i ? " · " : null, citeNode(src)])))) : null]))))))
+      .map((block) => foldGroups ? foldBlock(block) : block);
 
-    const lists = el("section", { class: "block" },
+    const lists = foldBlock(el("section", { class: "block" },
+      el("h2", null, "Added and left out"),
       el("div", { class: "two-col" },
         el("div", null,
-          el("h2", null, "Added in BAAJA"),
+          el("h3", null, "Added in BAAJA"),
           el("ul", { class: "plain-list" }, c.added.map((a) => el("li", null, citedText(a), " ", el("span", { class: "where" }, secLinks(a.sections)))))),
         el("div", null,
-          el("h2", null, "Left out of BAAJA"),
+          el("h3", null, "Left out of BAAJA"),
           ["speed", "epra"].map((k) => [
-            el("h3", null, versionLabel(k)),
-            el("ul", { class: "plain-list" }, c.dropped.filter((d) => d.from === k).map((d) => el("li", null, d.text + " ", el("span", { class: "where" }, citeNode(d)))))]))));
+            el("h4", null, versionLabel(k)),
+            el("ul", { class: "plain-list" }, c.dropped.filter((d) => d.from === k).map((d) => el("li", null, d.text + " ", el("span", { class: "where" }, citeNode(d)))))])))));
 
     return [
       el("div", { class: "lede" }, el("h1", null, "Comparison", el("span", { class: "credit-inline" }, "AI-written"))),
       special ? null : versions, filters, special ? null : withChips("main", c.versions),
-      tables, bills && (billsOnly || !groupId) ? renderBills(bills) : null,
+      tables, bills && billsOnly ? renderBills(bills) : bills && !groupId ? foldBlock(renderBills(bills)) : null,
       selection ? focusedComparison(selection) : (!groupId || billsOnly) ? el("section", {class:"block"}, el("h2", null, "Related bill comparisons"),
         el("ul", {class:"plain-list"}, focused.filter(g => !billsOnly || g.id.startsWith("data-center-")).map(g =>
           el("li", null, el("a", {href:"#/compare/" + g.id}, g.label), ": " + g.question)))) : null,
@@ -1319,7 +1343,8 @@
   let pplSide = "inside";
   let pplStance = "all";
   let pplSector = "all";
-  let pplLimit = 12;
+  const PEOPLE_PAGE = 8;
+  let pplLimit = PEOPLE_PAGE;
 
   /* "2026-01-28: Chaired the hearing" -> "January 28, 2026: Chaired the hearing" */
 
@@ -1333,14 +1358,14 @@
     pool.filter((p) => pplSector === "all" || sectorKey(p) === pplSector)
       .forEach((p) => { stanceCounts[p.stance] = (stanceCounts[p.stance] || 0) + 1; });
     const filters = el("div", { class: "filters", role: "group", "aria-label": "Group and position" },
-      chip("In government", pplSide === "inside", () => { pplSide = "inside"; pplStance = "all"; pplSector = "all"; pplLimit = 12; route(); }, inside.length),
-      chip("Outside government", pplSide === "outside", () => { pplSide = "outside"; pplStance = "all"; pplSector = "all"; pplLimit = 12; route(); }, outside.length),
+      chip("In government", pplSide === "inside", () => { pplSide = "inside"; pplStance = "all"; pplSector = "all"; pplLimit = PEOPLE_PAGE; route(); }, inside.length),
+      chip("Outside government", pplSide === "outside", () => { pplSide = "outside"; pplStance = "all"; pplSector = "all"; pplLimit = PEOPLE_PAGE; route(); }, outside.length),
       el("span", { class: "filter-gap" }),
-      chip("All positions", pplStance === "all", () => { pplStance = "all"; pplLimit = 12; route(); }),
+      chip("All positions", pplStance === "all", () => { pplStance = "all"; pplLimit = PEOPLE_PAGE; route(); }),
       ["supports", "mixed", "opposes", "neutral"].filter((k) => stanceCounts[k]).map((k) =>
-        chip(STANCE[k], pplStance === k, () => { pplStance = k; pplLimit = 12; route(); }, stanceCounts[k])),
+        chip(STANCE[k], pplStance === k, () => { pplStance = k; pplLimit = PEOPLE_PAGE; route(); }, stanceCounts[k])),
       /* Set only by a Positions sector-table link; one chip shows it and clears it. */
-      pplSector !== "all" ? chip(SECTORS[pplSector] + " only", true, () => { pplSector = "all"; pplLimit = 12; route(); }) : null,
+      pplSector !== "all" ? chip(SECTORS[pplSector] + " only", true, () => { pplSector = "all"; pplLimit = PEOPLE_PAGE; route(); }) : null,
       briefChip());
     const groups = {};
     list.slice(0, pplLimit).forEach((p) => {
@@ -1369,9 +1394,9 @@
       filters,
       list.length ? body : el("p", { class: "empty" }, "No entries match."),
       list.length > pplLimit ? el("button", { type: "button", class: "chip show-rest", onclick: () => {
-        const next = list[pplLimit].id; pplLimit += 12; route();
+        const next = list[pplLimit].id; pplLimit += PEOPLE_PAGE; route();
         const node = document.getElementById("person-" + next); node.tabIndex = -1; node.focus();
-      } }, "Show " + Math.min(12, list.length - pplLimit) + " more people") : null];
+      } }, "Show " + Math.min(PEOPLE_PAGE, list.length - pplLimit) + " more people") : null];
   }
 
   /* ---------- media ---------- */
@@ -1392,7 +1417,7 @@
   let mediaVisual = false;
   let mediaClaims = false;
   let mediaText = "";
-  const MEDIA_PAGE = 12;
+  const MEDIA_PAGE = 8;
   let mediaMore = false;
   let mediaLimit = MEDIA_PAGE;
 
@@ -1480,7 +1505,9 @@
       if (!b) return;
       const lead = li.querySelector(":scope > .lead");
       const hidden = li.querySelector(":scope > .visuals, :scope > .claims, :scope > .secs > .sec-quotes, :scope > .quote, :scope > .actions, :scope > .social, :scope > .sources");
-      b.hidden = !hidden && (!lead || lead.scrollHeight <= lead.clientHeight + 1);
+      // The title and the role clamp too (styles.css), so a cut one also needs its More.
+      const cut = [lead, li.querySelector(":scope > h2"), li.querySelector(":scope > .role")].some((e) => e && e.scrollHeight > e.clientHeight + 1);
+      b.hidden = !hidden && !cut;
     });
   }
 
@@ -2226,6 +2253,21 @@
       if (t.length <= 160) return el("span", { class: "imp-statute" }, t);
       return el("details", { class: "imp-statute" }, el("summary", null, first.length > 140 ? first.slice(0, 140).replace(/\s+\S*$/, "") + "…" : first + " …"), el("p", null, t));
     };
+    /* A row lists its first two actions; the rest open in place. */
+    const IMP_ACTS = 2;
+    const acts = (xs) => {
+      const ul = (list) => el("ul", { class: "imp-acts" }, list.map((x) => el("li", null, x.action)));
+      if (xs.length === 1) return xs[0].action;
+      if (xs.length <= IMP_ACTS + 1) return ul(xs);
+      return [ul(xs.slice(0, IMP_ACTS)), el("details", { class: "imp-more" }, el("summary", null, (xs.length - IMP_ACTS) + " more actions"), ul(xs.slice(IMP_ACTS)))];
+    };
+    const IMP_ROWS = 15;
+    let shown = IMP_ROWS;
+    const rest = el("button", { type: "button", class: "chip show-rest", onclick: () => {
+      const from = shown; shown = Infinity; draw();
+      const row = body.children[from];
+      if (row) { row.tabIndex = -1; row.focus({ preventScroll: true }); }
+    } });
     const body = el("tbody");
     const count = el("p", { class: "facts", role: "status" });
     const draw = () => {
@@ -2235,11 +2277,13 @@
       const k = key[impState.sort];
       list.sort((a, b) => { const va = k(a), vb = k(b); return (va < vb ? -1 : va > vb ? 1 : 0) * impState.dir || key.sec(a) - key.sec(b); });
       fill(count, list.length + " of " + rows.length + " rows");
-      fill(body, list.map((r) => el("tr", { "data-action": r.w.ids.join(" "), id: "imp-row-" + r.w.ids[0] },
+      fill(rest, "Show all " + list.length + " rows");
+      rest.hidden = list.length <= shown;
+      fill(body, list.slice(0, shown).map((r) => el("tr", { "data-action": r.w.ids.join(" "), id: "imp-row-" + r.w.ids[0] },
         el("td", { class: "imp-sec" }, el("a", { href: "#/amendments/sec/" + r.sec, title: r.heading }, r.w.bill_section)),
-        el("td", null, r.xs.length === 1 ? r.xs[0].action : el("ul", { class: "imp-acts" }, r.xs.map((x) => el("li", null, x.action)))),
+        el("td", null, acts(r.xs)),
         el("td", null, statute(r.w.statute_description)),
-        el("td", null, r.w.agency_statute),
+        el("td", { class: "imp-agency" }, r.w.agency_statute),
         withDue ? el("td", { class: "imp-due", title: shortClock(r.x) || null }, r.w.deadline) : null)));
       head.querySelectorAll("th button").forEach((b) => {
         const on = b.dataset.col === impState.sort;
@@ -2252,19 +2296,19 @@
         draw();
       } }, label)))));
     const select = (label, value, opts, on) => el("label", { class: "imp-filter" }, label + " ",
-      el("select", { onchange: (ev) => { on(ev.target.value); draw(); } }, opts.map(([v, t]) => el("option", { value: v, selected: v === value ? "selected" : null }, t))));
+      el("select", { onchange: (ev) => { on(ev.target.value); shown = IMP_ROWS; draw(); } }, opts.map(([v, t]) => el("option", { value: v, selected: v === value ? "selected" : null }, t))));
     const controls = el("div", { class: "imp-controls" },
       select("Agency", impState.agency, [["all", "All agencies"]].concat(agencies.map((a) => [a, a])), (v) => { impState.agency = v; }),
       select("Deadline", impState.band, BANDS, (v) => { impState.band = v; }),
-      el("label", { class: "imp-filter" }, "Search ", el("input", { type: "search", value: impState.q, placeholder: "Section or words", oninput: (ev) => { impState.q = ev.target.value; draw(); } })),
+      el("label", { class: "imp-filter" }, "Search ", el("input", { type: "search", value: impState.q, placeholder: "Section or words", oninput: (ev) => { impState.q = ev.target.value; shown = IMP_ROWS; draw(); } })),
       ...downloads(A));
     const table = el("div", { class: "table-wrap imp-wrap" }, el("table", { class: "imp-table" }, head, body));
     draw();
     const enacted = A.implementation.enacted;
     return [
       el("div", { class: "lede" }, el("h1", null, preset === "deadlines" ? "Deadlines" : "Implementation"),
-        el("p", null, preset === "deadlines" ? (enacted ? "Clocks started " + S.formatDate(enacted.date) + "." : "Clocks start when the President signs.") : "Every provision that gives a federal agency something to do.")),
-      el("section", { class: "block" }, controls, count, table)];
+        preset === "deadlines" ? el("p", null, enacted ? "Clocks started " + S.formatDate(enacted.date) + "." : "Clocks start when the President signs.") : null),
+      el("section", { class: "block" }, controls, count, table, rest)];
   }
 
   function agencyOrder(A) {
@@ -2324,7 +2368,7 @@
       if (!lists[role].length) return null;
       const row = openRow("pos-house", "ag-" + ag + "-" + role, el("span", { class: "event-head" },
         el("span", { class: "pos-count" }, String(lists[role].length)), " ", el("span", { class: "event-title" }, title)),
-        el("ul", { class: "house-list" }, lists[role].map((id) => agencyAction(A, acts[id][0], acts[id][1], ag, role))));
+        firstRows(lists[role], 8, (id) => agencyAction(A, acts[id][0], acts[id][1], ag, role), { class: "house-list" }, "actions"));
       if (open) { row.classList.add("open"); row.querySelector(".event-toggle").setAttribute("aria-expanded", "true"); }
       return row;
     };
@@ -2448,13 +2492,13 @@
         el("details", { class: "am-unchanged" },
           el("summary", null, unchanged.length + " sections unchanged"),
           el("p", { class: "where" }, unchanged.map((r, i) => [i ? ", " : null, secLink(r.n)])))),
-      el("section", { class: "block", "aria-labelledby": "h-am-floor" },
+      foldBlock(el("section", { class: "block", "aria-labelledby": "h-am-floor" },
         el("h2", { id: "h-am-floor" }, "Other amendments and votes"),
         A.floor.length ? el("ul", { class: "am-reactions" }, A.floor.map(floorItem)) : el("p", null, A.floor_note),
         vote ? el("p", null, el("strong", null, S.formatDate(vote.date) + ": "), vote.question + ". ",
           (vote.result || vote.when) + ". ", ext(vote.url, vote.label || "Senate floor log")) : null,
-        (D.recent.votes || []).length ? el("p", null, el("a", { href: "#/votes/senate" }, "Senate roll calls on the bill, with each senator's vote")) : null),
-      A.filed ? filedSection(A.filed) : null];
+        (D.recent.votes || []).length ? el("p", null, el("a", { href: "#/votes/senate" }, "Senate roll calls on the bill, with each senator's vote")) : null)),
+      A.filed ? foldBlock(filedSection(A.filed)) : null];
   }
 
   const FLOOR_STATUS = { announced: "Announced", submitted: "Submitted", filed: "Filed", pending: "Pending", adopted: "Adopted", rejected: "Rejected", withdrawn: "Withdrawn", tabled: "Tabled", waived: "Waived", blocked: "Blocked, no vote", passed_senate: "Passed the Senate", passed_congress: "Passed both chambers" };
@@ -2793,7 +2837,7 @@
         pplSide = parts[1] === "outside" ? "outside" : "inside";
         pplStance = STANCE[parts[2]] ? parts[2] : "all";
         pplSector = SECTORS[parts[3]] ? parts[3] : "all";
-        pplLimit = 12;
+        pplLimit = PEOPLE_PAGE;
       }
       nodes = renderPeople(); }
     else if (tab === "positions" && parts[1] === "votes") { location.replace("#/votes"); return; }
