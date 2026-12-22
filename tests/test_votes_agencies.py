@@ -72,10 +72,15 @@ class AgencyMap(unittest.TestCase):
            "epa": {"name": "EPA", "short": "EPA", "kind": "independent"},
            "states": {"name": "States", "short": "States", "kind": "other"}}
 
+    def build_made_up(self, errors, doc):
+        # The committed statuses name real action ids, which a made-up map does not have.
+        with unittest.mock.patch.object(agencies, "IMPLEMENTATION", Path("/nonexistent/implementation.json")):
+            return agencies.build(errors, doc=doc, registry=self.REG, passed={"9001": self.SEC})
+
     def run_build(self, action):
         errors = []
         doc = {"sections": [{"section": "9001", "actions": [action]}]}
-        out = agencies.build(errors, doc=doc, registry=self.REG, passed={"9001": self.SEC})
+        out = self.build_made_up(errors, doc)
         return errors, out
 
     def action(self, **kw):
@@ -114,7 +119,7 @@ class AgencyMap(unittest.TestCase):
             d.update(kw)
             errors = []
             doc = {"sections": [{"section": "9001", "actions": [self.action()], "state_dates": [d]}]}
-            agencies.build(errors, doc=doc, registry=self.REG, passed={"9001": self.SEC})
+            self.build_made_up(errors, doc)
             return errors
         self.assertEqual(run(), [])
         self.assertTrue(any("not page 1, lines 1-1" in e for e in run(lines="1-1")), run(lines="1-1"))
@@ -136,7 +141,7 @@ class AgencyMap(unittest.TestCase):
             errors = []
             d = {"what": "States act.", "date": date, "span": "180 days after the date of enactment", "page": 1, "lines": "2-2"}
             doc = {"sections": [{"section": "9001", "actions": [self.action()], "state_dates": [d]}]}
-            agencies.build(errors, doc=doc, registry=self.REG, passed={"9001": self.SEC})
+            self.build_made_up(errors, doc)
             return d.get("on"), errors
         self.assertEqual(on("2027-12-31"), ("2027-12-31", []))
         self.assertEqual(on("18 months after enactment (June 3, 2028)"), ("2028-06-03", []))

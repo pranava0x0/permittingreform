@@ -311,3 +311,16 @@ Built the Dashboard and Federal Register fetchers (`tools/sources/`), `tools/pro
 - Tool fix: `tools/x_collect.js` reads X's new markup (no `data-testid`, no `<time>`); posts are dated from their status ids.
 - Not done: no article sweep. Scripts could not reach news sites from this session, and Chrome asked for a per-site permission nobody was there to grant. Found and left for a later run: The Guardian on Sen. Whitehouse (December 21), Grist's reader questions, POLITICO on FERC's new powers, The Verge on the Meta data center in Louisiana (December 18), Canary Media on virtual power plants, Punchbowl News on housing, the Star-Advertiser and nola.com columns, Fox News Opinion's column, and FERC's release naming a BAAJA implementation adviser. `make quotes` and `make links` could not run (every source host refused); the quote counts on the site are PR #78's.
 - Agents: Claude Sonnet 5.5 (article sweep, 94K tokens, 0 items: every host refused). Claude Opus 5.5 (main session: floor and Record checks in Chrome, X collection and collector fix, selection, integration, claim passages, copy, gates).
+
+## December 22, 2026: FERC sets the first conference the law requires
+
+- Floor: neither chamber acted on the law or on S. 5848. House roll calls 381 to 383 (December 21) were S. 2440, S. 6088 and H.R. 6504. No Senate roll call after 340. The week of December 21 lists neither bill, and the week of December 28 is not posted. The House next meets December 24.
+- S. 5848: Congress.gov's newest action is still "Presented to President" (December 18), and the White House's briefings page lists no signing or veto; its newest entry is dated December 21. The first S. 5848 status point now says December 22.
+- The Record for December 20 and 21 was not posted this morning, so `floor_state.json` stays at December 20 and the next run reads both days. The December 19 Record names neither bill.
+- Agencies: the release collector examined 1,513 items and found one, FERC's notice in the December 22 Federal Register of a January 22, 2027 technical conference on hydropower market barriers. Section 2231(b) requires the conference before the report to Congress. It is a coverage item, the first row in `data/implementation.json` `status` (action 2231-1, in progress) and a new status point.
+- Coverage: 14 items dated December 10 to 22, all read in full. News from The Guardian, Grist, Inside Climate News, Heatmap, Oil & Gas Journal and Canary Media. Analysis from the Bipartisan Policy Center (two), Tribal Business News, and commentaries in POWER and Townhall. Also Energy In Depth, the FERC notice, and the PJM states' complaint to FERC, which cites section 2116.
+- Claims: 19 tied to passages of the signed text, 0 skipped.
+- Not read: X (needs a signed-in browser); ferc.gov, congress.gov's report page, The Hill, Utility Dive, Akin and Lexology (refuse scripts); RTO Insider (subscription); The Verge on the Meta data center (only copies on aggregator sites). The newsrooms of USDA, DOT, EPA, Interior and BLM need a browser and were not checked. Projects data is refreshed on Mondays only.
+- Test fix: four unit tests on made-up agency maps read the committed statuses; they no longer do.
+- Gates: GATES_LINE
+- Agents: Claude Opus 5.6 (whole run, no subagents).
