@@ -134,6 +134,8 @@ const base = root + 'tracker.html';
       const allRows = await page.evaluate(()=>PR_AGENCIES.workbook.length);
       assert.equal(await page.locator('.imp-table tbody tr').count(), allRows);
       assert.equal(await page.locator('.show-rest').isHidden(), true);
+      // Text cut to fit must have a way to read the rest: a short statute has no control, so it shows whole.
+      assert.equal(await page.evaluate(()=>[...document.querySelectorAll('span.imp-statute')].filter(e=>e.scrollHeight>e.clientHeight+1&&getComputedStyle(e).overflow==='hidden').length), 0);
       await page.goto(base+'#/agencies/ferc');
       await page.waitForSelector('#ag-ferc-lead .ag-action');
       assert.equal(await page.locator('#ag-ferc-lead .ag-action').count(), 8);

@@ -902,7 +902,6 @@ details.index-group > summary h2 .chip-count { margin-left: auto; }
   .imp-table tbody td.imp-sec { grid-column: 1; grid-row: 1; }
   .imp-table tbody td.imp-agency { grid-column: 2; grid-row: 1; max-width: 45vw; text-align: right; color: var(--text-muted); }
   .imp-table tbody td.imp-due { grid-row: 2; font-weight: 700; }
-  .imp-table .imp-statute { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-muted); }
-  .imp-table details.imp-statute { display: block; }
+  .imp-table .imp-statute { display: block; color: var(--text-muted); }
   .imp-table details.imp-statute:not([open]) > summary { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 }

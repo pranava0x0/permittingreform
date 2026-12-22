@@ -1505,7 +1505,9 @@
       if (!b) return;
       const lead = li.querySelector(":scope > .lead");
       const hidden = li.querySelector(":scope > .visuals, :scope > .claims, :scope > .secs > .sec-quotes, :scope > .quote, :scope > .actions, :scope > .social, :scope > .sources");
-      b.hidden = !hidden && (!lead || lead.scrollHeight <= lead.clientHeight + 1);
+      // The title and the role clamp too (styles.css), so a cut one also needs its More.
+      const cut = [lead, li.querySelector(":scope > h2"), li.querySelector(":scope > .role")].some((e) => e && e.scrollHeight > e.clientHeight + 1);
+      b.hidden = !hidden && !cut;
     });
   }
 
