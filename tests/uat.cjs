@@ -21,10 +21,10 @@ const base = root + 'tracker.html';
         await page.waitForFunction(() => Boolean(window.PR_DATA.timeline && window.PR_DATA.media));
         const n = await page.evaluate(() => ({
           compare: window.PR_DATA.compare.groups.reduce((a, g) => a + g.rows.length, 0) + (window.PR_DATA.compare.bills ? window.PR_DATA.compare.bills.rows.length : 0),
-          media: Math.min(12,window.PR_DATA.media.length), timeline: Math.min(12,window.PR_DATA.timeline.length),
+          media: Math.min(8,window.PR_DATA.media.length), timeline: Math.min(12,window.PR_DATA.timeline.length),
           communities: window.PR_DATA.communities.pages.length, tribes: window.PR_DATA.communities.rows.filter(r=>r.page==='tribes').length, bills: window.PR_DATA.compare.bills.rows.length,
           datacenters: window.PR_DATA.datacenters.rows.length, speed: window.PR_DATA.speed.blockers.length, issues: window.PR_DATA.positions.issues.length, votes: window.PR_DATA.votes ? window.PR_DATA.votes.roll_calls.length : null,
-          people: Math.min(12,window.PR_DATA.people.filter(p=>p.inside_government).length) }));
+          people: Math.min(8,window.PR_DATA.people.filter(p=>p.inside_government).length) }));
         const routes = [
           ['overview','.provisions li',10], ['bill','.index li',71],
           ['bill/sec/1106','.para',null], ['compare','.compare tbody tr:not(.row-note)',n.compare],
@@ -98,7 +98,7 @@ const base = root + 'tracker.html';
       await page.locator('#media-filter').fill('zzzznoresult');
       assert.equal(await page.locator('.media-item').count(),0);
       await page.locator('#media-filter').fill('');
-      assert.equal(await page.locator('.media-item').count(), await page.evaluate(()=>Math.min(12,PR_DATA.media.length)));
+      assert.equal(await page.locator('.media-item').count(), await page.evaluate(()=>Math.min(8,PR_DATA.media.length)));
       // Source-type chips sit in the pinned bar; position and topic sit behind one Filters toggle, which counts what is set (DESIGN.md, 2026-10-21).
       assert.equal(await page.locator('.filter-panel').isHidden(), true);
       assert.equal(await page.locator('.filter-toggle').innerText(), 'Filters');
@@ -109,7 +109,7 @@ const base = root + 'tracker.html';
       assert.equal(await page.locator('.filter-panel').isVisible(), true);
       await page.getByRole('group',{name:'Topic',exact:true}).getByRole('button',{name:/^Data centers/}).click();
       await page.getByRole('group',{name:'Position',exact:true}).getByRole('button',{name:'Mixed',exact:true}).click();
-      assert.equal(await page.locator('.media-item').count(), await page.evaluate(()=>Math.min(12,PR_DATA.media.filter(x=>x.stance==='mixed'&&x.topics.includes('data-centers')).length)));
+      assert.equal(await page.locator('.media-item').count(), await page.evaluate(()=>Math.min(8,PR_DATA.media.filter(x=>x.stance==='mixed'&&x.topics.includes('data-centers')).length)));
       assert.equal(await page.locator('.filter-toggle').innerText(), 'Filters (2)');
       await page.getByRole('group',{name:'Topic',exact:true}).getByRole('button',{name:'All topics'}).click();
       await page.getByRole('group',{name:'Position',exact:true}).getByRole('button',{name:'All positions'}).click();
@@ -126,16 +126,38 @@ const base = root + 'tracker.html';
       assert.ok(await page.evaluate(()=>{ const f=document.querySelector('details.media-fold[open]'); const lead=f.querySelector('.media-item > p'); const secs=[...f.querySelectorAll('.secs p, .sec-quotes li')];
         return f.querySelector('summary').getBoundingClientRect().height>=44 && secs.length && secs.every(e=>getComputedStyle(e).maxWidth===getComputedStyle(lead).maxWidth); }), 'commentary fold: 44 px row and 75ch measure');
       await page.getByRole('group',{name:'Source type',exact:true}).getByRole('button').first().click();
+      // Long views open short (2026-12-22): the first rows and one button for the rest; the full text folds, and a cite opens it.
+      await page.goto(base+'#/implementation');
+      await page.waitForSelector('.imp-table tbody tr');
+      assert.equal(await page.locator('.imp-table tbody tr').count(), 15);
+      await page.locator('.show-rest').click();
+      const allRows = await page.evaluate(()=>PR_AGENCIES.workbook.length);
+      assert.equal(await page.locator('.imp-table tbody tr').count(), allRows);
+      assert.equal(await page.locator('.show-rest').isHidden(), true);
+      await page.goto(base+'#/agencies/ferc');
+      await page.waitForSelector('#ag-ferc-lead .ag-action');
+      assert.equal(await page.locator('#ag-ferc-lead .ag-action').count(), 8);
+      await page.locator('#ag-ferc-lead .show-rest').click();
+      assert.equal(await page.locator('#ag-ferc-lead .ag-action').count(), await page.evaluate(()=>PR_AGENCIES.index.ferc.lead.length));
+      await page.goto(base+'#/bill/sec/1106');
+      await page.waitForSelector('.para',{state:'attached'});
+      assert.equal(await page.locator('.text-fold').evaluate(e=>e.open), false);
+      await page.locator('.cite-mark').first().click();
+      await page.waitForSelector('.para.target');
+      assert.ok(await page.locator('.para.target').first().isVisible(), 'a cite opens the full text');
+      await page.goto(base+'#/bill/sec/1107');
+      await page.waitForSelector('.para',{state:'attached'});
+      assert.equal(await page.locator('.text-fold').evaluate(e=>e.open), false, 'opened by a link, it does not carry over');
       await page.goto(base+'#/media');
       const mediaCount = await page.evaluate(()=>PR_DATA.media.length);
       await page.locator('.show-rest').click();
-      assert.equal(await page.locator('.media-item').count(),Math.min(24,mediaCount));
+      assert.equal(await page.locator('.media-item').count(),Math.min(16,mediaCount));
       assert.equal(await page.evaluate(()=>document.activeElement.className),'media-item');
       while (await page.locator('.show-rest').count()) await page.locator('.show-rest').click();
       assert.equal(await page.locator('.media-item').count(),mediaCount);
       await page.locator('#media-filter').fill('zzzznoresult');
       await page.locator('#media-filter').fill('');
-      assert.equal(await page.locator('.media-item').count(),Math.min(12,mediaCount));
+      assert.equal(await page.locator('.media-item').count(),Math.min(8,mediaCount));
       // Communities lists its parts; every row sits in exactly one part, and each part's Who filter counts that part's rows.
       await page.goto(base+'#/communities');
       const parts = await page.evaluate(()=>PR_DATA.communities.pages.map(p=>p.id));
@@ -214,8 +236,10 @@ const base = root + 'tracker.html';
       assert.ok(await page.locator('.cell-source[open] blockquote').first().isVisible());
       if (width < 1024) {
         await page.goto(base+'#/compare');
-        // Comparison tables render open on All; only rows fold on phones and tablets.
-        assert.equal(await page.locator('.section-fold').count(), 0);
+        // The main comparison tables render open on All, with rows folding on phones and tablets. The data center
+        // bills and the added/left-out lists fold (2026-12-22); from 1024px each subject folds instead of its rows.
+        assert.equal(await page.locator('.section-fold .compare:not(.compare-bills)').count(), 0);
+        assert.equal(await page.locator('.section-fold').count(), 2);
         const first = page.locator('.view-compare > .block').first();
         await first.locator('.row-toggle').first().click();
         await page.locator('[data-comparison="main"]').getByRole('button',{name:'SPEED Act',exact:true}).click();
@@ -223,9 +247,9 @@ const base = root + 'tracker.html';
       }
       await page.goto(base+'#/people');
       await page.getByRole('button',{name:/Outside government/}).click();
-      assert.equal(await page.locator('.person').count(), await page.evaluate(()=>Math.min(12,PR_DATA.people.filter(x=>!x.inside_government).length)));
+      assert.equal(await page.locator('.person').count(), await page.evaluate(()=>Math.min(8,PR_DATA.people.filter(x=>!x.inside_government).length)));
       await page.locator('.show-rest').click();
-      assert.equal(await page.locator('.person').count(),await page.evaluate(()=>Math.min(24,PR_DATA.people.filter(x=>!x.inside_government).length)));
+      assert.equal(await page.locator('.person').count(),await page.evaluate(()=>Math.min(16,PR_DATA.people.filter(x=>!x.inside_government).length)));
       assert.ok((await page.evaluate(()=>document.activeElement.id)).startsWith('person-'));
       await page.goto(base+'#/timeline');
       await page.locator('.more-filters > summary').click();

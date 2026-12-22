@@ -47,7 +47,7 @@
   /* Four sizes and two weights (400, 700) for the whole site. */
   --fs-title: 1.45rem;
   --fs-section: 1.15rem;
-  --fs-body: 1rem;
+  --fs-body: 0.9375rem;
   --fs-small: 0.875rem;
 }
 
@@ -861,3 +861,48 @@ ins { background: var(--ins-bg); color: var(--ins-text); text-decoration: underl
 .imp-table .imp-statute summary { cursor: pointer; }
 .imp-table th button.sort { white-space: normal; text-align: left; overflow-wrap: break-word; }
 .imp-table th { overflow: hidden; }
+
+/* ---------- shorter pages (2026-12-22): tighter spacing everywhere, one-line jump rows on phones ---------- */
+body { font-size: var(--fs-body); line-height: 1.5; }
+.lede { margin-bottom: 8px; }
+.block { margin-top: 18px; padding-top: 10px; }
+.block > h2, .two-col h2 { margin-bottom: 6px; }
+.sec-part { margin-top: 16px; }
+.sec-part > h2 { margin-bottom: 6px; }
+.section-fold { margin: 0; }
+.section-fold.sec-part { margin-top: 12px; }
+.person, .media-item { padding: 8px 0; }
+.compare .imp-more, .imp-more { margin-top: 4px; }
+.imp-more > summary { cursor: pointer; color: var(--accent); }
+.imp-table .imp-acts { padding-left: 1.3em; }
+.text-fold > summary .row-count { margin-left: 0; }
+details.index-group { margin-top: 0; }
+details.index-group > summary h2 .chip-count { margin-left: auto; }
+.section-fold > .sec-part { margin-top: 0; }
+.two-col h3 { margin-bottom: 4px; }
+.two-col h4 { margin: 8px 0 4px; font-size: var(--fs-small); }
+.brief > .media-item:not(.open) > h2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.footer p { padding-top: 10px; padding-bottom: 14px; }
+@media (max-width: 639px) {
+  main { padding-top: 10px; }
+  .jumps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; margin: 4px 0; }
+  .jumps > * { flex: 0 0 auto; white-space: nowrap; }
+  .brief > .person:not(.open) > .role { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .compare tr { border-bottom: 1px solid var(--border); }
+  .compare tbody tr { padding: 0; }
+  /* The implementation table becomes one block a row: section and agency on a line, then the action, then the statute. */
+  .imp-table { min-width: 0; }
+  .imp-table, .imp-table tbody { display: block; }
+  .imp-table thead, .imp-table thead tr { display: block; }
+  .imp-table thead tr { display: flex; gap: 4px 14px; overflow-x: auto; }
+  .imp-table thead th { position: static; flex: 0 0 auto; width: auto !important; border: 0; padding: 0; }
+  .imp-table th button.sort { min-height: 44px; white-space: nowrap; }
+  .imp-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 0; border-top: 1px solid var(--border); }
+  .imp-table tbody td { padding: 0; border: 0; grid-column: 1 / -1; }
+  .imp-table tbody td.imp-sec { grid-column: 1; grid-row: 1; }
+  .imp-table tbody td.imp-agency { grid-column: 2; grid-row: 1; max-width: 45vw; text-align: right; color: var(--text-muted); }
+  .imp-table tbody td.imp-due { grid-row: 2; font-weight: 700; }
+  .imp-table .imp-statute { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-muted); }
+  .imp-table details.imp-statute { display: block; }
+  .imp-table details.imp-statute:not([open]) > summary { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}

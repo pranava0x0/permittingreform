@@ -58,6 +58,19 @@ class Home(unittest.TestCase):
         self.assertNotIn("Action 1", below)
         self.assertIn("Action 2", below)
 
+    def test_a_row_shows_a_pill_only_when_the_status_says_more_than_the_date(self):
+        reg = data()["registry"]
+        row = lambda st: pages.deadline_row(deadline(1, D(2027, 2, 1), st), reg, D(2026, 12, 18))  # noqa: E731
+        self.assertNotIn('class="st"', row("idle"))
+        for st in ("soon", "late", "ok"):
+            self.assertIn(f'<span class="st">{pages.STATUS_WORD[st]}</span>', row(st))
+
+    def test_an_agencys_own_page_names_only_other_agencies(self):
+        reg = {**data()["registry"], "doe": {"short": "DOE", "name": "Energy"}}
+        d = deadline(1, D(2027, 2, 1), "idle")
+        self.assertNotIn("CEQ", pages.deadline_row(d, reg, D(2026, 12, 18), "../", "ceq"))
+        self.assertIn("CEQ, DOE", pages.deadline_row({**d, "leads": ["ceq", "doe"]}, reg, D(2026, 12, 18), "../", "ceq"))
+
     def test_several_deadlines_on_the_next_day_link_to_that_day(self):
         out = self.home(D(2026, 12, 18), deadline(1, D(2027, 6, 1), "idle"), deadline(2, D(2027, 6, 1), "idle"))
         self.assertIn('href="agencies.html#g-2027-06-01">2 deadlines</a>', out)
