@@ -25,39 +25,42 @@ Each token is one `light-dark()` value. One shadow: `0 1px 2px rgb(20 21 43 / .0
 
 ## Type
 
-`ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif`. No web fonts. Body is 16px/1.5 with tabular figures.
+`ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif`. No web fonts. Body is 15px/1.45 with tabular figures; form fields stay at 16px so iOS does not zoom.
 
 | Element | Size | Weight |
 |---|---|---|
-| Page title | 28px, 40px from 768 | 800 |
-| Section heading | 20px | 800 |
-| Row title | 17px | 800 |
-| Row text | 15px | 400, dates 800 |
-| Second line, source | 13px | 400 |
+| Page title | 24px, 28px from 768 | 800 |
+| Section heading | 17px | 800 |
+| Row title | 15px | 700 |
+| Row text | 14px | 400 |
+| Second line, source | 13px | 400, dates 700 |
 | Pill | 12px | 700 |
 
 ## Hero
 
-Home opens with it, and a page has at most one. On phones it runs edge to edge with 28px bottom corners; from 768 it is a 28px card in two columns. It holds the next deadline as the page title at 24px ("Due Jan 2, 2027, in 15 days"; 32px from 768), the action and agency as a link, and the month strip with one dot per deadline. The owner's rule, 2026-12-18: the date is not a poster, and the hero ends by 320px on a phone.
+Home opens with it, and a page has at most one. On phones it runs edge to edge with 24px bottom corners; from 768 it is a 20px card in two columns. It holds the next deadline as the page title at 22px ("Due Jan 2, 2027, in 15 days"; 28px from 768), the action and agency as a link, and the month strip with one dot per deadline. The owner's rule, 2026-12-18: the date is not a poster, and the hero ends by 320px on a phone.
 
 Met and late counts wait for a deadline to come due. One line under the hero reads "46 deadlines in the law · 0 due yet", then "1 of 2 due so far met": met is counted against deadlines already due. A red tile shows only while something is late. "In 15 days" is worded on the build day and again in the browser (`site/shell.js`), so a missed nightly build does not leave it stale.
 
-The project page's next-step card uses the same indigo at 22px radius: the step name as its heading, "Due January 14, 2027" with how far off, then the agency.
+The project page's next-step card uses the same indigo at 16px radius: the step name as its heading, "Due January 14, 2027" with how far off, then the agency.
 
 ## Cards and rows
 
-A card is `--surface` at 16px radius with the shadow and no border; 20px when it holds a chart. Rows inside a fold drop the card and take a hairline.
+A list is one card: `--surface` at 14px radius with the shadow and no border, its rows split by hairlines. A row is not a card of its own (2026-12-22: the gaps, padding and shadows around single rows were most of the scrolling).
 
-- Deadline row: date and how far off, agency, the action clamped to two lines, pill.
-- Project row: name, pill, state and lead agency, next step and its date.
-- Agency row: short name, full name, "15 deadlines, next March 3, 2027".
+- Deadline row: the action, then "Mar 3, 2027 in 71 days · FERC". The whole row is the link. An agency's own page leaves its name out.
+- Project row: name, next step and its date, then state and lead agency with the pill.
+- Agency row: short and full name on one line, "15 deadlines, next March 3, 2027" under it.
+- A section's "see all" link sits on its heading's line, as text.
+- A chip is drawn 34px tall inside a 44px target.
+- A list past about 15 rows shows the first ones and a "Show all N" button.
 - Count tile: a number over one or two words on `--accent-bg`, linked to the filtered list. A count in the hero is not repeated in a tile.
 - Fold: a `details` with a chevron. Its summary says enough to skip opening it ("4 of 7 done · next January 14, 2027").
 - Fact table: label column 124px, value at weight 600.
 
 ## Status
 
-A pill at 999px radius: the word in the status colour on its tint, with a 7px mark before it. The mark is filled for met, due soon and late, and a ring for the rest. The word always shows.
+A pill at 999px radius: the word in the status colour on its tint, with a 7px mark before it. The mark is filled for met, due soon and late, and a ring for the rest. The word always shows, except "Not due": a row with a date ahead needs no pill.
 
 | | Words |
 |---|---|
@@ -73,7 +76,7 @@ The time limit is a 14px meter filled to the share used, with "441 of 730 days u
 
 ## Navigation
 
-Home, Agencies, Projects, States, The law. On phones they sit in a bar fixed to the bottom: five equal items 58px tall, an icon over an 11px label, the current one in `--accent` on a tinted icon. From 768 the same links move into the 64px top bar as 44px pills without icons. More holds Tools, Method and the theme switch. The page column is 720px, 1160px from 1100.
+Home, Agencies, Projects, States, The law. On phones they sit in a bar fixed to the bottom: equal items 52px tall, an icon over an 11px label, the current one in `--accent` on a tinted icon. From 768 the same links move into the 56px top bar as 44px pills without icons. More holds Tools, Method and the theme switch. The page column is 720px, 1160px from 1100.
 
 Filters and sort order live in the URL (`?status=late`, `?by=agency`).
 
@@ -105,14 +108,17 @@ It also prints visible words and page height in screens. Every UI change reports
 
 | Page at 375px | Words | Screens | Taps from Home | First answer |
 |---|---|---|---|---|
-| Home | 159 | 1.9 | 0 | Next deadline and what is due (2026-12-18) |
-| Agencies | 188 | 1.9 | 1 | Next deadlines by date |
-| Projects | 194 | 2.4 | 1 | Each project's next step |
-| Project | 255 | 2.9 | 2 | Next step and its date |
-| The law, by section | 60 | 1.6 | 2 | Titles, each with its deadline count (2026-12-18) |
-| Section | 47 to 418 | 1.0 to 2.3 | 1 from a deadline row | What agencies must do, dated first (2026-12-18) |
+| Home | 180 | 1.3 | 0 | Next deadline and what is due |
+| Agencies | 155 | 1.4 | 1 | Next deadlines by date |
+| Agency | 118 | 1.1 | 2 | Its next deadline (Energy) |
+| Projects | 266 | 2.0 | 1 | Each project's next step |
+| The law, by section | 171 | 1.4 | 1 | Titles, each with its deadline count |
+| History | 214 | 1.4 | 2 | The latest milestone |
+| Section | 52 to 253 | 1.0 to 1.5 | 1 from a deadline row | What agencies must do, dated first |
 
-Measured 2026-12-14. A page that grows past its row needs a reason in the commit.
+Measured 2026-12-22. A page that grows past its row needs a reason in the commit.
+
+The tracker (`tracker.html`) keeps its earlier look until it is retired, at this page's text sizes. Its long views open short: the section text, the comparison groups on wide screens, and the filed amendments fold; Implementation shows 15 rows and an agency 8 actions before "Show all".
 
 ## The law pages
 

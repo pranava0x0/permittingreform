@@ -322,5 +322,6 @@ Built the Dashboard and Federal Register fetchers (`tools/sources/`), `tools/pro
 - Claims: 18 tied to passages of the signed text, 0 skipped.
 - Not read: X (needs a signed-in browser); ferc.gov, congress.gov's report page, The Hill, Utility Dive, Akin and Lexology (refuse scripts); RTO Insider (subscription); The Verge on the Meta data center (only copies on aggregator sites). The newsrooms of USDA, DOT, EPA, Interior and BLM need a browser and were not checked. Projects data is refreshed on Mondays only.
 - Test fix: four unit tests on made-up agency maps read the committed statuses; they no longer do.
-- Gates: GATES_LINE
+- Gates: `make check` green; perf, reader paths and UAT passed (the click crawl was not run); `make links` 0 dead of 1,671. `make quotes` did not pass: 2,680 verified, 142 browser reads, 11 missing, 118 unreachable. All 36 quotes on the day's items verified. The 129 failures are on 69 older pages that passed on December 19 and now refuse scripts, serve a page without the article, or reset the connection. One was a real defect: Ben Schifman's quote on People had a comma where Punchbowl News has a dash, and it is fixed. The other 128 need a run from the Mac. The counts printed on the site stay those of December 19.
+- Main (PR #80, shorter pages) was merged in and the generated pages rebuilt.
 - Agents: Claude Opus 5.6 (whole run, no subagents).
