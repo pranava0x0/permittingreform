@@ -325,3 +325,16 @@ Built the Dashboard and Federal Register fetchers (`tools/sources/`), `tools/pro
 - Gates: `make check` green; perf, reader paths and UAT passed (the click crawl was not run); `make links` 0 dead of 1,671. `make quotes` did not pass: 2,680 verified, 142 browser reads, 11 missing, 118 unreachable. All 36 quotes on the day's items verified. The 129 failures are on 69 older pages that passed on December 19 and now refuse scripts, serve a page without the article, or reset the connection. One was a real defect: Ben Schifman's quote on People had a comma where Punchbowl News has a dash, and it is fixed. The other 128 need a run from the Mac. The counts printed on the site stay those of December 19.
 - Main (PR #80, shorter pages) was merged in and the generated pages rebuilt.
 - Agents: Claude Opus 5.6 (whole run, no subagents).
+
+## December 23, 2026: no action on S. 5848; coverage December 14 to 23
+
+- Floor: neither chamber acted on the law or on S. 5848. No House roll call after 383 and no Senate roll call after 340. The House next meets December 24 at 11 a.m. The week of December 28 is not posted.
+- Record: the December 21 issue names S. 5848 twice, both times in lists of enrolled bills the Speaker signed on December 17, a step the site already has. December 20 has no issue (December 19 is No. 195 and December 21 is No. 196). December 22 was not posted, so the next run starts there.
+- S. 5848: govinfo's bill status still ends at "Presented to President" (December 18). The White House pages list no signing or veto; their newest entry is dated December 21. The status point now says December 23.
+- Agencies: the release collector examined 1,245 items and found nothing new. The NRC feed answered with no items, so that source failed; the NRC's own news list shows nothing after November 30.
+- Coverage: 8 items dated December 14 to 23, each quote, claim and title checked against the page. News from Grist, ICT, WyoFile, the Anchorage Daily News and Natural Gas Intelligence (free part only). Analysis from WilmerHale and Renewable Energy World, and a Roll Call column by former Rep. Greg Walden.
+- Claims: 13 tied to passages of the signed text, 1 skipped because it describes S. 5848.
+- Corrections: the Bipartisan Policy Center rewrote its explainer on December 17, so five quotes were copied again and one count changed (15 exclusions, was 14). Sen. Cantwell's November 17 release moved, and its link now points at the new address.
+- Not read: X (needs a signed-in browser); POLITICO, Utility Dive, RBN Energy, CourtListener, ferc.gov, congress.gov and The Hill (refuse scripts). The newsrooms of USDA, DOT, EPA, Interior and BLM need a browser and were not checked. Projects data is refreshed on Mondays only.
+- Gates: `make check` green; perf, reader paths and UAT passed (the click crawl was not run); `make links` 0 dead of 1,679. `make quotes` did not pass: 2,720 verified, 137 browser reads, 10 missing, 105 unreachable. All quotes on the day's items verified. The 115 failures are on older pages that refuse scripts from the cloud; the 10 missing are all Washington Examiner pages, which serve only menus. They need a run from the Mac, so the PR stays a draft and the quote counts on the site stay those of December 19.
+- Agents: Claude Opus 5.6 (whole run, no subagents).
