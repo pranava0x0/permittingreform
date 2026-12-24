@@ -48,7 +48,7 @@ document.documentElement.setAttribute("data-theme",t)})();
   /* The section menu is drawn before first paint, so the page does not jump when app.js starts.
      app.js reads PR_GROUPS (the one list of grouped pages) and PR_V (bundle versions, stamped by tools/build.py). */
   window.PR_GROUPS={bill:[["bill","Sections"],["amendments","Amendments"],["votes","Votes"],["compare","Compare bills"]],implementation:[["implementation","By section"],["deadlines","Deadlines"],["agencies","By agency"]],issues:[["datacenters","Data centers"],["speed","Delays"],["communities","Communities"],["positions","Debate"],["people","People"]]};
-  window.PR_V={"bill":"4ffa9e66","news":"31c07219","media":"5d533f37","takes":"59f534c1","amend":"2bda1eaa","agencies":"945acad5"};
+  window.PR_V={"bill":"4ffa9e66","news":"9c7ed80f","media":"00c3efd0","takes":"59f534c1","amend":"2bda1eaa","agencies":"945acad5"};
   (function(){var r=location.hash.replace(/^#\/?/,"").split("/")[0],n=document.getElementById("section-nav"),g=null,k;
   if(r==="issues")r="datacenters";
   if(r&&r!=="overview")document.documentElement.classList.add("deep");
@@ -96,6 +96,7 @@ document.documentElement.setAttribute("data-theme",t)})();
 <p><a href="implementation.html#tracker">Every action and its deadline</a></p>
 <h2>The road to the law</h2>
 <ul>
+<li>FERC asks the public how to prioritize what the law requires of it. Ideas are due by email by January 15, 2027, in five pages or fewer. On December 17 its chairman named an advisor to coordinate the work. <a href="https://www.ferc.gov/BAAJA">Federal Energy Regulatory Commission</a></li>
 <li>FERC will hold a technical conference on hydropower market barriers on January 22, 2027. Section 2231 of the law requires FERC to report to Congress on the subject and to convene the conference first. <a href="https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26067.htm">Federal Register</a></li>
 <li>The Advisory Council on Historic Preservation has posted interim advice on Section 106 reviews, dated December 16. It says the law applies now, its 2004 regulations stay in effect where they do not conflict with the law, and agencies should not pause reviews while it writes new rules. <a href="https://www.achp.gov/digital-library-section-106-landing/baaja-and-section-106">Advisory Council on Historic Preservation</a></li>
 <li>On December 18 the Secretary of the Senate presented S. 5848 to the President, according to the Congressional Record for that day. As of December 24 the White House lists no signing. <a href="https://www.govinfo.gov/content/pkg/CREC-2026-12-18/html/CREC-2026-12-18-pt1-PgS6745-2.htm">Congressional Record</a></li>
@@ -152,7 +153,7 @@ document.documentElement.setAttribute("data-theme",t)})();
 <footer class="footer">
   <p>Independent tracker · Bill text: <a href="https://www.epw.senate.gov/public/index.cfm/2026/9/capito-lee-whitehouse-and-heinrich-introduce-bipartisan-american-affordability-and-jobs-act-of-2026" rel="noopener">Senate EPW</a>, September 30, 2026 · Summaries: AI-assisted · <span id="footer-asof"></span> · <a href="#/method">Method</a> · <a href="reading.html">Text index</a> · <a href="comparisons.html">Bill comparisons</a> · <a href="llms.txt">For agents</a></p>
 </footer>
-<script src="data/core.js?v=63a357d8"></script>
+<script src="data/core.js?v=a4fdbd5b"></script>
 <script src="search.js?v=a7216de8"></script>
 <script src="app.js?v=857f5696"></script>
 </body>

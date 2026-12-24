@@ -69,6 +69,27 @@
    "verified": false
   },
   {
+   "id": "2026-12-22-utility-dive-klump-equipment",
+   "date": "2026-12-22",
+   "type": "analysis",
+   "outlet": "Utility Dive",
+   "author": "Andy Klump",
+   "title": "New DOE equipment rules could stymie grid buildout",
+   "url": "https://www.utilitydive.com/news/one-step-forward-two-steps-back-faster-permitting-with-no-hardware-doesn/886011/",
+   "summary": "Andy Klump of Engine Ventures argues in an opinion piece that Energy Department limits on Chinese grid equipment could hold up projects even though the law makes permits easier to get.",
+   "stance": "neutral",
+   "quote": {
+    "text": "What if permitting is easier for new energy projects, but the hardware is nowhere to be found?",
+    "speaker": "Andy Klump, Engine Ventures"
+   },
+   "topics": [
+    "transmission",
+    "wind-solar"
+   ],
+   "sector": "industry",
+   "verified": false
+  },
+  {
    "id": "2026-12-22-townhall-ossowski-affordability-party",
    "date": "2026-12-22",
    "type": "analysis",
@@ -318,6 +339,28 @@
    "verified": false
   },
   {
+   "id": "2026-12-21-utility-dive-states-krishnaswami",
+   "date": "2026-12-21",
+   "type": "analysis",
+   "outlet": "Utility Dive",
+   "author": "Arjun Krishnaswami",
+   "title": "States will decide if Americans benefit from BAAJA’s clean energy promise",
+   "url": "https://www.utilitydive.com/news/states-will-decide-if-americans-benefit-from-baajas-clean-energy-promise/876267/",
+   "summary": "Arjun Krishnaswami argues in an opinion piece that state decisions, more than the law, will determine whether new power supply is clean and affordable. The piece proposes simpler state siting rules, payments for customer-owned resources and state-led procurement.",
+   "stance": "mixed",
+   "quote": {
+    "text": "BAAJA made building energy infrastructure easier, but these state levers will determine what we build — the decisive question for cost and pollution outcomes.",
+    "speaker": "Arjun Krishnaswami, Unlock the Grid"
+   },
+   "topics": [
+    "wind-solar",
+    "transmission",
+    "fossil"
+   ],
+   "sector": "think_tank",
+   "verified": false
+  },
+  {
    "id": "2026-12-21-truthout-lummi-burial-grounds",
    "date": "2026-12-21",
    "type": "news",
@@ -425,6 +468,26 @@
     "wind-solar"
    ],
    "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-21-ferc-baaja-page-ideas",
+   "date": "2026-12-21",
+   "type": "gov_document",
+   "outlet": "Federal Energy Regulatory Commission",
+   "author": "Federal Energy Regulatory Commission",
+   "title": "Bipartisan American Affordability and Jobs Act of 2026 (BAAJA)",
+   "url": "https://www.ferc.gov/BAAJA",
+   "summary": "FERC's page on the law asks the public for ideas on how to prioritize what the law requires of the agency, by email, in five pages or fewer, by January 15, 2027. The page was last updated December 21.",
+   "stance": "neutral",
+   "quote": {
+    "text": "Please submit your ideas on how to prioritize FERC’s requirements under BAAJA via email to BAAJA@FERC.gov.",
+    "speaker": "Federal Energy Regulatory Commission"
+   },
+   "topics": [
+    "transmission"
+   ],
+   "sector": "agency",
    "verified": false
   },
   {
@@ -943,6 +1006,89 @@
    "verified": false
   },
   {
+   "id": "2026-12-17-utility-dive-sen-planning",
+   "date": "2026-12-17",
+   "type": "analysis",
+   "outlet": "Utility Dive",
+   "author": "Gaurav Sen",
+   "title": "This could be the most consequential part of BAAJA",
+   "url": "https://www.utilitydive.com/news/new-power-plants-wait-years-to-connect-to-the-grid-one-overlooked-provisio/875834/",
+   "summary": "Gaurav Sen of Aurora Energy Research argues in an opinion piece that section 2106, which joins grid planning with the process for connecting new power plants, may matter more than the law’s permitting changes. The piece says the Southwest Power Pool model it follows is unproven in practice.",
+   "stance": "supports",
+   "quote": {
+    "text": "BAAJA’s new CPP-based interconnection approach helps make that possible.",
+    "speaker": "Gaurav Sen, Aurora Energy Research"
+   },
+   "topics": [
+    "transmission"
+   ],
+   "sector": "industry",
+   "verified": false
+  },
+  {
+   "id": "2026-12-17-utility-dive-pjm-complaint",
+   "date": "2026-12-17",
+   "type": "news",
+   "outlet": "Utility Dive",
+   "author": "Meris Lutz",
+   "title": "States file FERC complaint over PJM governance, citing permitting reform law",
+   "url": "https://www.utilitydive.com/news/states-file-ferc-complaint-over-pjm-governance-citing-permitting-reform-law/886137/",
+   "summary": "Utility Dive reports that the 13 PJM states and the District of Columbia asked FERC to change how the grid operator is governed, two weeks after the law was signed. A trade group for power suppliers objects to the complaint, and PJM says it is reviewing it.",
+   "stance": "reporting",
+   "quote": {
+    "text": "I don’t know if all of the PJM utilities are aligned on every single point",
+    "speaker": "Mary Yang, 804 Advisory"
+   },
+   "topics": [
+    "transmission"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-17-utility-dive-louisiana-meta",
+   "date": "2026-12-17",
+   "type": "news",
+   "outlet": "Utility Dive",
+   "author": "Diana DiGangi",
+   "title": "Louisiana regulators greenlight 7 new Entergy gas plants for Meta",
+   "url": "https://www.utilitydive.com/news/louisiana-psc-approves-52-gw-entergy-gas-plants-for-meta-data-center-campu/886172/",
+   "summary": "Utility Dive reports that Louisiana regulators voted 4-1 to approve seven Entergy gas plants for a Meta data center. The commission rejected a Sierra Club motion to reconsider the case under the law and found the settlement consistent with it.",
+   "stance": "reporting",
+   "quote": {
+    "text": "does take judicial notice of BAAJA as existing federal law and find[s] that the Evest settlement agreement is consistent with BAAJA.",
+    "speaker": "Louisiana Public Service Commission motion"
+   },
+   "topics": [
+    "data-centers",
+    "fossil"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-17-the-hill-capito-wind",
+   "date": "2026-12-17",
+   "type": "news",
+   "outlet": "The Hill",
+   "author": "Rachel Frazin",
+   "title": "Key Senate Republican pledges to hold Trump administration to promises on wind projects",
+   "url": "https://thehill.com/policy/energy-environment/6289424-baaja-capito-permitting-reform-wind-energy/",
+   "summary": "Sen. Shelley Moore Capito tells The Hill she will hold the administration to assurances on wind projects that it gave Democrats during talks on the law. She says that so far things are going well, and that oversight of how the law is carried out could be bipartisan work next year.",
+   "stance": "reporting",
+   "quote": {
+    "text": "I’m going to remind them that they made a deal based on this",
+    "speaker": "Sen. Shelley Moore Capito (R-W.Va.)"
+   },
+   "topics": [
+    "wind-solar",
+    "congress",
+    "white-house"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "date": "2026-12-17",
    "type": "news",
    "outlet": "Semafor (via Yahoo News)",
@@ -1005,6 +1151,26 @@
    ],
    "sector": "industry",
    "id": "2026-12-17-holland-knight-ferc-names-baaja-implementation-special-advisor-an",
+   "verified": false
+  },
+  {
+   "id": "2026-12-17-ferc-baaja-advisor",
+   "date": "2026-12-17",
+   "type": "gov_press_release",
+   "outlet": "Federal Energy Regulatory Commission",
+   "author": "Federal Energy Regulatory Commission",
+   "title": "FERC Chairman Names BAAJA Implementation Advisor",
+   "url": "https://www.ferc.gov/news-events/news/ferc-chairman-names-baaja-implementation-advisor",
+   "summary": "FERC Chairman Laura Swett names Michael Haddad, a lawyer with 18 years at the agency, as special advisor for carrying out the law. FERC says Haddad will coordinate the related policies and actions.",
+   "stance": "neutral",
+   "quote": {
+    "text": "His leadership will help FERC fulfill BAAJA’s promise and make the most of this historic opportunity for America to build better and faster.",
+    "speaker": "FERC Chairman Laura V. Swett"
+   },
+   "topics": [
+    "transmission"
+   ],
+   "sector": "agency",
    "verified": false
   },
   {
@@ -1175,6 +1341,26 @@
    "verified": false
   },
   {
+   "id": "2026-12-16-permitting-council-royal-slope",
+   "date": "2026-12-16",
+   "type": "gov_press_release",
+   "outlet": "Permitting Council",
+   "author": "Permitting Council",
+   "title": "Washington Transmission Line Clears Federal Permitting, Bringing Reliable Power to 87,000 Homes",
+   "url": "https://www.permitting.gov/newsroom/press-releases/washington-transmission-line-clears-federal-permitting-bringing-reliable-0",
+   "summary": "The Permitting Council announces that federal permitting is complete for the Royal Slope transmission line in Grant County, Washington. Its director says the line is the kind of project the law was designed to advance.",
+   "stance": "supports",
+   "quote": {
+    "text": "This is exactly the kind of critical infrastructure the Bipartisan American Affordability and Jobs Act (BAAJA) was designed to advance.",
+    "speaker": "Emily Domenech, Permitting Council Executive Director"
+   },
+   "topics": [
+    "transmission"
+   ],
+   "sector": "agency",
+   "verified": false
+  },
+  {
    "id": "2026-12-16-achp-baaja-section-106-advice",
    "date": "2026-12-16",
    "type": "gov_document",
@@ -1306,6 +1492,50 @@
    "verified": false
   },
   {
+   "id": "2026-12-15-utility-dive-utilities",
+   "date": "2026-12-15",
+   "type": "news",
+   "outlet": "Utility Dive",
+   "author": "Diana DiGangi",
+   "title": "How the permitting law creates opportunity and risk for electric utilities",
+   "url": "https://www.utilitydive.com/news/how-the-permitting-law-creates-opportunity-and-risk-for-electric-utilities/877355/",
+   "summary": "Utility Dive asks consultants, a former senator and the utilities’ trade group what the law means for electric utilities. They describe faster construction and higher profits, along with supply chain limits and financial risk.",
+   "stance": "reporting",
+   "quote": {
+    "text": "it’s more of a corporate and financial risk that needs to be deeply looked at by utilities because it’s a new way of operating for them",
+    "speaker": "Cass Houchins, Huron"
+   },
+   "topics": [
+    "transmission",
+    "courts",
+    "permit-certainty"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-15-the-hill-data-centers",
+   "date": "2026-12-15",
+   "type": "news",
+   "outlet": "The Hill",
+   "author": "Julia Shapero and Rachel Frazin",
+   "title": "The hidden upside for data centers in new permitting reform law",
+   "url": "https://thehill.com/policy/technology/6279324-baaja-permitting-reform-data-centers-upside/",
+   "summary": "The Hill reports that some analysts expect the law to help data center construction overall, although developers must cover more of their grid costs. It also quotes critics at Earthjustice and the Center for Biological Diversity, and covers the dispute over what the law means for gas plants serving a Meta data center in Louisiana.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The cost of those transmission upgrades are dwarfed by the lost revenue opportunity that they have by coming on one year later",
+    "speaker": "Siddhant Warrier, Wood Mackenzie"
+   },
+   "topics": [
+    "data-centers",
+    "transmission",
+    "fossil"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "date": "2026-12-15",
    "type": "gov_press_release",
    "outlet": "Federal Communications Commission",
@@ -1324,6 +1554,27 @@
    ],
    "sector": "agency",
    "id": "2026-12-15-federal-communications-commi-fcc-begins-implementation-of-bipartisan-permitting",
+   "verified": false
+  },
+  {
+   "id": "2026-12-15-ceq-permitting-council-technology",
+   "date": "2026-12-15",
+   "type": "gov_press_release",
+   "outlet": "Permitting Council",
+   "author": "Permitting Council",
+   "title": "CEQ and Permitting Council Announce More than $12 Million Investment to Modernize Permitting Technology",
+   "url": "https://www.permitting.gov/newsroom/press-releases/ceq-and-permitting-council-announce-more-12-million-investment-modernize",
+   "summary": "The Council on Environmental Quality and the Permitting Council announce $12.1 million for environmental review software at the Agriculture and Interior departments. The release cites a presidential memorandum and says Congress reinforced the priority by passing the law.",
+   "stance": "neutral",
+   "quote": {
+    "text": "And with the enactment of the Bipartisan American Affordability and Jobs Act of 2026, Congress agreed that technology is a key part of fixing our permitting system.",
+    "speaker": "Emily Domenech, Executive Director of the Permitting Council"
+   },
+   "topics": [
+    "nepa",
+    "ceq"
+   ],
+   "sector": "agency",
    "verified": false
   },
   {

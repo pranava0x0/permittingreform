@@ -351,3 +351,15 @@ Built the Dashboard and Federal Register fetchers (`tools/sources/`), `tools/pro
 - Left out: passing mentions in Roll Call, Washington Monthly, Heatmap, Semafor and Canary Media; Mother Jones reprints; the Breakthrough Institute's December 7 explainer, for a backfill.
 - Gates: `make check` green; perf, reader paths and UAT passed (the click crawl was not run); `make links` 0 dead of 1,689. `make quotes` did not pass: 2,739 verified, 137 browser reads, 10 missing, 115 unreachable. All quotes on the day's items verified. The 125 failures are on older pages: the 10 missing are all on the Washington Examiner, which serves only menus here, and the rest refuse scripts from the cloud. They need a run from the Mac, so the PR stays a draft and the quote counts on the site stay those of December 19.
 - Agents: Claude Opus 5.6 (whole run, no subagents).
+
+## December 24, 2026, second batch: sources that refuse scripts, read on the Mac
+
+- Why: Pranava asked for the sources the daily run lists as not read. They were read in a browser on the Mac mini.
+- Coverage: 12 items dated December 15 to 22. FERC's page asking for ideas on how to prioritize its work under the law (due January 15, 2027) and its advisor announcement; two Permitting Council releases; two stories from The Hill; three news stories and three opinion pieces from Utility Dive. FERC's request is a new status point. No row was added to `data/implementation.json`: none of these steps meets a deadline in the law.
+- Claims: 15 tied to passages of the signed text, 0 skipped.
+- Correction: Rep. Budzinski's December 1 statement moved, and its link now points at the new address. The quote is unchanged there.
+- Read and nothing to add: Congress.gov's action list for S. 5848 (newest action still December 18), CRS, and the newsrooms of USDA, DOT, EPA, Interior, BLM and the Army Corps.
+- Not read: X (needs a signed-in browser); four POLITICO stories (December 9, 13, 18 and 21), because the site blocks scripted browsers; a FERC newsletter of December 22 that is a PDF download.
+- Quotes: the recheck on the Mac read 3,001 quotes on 1,583 pages: 2,799 verified, 185 browser reads, 0 missing, 17 unreachable. The 17 sit on six pages that show a robot check or refuse access, or had moved. The site shows these counts. They predate this batch, whose 27 quotes were read on their pages the same day and are recorded in `data/checks/browser.json`.
+- Gates: a cloud run of `make quotes` with this batch in place checked 3,029 quotes: 2,743 verified, 205 browser reads, 10 missing, 71 unreachable, none of them on the new items or the moved page. The Mac had read 68 of those 81 the same day. `make links` 0 dead of 1,701. `make check` green; perf, reader paths and UAT passed (the click crawl was not run).
+- Agents: Claude Opus 5.6 (no subagents).
