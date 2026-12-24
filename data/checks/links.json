@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "results": {
   "http://legal-planet.org/2026/11/08/the-revised-permitting-reform-bill/": {
    "cls": "ok",
@@ -207,10 +207,10 @@
    ]
   },
   "https://bipartisanpolicy.org/explainer/explaining-the-senate-permitting-bill-the-bipartisan-american-affordability-and-jobs-act": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "takes.2026-10-02-bpc-1",
     "takes.2026-10-02-bpc-2",
@@ -240,10 +240,10 @@
    ]
   },
   "https://bipartisanpolicy.org/issue-brief/how-21st-century-road-and-baaja-reshape-review-of-federally-assisted-housing/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-12-15-bpc-federally-assisted-housing-review"
    ]
@@ -306,19 +306,19 @@
    ]
   },
   "https://bpcaction.org/bipartisan-stakeholders-urge-comprehensive-energy-permitting-reform/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-01-27-bipartisan-policy-center-action-bipartisan-stakeholders-urge"
    ]
   },
   "https://bpcaction.org/resource/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act-this-year/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "people.michele-stockwell.source",
     "people.michele-stockwell.quote",
@@ -326,10 +326,10 @@
    ]
   },
   "https://bpcaction.org/resource/house-bills-in-baaja/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "compare.included.source"
    ]
@@ -1049,6 +1049,15 @@
     "media.2026-12-10-deseret-news-a-bipartisan-win-for-energy-production-of-all-ki"
    ]
   },
+  "https://dewittllp.com/environmental-law/baaja-adopts-significant-changes-to-the-clean-water-act/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-23-dewitt-clean-water-act"
+   ]
+  },
   "https://docs.fcc.gov/public/attachments/DOC-428365A1.txt": {
    "cls": "ok",
    "kind": "page",
@@ -1193,10 +1202,10 @@
    ]
   },
   "https://elpc.org/news/groups-urge-senate-committee-to-protect-states-tribes-clean-water-authority/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-07-01-environmental-law-policy-center-groups-urge-senate-committee"
    ]
@@ -2441,10 +2450,10 @@
    ]
   },
   "https://kbft.org/congress-returns-to-work-with-indian-country-on-the-agenda-and-on-the-menu/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-11-17-kbft-congress-returns-to-work-with-indian-country-on-the-age"
    ]
@@ -2540,6 +2549,15 @@
    "status": 200,
    "where": [
     "media.2026-12-14-legal-planet-baaja-on-the-potomac"
+   ]
+  },
+  "https://legal500.com/intelligence/united-states/energy-and-natural-resources/the-bipartisan-american-affordability-and-jobs-act-reshapes-federal-permitting-for-energy-infrastructure-and-narrows-environmental-review": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-23-carter-ledyard-energy-infrastructure"
    ]
   },
   "https://levin.house.gov/media/press-releases/rep-mike-levin-calls-for-changes-to-senate-passed-energy-permitting-bill": {
@@ -3495,6 +3513,15 @@
     "media.2026-11-17-source-new-mexico-new-mexico-us-sen-heinrich-s-permitting-bi"
    ]
   },
+  "https://sourcenm.com/2026/12/16/new-mexico-us-sen-heinrich-named-chair-of-senates-energy-and-natural-resources-committee/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-16-source-nm-heinrich-chair"
+   ]
+  },
   "https://spectrumnews1.com/ky/louisville/news/2026/12/04/baaja-impact-on-lawsuits": {
    "cls": "ok",
    "kind": "page",
@@ -3811,6 +3838,15 @@
     "media.2026-11-20-truthout-from-common-dreams-15-democrats-join-gop-to-pass-big-oil-backed-permit"
    ]
   },
+  "https://truthout.org/articles/doj-invokes-baaja-to-allow-desecration-of-burial-grounds-for-telecom-project/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-21-truthout-lummi-burial-grounds"
+   ]
+  },
   "https://truthout.org/articles/widely-criticized-industry-backed-permitting-reform-bill-heads-to-trumps-desk/": {
    "cls": "ok",
    "kind": "page",
@@ -4054,6 +4090,15 @@
     "media.2026-11-30-wv-metronews-democratic-leader-in-u-s-house-hedges-on"
    ]
   },
+  "https://wvmetronews.com/2026/12/14/new-energy-permitting-reform-bill-involved-in-environmental-challenge-of-corridor-h-work/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-14-metronews-corridor-h"
+   ]
+  },
   "https://wvpublic.org/story/government/trump-signs-monumental-but-controversial-baaja/": {
    "cls": "ok",
    "kind": "page",
@@ -4064,10 +4109,10 @@
    ]
   },
   "https://www.106strong.com/60th-anniversary-press-release": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 429",
-   "status": 429,
+   "note": "",
+   "status": 200,
    "where": [
     "timeline.2026-10-15-106-strong-coalition-launch-letter.source",
     "media.2026-10-15-106-strong-coalition-launch-letter"
@@ -4098,6 +4143,25 @@
    "status": 200,
    "where": [
     "media.2026-11-23-albuquerque-journal-new-mexico-lawmakers-tribal-leaders-oppo"
+   ]
+  },
+  "https://www.achp.gov/digital-library-section-106-landing/baaja-and-section-106": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "overview.status",
+    "media.2026-12-16-achp-baaja-section-106-advice"
+   ]
+  },
+  "https://www.achp.gov/news/achp-statement-enactment-baaja": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-04-achp-statement-on-enactment"
    ]
   },
   "https://www.achp.gov/news/achp-votes-move-forward-notice-proposed-rulemaking": {
@@ -4550,6 +4614,15 @@
    "where": [
     "takes.2026-10-18-bisnow-dc-costs",
     "media.2026-10-18-bisnow-data-centers-faster-path"
+   ]
+  },
+  "https://www.bisnow.com/news/national/data-center-power/federal-permitting-law-will-change-how-data-centers-compete-for-power": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-14-bisnow-data-centers-compete"
    ]
   },
   "https://www.bloomberg.com/news/articles/2026-12-11/meta-s-louisiana-project-faces-challenge-under-new-permitting-law": {
@@ -6557,10 +6630,10 @@
    ]
   },
   "https://www.fingerlakes1.com/2026/11/10/schumer-permitting-reform-energy-bill-senate-debate/": {
-   "cls": "ok",
+   "cls": "error",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 520",
+   "status": 520,
    "where": [
     "media.2026-11-10-finger-lakes-1-schumer-backs-permitting-debate"
    ]
@@ -8380,6 +8453,15 @@
    "status": 200,
    "where": [
     "media.2026-11-07-mlex-us-senators-introduce-amendments"
+   ]
+  },
+  "https://www.mofo.com/resources/insights/261214-baaja-becomes-law-key-changes": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-14-mofo-key-changes"
    ]
   },
   "https://www.mondaq.com/unitedstates/environmental-law/1850440/senate-permitting-bill-would-reshape-environmental-permitting-and-reviews": {
@@ -10230,6 +10312,15 @@
     "media.2026-10-09-volts-whats-up-federal-permitting"
    ]
   },
+  "https://www.vox.com/climate/514011/baaja-endangered-species-clean-water-act": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-11-vox-cost-for-wildlife"
+   ]
+  },
   "https://www.vox.com/politics/513318/baaja-data-centers-permitting-congress": {
    "cls": "ok",
    "kind": "page",
@@ -10389,7 +10480,7 @@
   "https://www.washingtonsun.com/congress/senators-release-bipartisan-american-affordability-and-jobs-act-permitting-reform": {
    "cls": "ok",
    "kind": "page",
-   "note": "",
+   "note": "read with curl",
    "status": 200,
    "where": [
     "people.aidan-mackenzie.source",
@@ -10400,7 +10491,7 @@
   "https://www.washingtonsun.com/energy-environment/climate-green-groups-reform-scrambling-left-democrats": {
    "cls": "ok",
    "kind": "page",
-   "note": "",
+   "note": "TimeoutError: The read operation timed out",
    "status": 200,
    "where": [
     "timeline.2026-10-13-185-groups-back-door-deal-letter.source",
@@ -10410,7 +10501,7 @@
   "https://www.washingtonsun.com/energy-environment/senate-advanced-bipartisan-permitting-reform?redirected=notus_org": {
    "cls": "ok",
    "kind": "page",
-   "note": "",
+   "note": "read with curl",
    "status": 200,
    "where": [
     "people.catherine-cortez-masto.source",
@@ -10421,7 +10512,7 @@
   "https://www.washingtonsun.com/whitehouse/trump-officials-tease-projects-to-move-as-he-signs-permitting-bill": {
    "cls": "ok",
    "kind": "page",
-   "note": "",
+   "note": "TimeoutError: The read operation timed out",
    "status": 200,
    "where": [
     "media.2026-12-03-the-washington-sun-trump-officials-tease-projects-to-move-as-he"
