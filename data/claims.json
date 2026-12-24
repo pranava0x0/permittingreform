@@ -8012,6 +8012,236 @@
      "look": "the full list of dangers a court may weigh"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-17-the-hill-capito-wind-1",
+   "media_url": "https://thehill.com/policy/energy-environment/6289424-baaja-capito-permitting-reform-wind-energy/",
+   "speaker": "The Hill",
+   "quote": "includes provisions aimed at ensuring that energy projects are not rejected due to political favorability",
+   "about": "Treatment of projects by energy type",
+   "review": [
+    {
+     "section": "1402",
+     "text": "denied in bad faith as part of a pattern of disparate treatment by the Federal Government against the specific type of covered project at issue",
+     "look": "what an applicant must show"
+    },
+    {
+     "section": "1402",
+     "text": "Statements, policies, Executive orders, or other guidance that expresses a preference for, or opposition to, 1 or more specific types of covered projects",
+     "look": "what a court may not count as evidence"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-the-hill-data-centers-1",
+   "media_url": "https://thehill.com/policy/technology/6279324-baaja-permitting-reform-data-centers-upside/",
+   "speaker": "The Hill",
+   "quote": "The bill bars the costs associated with building additional power and infrastructure, like power lines, to support data centers from being passed on to other consumers.",
+   "about": "Who pays for data center power",
+   "review": [
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "which costs are covered"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-the-hill-data-centers-2",
+   "media_url": "https://thehill.com/policy/technology/6279324-baaja-permitting-reform-data-centers-upside/",
+   "speaker": "The Hill",
+   "quote": "Data center operators are also required to pay these costs even if they terminate a contract with a utility provider or stop purchasing energy",
+   "about": "Costs after a data center leaves",
+   "review": [
+    {
+     "section": "2107",
+     "text": "such recovery shall continue notwithstanding the termination by the computational load owner or computational load operator of a contract or other agreement pertaining to the sale of electric energy",
+     "look": "what continues after a contract ends"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-the-hill-data-centers-3",
+   "media_url": "https://thehill.com/policy/technology/6279324-baaja-permitting-reform-data-centers-upside/",
+   "speaker": "The Hill",
+   "quote": "It also creates a Data Center Community Assistance program to provide information and technical assistance on the potential energy, water, infrastructure, economic and other community impacts of a project.",
+   "about": "Data center help for communities",
+   "review": [
+    {
+     "section": "2117",
+     "text": "the Secretary shall provide State, local, and Tribal governments, on request, with objective and technically sound information, resources, and technical assistance",
+     "look": "what the program provides"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-the-hill-data-centers-4",
+   "media_url": "https://thehill.com/policy/technology/6279324-baaja-permitting-reform-data-centers-upside/",
+   "speaker": "Josh Smith, Sierra Club",
+   "quote": "Federal law now says we must ensure that no portion of the costs to serve Meta are passed on to customers.",
+   "about": "Who pays for data center power",
+   "review": [
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "which costs are covered"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-21-utility-dive-states-krishnaswami-1",
+   "media_url": "https://www.utilitydive.com/news/states-will-decide-if-americans-benefit-from-baajas-clean-energy-promise/876267/",
+   "speaker": "Arjun Krishnaswami",
+   "quote": "The provisions largely do not dictate what types of electricity supply should be built",
+   "about": "Types of power supply",
+   "review": [
+    {
+     "section": "2106",
+     "text": "resource and fuel-neutral planned interconnection locations for",
+     "look": "whether planning favors a type of supply"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-17-utility-dive-sen-planning-1",
+   "media_url": "https://www.utilitydive.com/news/new-power-plants-wait-years-to-connect-to-the-grid-one-overlooked-provisio/875834/",
+   "speaker": "Gaurav Sen",
+   "quote": "It directs FERC to require grid operators to combine two processes that are now separate: planning the grid and connecting new power plants to it.",
+   "about": "Joint grid planning and interconnection",
+   "review": [
+    {
+     "section": "2106",
+     "text": "shall issue a rule requiring each Transmission Organization to file a consolidated interconnection and regional transmission planning process",
+     "look": "which entities must file"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-17-utility-dive-pjm-complaint-1",
+   "media_url": "https://www.utilitydive.com/news/states-file-ferc-complaint-over-pjm-governance-citing-permitting-reform-law/886137/",
+   "speaker": "Utility Dive",
+   "quote": "clarified FERC’s authority to make changes to regional transmission organizations’ governance structures",
+   "about": "FERC power over grid operator governance",
+   "review": [
+    {
+     "section": "2116",
+     "text": "“(h) CLARIFICATION.—For purposes of this section, the Commission has jurisdiction over the corporate governance of a Transmission Organization.”",
+     "look": "what the Commission has jurisdiction over"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-17-utility-dive-louisiana-meta-1",
+   "media_url": "https://www.utilitydive.com/news/louisiana-psc-approves-52-gw-entergy-gas-plants-for-meta-data-center-campu/886172/",
+   "speaker": "Utility Dive",
+   "quote": "the law requires large computational loads to pay for infrastructure build to serve them",
+   "about": "Who pays for data center power",
+   "review": [
+    {
+     "section": "2107",
+     "text": "No portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator.",
+     "look": "which costs are covered"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-utility-dive-utilities-1",
+   "media_url": "https://www.utilitydive.com/news/how-the-permitting-law-creates-opportunity-and-risk-for-electric-utilities/877355/",
+   "speaker": "Utility Dive",
+   "quote": "places a 150-day limit on filing lawsuits over a project’s federal approval and limits who can sue",
+   "about": "Deadline and standing for lawsuits",
+   "review": [
+    {
+     "section": "1110",
+     "text": "is filed not later than 150 days after the date on which",
+     "look": "when the 150 days starts"
+    },
+    {
+     "section": "1110",
+     "text": "is filed by a party alleging (or has an individual member alleging) an actual or imminent injury in fact amounting to a direct harm.",
+     "look": "who may bring a claim"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-utility-dive-utilities-2",
+   "media_url": "https://www.utilitydive.com/news/how-the-permitting-law-creates-opportunity-and-risk-for-electric-utilities/877355/",
+   "speaker": "Utility Dive",
+   "quote": "it contains language aimed at preventing the revocation or suspension of previously issued federal permits",
+   "about": "Protection for issued permits",
+   "review": [
+    {
+     "section": "1401",
+     "text": "a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026,",
+     "look": "which permits are covered and the exceptions that follow"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-utility-dive-utilities-3",
+   "media_url": "https://www.utilitydive.com/news/how-the-permitting-law-creates-opportunity-and-risk-for-electric-utilities/877355/",
+   "speaker": "Utility Dive",
+   "quote": "eliminating the federal right of first refusal for incumbent utilities",
+   "about": "Who may build regional lines",
+   "review": [
+    {
+     "section": "2105",
+     "text": "a Federal right of first refusal is prohibited with respect to a transmission facility selected in a regional or interregional transmission plan for the purposes of cost allocation",
+     "look": "which facilities are covered"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-utility-dive-utilities-4",
+   "media_url": "https://www.utilitydive.com/news/how-the-permitting-law-creates-opportunity-and-risk-for-electric-utilities/877355/",
+   "speaker": "Utility Dive",
+   "quote": "it requires transmission planning regions to file consolidated interconnection and regional transmission planning processes",
+   "about": "Joint grid planning and interconnection",
+   "review": [
+    {
+     "section": "2106",
+     "text": "shall issue a rule requiring each Transmission Organization to file a consolidated interconnection and regional transmission planning process",
+     "look": "which entities must file"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-utility-dive-utilities-5",
+   "media_url": "https://www.utilitydive.com/news/how-the-permitting-law-creates-opportunity-and-risk-for-electric-utilities/877355/",
+   "speaker": "Utility Dive",
+   "quote": "FERC also can now require utilities subject to its jurisdiction to make cost-effective grid upgrades and determine a penalty",
+   "about": "Required grid upgrades and penalties",
+   "review": [
+    {
+     "section": "2109",
+     "text": "whenever the benefits of doing so would exceed the costs.",
+     "look": "when the upgrades are required"
+    },
+    {
+     "section": "2109",
+     "text": "determine a penalty for any public utility that fails to deploy the relevant grid-enhancing advanced transmission technologies",
+     "look": "what the penalty covers"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-15-utility-dive-utilities-6",
+   "media_url": "https://www.utilitydive.com/news/how-the-permitting-law-creates-opportunity-and-risk-for-electric-utilities/877355/",
+   "speaker": "Utility Dive",
+   "quote": "The law also requires utilities to consider or incorporate grid-enhancing technologies and flexible loads.",
+   "about": "Grid technologies and flexible loads",
+   "review": [
+    {
+     "section": "2109",
+     "text": "evaluate their transmission systems to assess all technically achievable opportunities to deploy grid-enhancing advanced transmission technologies",
+     "look": "what utilities must evaluate"
+    },
+    {
+     "section": "2107",
+     "text": "to provide for a lower cost of transmission service for eligible computational load customers seeking transmission service on behalf of computational load owners and computational load operators that elect non-firm transmission service",
+     "look": "who offers and who elects non-firm service"
+    }
+   ]
   }
  ],
  "skipped": [
