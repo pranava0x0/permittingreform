@@ -387,3 +387,11 @@ Full validation: `make check PY=python3.12` passed (403 Python tests plus Node t
 Verified the specific section 1401 clauses in official enrolled H.R. 2347. Corrected the current-law overview's eligibility date and separated ordinary relief, enhanced bad-faith recovery and the payment judgment requirement. Added passed-version evidence to the existing sentence citation pipeline and enrolled-text links in interactive and no-JavaScript views, avoiding draft-page links for these sentences. Historical draft analysis and S. 5848 status remain unchanged. Browser verification opened Issued permits with and without JavaScript; both show the corrected date and conditions. No agents, paid inference or publication; tokens not separately metered.
 
 Validation: `make check PY=python3.12` passed (404 Python tests, Node tests and all gates); the overview regression fails with the old wording. Final rebuild and targeted regression passed. The signed-law evidence is checked against the saved passed section, with the specific clauses independently read in the official enrolled text. Local-only correction.
+
+## December 25, 2026: Astra review before shipping
+
+The user authorized push, review, merge and deployment. Astra reviewed the two local fixes and found two gaps: the saved excerpts did not include every material condition in the summary, and a cancelled review could retain a running decision clock.
+
+Expanded the four excerpts to complete passed-text clauses, checked their material phrases in the regression, and stopped decision clocks for cancelled or reclassified reviews without a valid decision. A dated valid decision still determines the result.
+
+Astra rechecked both fixes: 19 focused tests and 12 independent clock cases passed, with no further findings. Tools were local reads and tests; no paid API call or nested agents. Token use was not separately metered. The review was useful because it tested the saved evidence and terminal state together with the chronology fix.

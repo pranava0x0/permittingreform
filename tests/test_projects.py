@@ -386,6 +386,19 @@ class Clocks(unittest.TestCase):
             self.assertEqual(c["rod"]["result"], "met")
             self.assertEqual(c["rod"]["days_used"], 19)
 
+    def test_cancelled_review_has_no_running_decision_clock(self):
+        for status in ("Cancelled", "Class of Action Changed"):
+            events = [self.ev("notice_of_intent", "2026-12-04"),
+                      self.ev("final_eis", "2027-01-01"),
+                      self.ev("record_of_decision", "2026-12-28")]
+            c = C.review_clock(self.proc(status=status), events, "2027-03-01")
+            self.assertEqual(c["rod"]["result"], "ended")
+            self.assertIsNone(c["rod"]["days_used"])
+            events.append(self.ev("record_of_decision", "2027-01-20"))
+            c = C.review_clock(self.proc(status=status), events, "2027-03-01")
+            self.assertEqual(c["rod"]["result"], "met")
+            self.assertEqual(c["rod"]["days_used"], 19)
+
     def test_leap_day(self):
         self.assertEqual(C.add_years("2024-02-29", 1), "2025-02-28")
 

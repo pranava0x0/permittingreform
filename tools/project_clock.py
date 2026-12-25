@@ -146,7 +146,7 @@ def review_clock(process: dict, events: list, as_of: str) -> Optional[dict]:
     clock["agency_target"] = agency
 
     if kind in ("eis", "seis") and end_ev and end_ev["type"] != "record_of_decision":
-        clock["rod"] = rod_clock(end, _first(events, ROD, not_before=end), as_of, state, evidence="dashboard")
+        clock["rod"] = rod_clock(end, _first(events, ROD, not_before=end), as_of, "ended" if ended else state, evidence="dashboard")
     return clock
 
 
@@ -166,7 +166,7 @@ def rod_clock(final_date: str, rod_ev: Optional[dict], as_of: str, state: str, *
     if evidence != "dashboard" and result == "overdue":
         result = "no_rod_found"
     out.update({"limit_days": ROD_DAYS, "due": due, "result": result,
-                "days_used": days_between(final_date, rod or as_of)})
+                "days_used": days_between(final_date, rod or as_of) if rod or state != "ended" else None})
     return out
 
 
