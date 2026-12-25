@@ -20,6 +20,16 @@ A rule that fires on 1% of sessions does not belong in the 100% file. When you l
 
 ---
 
+## One folder per Mac (this repo)
+
+Pranava, 2026-12-25: "stop forking out new folders ... keep it all int he permittingreform folder. one on mac mini, one on macbookair."
+
+- On either Mac, work in the one existing checkout. Never add a git worktree, a clone or a copy of the repo, including under `/tmp` and `.claude/worktrees`. Start a branch with `git switch` in place.
+- If the checkout has uncommitted work or another session is using it, stop and say what is there. Untracked `.sessions/context-*.json` files do not count; leave them alone. Do not stash, discard or copy around it.
+- This wins over any note below or in the companion files that suggests a worktree or a separate checkout. Cloud containers are not affected.
+
+---
+
 ## North star: ship small things that work end-to-end
 
 One rule drives the rest: **build the smallest version that works, then add only what the next real user need demands.** (Karpathy: "make it work, then make it good." levels.io: "ship it ugly, ship it now.") A working ugly thing teaches more in a day than a plan teaches in a month.
