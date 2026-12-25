@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "results": {
   "http://legal-planet.org/2026/11/08/the-revised-permitting-reform-bill/": {
    "cls": "ok",
@@ -222,19 +222,19 @@
    ]
   },
   "https://bipartisanpolicy.org/explainer/explaining-the-senate-permitting-bill-the-bipartisan-american-affordability-and-jobs-act/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "timeline.2026-11-09-house-suspension-nuclear.source"
    ]
   },
   "https://bipartisanpolicy.org/explainer/the-bipartisan-american-affordability-and-jobs-act-baaja-implementation-tracker/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-12-15-bpc-implementation-tracker"
    ]
@@ -306,19 +306,19 @@
    ]
   },
   "https://bpcaction.org/bipartisan-stakeholders-urge-comprehensive-energy-permitting-reform/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-01-27-bipartisan-policy-center-action-bipartisan-stakeholders-urge"
    ]
   },
   "https://bpcaction.org/resource/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act-this-year/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "people.michele-stockwell.source",
     "people.michele-stockwell.quote",
@@ -1202,10 +1202,10 @@
    ]
   },
   "https://elpc.org/news/groups-urge-senate-committee-to-protect-states-tribes-clean-water-authority/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-07-01-environmental-law-policy-center-groups-urge-senate-committee"
    ]
@@ -1278,6 +1278,15 @@
    "status": 200,
    "where": [
     "media.2026-11-30-fas-build-a-better-baaja-add-state-capacity"
+   ]
+  },
+  "https://fas.org/publication/three-wishes-to-improve-baaja-state-level": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-15-fas-three-wishes-states"
    ]
   },
   "https://firstalert7.com/2026/11/30/i-urge-my-colleagues-rep-pfluger-urges-house-pass-permitting-reform-bill/": {
@@ -2580,11 +2589,10 @@
    ]
   },
   "https://lufkindailynews.com/news_reuters/national/trump-signs-energy-and-infrastructure-permitting-bill-into-law/article_67ba118c-5b2c-5762-88be-ac61639e7c62.html": {
-   "browser": "2026-12-24",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 429",
-   "status": 429,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-12-03-reuters-via-lufkin-daily-news-trump-signs-energy-and-infras"
    ]
@@ -3083,6 +3091,15 @@
    "status": 200,
    "where": [
     "media.2026-11-25-american-prospect-taking-ai-safety-seriously"
+   ]
+  },
+  "https://prospect.org/2026/12/23/permitting-reform-bipartisan-american-affordability-jobs-act-baaja": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-23-prospect-more-permitting-reform"
    ]
   },
   "https://publicenterprise.org/the-bipartisan-permitting-bill-gets-transmission-right-2/": {
@@ -4587,6 +4604,15 @@
    "status": 200,
    "where": [
     "media.2025-12-17-beveridge-diamond-house-approves-sweeping-clean-water-act-ref"
+   ]
+  },
+  "https://www.bdlaw.com/publications/turning-the-tide-baaja-and-epas-final-rule-reshape-clean-water-act-section-401-permitting/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-17-beveridge-diamond-section-401"
    ]
   },
   "https://www.bennet.senate.gov/2026/11/10/bennet-statement-on-permitting-reform-vote/": {
@@ -6578,6 +6604,15 @@
     "media.2026-03-10-crs-in-focus-if13180-speed-act-as-passed-by-the-house"
    ]
   },
+  "https://www.everycrsreport.com/reports/IN12768.html": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-23-crs-data-center-provisions"
+   ]
+  },
   "https://www.everycrsreport.com/reports/LSB11260.html": {
    "cls": "ok",
    "kind": "page",
@@ -7711,6 +7746,15 @@
     "media.2026-12-03-sen-john-hoeven-hoeven-joins-president-trump-as-bipartisan-permitting"
    ]
   },
+  "https://www.hollandhart.com/baaja-set-to-improve-geothermal-leasing-exploration-and-permitting-on-federal-lands": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-21-holland-hart-geothermal"
+   ]
+  },
   "https://www.hollandhart.com/federal-court-halts-wind-and-solar-permitting-freeze": {
    "cls": "ok",
    "kind": "page",
@@ -7964,6 +8008,15 @@
    "status": 200,
    "where": [
     "media.2026-11-12-kunc-boise-state-public-radi-indigenous-leaders-voice-concerns-about-sovereignt"
+   ]
+  },
+  "https://www.kunc.org/2026-12-24/new-energy-permitting-rules-please-fossil-fuel-industry-also-renewable-energy-advocates": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-24-kunc-npr-roan-plateau"
    ]
   },
   "https://www.kunc.org/news/2026-11-16/a-golden-opportunity-or-fatally-flawed-colorado-environmental-groups-sound-the-alarm-on-federal-permitting-reform-raising-concerns-about-development-on-public-lands": {
@@ -9403,10 +9456,10 @@
    ]
   },
   "https://www.santafenewmexican.com/news/briefs/how-they-voted-nov-15-2026/article_9f223b42-50ef-45d1-95a4-0f0a54bed5c3.html": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 429",
-   "status": 429,
+   "note": "",
+   "status": 200,
    "where": [
     "people.shelley-moore-capito.source",
     "people.shelley-moore-capito.quote",
@@ -9825,6 +9878,15 @@
     "media.2026-12-11-state-support-center-state-guide-to-the-bipartisan-american-affordability-and-jo"
    ]
   },
+  "https://www.statesupportcenter.org/newsletter/what-baaja-means-for-states": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-22-state-support-center-states"
+   ]
+  },
   "https://www.stevevladeck.com/p/263-congress-should-press-pause-on": {
    "cls": "ok",
    "kind": "page",
@@ -10008,6 +10070,15 @@
    "status": 200,
    "where": [
     "timeline.2025-04-11-ferc-order-1920-b-rehearing.source"
+   ]
+  },
+  "https://www.troutmanenergyreport.com/2026/12/baajas-federal-power-act-amendments-what-takes-effect-now-and-what-comes-next": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-16-troutman-federal-power-act"
    ]
   },
   "https://www.ttnews.com/articles/house-permitting-overhaul": {
@@ -10628,7 +10699,7 @@
   "https://www.washingtonsun.com/congress/senators-release-bipartisan-american-affordability-and-jobs-act-permitting-reform": {
    "cls": "ok",
    "kind": "page",
-   "note": "read with curl",
+   "note": "",
    "status": 200,
    "where": [
     "people.aidan-mackenzie.source",
@@ -10639,7 +10710,7 @@
   "https://www.washingtonsun.com/energy-environment/climate-green-groups-reform-scrambling-left-democrats": {
    "cls": "ok",
    "kind": "page",
-   "note": "TimeoutError: The read operation timed out",
+   "note": "",
    "status": 200,
    "where": [
     "timeline.2026-10-13-185-groups-back-door-deal-letter.source",
@@ -10649,7 +10720,7 @@
   "https://www.washingtonsun.com/energy-environment/senate-advanced-bipartisan-permitting-reform?redirected=notus_org": {
    "cls": "ok",
    "kind": "page",
-   "note": "read with curl",
+   "note": "",
    "status": 200,
    "where": [
     "people.catherine-cortez-masto.source",
@@ -10660,7 +10731,7 @@
   "https://www.washingtonsun.com/whitehouse/trump-officials-tease-projects-to-move-as-he-signs-permitting-bill": {
    "cls": "ok",
    "kind": "page",
-   "note": "TimeoutError: The read operation timed out",
+   "note": "",
    "status": 200,
    "where": [
     "media.2026-12-03-the-washington-sun-trump-officials-tease-projects-to-move-as-he"
@@ -10696,6 +10767,15 @@
    "status": 403,
    "where": [
     "media.2026-12-02-waste-dive-waste-and-recycling-industry-praises-permitting-"
+   ]
+  },
+  "https://www.wataugademocrat.com/news/regional/new-federal-law-changes-permitting-for-big-projects/article_2af5bd8b-a76c-4aa9-ba50-2b68846023d9.html": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-24-watauga-democrat-faster-permits"
    ]
   },
   "https://www.wbng.com/2026/12/04/trump-signs-baaja-permitting-bill-environmental-group-says-it-could-ease-constitution-pipeline-approval/": {
@@ -11000,6 +11080,15 @@
     "media.2026-11-12-western-livestock-journal-senate-advances-bill-overhauling"
    ]
   },
+  "https://www.wmra.org/2026-12-16/federal-government-invokes-baaja-in-corridor-h-highway-lawsuit": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-16-wmra-corridor-h"
+   ]
+  },
   "https://www.womblebonddickinson.com/us/node/21451": {
    "cls": "ok",
    "kind": "page",
@@ -11030,6 +11119,15 @@
    "status": 200,
    "where": [
     "media.2026-11-19-world-resources-institute-expert-q-a-what-a-new-transmission-and-permitting-bil"
+   ]
+  },
+  "https://www.wvgazettemail.com/news/energy_and_environment/in-baajas-wake-path-to-suing-over-environmental-harm-concerns-in-wv-is-narrowing/article_beaec135-1647-4633-845c-209ded4139ef.html": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-22-gazette-mail-lawsuits"
    ]
   },
   "https://www.wvva.com/2026/12/04/trump-signs-capito-backed-federal-permitting-reform/": {
