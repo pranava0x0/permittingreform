@@ -120,7 +120,18 @@
       }).join("");
       out += "<section class=\"prev\"><h3>" + esc(rv[0]) + " <span>" + esc(rv[1]) + "</span></h3><ol>" + steps + "</ol></section>";
     });
-    if (!rec.r.length) out += "<p class=\"empty\">No dated step reported.</p>";
+    if (rec.u && rec.u.length) {
+      var unknown = rec.u.map(function (x) {
+        var reported = x[4] ? Object.keys(x[4]).map(function (key) {
+          return ({datetime: "Reported completion", target: "Agency target", baseline: "Original plan"}[key]) + ": " + esc(x[4][key]);
+        }).join("; ") : "";
+        return "<li><span>" + esc(x[0]) + "</span>: <strong>" + esc(x[1]) + "</strong>" +
+          " <small>Source " + esc(x[2]) + (x[3] ? "; action " + esc(x[3]) : "") + "</small>" + (reported ? "<p>Source also reports: " + reported + "</p>" : "") + "</li>";
+      }).join("");
+      out += "<details class=\"undated-evidence\"><summary>" + rec.u.length + " source rows outside the dated timeline</summary>" +
+        "<p>These rows are outside the scored timeline. Unknown dates do not establish completion, delay or a missed deadline. Not applicable is the source's designation.</p><ul>" + unknown + "</ul></details>";
+    }
+    if (!rec.r.length) out +=  "<p class=\"empty\">No dated step available for scoring.</p>";
     return out;
   }
   function fill(details) {

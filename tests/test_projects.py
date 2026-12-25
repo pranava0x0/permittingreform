@@ -1,4 +1,5 @@
 """Project sources (tools/sources/), clocks (tools/project_clock.py) and the files they write."""
+import hashlib
 import gzip
 import json
 import sys
@@ -399,6 +400,18 @@ class Clocks(unittest.TestCase):
             self.assertEqual(c["rod"]["result"], "met")
             self.assertEqual(c["rod"]["days_used"], 19)
 
+    def test_source_not_applicable_dates_do_not_start_or_finish_clocks(self):
+        start = self.ev("notice_of_intent", "2026-12-04")
+        end = self.ev("final_eis", "2027-01-01")
+        end["not_applicable"] = True
+        c = C.review_clock(self.proc(), [start, end], "2027-03-01")
+        self.assertIsNone(c["end"])
+        self.assertEqual(c["status"], "open")
+        start["not_applicable"] = True
+        c = C.review_clock(self.proc(), [start, end], "2027-03-01")
+        self.assertIsNone(c["start"])
+        self.assertIsNone(c["law"]["basis"])
+
     def test_leap_day(self):
         self.assertEqual(C.add_years("2024-02-29", 1), "2025-02-28")
 
@@ -409,6 +422,38 @@ class Clocks(unittest.TestCase):
 class RawSnapshot(unittest.TestCase):
     """AGENTS.md, "Ingesting a source's structured API", step 3: the raw responses are committed next to the
     parsed output, and re-parsing them offline gives back the committed files byte for byte."""
+
+    def test_every_dashboard_row_has_dated_or_excluded_evidence(self):
+        from sources.common import Snapshot
+        snapshot = Snapshot(ROOT / "data/projects/raw/dashboard")
+        rows = []
+        for url, meta in snapshot.manifest().items():
+            raw = snapshot.get(url)  # verifies the stored SHA-256
+            self.assertEqual(len(raw), meta["byte_size"])
+            payload = json.loads(raw)
+            if isinstance(payload, list) and payload and "unique_id" in payload[0]:
+                rows.extend(payload)
+        events = {x["id"]: x for x in json.loads((ROOT / "data/projects/events.json").read_text())["records"] if x["id"].startswith("dashboard:")}
+        excluded = {x["id"]: x for x in json.loads((ROOT / "data/projects/excluded.json").read_text())["records"]}
+        self.assertEqual(len(rows), len(events) + len(excluded))
+        self.assertFalse(events.keys() & excluded.keys())
+        self.assertEqual({"dashboard:" + r["unique_id"] for r in rows}, events.keys() | excluded.keys())
+        projects = {x["id"] for x in json.loads((ROOT / "data/projects/projects.json").read_text())["records"]}
+        self.assertEqual(projects, {"dashboard:" + r["project_id"] for r in rows})
+        fields = {"datetime": "action_milestone_completion_actual", "target": "action_milestone_completion_target", "baseline": "action_milestone_baseline_target"}
+        for r in rows:
+            key = "dashboard:" + r["unique_id"]
+            record = events.get(key) or excluded[key]
+            self.assertEqual(record["project_id"], "dashboard:" + r["project_id"])
+            self.assertEqual(record["parent_process_id"], "dashboard:" + r["action_id"] if r.get("action_id") else None)
+            if key in events:
+                self.assertEqual(record.get("not_applicable", False), r.get("action_milestone_na") is True)
+                for field, source in fields.items():
+                    self.assertEqual(record.get(field), D.day(r.get(source)))
+            else:
+                self.assertEqual(record["reason"], "no_action" if not r.get("action_id") else "no_dates")
+                self.assertEqual(record["not_applicable"], r.get("action_milestone_na") is True)
+                self.assertEqual(record["raw_dates"], {k: r.get(k) for k in fields.values()})
 
     def test_committed_snapshot_rebuilds_the_committed_files(self):
         committed = sorted((ROOT / "data/projects").glob("*.json"))

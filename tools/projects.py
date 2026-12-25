@@ -216,7 +216,7 @@ def assemble(dash: dict, fr: dict, existing_crosswalk: list) -> dict:
 
     crosswalk = propose_matches(projects, processes, notices, existing_crosswalk)
     return {"projects": projects, "processes": processes, "events": events, "notices": notices,
-            "clocks": clocks, "crosswalk": crosswalk}
+            "clocks": clocks, "crosswalk": crosswalk, "excluded": dash.get("excluded", [])}
 
 
 def summarize(out: dict) -> dict:
@@ -226,6 +226,9 @@ def summarize(out: dict) -> dict:
     results = Counter(f"{c['law']['basis']}:{c['law']['result']}" for c in reviews if c["law"]["basis"])
     rod = Counter(f"{c['rod']['basis']}:{c['rod'].get('result')}" for c in clocks if c.get("rod") and c["rod"]["basis"])
     return {
+        "excluded timeline rows": dict(sorted(Counter(x["reason"] for x in out.get("excluded", [])).items())),
+        "undated not applicable": sum(x["reason"] == "no_dates" and x["not_applicable"] for x in out.get("excluded", [])),
+        "undated unknown": sum(x["reason"] == "no_dates" and not x["not_applicable"] for x in out.get("excluded", [])),
         "projects": len(out["projects"]),
         "projects open": sum(1 for p in out["projects"] if p["current_status"] in OPEN_STATUSES),
         "projects open by status": dict(sorted(Counter(p["current_status"] for p in out["projects"] if p["current_status"] in OPEN_STATUSES).items())),
@@ -254,6 +257,7 @@ ABOUT = {
     "notices": "Federal Register notices of intent, notices of availability and records of decision since 2023-06-03, "
                "classified by title. project_ids is set only by an exact id join or a confirmed crosswalk row.",
     "clocks": "Review clocks. See tools/project_clock.py and docs/redesign-plan.md for which limit binds which review.",
+    "excluded": "Dashboard source rows excluded from chronological events: no_action means no parent action; no_dates means no usable actual, target or baseline date. not_applicable is the source flag, not an inference. IDs and raw date fields are retained. Actual is reported completion, target is the current agency plan and baseline is the original plan; neither plan is a statutory deadline.",
     "crosswalk": "Proposed title matches between Dashboard EIS projects and Federal Register records. A person sets status "
                  "to confirmed or rejected; a re-run keeps that and joins confirmed pairs.",
 }
@@ -263,7 +267,7 @@ def write_all(out: dict, meta: dict, dest: Path | None = None) -> dict:
     dest = dest or OUT
     dest.mkdir(parents=True, exist_ok=True)
     sizes = {}
-    for key in ("projects", "processes", "events", "notices", "clocks", "crosswalk"):
+    for key in ("projects", "processes", "events", "notices", "clocks", "crosswalk", "excluded"):
         sizes[f"{key}.json"] = write_records(dest / f"{key}.json", {"what": ABOUT[key], **meta}, out[key])
     return sizes
 

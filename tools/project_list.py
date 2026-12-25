@@ -142,6 +142,10 @@ def load(src: Path | None = None) -> tuple[list[dict], dict]:
     for c in recs("clocks.json"):
         if (c.get("law") or {}).get("basis") and c.get("days_used") is not None:
             clocks[c["project_id"]].append(c)
+    excluded = collections.defaultdict(list)
+    if (src / "excluded.json").exists():
+        for row in recs("excluded.json"):
+            excluded[row["project_id"]].append(row)
     out = []
     for p in recs("projects.json"):
         if p["current_status"] not in OPEN_STATUSES:
@@ -150,7 +154,16 @@ def load(src: Path | None = None) -> tuple[list[dict], dict]:
         for ev in events.get(p["id"], []):
             proc = procs.get(ev["parent_process_id"])
             base, target, actual = (_day(ev.get(k)) if _usable(ev, k) else None for k in ("baseline", "target", "datetime"))
-            if proc is None or not (base or target or actual):
+            if proc is None:
+                continue
+            if ev.get("not_applicable"):
+                excluded[p["id"]].append({"id": ev["id"], "name": step_name(ev), "reason": "source_not_applicable",
+                                          "not_applicable": True, "parent_process_id": ev["parent_process_id"],
+                                          "dates": {k: ev[k] for k in ("datetime", "target", "baseline") if ev.get(k)}})
+                continue
+            if not (base or target or actual):
+                excluded[p["id"]].append({"id": ev["id"], "name": step_name(ev), "reason": "unusable_dates",
+                                          "not_applicable": False, "parent_process_id": ev["parent_process_id"]})
                 continue
             done = actual is not None and actual <= today
             now = actual if done else target
@@ -187,7 +200,7 @@ def load(src: Path | None = None) -> tuple[list[dict], dict]:
         out.append({"id": p["id"], "n": p["id"].split(":", 1)[1], "title": " ".join(p["title"].split()), "lead": p["lead_agency"],
                     "lead_short": short, "state_led": is_state, "bureau": p.get("lead_bureau") or "",
                     "state": p.get("state") or "", "sector": p.get("sector") or "", "sponsor": (p.get("sponsor") or "").strip(),
-                    "url": p["url"], "steps": steps, "status": status, "clocks": cl,
+                    "url": p["url"], "category": p.get("category") or "Not reported", "steps": steps, "undated": excluded[p["id"]], "status": status, "clocks": cl,
                     # the step to watch: the next one ahead, or the most recent one the project is stuck on
                     "next": ahead[0] if ahead else overdue[-1] if overdue else None})
     if not out:
@@ -219,6 +232,14 @@ def clock_key(p: dict) -> str:
 
 def row(p: dict, more: bool) -> str:
     n = p["next"]
+    undated = p.get("undated", [])
+    na = sum(x["not_applicable"] and x["reason"] != "no_action" for x in undated)
+    missing = sum(x["reason"] == "no_action" for x in undated)
+    unknown = len(undated) - na - missing
+    evidence = (f'<p>Outside the dated timeline: {unknown} dates unknown or unusable; {na} not applicable; '
+                f'{missing} without an action ID. These do not establish delay or completion. '
+                '<a href="https://github.com/pranava0x0/permittingreform/blob/main/data/projects/excluded.json">Undated source records</a></p>') if undated else ""
+    n = p["next"]
     if n:
         late = n["st"] == "l"
         nxt = (f'<span class="next{" is-late" if late else ""}"><span class="nn">{e(n["name"])}</span> '
@@ -239,7 +260,7 @@ def row(p: dict, more: bool) -> str:
     return (f'<li class="prow" {attrs}><details id="p-{e(p["n"])}"><summary class="{STATUS_CLASS[p["status"]]}">'
             f'<span class="pt">{e(p["title"])}</span><span class="pm">{e(meta)}</span>{nxt}'
             f'<span class="st">{STATUS[p["status"]]}</span></summary>'
-            f'<div class="pbody" data-pid="{e(p["n"])}"><a class="dash" href="{e(p["url"])}">On the Dashboard</a></div>'
+            f'<div class="pbody" data-pid="{e(p["n"])}"><p>Dashboard category: {e(p.get("category", "Not reported"))}</p>{evidence}<a class="dash" href="{e(p["url"])}">On the Dashboard</a></div>'
             f'</details></li>')
 
 
@@ -301,6 +322,11 @@ def payload(projects: list[dict], summary: dict) -> dict:
                             [[s["name"], s["base"].isoformat() if s["base"] and s["base"] != s["now"] else None,
                               s["now"].isoformat() if s["now"] else None, s["st"]] for s in ss]])
         rec: dict = {"r": reviews}
+        rec["g"] = p.get("category", "Not reported")
+        if p.get("undated"):
+            rec["u"] = [[x["name"], "No parent action reported" if x["reason"] == "no_action" else
+                         "Not applicable (dates also reported)" if x["reason"] == "source_not_applicable" else "Date unusable" if x["reason"] == "unusable_dates" else "Not applicable" if x["not_applicable"] else "Date unknown", x["id"], x["parent_process_id"], x.get("dates")]
+                        for x in p["undated"]]
         if p["clocks"]:
             c = p["clocks"][0]
             rec["c"] = [c["review"], c["law"]["limit"], c["law"]["limit_days"], c["days_used"], c["law"]["result"], c["start"]["date"], c["law"]["due"]]
