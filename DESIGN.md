@@ -132,3 +132,5 @@ These carry the bill content from the earlier site, and its rules hold:
 - Vote tables use no party colours and no green or red for yea and nay.
 
 The earlier design and its dated decisions are in `LEDGER.md` under 2026-12-14.
+
+Project steps with unknown or unusable dates appear in a separate collapsed evidence list. Keep the source not-applicable flag distinct from unknown dates and missing action IDs. Show the Dashboard category without turning a transparency listing into a claim of statutory coverage.

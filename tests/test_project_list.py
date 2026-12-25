@@ -51,6 +51,11 @@ def fixture(tmp: Path) -> Path:
                                                                   "result": "overdue", "due": "2026-11-01"}},
                         {"project_id": "dashboard:3", "process_id": "dashboard:p3", "review": "ea", "days_used": 10, "status": "complete",
                          "start": {"date": "2020-01-01"}, "law": {"basis": None}}])
+    put("excluded.json", [
+        {"id": "undated:1", "project_id": "dashboard:2", "parent_process_id": "dashboard:p2", "name": "Unknown step", "reason": "no_dates", "not_applicable": False},
+        {"id": "undated:2", "project_id": "dashboard:2", "parent_process_id": "dashboard:p2", "name": "Unused template", "reason": "no_dates", "not_applicable": True},
+        {"id": "undated:3", "project_id": "dashboard:2", "parent_process_id": None, "name": "No action", "reason": "no_action", "not_applicable": True},
+    ])
     (tmp / "summary.json").write_text(json.dumps({"as_of": {"dashboard": AS_OF}}), encoding="utf-8")
     return tmp
 
@@ -95,6 +100,31 @@ class Fixture(unittest.TestCase):
         self.assertNotIn("Scoping", st)
         self.assertIsNone(st["Draft environmental assessment"]["base"])
         self.assertEqual(st["Draft environmental assessment"]["now"].isoformat(), "2027-10-27")
+
+    def test_undated_evidence_never_changes_chronology_or_status(self):
+        rec = pl.payload(self.projects, self.summary)["projects"]["2"]
+        self.assertEqual({x[1] for x in rec["u"]}, {"Date unknown", "Not applicable", "No parent action reported"})
+        self.assertEqual({x[2] for x in rec["u"]}, {"undated:1", "undated:2", "undated:3"})
+        self.assertEqual(self.by["2"]["status"], "ok")
+        self.assertFalse(any(s[0] == "Unknown step" for rv in rec["r"] for s in rv[2]))
+        html = pl.body(self.projects, self.summary)
+        self.assertIn("1 dates unknown or unusable; 1 not applicable; 1 without an action ID", html)
+        # Flagged dates remain evidence even though they cannot form a dated step.
+        self.assertEqual(pl.payload(self.projects, self.summary)["projects"]["1"]["u"][0][1], "Date unusable")
+
+    def test_not_applicable_dates_stay_out_of_scored_steps(self):
+        path = Path(self.tmp.name) / "events.json"
+        data = json.loads(path.read_text())
+        row = next(x for x in data["records"] if x["id"] == "e2")
+        row["not_applicable"] = True
+        path.write_text(json.dumps(data))
+        projects, summary = pl.load(Path(self.tmp.name))
+        project = next(x for x in projects if x["n"] == "2")
+        self.assertFalse(any(s["name"] == pl.step_name(row) for s in project["steps"]))
+        record = pl.payload(projects, summary)["projects"]["2"]
+        evidence = next(x for x in record["u"] if x[2] == "e2")
+        self.assertEqual(evidence[1], "Not applicable (dates also reported)")
+        self.assertEqual(evidence[4]["target"], row["target"])
 
     def test_titles_lose_doubled_spaces(self):
         self.assertEqual(self.by["1"]["title"], "Project 1")

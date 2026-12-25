@@ -248,7 +248,17 @@ def normalize(raw: dict) -> dict:
     processes.sort(key=lambda p: int(p["id"].split(":")[1]))
 
     events = []
+    excluded = []
     for r in rows:
+        reason = "no_action" if not r.get("action_id") else "no_dates" if not any(day(r.get(k)) for k in (
+            "action_milestone_completion_actual", "action_milestone_completion_target", "action_milestone_baseline_target")) else None
+        if reason:
+            excluded.append({"id": f"dashboard:{r['unique_id']}", "project_id": f"dashboard:{r['project_id']}",
+                             "parent_process_id": f"dashboard:{r['action_id']}" if r.get("action_id") else None,
+                             "name": r.get("action_milestone_name") or "Unnamed milestone", "reason": reason,
+                             "not_applicable": r.get("action_milestone_na") is True,
+                             "raw_dates": {k: r.get(k) for k in ("action_milestone_completion_actual",
+                                           "action_milestone_completion_target", "action_milestone_baseline_target")}})
         if not r.get("action_id"):
             continue
         actual = day(r.get("action_milestone_completion_actual"))
@@ -287,6 +297,8 @@ def normalize(raw: dict) -> dict:
         for key, value in (("datetime", actual), ("target", target), ("baseline", baseline)):
             if value:
                 event[key] = value
+        if r.get("action_milestone_na") is True:
+            event["not_applicable"] = True
         if flags:
             event["flags"] = flags
         events.append(event)
@@ -302,5 +314,6 @@ def normalize(raw: dict) -> dict:
         "projects": projects,
         "processes": processes,
         "events": events,
+        "excluded": excluded,
         "stats": dict(sorted(stats.items())),
     }

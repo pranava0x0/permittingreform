@@ -104,8 +104,8 @@ Which statutory limit a clock applies is recorded in `docs/redesign-plan.md` und
 
 1. Pass `$select`, `$where`, `$order` and `$limit` as separate parameters; one joined string fails with `query.compiler.malformed`.
 2. A Socrata error is a JSON object, a data page is an array. The check treats any object as an error, whatever the HTTP status.
-3. Each action carries its whole milestone template. Rows with no date are dropped and counted (`milestones with no date` in `summary.json`).
-4. Dates before 1970 and actual dates after the data date are flagged on the event and never start or end a clock.
+3. Each action carries its whole milestone template. Rows with no date are excluded from the dated sequence and retained in `data/projects/excluded.json`, with their source IDs, action IDs, raw date fields and source not-applicable flags. Rows lacking an action ID are retained there with a separate reason. Project details show those records outside the dated timeline; unknown dates never establish completion or lateness.
+4. Dates before 1970 and actual dates after the data date are flagged on the event and never start or end a clock. A source not-applicable flag is retained even when dates are present; those contradictory rows are displayed separately and supply no start, completion or target date to the scored timeline.
 5. Ids for other sources (Federal Register document numbers, BLM NEPA numbers, Corps file numbers) are read from the reference fields into `source_ids`. A notice joins a project only on one of these or on a confirmed crosswalk row.
 
 ### Federal Register notices

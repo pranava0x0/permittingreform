@@ -395,3 +395,12 @@ The user authorized push, review, merge and deployment. Astra reviewed the two l
 Expanded the four excerpts to complete passed-text clauses, checked their material phrases in the regression, and stopped decision clocks for cancelled or reclassified reviews without a valid decision. A dated valid decision still determines the result.
 
 Astra rechecked both fixes: 19 focused tests and 12 independent clock cases passed, with no further findings. Tools were local reads and tests; no paid API call or nested agents. Token use was not separately metered. The review was useful because it tested the saved evidence and terminal state together with the chronology fix.
+
+
+## December 25, 2026: timeline evidence coverage
+
+Replayed the six committed Dashboard responses without downloads and verified hashes and byte sizes. All 24,467 source rows now map to dated events or explicit exclusions, retaining project IDs, parent action IDs and raw date fields. The exclusion file separates 8,364 source-marked not-applicable template rows, 503 unknown-date rows and 49 rows lacking an action. Open-project details show that evidence outside the scored sequence and keep the source category visible.
+
+Astra identified an overlapping-flag count edge case and a prior loss of the not-applicable flag on 304 dated rows. Fixed both. Original date fields and event IDs are preserved; source-marked not-applicable dates do not supply completion, target or clock evidence. This removes 48 false late steps across 47 open projects. Six clock records change, while statutory result classifications remain unchanged. The audit records source coverage and snapshot limitations in docs/timeline-evidence-audit.md. No policy research, new source requests, paid inference or new worktree. Token use was not separately metered.
+
+Validation passed: 409 Python tests, Node tests and all `make check PY=python3.12` gates; 41 checks tests; browser at 375 and 1280px; no-JavaScript evidence counts; source-text escaping. The browser counted 582 project rows before opening evidence. The audit explicitly retains the December 12 data-date limitation. Astra rechecked the evidence mapping and all scored steps with no unresolved findings.

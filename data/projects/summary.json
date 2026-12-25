@@ -5,14 +5,19 @@
  },
  "crosswalk proposed": 107,
  "events": 16306,
+ "excluded timeline rows": {
+  "no_action": 49,
+  "no_dates": 8867
+ },
  "fetched_at": {
   "dashboard": "2026-12-14T01:29:14Z",
   "fr_notices": "2026-12-14T01:29:37Z"
  },
  "file bytes": {
-  "clocks.json": 870210,
+  "clocks.json": 870177,
   "crosswalk.json": 29074,
-  "events.json": 3690940,
+  "events.json": 3697628,
+  "excluded.json": 3129737,
   "notices.json": 503133,
   "processes.json": 1705460,
   "projects.json": 1196465
@@ -67,5 +72,7 @@
    "weekly entries": 757,
    "weekly entries unparsed": 0
   }
- }
+ },
+ "undated not applicable": 8364,
+ "undated unknown": 503
 }

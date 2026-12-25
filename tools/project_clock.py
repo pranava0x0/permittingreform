@@ -52,7 +52,7 @@ def days_between(a: str, b: str) -> int:
 
 def _usable(event: dict, field: str) -> bool:
     """A date is usable unless the normalizer flagged that field; a flag on another field does not count."""
-    return field not in (event.get("flags") or {})
+    return not event.get("not_applicable", False) and field not in (event.get("flags") or {})
 
 
 def _first(events: list, types: tuple, field: str = "datetime", not_before: Optional[str] = None) -> Optional[dict]:
