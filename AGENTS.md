@@ -8,7 +8,7 @@
 
 ## One folder per Mac (this repo)
 
-This applies to every agent, Codex included. On a Mac, work in the one existing checkout and start branches in place with `git switch`. Never add a git worktree, a clone or a copy of the repo, including under `/tmp`. If the checkout has uncommitted work or another session is using it, stop and say so. Full rule: [CLAUDE.md](CLAUDE.md), "One folder per Mac".
+This applies to every agent, Codex included. On a Mac, everything stays inside the one main permittingreform folder: never put a worktree, clone or copy beside it, in `/tmp` or elsewhere outside it. Work in the main checkout and start branches with `git switch`. If it has uncommitted work or another session is using it, use a worktree at `.claude/worktrees/<name>` inside the folder and remove it once its commits are on GitHub. Full rule: [CLAUDE.md](CLAUDE.md), "One folder per Mac".
 
 ---
 

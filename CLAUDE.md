@@ -22,11 +22,14 @@ A rule that fires on 1% of sessions does not belong in the 100% file. When you l
 
 ## One folder per Mac (this repo)
 
-Pranava, 2026-12-25: "stop forking out new folders ... keep it all int he permittingreform folder. one on mac mini, one on macbookair."
+Pranava, 2026-12-25: "stop forking out new folders ... keep it all int he permittingreform folder. one on mac mini, one on macbookair", then "you can have subfolders, but one main parent" folder.
 
-- On either Mac, work in the one existing checkout. Never add a git worktree, a clone or a copy of the repo, including under `/tmp` and `.claude/worktrees`. Start a branch with `git switch` in place.
-- If the checkout has uncommitted work or another session is using it, stop and say what is there. Untracked `.sessions/context-*.json` files do not count; leave them alone. Do not stash, discard or copy around it.
-- This wins over any note below or in the companion files that suggests a worktree or a separate checkout. Cloud containers are not affected.
+- Each Mac has one main permittingreform folder, and everything lives inside it. Never put a worktree, clone or copy of the repo beside it, in `/tmp` or anywhere else outside it.
+- Work in the main checkout by default: start a branch in place with `git switch`.
+- If the main checkout has uncommitted work or another session is using it, leave that work alone and use a worktree inside the folder, at `.claude/worktrees/<name>`. Remove it with `git worktree remove` (no `--force`) once its commits are on GitHub.
+- Untracked `.sessions/context-*.json` files do not count as uncommitted work; leave them alone.
+- Keep the hierarchy sensible: put a new file where the layout table in [README.md](README.md) says its kind goes, in a clearly named subfolder, and keep research and similar material together under `data/research/`. Add a row to the table when a new kind of file needs a place.
+- This wins over any note below or in the companion files that suggests a checkout outside the folder. Cloud containers are not affected.
 
 ---
 
