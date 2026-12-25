@@ -376,3 +376,22 @@ Built the Dashboard and Federal Register fetchers (`tools/sources/`), `tools/pro
 - Quotes: a cloud run checked 3,060 quotes: 2,776 verified, 203 browser reads, 10 missing, 71 unreachable. All 31 quotes on the day's items verified. The 81 failures were all on main before this run, on pages that answer 403, reset the connection, or (the Washington Examiner's 10) serve only menus. The older-quotes exception applies, so the site keeps the counts from the last full run on the Mac, December 24.
 - Gates: `make check` green; `make links` 0 dead of 1,712; perf, reader paths and UAT passed (the click crawl was not run).
 - Agents: Claude Opus 5.6 (whole run, no subagents).
+## December 25, 2026: bounded project-clock review
+
+Reviewed current upstream adfe0a4 in an isolated worktree; the original checkout was 46 commits behind and had untracked session files. Found 13 saved decision associations predating the final statement they were paired with. Required the decision date to be on or after that statement. The regression fails against upstream and passes with the fix, including selection of a later valid decision. Rebuilt from committed snapshots without downloads; statutory results are unchanged. Project tests: 47 passed. Browser: Projects loaded 582 rows and opened an in-scope project's steps at 375 and 1280px. No agents, policy research, paid inference, push or publication; tokens not separately metered.
+
+Full validation: `make check PY=python3.12` passed (403 Python tests plus Node tests and all build, data, quote, provenance and style gates). Staged secret-pattern scan and sensitive-data review passed. The 3.9 default interpreter cannot parse current upstream syntax; used the installed CI-matching 3.12 without installing dependencies.
+
+## December 25, 2026: issued-permits overview correction
+
+Verified the specific section 1401 clauses in official enrolled H.R. 2347. Corrected the current-law overview's eligibility date and separated ordinary relief, enhanced bad-faith recovery and the payment judgment requirement. Added passed-version evidence to the existing sentence citation pipeline and enrolled-text links in interactive and no-JavaScript views, avoiding draft-page links for these sentences. Historical draft analysis and S. 5848 status remain unchanged. Browser verification opened Issued permits with and without JavaScript; both show the corrected date and conditions. No agents, paid inference or publication; tokens not separately metered.
+
+Validation: `make check PY=python3.12` passed (404 Python tests, Node tests and all gates); the overview regression fails with the old wording. Final rebuild and targeted regression passed. The signed-law evidence is checked against the saved passed section, with the specific clauses independently read in the official enrolled text. Local-only correction.
+
+## December 25, 2026: Astra review before shipping
+
+The user authorized push, review, merge and deployment. Astra reviewed the two local fixes and found two gaps: the saved excerpts did not include every material condition in the summary, and a cancelled review could retain a running decision clock.
+
+Expanded the four excerpts to complete passed-text clauses, checked their material phrases in the regression, and stopped decision clocks for cancelled or reclassified reviews without a valid decision. A dated valid decision still determines the result.
+
+Astra rechecked both fixes: 19 focused tests and 12 independent clock cases passed, with no further findings. Tools were local reads and tests; no paid API call or nested agents. Token use was not separately metered. The review was useful because it tested the saved evidence and terminal state together with the chronology fix.

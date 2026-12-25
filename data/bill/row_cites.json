@@ -1385,14 +1385,16 @@
   "text": "To the maximum extent practicable, not later than December 1, 2028, the Chairman shall develop and implement the ePermit unified interagency data system"
  },
  "hl.certainty.s1": {
-  "claim": "Restricts interference with permits in effect on or after September 16, 2026, subject to listed exceptions including the holder’s request.",
+  "claim": "Restricts interference with permits in effect on or after November 6, 2026, subject to listed exceptions including the holder’s request.",
   "section": "1401",
-  "text": "shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, amend, or alter a Federal authorization or permit in effect on or after September 16, 2026"
+  "version": "passed",
+  "text": "(1) IN GENERAL.—For covered projects or actions, a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026, or take any other action to interfere with or prevent the construction or operation at normal capacity of a project that has secured all necessary Federal authorizations and permits, unless— (A) the Federal department or agency takes such action in response to an order by a court of competent jurisdiction; (B) the holder of the Federal authorization or permit has materially breached the terms of the Federal authorization or permit or otherwise materially violated applicable law; (C) the Federal authorization or permit was obtained through fraud, intentional concealment, or material misrepresentation; (D) such action is necessary to prevent immediate, specific, urgent, substantial, and proximate harm or damage to life, property, human health, the environment, national security, or defense that is based on new information that was not considered in the underlying environmental review process or final agency action for the Federal authorization or permit; (E) the Federal department or agency has received a request from the holder of the Federal authorization or permit for the covered project or action to take such action; or (F) such action is taken pursuant to any applicable law or regulation."
  },
  "hl.certainty.s2": {
-  "claim": "If the agency fails to meet its burden in court, the sponsor is entitled to specified relief, including a court-determined 25 to 50 percent of incurred project costs not otherwise recovered.",
+  "claim": "If the agency fails to meet its burden in court, the permit holder is entitled to reinstatement, specified injunctive relief, and court-determined litigation and delay costs.",
   "section": "1401",
-  "text": "costs in an amount equal to not less than 25 percent and not more than 50 percent of the total of all costs incurred by the non-Federal project sponsor"
+  "version": "passed",
+  "text": "(D) RELIEF.— (i) IN GENERAL.—If, at the conclusion of its review of an action taken by a Federal department or agency under paragraph (1), the court concludes that the Federal department or agency has not met its burden under subparagraph (B), the holder of the Federal authorization or permit for a covered project or action shall be entitled to— (I) the reinstatement of the Federal authorization or permit and the termination of any action by the Federal department or agency preventing the construction or operation of the covered project or action; (II) injunctive relief preventing a Federal department or agency from taking any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a previously granted Federal authorization or permit or take any other action to interfere with or prevent the construction or operation at normal capacity of the covered project or action without first obtaining a court order to that effect from— (aa) the same judge that heard the original matter, assuming that judge continues to sit in the same district; or (bb) if that judge is no longer sitting in the same district, from another judge in the same district; (III) reasonable attorney fees and costs of litigation, as the court determines appropriate; (IV) any costs associated with the applicable delay in the construction or operation of the covered project or action, as the court determines appropriate; and"
  },
  "hl.datacenters.s1": {
   "claim": "Newly connected data-center loads of 20 megawatts or more must cover their incremental electricity costs.",
@@ -1478,5 +1480,17 @@
   "claim": "Extends nationwide permits to 10 years.",
   "section": "1204",
   "text": "striking “five years” and inserting “10 years”"
+ },
+ "hl.certainty.s3": {
+  "claim": "An enhanced award of 25 to 50 percent of incurred development and construction costs not otherwise recovered requires a showing of bad-faith interference.",
+  "section": "1401",
+  "version": "passed",
+  "text": "(V) on a showing that 1 or more Federal agencies interfered with a Federal authorization or permit in bad faith or interfered in bad faith with the construction or operation of a project that has secured all necessary Federal authorizations or permits, costs in an amount not less than 25 percent and not more than 50 percent of the total of all development and construction costs incurred by the holder of the Federal authorization or permit for a covered project or action in connection with the project as of the date of the action and not otherwise recovered under subclause (III) or (IV), which amount shall be determined by the court by taking into consideration—"
+ },
+ "hl.certainty.s4": {
+  "claim": "Payment requires a qualifying final federal court judgment, including a court-approved settlement or consent decree meeting the statutory conditions.",
+  "section": "1401",
+  "version": "passed",
+  "text": "(ii) LIMITATION ON PAYMENTS.— (I) IN GENERAL.—No payment shall be issued under clause (i) or from any other source to resolve any dispute related to a Federal authorization or permit, or to Federal interference in the construction or operation of a project, in the absence of a final judgment from a Federal court of competent jurisdiction authorizing the payment. (II) FINAL JUDGMENT.—For the purposes of subclause (I), a final judgment includes a court-approved settlement or consent decree, subject to the condition that the settlement or consent decree is accompanied by a determination by the court that the settlement or consent decree— (aa) arises from and resolves a dispute within the subject matter jurisdiction of the court; (bb) furthers the objectives of this section, including that the interfered-with project be built and operated; and (cc) is fair, reasonable, and consistent with the public interest."
  }
 }

@@ -24,6 +24,36 @@ CORE, PARAS, ERRORS = build.build()
 
 
 class Build(unittest.TestCase):
+    def test_issued_permits_overview_uses_signed_law_and_explains_relief(self):
+        card = next(h for h in CORE["overview"]["headlines"] if h["id"] == "certainty")
+        self.assertIn("November 6, 2026", card["text"])
+        self.assertNotIn("September 16, 2026", card["text"])
+        self.assertIn("requires a showing of bad-faith interference", card["text"])
+        self.assertIn("qualifying final federal court judgment", card["text"])
+        signed = json.loads((ROOT / "data/bill/passed_sections.json").read_text())
+        sec = next(s for s in signed["sections"] if s["number"] == "1401")
+        citations = json.loads((ROOT / "data/bill/row_cites.json").read_text())
+        for i, sentence in enumerate(card["ts"], 1):
+            record = citations[f"hl.certainty.s{i}"]
+            self.assertEqual(record["version"], "passed")
+            self.assertIsNotNone(billtext.locate(sec["lines"], record["text"]))
+            self.assertIn("BILLS-119hr2347enr", sentence["source_url"])
+            self.assertNotIn("c", sentence)  # never a September draft page citation
+        evidence = [citations[f"hl.certainty.s{i}"]["text"] for i in range(1, 5)]
+        for quote, required in zip(evidence, [
+            ("shall not take", "November 6, 2026", "holder"),
+            ("has not met its burden", "reinstatement", "injunctive relief", "costs of litigation", "applicable delay"),
+            ("on a showing", "bad faith", "25 percent", "50 percent", "development and construction costs", "not otherwise recovered"),
+            ("No payment", "Federal court", "final judgment", "court-approved settlement", "consent decree", "public interest"),
+        ]):
+            normalized = billtext.norm(quote)
+            for phrase in required:
+                self.assertIn(billtext.norm(phrase), normalized)
+        for path in ("tracker.html", "issues.html"):
+            page = (ROOT / "site" / path).read_text()
+            self.assertIn(html.escape(card["text"]) if path == "tracker.html" else html.escape(card["ts"][2]["t"]), page)
+            self.assertIn("BILLS-119hr2347enr", page)
+
     def test_pdf_replacement_invalidates_the_index(self):
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "bill.pdf").write_bytes(b"%PDF-unrelated")
