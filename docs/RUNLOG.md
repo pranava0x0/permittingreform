@@ -376,3 +376,8 @@ Built the Dashboard and Federal Register fetchers (`tools/sources/`), `tools/pro
 - Quotes: a cloud run checked 3,060 quotes: 2,776 verified, 203 browser reads, 10 missing, 71 unreachable. All 31 quotes on the day's items verified. The 81 failures were all on main before this run, on pages that answer 403, reset the connection, or (the Washington Examiner's 10) serve only menus. The older-quotes exception applies, so the site keeps the counts from the last full run on the Mac, December 24.
 - Gates: `make check` green; `make links` 0 dead of 1,712; perf, reader paths and UAT passed (the click crawl was not run).
 - Agents: Claude Opus 5.6 (whole run, no subagents).
+## December 25, 2026: bounded project-clock review
+
+Reviewed current upstream adfe0a4 in an isolated worktree; the original checkout was 46 commits behind and had untracked session files. Found 13 saved decision associations predating the final statement they were paired with. Required the decision date to be on or after that statement. The regression fails against upstream and passes with the fix, including selection of a later valid decision. Rebuilt from committed snapshots without downloads; statutory results are unchanged. Project tests: 47 passed. Browser: Projects loaded 582 rows and opened an in-scope project's steps at 375 and 1280px. No agents, policy research, paid inference, push or publication; tokens not separately metered.
+
+Full validation: `make check PY=python3.12` passed (403 Python tests plus Node tests and all build, data, quote, provenance and style gates). Staged secret-pattern scan and sensitive-data review passed. The 3.9 default interpreter cannot parse current upstream syntax; used the installed CI-matching 3.12 without installing dependencies.

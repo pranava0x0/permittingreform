@@ -146,7 +146,7 @@ def review_clock(process: dict, events: list, as_of: str) -> Optional[dict]:
     clock["agency_target"] = agency
 
     if kind in ("eis", "seis") and end_ev and end_ev["type"] != "record_of_decision":
-        clock["rod"] = rod_clock(end, _first(events, ROD), as_of, state, evidence="dashboard")
+        clock["rod"] = rod_clock(end, _first(events, ROD, not_before=end), as_of, state, evidence="dashboard")
     return clock
 
 
