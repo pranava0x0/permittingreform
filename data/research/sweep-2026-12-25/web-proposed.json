@@ -1,0 +1,454 @@
+{
+ "items": [
+  {
+   "id": "2026-12-23-crs-data-center-provisions",
+   "date": "2026-12-23",
+   "type": "gov_document",
+   "outlet": "Congressional Research Service",
+   "author": "Congressional Research Service",
+   "title": "Data Center Provisions in the Bipartisan American Affordability and Jobs Act of 2026",
+   "url": "https://www.everycrsreport.com/reports/IN12768.html",
+   "summary": "A four-part reading of what the law asks of data centers: electricity reporting, transmission rates, retail rates and a community assistance program at the Energy Department. It says the effect on state-regulated rates is unclear.",
+   "stance": "neutral",
+   "quote": {
+    "text": "It is unclear how BAAJA's ratepayer protection measures might impact retail electricity rates and other matters currently regulated by the states.",
+    "speaker": "Congressional Research Service"
+   },
+   "topics": [
+    "data-centers",
+    "transmission"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "FERC is to direct utilities to charge \"eligible computational load customers\" the embedded cost of transmission service and \"a reasonable assessment, as determined by [FERC], of the incremental cost of transmission service.\"",
+     "speaker": "Congressional Research Service",
+     "about": "Transmission charges for data centers",
+     "sections_hint": [
+      "2107"
+     ]
+    },
+    {
+     "text": "Section 2117 further requires DOE to develop a Data Center Community Toolkit to provide \"plain English\" information to governments about data centers.",
+     "speaker": "Congressional Research Service",
+     "about": "Data center toolkit",
+     "sections_hint": [
+      "2117"
+     ]
+    },
+    {
+     "text": "Section 2114 of BAAJA directs the U.S. Energy Information Administration (EIA) to \"revise Form 861 (or any successor form) … to separately include information from computational load sites\" by 90 days before April 1, 2027.",
+     "speaker": "Congressional Research Service",
+     "about": "Data center electricity reporting",
+     "sections_hint": [
+      "2114"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-prospect-more-permitting-reform",
+   "date": "2026-12-23",
+   "type": "analysis",
+   "outlet": "The American Prospect",
+   "author": "David Dayen",
+   "title": "We Need More Permitting Reform",
+   "url": "https://prospect.org/2026/12/23/permitting-reform-bipartisan-american-affordability-jobs-act-baaja",
+   "summary": "An opinion column. David Dayen expects the law to help the grid and doubts it will do much for affordability. He argues that courts should also be kept from blocking government rules when corporations sue.",
+   "stance": "mixed",
+   "quote": {
+    "text": "BAAJA aligns with this general complaint about over-litigation, but in a very particular way. It responds to the corporations’ version of the complaint",
+    "speaker": "David Dayen, The American Prospect"
+   },
+   "topics": [
+    "courts",
+    "transmission",
+    "data-centers"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": []
+  },
+  {
+   "id": "2026-12-24-kunc-npr-roan-plateau",
+   "date": "2026-12-24",
+   "type": "news",
+   "outlet": "KUNC / NPR",
+   "author": "Rae Solomon",
+   "title": "New energy permitting rules please fossil fuel industry, also renewable energy advocates",
+   "url": "https://www.kunc.org/2026-12-24/new-energy-permitting-rules-please-fossil-fuel-industry-also-renewable-energy-advocates",
+   "summary": "NPR reports from Colorado's Roan Plateau, where Earthjustice is suing over new oil and gas leases. Its lawyer says the law makes that case harder. A Federation of American Scientists analyst says parts of the law are essential to clean energy.",
+   "stance": "reporting",
+   "quote": {
+    "text": "BAAJA could make it extremely difficult to protect places like the Roan Plateau from oil and gas lease sales and any other kind of development on public lands.",
+    "speaker": "Heidi McIntosh, Earthjustice"
+   },
+   "topics": [
+    "fossil",
+    "wind-solar",
+    "courts",
+    "permit-certainty"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The law strips the courts' power to halt projects that violate federal environmental laws.",
+     "speaker": "KUNC / NPR",
+     "about": "Court remedies",
+     "sections_hint": [
+      "1110"
+     ]
+    },
+    {
+     "text": "It sets permits in stone so once they're issued, they can never be revoked, even if they're later deemed illegal.",
+     "speaker": "KUNC / NPR",
+     "about": "Revoking issued permits",
+     "sections_hint": [
+      "1401"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-wmra-corridor-h",
+   "date": "2026-12-16",
+   "type": "news",
+   "outlet": "WMRA",
+   "author": "Randi B. Hagi",
+   "title": "Federal government invokes BAAJA in Corridor H highway lawsuit",
+   "url": "https://www.wmra.org/2026-12-16/federal-government-invokes-baaja-in-corridor-h-highway-lawsuit",
+   "summary": "The government cites the law in a suit over a West Virginia highway that was filed in April. The groups suing say the law covers only later cases. A judge in Washington, D.C., ruled that way in a different case.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The government has now invoked BAAJA in at least two lawsuits that were filed long before the act became law, and one is in our backyard.",
+    "speaker": "WMRA"
+   },
+   "topics": [
+    "courts",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "preliminary injunctive relief is no longer available for plaintiffs’ National Environmental Policy Act claims",
+     "speaker": "Federal defendants, quoted by WMRA",
+     "about": "Preliminary injunctions",
+     "sections_hint": [
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-gazette-mail-lawsuits",
+   "date": "2026-12-22",
+   "type": "news",
+   "outlet": "Charleston Gazette-Mail",
+   "author": "Mike Tony",
+   "title": "In BAAJA's wake, path to suing over environmental harm concerns in WV is narrowing",
+   "url": "https://www.wvgazettemail.com/news/energy_and_environment/in-baajas-wake-path-to-suing-over-environmental-harm-concerns-in-wv-is-narrowing/article_beaec135-1647-4633-845c-209ded4139ef.html",
+   "summary": "The Gazette-Mail describes the law's limits on lawsuits and a December 15 appeals court ruling that also narrows who can sue. The government has cited the law in the Corridor H highway case.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The BAAJA has flipped an onus on the government to look before it leaps onto private citizens to look before they litigate.",
+    "speaker": "Mike Tony, Charleston Gazette-Mail"
+   },
+   "topics": [
+    "courts",
+    "nepa",
+    "clean-water-act"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "It throws out a six-year statute of limitations and gives 150 days for NEPA challenges.",
+     "speaker": "Charleston Gazette-Mail",
+     "about": "Deadline to sue",
+     "sections_hint": [
+      "1110"
+     ]
+    },
+    {
+     "text": "Under the BAAJA, sending a case back to a lower court is the only remedy for a NEPA violation.",
+     "speaker": "Charleston Gazette-Mail",
+     "about": "Court remedies",
+     "sections_hint": [
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-watauga-democrat-faster-permits",
+   "date": "2026-12-24",
+   "type": "news",
+   "outlet": "Watauga Democrat",
+   "author": "Lorelei Roberts",
+   "title": "Faster permits, narrower reviews: What a new federal law changes",
+   "url": "https://www.wataugademocrat.com/news/regional/new-federal-law-changes-permitting-for-big-projects/article_2af5bd8b-a76c-4aa9-ba50-2b68846023d9.html",
+   "summary": "A North Carolina paper outlines the law and asks the mayor of Boone, who also organizes for an endangered species group, about it. He says permitting reform is needed and that this trade was not worth it.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The good part of it is that permitting reform is needed; this country has made getting a lot of things done very difficult",
+    "speaker": "Dalton George, Mayor of Boone, North Carolina"
+   },
+   "topics": [
+    "clean-water-act",
+    "tribal",
+    "nepa"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "Reviews are now limited to specified water quality requirements and face firm deadlines.",
+     "speaker": "Watauga Democrat",
+     "about": "State water quality reviews",
+     "sections_hint": [
+      "1202"
+     ]
+    },
+    {
+     "text": "If you were previously building on sacred sites of indigenous communities and tribes, tribes were meant to be consulted. BAAJA removes and weakens provisions of that as well.",
+     "speaker": "Dalton George, Mayor of Boone, North Carolina",
+     "about": "Tribal consultation",
+     "sections_hint": [
+      "2301"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-holland-hart-geothermal",
+   "date": "2026-12-21",
+   "type": "analysis",
+   "outlet": "Holland & Hart LLP",
+   "author": "Bryce Alstead, Andrea Driggs, Christopher D. Thomas, Janet Howe, Andrew Wheeler, Amber Rudnick and Michaela Thornton",
+   "title": "BAAJA Set to Improve Geothermal Leasing, Exploration, and Permitting on Federal Lands",
+   "url": "https://www.hollandhart.com/baaja-set-to-improve-geothermal-leasing-exploration-and-permitting-on-federal-lands",
+   "summary": "The law firm goes through the nine geothermal sections: yearly lease sales, 30-day permit clocks, drilling that skips environmental review and an ombudsman at the Bureau of Land Management. It expects lawsuits over which activities are exempt.",
+   "stance": "supports",
+   "quote": {
+    "text": "Geothermal leasing and permitting on federal lands promises to proceed more efficiently and swiftly following President Trump’s December 3, 2026 approval",
+    "speaker": "Holland & Hart LLP"
+   },
+   "topics": [
+    "geothermal",
+    "nepa"
+   ],
+   "sector": "industry",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "BLM must hold competitive geothermal lease sales annually rather than every two years and must hold a replacement sale in the same year if a sale is canceled or delayed.",
+     "speaker": "Holland & Hart LLP",
+     "about": "Geothermal lease sales",
+     "sections_hint": [
+      "2223"
+     ]
+    },
+    {
+     "text": "BLM has 30 days to determine whether a geothermal drilling permit application is complete and 30 more days to issue the permit or explain why it cannot.",
+     "speaker": "Holland & Hart LLP",
+     "about": "Geothermal drilling permits",
+     "sections_hint": [
+      "2223"
+     ]
+    },
+    {
+     "text": "It adds geothermal transmission lines of up to 20 miles in approved corridors.",
+     "speaker": "Holland & Hart LLP",
+     "about": "Geothermal power lines",
+     "sections_hint": [
+      "2229"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-troutman-federal-power-act",
+   "date": "2026-12-16",
+   "type": "analysis",
+   "outlet": "Troutman Pepper Locke",
+   "author": "Stuart Robbins and Emily Beard",
+   "title": "BAAJA’s Federal Power Act Amendments: What Takes Effect Now and What Comes Next",
+   "url": "https://www.troutmanenergyreport.com/2026/12/baajas-federal-power-act-amendments-what-takes-effect-now-and-what-comes-next",
+   "summary": "The law firm sorts the electricity provisions into those in force since December 3 and those waiting on federal rules, with a table of due dates that starts January 1, 2027.",
+   "stance": "neutral",
+   "quote": {
+    "text": "Because much of the Act’s practical effect will turn on implementing rulemakings, market participants should distinguish between the provisions that apply now and those that will not take effect until FERC or other entities act.",
+    "speaker": "Troutman Pepper Locke"
+   },
+   "topics": [
+    "transmission",
+    "data-centers",
+    "hydropower"
+   ],
+   "sector": "industry",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "Prohibits federal rights of first refusal for facilities selected in a regional or interregional plan for cost allocation, subject to FERC rules and orders in effect at enactment.",
+     "speaker": "Troutman Pepper Locke",
+     "about": "Competition for transmission lines",
+     "sections_hint": [
+      "2105"
+     ]
+    },
+    {
+     "text": "For sites interconnecting on or after enactment, data centers must bear the full retail incremental cost of their service, and the Act confirms state authority to charge more",
+     "speaker": "Troutman Pepper Locke",
+     "about": "What data centers pay",
+     "sections_hint": [
+      "2107"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-beveridge-diamond-section-401",
+   "date": "2026-12-17",
+   "type": "analysis",
+   "outlet": "Beveridge & Diamond",
+   "author": "Erika Spanton, Drew Silton, Eric Christensen, Allyn Stern and Jesse Miles",
+   "title": "Turning the Tide: BAAJA and EPA’s Final Rule Reshape Clean Water Act Section 401 Permitting",
+   "url": "https://www.bdlaw.com/publications/turning-the-tide-baaja-and-epas-final-rule-reshape-clean-water-act-section-401-permitting/",
+   "summary": "The law firm compares the law with an EPA rule on state water quality certification published December 4, which takes effect February 2, 2027. It finds places where the two set different procedures.",
+   "stance": "neutral",
+   "quote": {
+    "text": "BAAJA establishes statutory limits on state and Tribal certification authority that cannot change through future EPA rulemaking.",
+    "speaker": "Beveridge & Diamond"
+   },
+   "topics": [
+    "clean-water-act"
+   ],
+   "sector": "industry",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "BAAJA requires clear and convincing evidence to deny certification or impose certification conditions.",
+     "speaker": "Beveridge & Diamond",
+     "about": "Evidence for denials and conditions",
+     "sections_hint": [
+      "1202"
+     ]
+    },
+    {
+     "text": "BAAJA also reduces the maximum certification review period for these projects from one year to nine months.",
+     "speaker": "Beveridge & Diamond",
+     "about": "Review time for pipelines and power lines",
+     "sections_hint": [
+      "1202"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-state-support-center-states",
+   "date": "2026-12-22",
+   "type": "analysis",
+   "outlet": "State Support Center",
+   "author": "State Support Center",
+   "title": "What BAAJA Means for States",
+   "url": "https://www.statesupportcenter.org/newsletter/what-baaja-means-for-states",
+   "summary": "The center lists what changes for state governments: more say over data center costs, federal power line permits when a state does not approve, narrower state water quality reviews and fewer federal reviews of state projects.",
+   "stance": "neutral",
+   "quote": {
+    "text": "Many institutions in state governments need to read up and figure out where their processes, procedures, statutes, budgets and staffing may need to adjust.",
+    "speaker": "State Support Center"
+   },
+   "topics": [
+    "transmission",
+    "data-centers",
+    "clean-water-act",
+    "historic-preservation"
+   ],
+   "sector": "think_tank",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "it prohibits shifting new data centers’ incremental costs onto other customers",
+     "speaker": "State Support Center",
+     "about": "Data center costs",
+     "sections_hint": [
+      "2107"
+     ]
+    },
+    {
+     "text": "Many state projects funded by federal grants or loans will no longer need federal environmental or historic preservation reviews.",
+     "speaker": "State Support Center",
+     "about": "State projects with federal money",
+     "sections_hint": [
+      "1102",
+      "2301"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-fas-three-wishes-states",
+   "date": "2026-12-15",
+   "type": "analysis",
+   "outlet": "Federation of American Scientists",
+   "author": "Hannah Safford",
+   "title": "Three Wishes For State Leaders To Make Clean Energy Come True In A Post-BAAJA World",
+   "url": "https://fas.org/publication/three-wishes-to-improve-baaja-state-level",
+   "summary": "Hannah Safford says the law changes process, and that what gets built will depend on cost and policy. She asks states to bar data centers from running on their own gas plants, among other steps.",
+   "stance": "mixed",
+   "quote": {
+    "text": "There are some parts of BAAJA that could be really good for clean energy if those factors are favorable, and neutral-to-bad for clean energy if they’re not.",
+    "speaker": "Hannah Safford, Federation of American Scientists"
+   },
+   "topics": [
+    "data-centers",
+    "wind-solar"
+   ],
+   "sector": "think_tank",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "Section 2107 of BAAJA (1) directs FERC to ensure that data centers pay their share of the existing transmission grid plus a reasonable share of the upgrades they trigger, and (2) prohibits utilities from passing the added cost of serving new data centers on to other retail customers.",
+     "speaker": "Federation of American Scientists",
+     "about": "What data centers pay",
+     "sections_hint": [
+      "2107"
+     ]
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "what": "X (needs a signed-in browser)",
+   "why": "not read"
+  },
+  {
+   "what": "POLITICO, Punchbowl News, Utility Dive, The Hill, RTO Insider, National Indigenous Times, Enverus and Marcellus Drilling News (refuse scripts or need a subscription)",
+   "why": "not read"
+  },
+  {
+   "what": "ferc.gov, congress.gov, and the newsrooms of USDA, DOT, EPA, BLM and the Army Corps (refuse scripts)",
+   "why": "not read"
+  },
+  {
+   "what": "Council on Foreign Relations explainer, December 24",
+   "why": "listed by Google News; the page address was not found"
+  },
+  {
+   "what": "KUNC December 18 and its reprints at KSJD and the Durango Herald",
+   "why": "same reporter and subject as the December 24 NPR story"
+  },
+  {
+   "what": "OilPrice December 22",
+   "why": "repeats Semafor"
+  },
+  {
+   "what": "National Law Review December 22 on real estate",
+   "why": "the author’s firm is not named on the page"
+  }
+ ]
+}
