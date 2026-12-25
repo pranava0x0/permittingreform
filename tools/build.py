@@ -894,16 +894,21 @@ def build() -> tuple[dict, dict, list[str]]:
     row_cites = load(ROW_CITES) if ROW_CITES.exists() else {}
     rows_cited = rows_absent = 0
     claims = row_claims(overview, compare, communities, datacenters)
+    passed_rows = {s["number"]: s for s in load(DATA / "bill/passed_sections.json")["sections"]}
     for rc in claims:
         item = {"t": rc["t"]}
         got = row_cites.get(rc["id"])
         if (rc["id"], f"[{rc['context']}] {rc['t']}") in flagged:
             gaps.append(f"{rc['id']}: the semantic check flagged {rc['t'][:70]!r}")
         elif got and got.get("claim") == rc["t"]:
-            sec = by_num.get(got["section"])
+            sec = (passed_rows if got.get("version") == "passed" else by_num).get(got["section"])
             loc = billtext.locate(sec["lines"], got["text"]) if sec and got["section"] in rc["sections"] else None
             if loc:
-                item["c"] = cite(loc)
+                if got.get("version") == "passed":
+                    item["source_url"] = "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/xhtml/BILLS-119hr2347enr.html"
+                    item["passed_c"] = cite(loc)
+                else:
+                    item["c"] = cite(loc)
                 item["n"] = got["section"]
                 rows_cited += 1
             else:
@@ -1310,7 +1315,7 @@ def md_cited(core: dict, holder: dict, field: str = "text") -> str:
     if not holder.get("ts"):
         return holder[field]
     base = core["meta"]["site_url"]
-    return " ".join(t["t"] + (f" (Sec. {t['n']}, {pdf_citation(base, t['c'])})" if t.get("c")
+    return " ".join(t["t"] + (f" ([Enrolled §{t['n']}]({t['source_url']}))" if t.get("source_url") else f" (Sec. {t['n']}, {pdf_citation(base, t['c'])})" if t.get("c")
                               else " (the text is silent on this; confirmed by the summary review)" if t.get("absent") else "") for t in holder["ts"])
 
 
@@ -1985,6 +1990,9 @@ def reader_html(core: dict, page: str) -> str:
         for h in core["overview"]["headlines"]:
             out.append(f'<h3>{esc(h["title"])}</h3>')
             for sentence in h["ts"]:
+                if sentence.get("source_url"):
+                    out.append(f'<p>{esc(sentence["t"])} ' + link(sentence["source_url"], "Enrolled §" + sentence["n"]) + "</p>")
+                    continue
                 start, line, end, last = sentence["c"]
                 cite = link(f'bill.pdf#page={start}', f'Bill p. {start}, line {line} to p. {end}, line {last}')
                 out.append(f'<p>{esc(sentence["t"])} {cite}</p>')
@@ -2298,7 +2306,7 @@ def main() -> int:
     if overview.get("law"):
         content.insert(2, f"<p>{sourced(overview['law'])}</p>")
     content += ["<h2>Provisions</h2>", "<ul>",
-                *(f'<li><strong>{html.escape(h["title"])}.</strong> {html.escape(h["text"])}</li>' for h in overview["headlines"]), "</ul>"]
+                *(f'<li><strong>{html.escape(h["title"])}.</strong> {html.escape(h["text"])}' + (f' <a href="{html.escape(h["ts"][0]["source_url"])}">Enrolled §{html.escape(h["ts"][0]["n"])}</a>' if h.get("ts") and h["ts"][0].get("source_url") else "") + "</li>" for h in overview["headlines"]), "</ul>"]
     ahead = [x for x in coming_due(core.get("agencies")) if x["date"] >= DATA_AS_OF][:4]
     if ahead:
         content += ["<h2>Coming due</h2>", "<ul>", *(f'<li>{html.escape(x["date"])}: {html.escape(x["agency"] or "Agency")}, '

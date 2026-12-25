@@ -124,7 +124,7 @@
 
   /* Sentences, each followed by its cite. Row sentences carry their own section (t.n). */
   function citedSentences(items, n) {
-    return items.map((t, i) => [i ? " " : null, t.t, t.c ? [" ", claimCite(t.n || n, t.c)] : null]);
+    return items.map((t, i) => [i ? " " : null, t.t, t.source_url ? [" ", ext(t.source_url, "Enrolled §" + t.n)] : t.c ? [" ", claimCite(t.n || n, t.c)] : null]);
   }
 
   function citedText(holder, field) {
@@ -399,7 +399,7 @@
           el("details", { class: "provision-detail" },
             el("summary", null, el("h3", null, h.title)),
             el("p", null, citedText(h)),
-            el("p", { class: "where" }, secLinks(h.sections), readingsLinks(h.sections)),
+            h.ts && h.ts.some(t => t.source_url) ? null : el("p", { class: "where" }, secLinks(h.sections), readingsLinks(h.sections)),
             guides[h.id] ? el("p", { class: "where" }, el("a", { href: "#/" + guides[h.id][0] }, guides[h.id][1])) : null,
             h.id === "datacenters" && D.compare.bills ? el("p", { class: "where" }, el("a", { href: "#/compare/" + D.compare.bills.id }, "Compare data center bills")) : null)))));
 

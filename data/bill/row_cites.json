@@ -1385,14 +1385,16 @@
   "text": "To the maximum extent practicable, not later than December 1, 2028, the Chairman shall develop and implement the ePermit unified interagency data system"
  },
  "hl.certainty.s1": {
-  "claim": "Restricts interference with permits in effect on or after September 16, 2026, subject to listed exceptions including the holder’s request.",
+  "claim": "Restricts interference with permits in effect on or after November 6, 2026, subject to listed exceptions including the holder’s request.",
   "section": "1401",
-  "text": "shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, amend, or alter a Federal authorization or permit in effect on or after September 16, 2026"
+  "version": "passed",
+  "text": "in effect on or after November 6, 2026"
  },
  "hl.certainty.s2": {
-  "claim": "If the agency fails to meet its burden in court, the sponsor is entitled to specified relief, including a court-determined 25 to 50 percent of incurred project costs not otherwise recovered.",
+  "claim": "If the agency fails to meet its burden in court, the permit holder is entitled to reinstatement, specified injunctive relief, and court-determined litigation and delay costs.",
   "section": "1401",
-  "text": "costs in an amount equal to not less than 25 percent and not more than 50 percent of the total of all costs incurred by the non-Federal project sponsor"
+  "version": "passed",
+  "text": "the Federal department or agency has not met its burden under subparagraph (B)"
  },
  "hl.datacenters.s1": {
   "claim": "Newly connected data-center loads of 20 megawatts or more must cover their incremental electricity costs.",
@@ -1478,5 +1480,17 @@
   "claim": "Extends nationwide permits to 10 years.",
   "section": "1204",
   "text": "striking “five years” and inserting “10 years”"
+ },
+ "hl.certainty.s3": {
+  "claim": "An enhanced award of 25 to 50 percent of incurred development and construction costs not otherwise recovered requires a showing of bad-faith interference.",
+  "section": "1401",
+  "version": "passed",
+  "text": "on a showing that 1 or more Federal agencies interfered with a Federal authorization or permit in bad faith"
+ },
+ "hl.certainty.s4": {
+  "claim": "Payment requires a qualifying final federal court judgment, including a court-approved settlement or consent decree meeting the statutory conditions.",
+  "section": "1401",
+  "version": "passed",
+  "text": "a final judgment includes a court-approved settlement or consent decree"
  }
 }
