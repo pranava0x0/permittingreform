@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "results": {
   "http://legal-planet.org/2026/11/08/the-revised-permitting-reform-bill/": {
    "cls": "ok",
@@ -240,10 +240,10 @@
    ]
   },
   "https://bipartisanpolicy.org/issue-brief/how-21st-century-road-and-baaja-reshape-review-of-federally-assisted-housing/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-12-15-bpc-federally-assisted-housing-review"
    ]
@@ -306,19 +306,19 @@
    ]
   },
   "https://bpcaction.org/bipartisan-stakeholders-urge-comprehensive-energy-permitting-reform/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-01-27-bipartisan-policy-center-action-bipartisan-stakeholders-urge"
    ]
   },
   "https://bpcaction.org/resource/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act-this-year/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "people.michele-stockwell.source",
     "people.michele-stockwell.quote",
@@ -1202,10 +1202,10 @@
    ]
   },
   "https://elpc.org/news/groups-urge-senate-committee-to-protect-states-tribes-clean-water-authority/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-07-01-environmental-law-policy-center-groups-urge-senate-committee"
    ]
@@ -1847,6 +1847,15 @@
    "status": 200,
    "where": [
     "media.2026-12-18-heatmap-wind-freeze"
+   ]
+  },
+  "https://heatmap.news/ideas/baaja-nhpa-tribes": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-10-heatmap-tribes"
    ]
   },
   "https://heatmap.news/plus/the-fight/hotspots/the-trump-administration-is-still-messing-with-offshore-wind-farms": {
@@ -2589,10 +2598,11 @@
    ]
   },
   "https://lufkindailynews.com/news_reuters/national/trump-signs-energy-and-infrastructure-permitting-bill-into-law/article_67ba118c-5b2c-5762-88be-ac61639e7c62.html": {
-   "cls": "ok",
+   "browser": "2026-12-24",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 429",
+   "status": 429,
    "where": [
     "media.2026-12-03-reuters-via-lufkin-daily-news-trump-signs-energy-and-infras"
    ]
@@ -2840,6 +2850,24 @@
     "amend.ncai.source"
    ]
   },
+  "https://natlawreview.com/article/baaja-beyond-energy-what-federal-permitting-reform-means-real-estate-development": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-22-winstead-real-estate"
+   ]
+  },
+  "https://natlawreview.com/article/considerations-hydropower-licensees-bipartisan-american-affordability-and-jobs-act": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-22-van-ness-hydropower"
+   ]
+  },
   "https://naturalgasintel.com/news/permitting-overhaul-sets-stage-for-next-wave-of-us-lng-development/": {
    "cls": "ok",
    "kind": "page",
@@ -3021,6 +3049,15 @@
     "media.2026-10-26-oilchange-disaster-for-communities"
    ]
   },
+  "https://oilprice.com/Energy/Energy-General/BAAJA-Puts-Utilities-Profit-Machine-Under-Pressure.html": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-22-oilprice-utilities"
+   ]
+  },
   "https://okenergytoday.com/2026/11/stage-set-for-vote-this-week-on-permitting-reform-act/": {
    "cls": "error",
    "kind": "page",
@@ -3135,6 +3172,15 @@
     "timeline.2026-11-05-jeffries-statement.source",
     "timeline.2026-11-06-dod-nine-wind-projects.source",
     "media.2026-11-06-punchbowl-white-house-counters-jeffries"
+   ]
+  },
+  "https://punchbowl.news/article/policy/trump-grid-import-ban-baaja/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-23-punchbowl-grid-imports"
    ]
   },
   "https://punchbowl.news/wp-content/uploads/2026-11-24-Permitting-Reform-Dear-Colleague-FINAL.pdf": {
@@ -5011,6 +5057,15 @@
     "media.2026-12-03-cbs-news-trump-signs-sweeping-bipartisan-permitting-re"
    ]
   },
+  "https://www.cfr.org/event/understanding-the-bipartisan-american-affordability-and-jobs-act-baaja": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-17-cfr-panel"
+   ]
+  },
   "https://www.citizen.org/article/senate-permitting-legislation-baaja-lng-exports-affordability-harm/": {
    "cls": "ok",
    "kind": "page",
@@ -5049,10 +5104,10 @@
    ]
   },
   "https://www.clubforgrowth.org/key-vote-alert-house-yes-on-the-rule-providing-for-consideration-of-the-senate-amendment-to-hr-2347-the-bipartisan-american-affordability-and-jobs-act-of-2026-baaja/": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-11-30-club-for-growth-key-vote-alert-house-yes-on-the-rule-pro",
     "house.group.club-for-growth"
@@ -7719,6 +7774,15 @@
     "media.2026-11-24-holland-knight-senate-passes-bipartisan-permitting-reform-pa"
    ]
   },
+  "https://www.hklaw.com/en/insights/publications/2026/12/baaja-and-the-oil-and-gas-industry": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-18-holland-knight-oil-gas"
+   ]
+  },
   "https://www.hklaw.com/en/insights/publications/2026/12/baaja-puts-ferc-on-the-clock": {
    "cls": "ok",
    "kind": "page",
@@ -7964,6 +8028,15 @@
     "media.2026-11-30-kota-news-federal-permitting-bill-heads-to-house-a"
    ]
   },
+  "https://www.ksjd.org/2026-12-23/new-federal-permitting-law-pits-preserving-colorados-public-lands-against-clean-energy": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-23-ksjd-colorado-public-lands"
+   ]
+  },
   "https://www.ksl.com/article/51649585/trump-will-sign-a-bill-to-speed-up-permitting-for-energy-projects-promising-15t-in-investment": {
    "cls": "ok",
    "kind": "page",
@@ -8026,6 +8099,24 @@
    "status": 200,
    "where": [
     "votes.270.said"
+   ]
+  },
+  "https://www.kunc.org/news/2026-12-03/new-federal-permitting-law-will-have-environmental-consequences-in-colorado": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-03-kunc-colorado"
+   ]
+  },
+  "https://www.latintimes.com/data-centers-must-pay-grid-upgrades-under-new-permitting-law-will-it-lower-your-electric-bill-603359": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-23-latin-times-data-centers"
    ]
   },
   "https://www.latitudemedia.com/news/a-judge-blocked-trumps-clean-energy-blockade-are-projects-out-of-limbo/": {
@@ -9194,6 +9285,15 @@
     "media.2026-07-23-politico-power-switch-can-trumps-ratepayer-pledge-deliver"
    ]
   },
+  "https://www.powermag.com/blog/the-permitting-bill-was-a-great-start-dont-mistake-it-for-a-solution/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-24-power-great-start"
+   ]
+  },
   "https://www.powermag.com/congress-approves-bipartisan-energy-permitting-bill-sends-measure-to-trump/": {
    "cls": "ok",
    "kind": "page",
@@ -9201,6 +9301,15 @@
    "status": 200,
    "where": [
     "media.2026-12-02-power-congress-approves-bipartisan-energy-permitting-b"
+   ]
+  },
+  "https://www.powermag.com/data-center-power-under-baaja-queue-position-is-only-the-beginning/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-07-power-dajani-data-centers"
    ]
   },
   "https://www.powermag.com/permitting-reform-could-unlock-a-new-wave-of-energy-infrastructure-investment/": {
@@ -9372,6 +9481,15 @@
     "estimates.rhodium-bills.method",
     "estimates.rhodium-buildout.method",
     "estimates.rhodium-lng.method"
+   ]
+  },
+  "https://www.ricketts.senate.gov/news/press-releases/ricketts-flood-urge-the-administration-to-accelerate-housing-development-lower-costs-for-consumers/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-22-ricketts-flood-housing"
    ]
   },
   "https://www.rigzone.com/news/baaja_permitting_bill_becomes_law-07-dec-2026-185252-article/": {
