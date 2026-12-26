@@ -415,6 +415,7 @@ Validation passed: 409 Python tests, Node tests and all `make check PY=python3.1
 - Coverage: 13 items dated December 3 to 24, each quote, claim and title checked against the page. News from KSJD, KUNC, Punchbowl News and the Latin Times. A Council on Foreign Relations panel, which the December 25 run could not find. A letter from Sen. Ricketts and Rep. Flood on housing reviews. Analysis from Holland & Knight, Winstead, Van Ness Feldman, OilPrice.com and POWER (two), and an opinion piece by Julian Brave NoiseCat in Heatmap News.
 - Claims: 18 tied to passages of the signed text, 0 skipped.
 - Not read: X (needs a signed-in browser); POLITICO, Utility Dive, The Hill, RTO Insider, Planetizen, Enverus, Marcellus Drilling News, National Indigenous Times, ferc.gov and congress.gov's pages (refuse scripts or need a subscription); a Washington Examiner story of December 24, which shows two paragraphs to readers without a subscription. Projects data is refreshed on Mondays only.
-- Quotes: the cloud run was still reading pages at this commit; counts follow.
-- Gates: counts follow.
+- Quotes: a cloud run checked 3,110 quotes: 2,821 verified, 205 browser reads, 10 missing, 74 unreachable. All 50 quotes on the day's items verified. The 84 failures were all on main before this run. The 74 sit on pages that answer 403 or reset the connection. The 10 are on five Washington Examiner pages that show this address the first two paragraphs and a subscription notice; the Mac read all of that outlet's quotes on December 24. The older-quotes exception applies, so the site keeps the counts from the last full run on the Mac, December 24.
+- Gates: `make check` green; `make links` 0 dead of 1,725; perf, reader paths and UAT passed (the click crawl was not run).
+- Pull requests: PR 85, open and finished at the start, was merged first.
 - Agents: Claude Opus 5.6 (whole run, no subagents).
