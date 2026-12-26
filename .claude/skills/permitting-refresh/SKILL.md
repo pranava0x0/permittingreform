@@ -7,7 +7,7 @@ description: Refresh the permitting-bill tracker (BAAJA / H.R. 2347) end to end 
 
 Neutral site: report what happened and what was said, quote it verbatim, and point at the bill text. Never rate a claim, never say who is right. REFRESH.md is the playbook and holds the dated learnings; read it (all of "Learned") and the latest entry in docs/RUNLOG.md before starting. This skill is the order of operations and the commands.
 
-Work in a new branch from `origin/main` (`git fetch`, `git switch --detach origin/main`, `git checkout -B refresh/<date>`). Never commit to main.
+Work in a new branch from `origin/main` (`git fetch`, `git switch --detach origin/main`, `git checkout -B refresh/<date>`). Never commit to main. On a Mac, do this in the main permittingreform folder; if it has uncommitted work, use a worktree inside it at `.claude/worktrees/<name>`, never one outside (CLAUDE.md, "One folder per Mac").
 
 ## 1. Floor status (deterministic, 2–5 minutes)
 
