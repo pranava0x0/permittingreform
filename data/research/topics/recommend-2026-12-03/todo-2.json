@@ -1,0 +1,549 @@
+{
+ "actions": [
+  {
+   "id": "1304-4",
+   "section": "1304",
+   "heading": "State assumption of consultation responsibilities",
+   "action": "Set application requirements for States, including proof of money, staff and legal resources, a waiver of sovereign immunity and public comment.",
+   "kind": "rule",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "states"
+   ],
+   "already_considered": []
+  },
+  {
+   "id": "1304-6",
+   "section": "1304",
+   "heading": "State assumption of consultation responsibilities",
+   "action": "Approve a State's application if it shows legal, financial and personnel capability, and if denied, tell the State why in writing and give technical help on request.",
+   "kind": "decision",
+   "lead": [
+    "doi",
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "1304-8",
+   "section": "1304",
+   "heading": "State assumption of consultation responsibilities",
+   "action": "Meet each participating State within 180 days of its agreement to review implementation and plan the first audit.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "1304-10",
+   "section": "1304",
+   "heading": "State assumption of consultation responsibilities",
+   "action": "Respond to public comments on each audit within 60 days after the comment period ends.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "1304-11",
+   "section": "1304",
+   "heading": "State assumption of consultation responsibilities",
+   "action": "After a State's fourth year, monitor its compliance and its funding, and require annual audits again if there is reasonable cause to doubt compliance.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "1304-12",
+   "section": "1304",
+   "heading": "State assumption of consultation responsibilities",
+   "action": "Send Congress an annual report listing active and pending agreements, denied applications with reasons, and audit results.",
+   "kind": "report",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "congress"
+   ],
+   "already_considered": []
+  },
+  {
+   "id": "1309-1",
+   "section": "1309",
+   "heading": "State wildlife action plans",
+   "action": "When a State submits its wildlife action plan, conditionally authorize its program and set aside the State's Pittman-Robertson amounts.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "1309-2",
+   "section": "1309",
+   "heading": "State wildlife action plans",
+   "action": "With the States, build a review process so each State's plan gets final approval within 180 days of submission.",
+   "kind": "program",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "states"
+   ],
+   "already_considered": []
+  },
+  {
+   "id": "1309-3",
+   "section": "1309",
+   "heading": "State wildlife action plans",
+   "action": "If a plan is not approved in time, report to the House Natural Resources and Senate Environment and Public Works committees on its status and why it is not approved.",
+   "kind": "report",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "congress"
+   ],
+   "already_considered": []
+  },
+  {
+   "id": "2101-9",
+   "section": "2101",
+   "heading": "Transmission permitting",
+   "action": "Make DOE transmission financing (IRA section 50151 loans, Energy Policy Act of 2005 section 1222 and the Transmission Facilitation Program under IIJA section 40106) available for facilities in areas identified under new Federal Power Act section 224, in place of national interest corridors.",
+   "kind": "funding",
+   "lead": [
+    "doe"
+   ],
+   "named_support": [],
+   "already_considered": [
+    "pmas"
+   ]
+  },
+  {
+   "id": "2103-6",
+   "section": "2103",
+   "heading": "Transmission planning",
+   "action": "Consider intrastate transmission constraints and congestion in Alaska in the study, in consultation with Alaska and affected Tribes, and (with approval of the Regulatory Commission of Alaska) identify affected Alaska areas in the report.",
+   "kind": "study",
+   "lead": [
+    "doe"
+   ],
+   "named_support": [
+    "states",
+    "tribes"
+   ],
+   "already_considered": [
+    "eia"
+   ]
+  },
+  {
+   "id": "2111-7",
+   "section": "2111",
+   "heading": "Grid data access",
+   "action": "Publish a reference specification setting the data categories, formats or conversion standards, update frequencies and validation standards needed to fully automate interconnection studies without supplemental data requests.",
+   "kind": "data",
+   "lead": [
+    "ferc",
+    "doe"
+   ],
+   "named_support": [
+    "ero",
+    "rtos"
+   ],
+   "already_considered": [
+    "eia"
+   ]
+  },
+  {
+   "id": "2212-1",
+   "section": "2212",
+   "heading": "Modification of Tribal leases and rights-of-way across Indian land",
+   "action": "Approve or disapprove each Tribal right-of-way regulation within 180 days of submission, notify the Tribe, and explain any disapproval in writing; the deadline may be extended after consulting the Tribe.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "tribes"
+   ],
+   "already_considered": [
+    "fws"
+   ]
+  },
+  {
+   "id": "2212-3",
+   "section": "2212",
+   "heading": "Modification of Tribal leases and rights-of-way across Indian land",
+   "action": "Review petitions from interested parties, after Tribal remedies are exhausted, on whether a Tribe complied with its approved regulation, and take action to remedy a violation, including rescinding approval and taking back right-of-way approvals.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2212-4",
+   "section": "2212",
+   "heading": "Modification of Tribal leases and rights-of-way across Indian land",
+   "action": "Before using any remedy for a violation, give the applicable Tribe and the interested party written documentation and notice, a formal hearing, and a reasonable opportunity to cure.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2212-5",
+   "section": "2212",
+   "heading": "Modification of Tribal leases and rights-of-way across Indian land",
+   "action": "On reasonable notice from a Tribe, and at the Secretary's discretion, enforce or cancel a right-of-way the Tribe granted, using the Secretary's right-of-way procedures.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2212-6",
+   "section": "2212",
+   "heading": "Modification of Tribal leases and rights-of-way across Indian land",
+   "action": "Receive a copy of each Tribal right-of-way and, where payments go directly to the Tribe, decide whether the payment documentation is enough for the Secretary to meet the Federal trust responsibility.",
+   "kind": "data",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2213-3",
+   "section": "2213",
+   "heading": "Accelerating renewable energy permitting",
+   "action": "Issue a cost recovery agreement within 30 days after a complete right-of-way application, where one is required.",
+   "kind": "decision",
+   "lead": [
+    "doi",
+    "usda"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2213-4",
+   "section": "2213",
+   "heading": "Accelerating renewable energy permitting",
+   "action": "Within 30 days after a complete right-of-way application, grant or deny it if NEPA and other review is finished, or defer and give the applicant the steps to take and the agency's own list of actions with dates.",
+   "kind": "decision",
+   "lead": [
+    "doi",
+    "usda"
+   ],
+   "named_support": [],
+   "already_considered": [
+    "fws"
+   ]
+  },
+  {
+   "id": "2215-1",
+   "section": "2215",
+   "heading": "Hardrock mining mill sites",
+   "action": "Collect a $400 per-site annual claim maintenance fee, due on or before September 1, from holders of the new additional mill sites, to the extent appropriations Acts provide.",
+   "kind": "funding",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2221-2",
+   "section": "2221",
+   "heading": "Geothermal observation test projects",
+   "action": "Decide whether to grant an extension of the 1-year limit for a geothermal observation test project when the operator asks within 60 days after first exploration drilling.",
+   "kind": "decision",
+   "lead": [
+    "doi",
+    "usda"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2221-3",
+   "section": "2221",
+   "heading": "Geothermal observation test projects",
+   "action": "Treat casual-use geothermal activities as not a major Federal action under NEPA, and receive a notice of intent from the operator before the activity starts.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2223-1",
+   "section": "2223",
+   "heading": "Geothermal leasing reform",
+   "action": "Hold geothermal lease sales every year instead of every 2 years, and hold a replacement sale the same year if a sale is cancelled or delayed.",
+   "kind": "program",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": [
+    "fws"
+   ]
+  },
+  {
+   "id": "2223-2",
+   "section": "2223",
+   "heading": "Geothermal leasing reform",
+   "action": "Tell a geothermal drilling permit applicant within 30 days whether the application is complete, and list any missing information.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2223-4",
+   "section": "2223",
+   "heading": "Geothermal leasing reform",
+   "action": "Decide a deferred geothermal drilling permit within 10 days after the applicant takes the listed steps and the agency completes its listed actions.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2225-2",
+   "section": "2225",
+   "heading": "No Federal permit required for geothermal activities on certain land",
+   "action": "Conduct onsite reviews and inspections of production on these wells to check measurement, reporting and royalty payment.",
+   "kind": "other",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2227-2",
+   "section": "2227",
+   "heading": "Cost recovery from geothermal leasing, permitting, and inspections",
+   "action": "Report within 5 years, after consulting the geothermal industry and stakeholders, on how cost recovery affected BLM's geothermal program, with recommendations to reauthorize or update it, and post the report on Interior's website.",
+   "kind": "report",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "congress"
+   ],
+   "already_considered": []
+  },
+  {
+   "id": "2228-1",
+   "section": "2228",
+   "heading": "Publication of Gold Book for geothermal operations on Federal land",
+   "action": "Identify standard procedures and guidelines for geothermal leasing and permitting that the Bureau of Land Management's Gold Book does not already cover.",
+   "kind": "study",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "all_agencies"
+   ],
+   "already_considered": []
+  },
+  {
+   "id": "2228-2",
+   "section": "2228",
+   "heading": "Publication of Gold Book for geothermal operations on Federal land",
+   "action": "Publish an updated Gold Book covering geothermal leasing and permitting, and rename it as the Secretary sees fit.",
+   "kind": "other",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2228-4",
+   "section": "2228",
+   "heading": "Publication of Gold Book for geothermal operations on Federal land",
+   "action": "Review the Gold Book at least every 5 years and publish an update when needed.",
+   "kind": "other",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2252-2",
+   "section": "2252",
+   "heading": "Offshore energy transmission",
+   "action": "Review the preferred routes at least every 3 years and identify any additional routes needed.",
+   "kind": "study",
+   "lead": [
+    "doi",
+    "doe"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2301-4",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Conduct fiscal audits of State historic preservation programs at least every 4 years, rather than as needed.",
+   "kind": "other",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2301-5",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Evaluate each approved Tribal historic preservation program at least every 2 years, in consultation with the Advisory Council on Historic Preservation and in cooperation with the Tribal Historic Preservation Officer.",
+   "kind": "other",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "achp",
+    "tribes"
+   ],
+   "already_considered": [
+    "bia"
+   ]
+  },
+  {
+   "id": "2301-7",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Before disapproving a Tribal program or suspending its funding, give the Tribe a written determination with reasoning, technical assistance, at least 180 days to submit a corrective action plan, and a reasonable chance to carry it out; suspend funds only if a major aspect is still inconsistent 2 years later.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2301-8",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Set up a process for a Tribe to show its program is back in compliance and get the program, contracts, agreements and grants reinstated.",
+   "kind": "program",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2301-9",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Establish oversight methods to keep Tribal programs consistent and of good quality without undue burden on Tribal Historic Preservation Officers.",
+   "kind": "program",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "tribes"
+   ],
+   "already_considered": []
+  },
+  {
+   "id": "2301-10",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "On a Tribe's request, give technical assistance, training and capacity support for the oversight and consistency of its program.",
+   "kind": "program",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "tribes"
+   ],
+   "already_considered": []
+  },
+  {
+   "id": "2301-23",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Decide whether to approve an extension of the consultation deadline, which is the date the NEPA document is completed, for extraordinary circumstances beyond the control of the consulting parties.",
+   "kind": "decision",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "2301-31",
+   "section": "2301",
+   "heading": "Historic preservation",
+   "action": "Work with Tribal Historic Preservation Officers, tribal leaders and nonprofits to develop standard requirements for Tribal Historic Preservation Officers that reflect traditional knowledge and access to cultural leaders.",
+   "kind": "program",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [
+    "tribes"
+   ],
+   "already_considered": []
+  },
+  {
+   "id": "2302-1",
+   "section": "2302",
+   "heading": "Funding for the Historic Preservation Fund; grants for Tribal Historic Preservation officers; additional funding",
+   "action": "Authorize $200 million a year for fiscal years 2027 through 2036 for deposit in the Historic Preservation Fund.",
+   "kind": "funding",
+   "lead": [
+    "doi"
+   ],
+   "named_support": [],
+   "already_considered": []
+  },
+  {
+   "id": "3001-1",
+   "section": "3001",
+   "heading": "Exclusion from gross income of any damages, other than punitive damages, received on account of sexual acts or sexual contact",
+   "action": "Run a program to raise public awareness of the new income tax exclusion for damages received on account of a sexual act or sexual contact, in consultation with DOJ's Office on Violence Against Women and other agencies.",
+   "kind": "program",
+   "lead": [
+    "treasury"
+   ],
+   "named_support": [
+    "doj"
+   ],
+   "already_considered": [
+    "irs"
+   ]
+  }
+ ]
+}

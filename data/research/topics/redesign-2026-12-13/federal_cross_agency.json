@@ -1,0 +1,646 @@
+{
+ "generated": "2026-12-13",
+ "sources": [
+  {
+   "id": "federal-register-api",
+   "name": "Federal Register API v1",
+   "owner": "OFR / NARA / GPO",
+   "url": "https://www.federalregister.gov/developers/documentation/api/v1",
+   "holds": "Every Federal Register document (notices, rules, proposed rules) as JSON with agencies, abstract, docket ids, dates and full-text URLs; unit is the document.",
+   "coverage": "All agencies; NEPA notices are type NOTICE found by phrase search; 1994-present for full API (2026 documents confirmed).",
+   "access": {
+    "method": "api",
+    "endpoint": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=...&conditions[type][]=NOTICE&conditions[agencies][]=<slug>&conditions[publication_date][gte]=YYYY-MM-DD&fields[]=...&per_page=1000&order=newest",
+    "auth": "none",
+    "format": "json",
+    "limits": "No key. per_page up to 1000; search result window capped (about 10,000 results), so slice by publication_date. Use curl -g or --data-urlencode because of the brackets."
+   },
+   "key_fields": [
+    "document_number",
+    "title",
+    "type",
+    "abstract",
+    "publication_date",
+    "agencies[].slug",
+    "docket_ids",
+    "html_url",
+    "pdf_url",
+    "full_text_xml_url",
+    "raw_text_url",
+    "comments_close_on",
+    "effective_on",
+    "cfr_references",
+    "regulations_dot_gov_info"
+   ],
+   "project_id": "document_number (e.g. 2026-13876). No project id; NEPA notices carry the lead agency's own docket/EIS number only in the text (EPA NOA notices list CEQ EIS numbers in body text). Link to EPA EIS database through EIS No. in the weekly NOA text.",
+   "update_cadence": "Daily on business days; public inspection a day earlier.",
+   "probe": {
+    "tested": true,
+    "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=\"notice of intent to prepare an environmental impact statement\"&conditions[type][]=NOTICE&per_page=1",
+    "http_status": 200,
+    "result": "count 4371 notices; first result 2026-13876 (FHWA/MaineDOT NOI, 2026-07-09). Fields returned: title,type,abstract,document_number,html_url,pdf_url,public_inspection_pdf_url,publication_date,agencies.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "documents.json?conditions[term]=\"notice of intent to prepare an environmental impact statement\"&conditions[type][]=NOTICE -> 4371",
+    "documents.json?conditions[term]=\"record of decision\"&conditions[type][]=NOTICE&conditions[publication_date][gte]=2026-12-03 -> 4 (first: NRCS Upper Maple River Watershed Plan ROD)",
+    "documents.json?conditions[term]=\"notice of intent\" \"environmental impact statement\"&conditions[type][]=NOTICE&conditions[publication_date][gte]=2026-12-03 -> 7",
+    "documents.json?conditions[term]=\"finding of no significant impact\"&conditions[type][]=NOTICE&conditions[publication_date][gte]=2026-01-01 -> 113",
+    "documents.json?conditions[term]=\"Environmental Impact Statements; Notice of Availability\"&conditions[agencies][]=environmental-protection-agency&conditions[publication_date][gte]=2025-01-01 -> 91 weekly EPA notices"
+   ],
+   "gotchas": [
+    "Phrase search is the only NEPA filter: conditions[cfr][title]=40&[part]=1502 returned 0 notices, so there is no usable CFR/topic tag for NEPA notices.",
+    "Phrase hits include non-NEPA text mentions; classify by title regex then confirm in text.",
+    "A search for the law's name returned 0 documents on 2026-12-13 (no FR document yet uses the title).",
+    "Window cap of ~10,000 results: page by date."
+   ],
+   "verdict": "core",
+   "why": "Deterministic, keyless, covers NOIs, NOAs, RODs, FONSIs from every agency, daily."
+  },
+  {
+   "id": "epa-eis-database",
+   "name": "EPA EIS Database (e-NEPA)",
+   "owner": "EPA Office of Federal Activities",
+   "url": "https://cdxapps.epa.gov/cdx-enepa-II/public/action/eis/search",
+   "holds": "Every Draft, Final, Supplemental EIS filed with EPA, one row per EIS with CEQ number, lead and cooperating agencies, state, FR date, and downloadable documents; unit is the EIS filing.",
+   "coverage": "All federal agencies' EISs (not EAs/CEs); 1987-present per site; 2026 numbers 20260151-20260154 seen in Dec 2026 (about 150 EIS filings in 2026 to date).",
+   "access": {
+    "method": "html-scrape",
+    "endpoint": "GET https://cdxapps.epa.gov/cdx-enepa-II/public/action/eis/search?search=&commonSearch=last30Published  then CSV via ?search=&d-446779-e=1&6578706f7274=1&commonSearch=last30Published (e=2 Excel, 3 XML, 5 HTML). Other commonSearch values: lastWeek, openComment, last60Issued. Custom filters are a POST form (searchCriteria.title, ceqNumber, startFRDate, endFRDate, agencies, states) that needs a _csrf token and session cookie.",
+    "auth": "none",
+    "format": "csv",
+    "limits": "No documented limit. Export links are displaytag-style and the d-446779 index may change; read it from the page each run. Be polite: 2 s between requests."
+   },
+   "key_fields": [
+    "Title",
+    "CEQ Number",
+    "Document (Draft/Final/Supplemental)",
+    "EPA Comment Letter Date",
+    "Federal Register Date",
+    "Unique Identification Number",
+    "Lead Agency",
+    "Federal Cooperating Agency(ies)",
+    "State"
+   ],
+   "project_id": "CEQ Number (8 digits, year-prefixed, e.g. 20260153) plus Unique Identification Number (agency's own id e.g. EISX-021-36-R10-1728553542, or NEPA tracking id). The CEQ number appears in the weekly EPA NOA text in the Federal Register, so it joins to FR documents.",
+   "update_cadence": "Weekly; FR date is the Friday NOA.",
+   "probe": {
+    "tested": true,
+    "url": "https://cdxapps.epa.gov/cdx-enepa-II/public/action/eis/search?search=&d-446779-e=1&6578706f7274=1&commonSearch=last30Published",
+    "http_status": 200,
+    "result": "text/csv, 14 data rows, header Title,CEQ Number,Document,EPA Comment Letter Date,Federal Register Date,Unique Identification Number,Lead Agency,Federal Cooperating Agency(ies),State. HTML page said '14 items found, displaying all items'.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://cdxapps.epa.gov/cdx-enepa-II/public/action/eis/search?search=&commonSearch=lastWeek",
+    "https://cdxapps.epa.gov/cdx-enepa-II/public/action/eis/search?search=&commonSearch=openComment"
+   ],
+   "gotchas": [
+    "No project-level stage history: each EIS filing is a separate row; you must link Draft to Final by title and agency.",
+    "Only EISs; EAs, FONSIs and CEs are not here.",
+    "Latin-1 charset.",
+    "Full-history query needs the POST form with CSRF (not tested)."
+   ],
+   "verdict": "core",
+   "why": "Authoritative government-wide EIS registry with a working CSV export and stable CEQ numbers."
+  },
+  {
+   "id": "epa-weekly-noa-federal-register",
+   "name": "EPA weekly 'Environmental Impact Statements; Notice of Availability' (Federal Register)",
+   "owner": "EPA Federal Activities Division",
+   "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Environmental+Impact+Statements%3B+Notice+of+Availability%22&conditions[agencies][]=environmental-protection-agency",
+   "holds": "One weekly FR notice listing every EIS filed that week, line by line: EIS No., Draft/Final, lead agency, state, title, comment period end, contact; also Amended Notices.",
+   "coverage": "All agencies' EIS filings, weekly; 91 notices since 2025-01-01.",
+   "access": {
+    "method": "api",
+    "endpoint": "FR API query above, then full_text_xml_url or raw_text_url (https://www.federalregister.gov/documents/full_text/text/YYYY/MM/DD/<doc>.txt)",
+    "auth": "none",
+    "format": "json",
+    "limits": "Same as Federal Register API"
+   },
+   "key_fields": [
+    "EIS No.",
+    "Draft|Final|Supplement",
+    "lead agency abbreviation",
+    "state",
+    "title",
+    "Comment Period Ends",
+    "Contact",
+    "filing week range"
+   ],
+   "project_id": "EIS No. (CEQ number) - same as EPA EIS Database CEQ Number.",
+   "update_cadence": "Weekly (Fridays).",
+   "probe": {
+    "tested": true,
+    "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/11/2026-25223.txt",
+    "http_status": 200,
+    "result": "Notice 2026-25223 (FRL OPRM-FAD-252) lists EIS 20260152 Draft USFWS AK, 20260153 Draft FTA WA, plus an Amended Notice for 20260144 extending comment period 01/19/2027 to 02/02/2027. Parseable line format 'EIS No. N, Draft, AGENCY, ST, Title, Comment Period Ends: MM/DD/YYYY, Contact: ...'.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "documents.json?conditions[agencies][]=environmental-protection-agency&conditions[term]=\"environmental impact statements\" \"notice of availability\"&conditions[publication_date][gte]=2026-12-01 -> 2 (2026-25223, 2026-24637)"
+   ],
+   "gotchas": [
+    "Titles wrap across lines; use regex with DOTALL.",
+    "Amended Notices change comment dates for earlier EIS numbers: treat as updates.",
+    "The notice also carries an agency-abbreviation, not a full name."
+   ],
+   "verdict": "core",
+   "why": "Gives per-EIS comment deadlines and amendments the EPA database export lacks."
+  },
+  {
+   "id": "permitting-dashboard-open-data-portal",
+   "name": "Permitting Dashboard Open Data Portal (Socrata) - Full Dataset",
+   "owner": "DOT / Federal Permitting Improvement Steering Council (FPISC)",
+   "url": "https://data.permits.performance.gov/",
+   "holds": "One row per milestone of every permitting action (EIS, EA, Section 106, ESA, 404, ROW, etc.) of every project on the Permitting Dashboard, with baseline, target and actual dates, action status, responsible agency, pause dates and project location; unit is the milestone, rolled up to action and project.",
+   "coverage": "1,779 distinct projects, 24,467 rows on 2026-12-13: 1,558 DOT projects, 134 FAST-41 Covered, 44 FAST-41 Transparency, 43 Other. Project status: 1,009 Complete, 464 In Progress, 130 Cancelled, 99 Paused, 58 Class of Action Changed, 19 Planned. Action types by count of actions: 1,359 EA, 1,121 Section 106, 558 ESA-FWS, 393 Sec 404, 364 EIS. Milestone dates go back at least to 2002.",
+   "access": {
+    "method": "api",
+    "endpoint": "https://data.permits.performance.gov/resource/mcm3-xbid.json?$limit=50000&$offset=N (SODA 2.x; SoQL $select/$where/$group/$order). Catalog: https://api.us.socrata.com/api/catalog/v1?domains=data.permits.performance.gov . Pre-filtered views: pnz4-qn4r (FAST-41 Covered not Cancelled), mjka-7nez (Covered+Transparency), 7f8r-issh (NOIs), 6hei-kw7s (DOT NEPA upcoming milestones), vcxp-6qfw, 4yc7-szmr (DOT projects). Same host serves /resource/<id>.csv.",
+    "auth": "none",
+    "format": "json",
+    "limits": "Anonymous SODA works; unauthenticated requests are throttled by IP (an app token raises this; not tested). The bulk /api/views/<id>/rows.csv?accessType=DOWNLOAD returned HTTP 200 with content-length 0 and Socrata deprecation/sunset link headers on this host, so use /resource/ with paging instead."
+   },
+   "key_fields": [
+    "project_id",
+    "project_title",
+    "project_category",
+    "project_field_project_status",
+    "project_field_project_lead_agency",
+    "project_field_project_lead_agency_bureau",
+    "project_sector",
+    "project_field_location_state",
+    "project_lat/lon",
+    "total_estimated_project_cost",
+    "project_url",
+    "action_id",
+    "action_type",
+    "action_status",
+    "action_agency",
+    "milestone_id",
+    "milestone_type",
+    "action_milestone_name",
+    "action_milestone_completion_target",
+    "action_milestone_completion_actual",
+    "action_milestone_baseline_target",
+    "milestone_conditional_target_date",
+    "action_milestone_classification",
+    "non_conformance_milestone",
+    "last_data_fetched",
+    "unique_id"
+   ],
+   "project_id": "project_id (numeric, e.g. 71536) and action_id and milestone_id; project_url links to the permits.performance.gov page. No EPA CEQ number or FR doc number in the sample row; join to EPA EIS database by title and lead agency.",
+   "update_cadence": "Daily rebuild (last_data_fetched 2026-12-12T06:05:24); agencies enter milestones themselves, so lag varies.",
+   "probe": {
+    "tested": true,
+    "url": "https://data.permits.performance.gov/resource/mcm3-xbid.json?$select=count(*)",
+    "http_status": 200,
+    "result": "[{\"count\":\"24467\"}]; count(distinct project_id)=1779; sample row shows milestone 'Issuance of Notice of Intent to prepare an Environmental Impact Statement (EIS) (Agency Action)' with target, actual and baseline dates; 8 projects have an actual milestone date after 2026-12-03.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://data.permits.performance.gov/resource/mcm3-xbid.json?$select=project_category,count(distinct project_id)&$group=project_category -> 4 categories",
+    "https://data.permits.performance.gov/resource/mcm3-xbid.json?$where=action_type like 'Environmental Impact Statement%25'&$limit=5",
+    "https://api.us.socrata.com/api/catalog/v1?domains=data.permits.performance.gov&limit=50 -> 37 assets"
+   ],
+   "gotchas": [
+    "Parameter names must be separate query params ($select, $where ...); one concatenated string fails with query.compiler.malformed.",
+    "Dates are floating timestamps with no timezone.",
+    "Only DOT's 1,558 projects are comprehensive; non-DOT coverage is limited to FAST-41 Covered/Transparency projects, so most federal EA/EIS work is absent.",
+    "Categorical exclusion datasets (FHWA, FAA, MARAD) were last updated 2024.",
+    "The www.permits.performance.gov site and its documented REST API (/api/v1/projects, needs account and API key) return Akamai 403 to non-browser clients; use the Socrata host instead.",
+    "Cancelled and Class of Action Changed rows stay in the data."
+   ],
+   "verdict": "core",
+   "why": "Only government-wide machine-readable milestone-level timeline data with target versus actual dates, open without a key."
+  },
+  {
+   "id": "permitting-council-site",
+   "name": "Permitting Council (permitting.gov) site: press feed, portfolio lists, reports",
+   "owner": "FPISC",
+   "url": "https://www.permitting.gov/",
+   "holds": "RSS press releases; HTML lists of current FAST-41 covered (55 project links) and transparency projects; PDF quarterly agency performance reports (FY22Q1 through FY26Q3), annual reports to Congress (FY16-FY25), recommended performance schedules (2026 transmission and uranium ISR).",
+   "coverage": "FAST-41 program, federal-wide.",
+   "access": {
+    "method": "html-scrape",
+    "endpoint": "RSS https://www.permitting.gov/newsroom/press-releases/feed ; lists https://www.permitting.gov/projects/current-fast-41-portfolio ; reports index https://www.permitting.gov/resources/reports/quarterly-agency-performance-reports ; report page https://www.permitting.gov/resources/quarterly-agency-performance-report-fy26q3 -> /sites/default/files/2026-10/Permitting-Council_FY26Q3-Quarterly-Performance-Report_508.pdf",
+    "auth": "none",
+    "format": "xml",
+    "limits": "None observed. Project links on those pages point at www.permits.performance.gov, which 403s."
+   },
+   "key_fields": [
+    "title",
+    "link",
+    "pubDate",
+    "description (RSS)",
+    "project slug (portfolio page)",
+    "report period"
+   ],
+   "project_id": "project page slug only; no numeric id on this site (numeric project_id is in the Socrata dataset, project_url joins them).",
+   "update_cadence": "Press releases several per month (latest 2026-12-10); quarterly reports about a month after quarter end.",
+   "probe": {
+    "tested": true,
+    "url": "https://www.permitting.gov/newsroom/press-releases/feed",
+    "http_status": 200,
+    "result": "application/rss+xml, 17 KB; newest item 'Federal Permitting Council Cuts Four More State Deals, Reaching 15 Total...' dated Thu, 10 Dec 2026. Portfolio page has 55 covered-project links.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://www.permitting.gov/newsroom/press-releases/feed"
+   ],
+   "gotchas": [
+    "Portfolio page has no table, only links; use the Socrata data for fields.",
+    "Quarterly report PDF for FY26Q4 (Sept 30 quarter-end) not yet listed on 2026-12-13."
+   ],
+   "verdict": "useful",
+   "why": "RSS feed is the only official implementation-news channel; PDFs give agency scorecards."
+  },
+  {
+   "id": "ceq-ce-explorer-exclusions-json",
+   "name": "CEQ Categorical Exclusion Explorer data (exclusions.json)",
+   "owner": "CEQ Permitting Innovation Center (GSA TTS builds)",
+   "url": "https://ce.permitting.innovation.gov/",
+   "holds": "Every categorical exclusion established in agency NEPA procedures, with agency, citation, text, and adoption relationships between agencies; unit is the CE, not an individual CE determination.",
+   "coverage": "Federal departments and independent agencies; top-level keys 4.",
+   "access": {
+    "method": "bulk-download",
+    "endpoint": "https://ce.permitting.innovation.gov/data/exclusions.json",
+    "auth": "none",
+    "format": "json",
+    "limits": "6.2 MB single file (slightly over the 5 MB guideline; fetched once to inspect). Site says it is not authoritative."
+   },
+   "key_fields": [
+    "categorical_exclusions[].adoption_relationships",
+    "adopted_from_citation",
+    "adopted_text",
+    "agency",
+    "citation"
+   ],
+   "project_id": "CE source_exclusion_id (UUID); no project ids.",
+   "update_cadence": "Unknown; statute section 1108 (per K&L Gates summary, unverified) now requires CEQ to maintain a public CE database.",
+   "probe": {
+    "tested": true,
+    "url": "https://ce.permitting.innovation.gov/data/exclusions.json",
+    "http_status": 200,
+    "result": "application/json, 6,231,253 bytes, dict with 4 top-level keys, first key categorical_exclusions with adoption_relationships records.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://ce.permitting.innovation.gov/data/exclusions.json"
+   ],
+   "gotchas": [
+    "Reference list of CE categories only; no per-project CE use. Per-project CE determinations exist only in agency systems and the DOT dashboard CE sets (FHWA/FAA/MARAD, last updated 2024)."
+   ],
+   "verdict": "useful",
+   "why": "Machine-readable CE catalogue the tracker can use to classify CE types."
+  },
+  {
+   "id": "ceq-permitting-innovation-center-data-standard",
+   "name": "CEQ NEPA and Permitting Data and Technology Standard (PIC) + GitHub schemas",
+   "owner": "CEQ Permitting Innovation Center",
+   "url": "https://permitting.innovation.gov/resources/data-standard/",
+   "holds": "Government-wide schema (SQL, JSON, YAML, OpenAPI) for project, process, case event, document, comment and similar NEPA/permitting entities; v1.2 published 2025-08-18. A specification, not project data.",
+   "coverage": "Defines how agencies should expose data; adoption by agencies not verified.",
+   "access": {
+    "method": "bulk-download",
+    "endpoint": "https://github.com/GSA-TTS/pic-standards ; PDF https://permitting.innovation.gov/CEQ_NEPA_and_Permitting_Data_and_Technology_Standard.pdf ; OpenAPI viewer https://permitting.innovation.gov/resources/developer-tools/openapi-swagger/",
+    "auth": "none",
+    "format": "json",
+    "limits": "GitHub API unauthenticated 60 req/h; repo license listed NOASSERTION (federal work, likely public domain, unverified)."
+   },
+   "key_fields": [
+    "project",
+    "process",
+    "case_event",
+    "document",
+    "comment",
+    "decision_element (names per standard; unverified)"
+   ],
+   "project_id": "Standard defines its own identifiers; no live registry exists yet that I found.",
+   "update_cadence": "GitHub repo pushed 2026-12-09.",
+   "probe": {
+    "tested": true,
+    "url": "https://api.github.com/repos/GSA-TTS/pic-standards",
+    "http_status": 200,
+    "result": "description 'NEPA and Permitting Data and Technology Standard - Schemas and Artifacts', pushed_at 2026-12-09T22:32:53Z. Standard page confirms v1.2 of 2025-08-18.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://api.github.com/repos/GSA-TTS/pic-standards"
+   ],
+   "gotchas": [
+    "No endpoint found where any agency publishes data in this format.",
+    "CEQ action plan page also at https://permitting.innovation.gov/resources/action-plan/ (Presidential Memorandum 2025-04-15)."
+   ],
+   "verdict": "useful",
+   "why": "Best target schema for the tracker's own data model, so it can later ingest agency feeds."
+  },
+  {
+   "id": "ceq-nepa-gov-reports-and-eis-timelines",
+   "name": "CEQ nepa.gov: EIS Timelines database, Missed Deadlines reports, agency procedures directory",
+   "owner": "CEQ",
+   "url": "https://nepa.gov/additional-resources/ceq-publications-and-reports",
+   "holds": "EIS Timelines workbook: 1,903 EISs with final EIS published 2010-2024 with start-to-ROD durations; annual Report to Congress on Missed Deadlines (2025, 2026) with appendices listing EAs/EISs not finished on time; directory of agency NEPA procedures and contacts.",
+   "coverage": "Government-wide EISs 2010-2024 (timeline file dated 2025-01-13); missed-deadline reports from 14 departments and 40 independent agencies in 2026.",
+   "access": {
+    "method": "bulk-download",
+    "endpoint": "https://nepa.gov/sites/default/files/documents/CEQ_EIS_Timeline_Data_2024_1_13_2025.xlsx ; https://nepa.gov/sites/default/files/documents/Appendix%20A%20Missed%20Deadlines%20Report-2026.pdf ; https://nepa.gov/reports-publications/2026-report-congress-missed-deadlines",
+    "auth": "none",
+    "format": "csv",
+    "limits": "xlsx 265,656 bytes (HEAD). Appendices are PDF."
+   },
+   "key_fields": [
+    "EIS title",
+    "lead agency",
+    "NOI date",
+    "final EIS date",
+    "ROD date",
+    "duration (per report; column names not inspected)"
+   ],
+   "project_id": "No stable id verified; EIS timelines likely carry EIS number (unverified, file not opened).",
+   "update_cadence": "Annual; the EIS timelines data was last published 2025-01-13.",
+   "probe": {
+    "tested": true,
+    "url": "https://nepa.gov/sites/default/files/documents/CEQ_EIS_Timeline_Data_2024_1_13_2025.xlsx",
+    "http_status": 200,
+    "result": "HEAD: spreadsheet, 265,656 bytes. Report page states 1,903 EISs, 2010-01-01 to 2024-12-31. Workbook contents not opened.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://nepa.gov/reports-publications/eis-timelines-report-2025"
+   ],
+   "gotchas": [
+    "ceq.doe.gov redirects to nepa.gov. www.nepa.gov returned connection failure (000) on 2026-12-13 while nepa.gov works.",
+    "Historical baseline only; nothing since 2024."
+   ],
+   "verdict": "useful",
+   "why": "Baseline durations for comparing post-law timelines; missed-deadline appendices list late EAs/EISs."
+  },
+  {
+   "id": "regulations-gov-api-v4",
+   "name": "regulations.gov API v4",
+   "owner": "GSA / eRulemaking",
+   "url": "https://open.gsa.gov/api/regulationsgov/",
+   "holds": "Dockets, documents (including FR notices posted for comment) and comments with comment start/end dates; unit is docket / document / comment.",
+   "coverage": "Agencies that use regulations.gov; many NEPA notices carry an agency docket (e.g. FWS-R7-NWRS-2024-0032) and EPA's weekly NOAs are posted (EPA_FRDOC_...).",
+   "access": {
+    "method": "api",
+    "endpoint": "https://api.regulations.gov/v4/documents?filter[searchTerm]=\"environmental impact statement\"&filter[postedDate][ge]=2026-12-03&page[size]=5&api_key=KEY ; also /v4/dockets, /v4/comments",
+    "auth": "free key",
+    "format": "json",
+    "limits": "Without any key: 403 API_KEY_MISSING. Shared DEMO_KEY worked and returned x-ratelimit-limit: 10 (per hour, so unusable for production). A personal api.data.gov key is free and has a far higher limit (about 1,000 requests/hour per general api.data.gov docs; unverified). page[size] max 250 (unverified)."
+   },
+   "key_fields": [
+    "frDocNum",
+    "documentType",
+    "subtype",
+    "postedDate",
+    "commentStartDate",
+    "commentEndDate",
+    "openForComment",
+    "docketId",
+    "agencyId",
+    "title",
+    "lastModifiedDate",
+    "withdrawn"
+   ],
+   "project_id": "docketId (agency-defined) and frDocNum, which joins to the Federal Register document_number.",
+   "update_cadence": "Near real time as agencies post.",
+   "probe": {
+    "tested": true,
+    "url": "https://api.regulations.gov/v4/documents?filter[searchTerm]=\"environmental impact statement\"&filter[postedDate][ge]=2026-12-03&page[size]=5&api_key=DEMO_KEY",
+    "http_status": 200,
+    "result": "meta.totalElements 65; documentTypes Notice; attributes: agencyId, objectId, frDocNum, documentType, withdrawn, highlightedContent, commentEndDate, commentStartDate, lastModifiedDate, openForComment, withinCommentPeriod, postedDate, title, docketId, subtype, allowLateComments. Examples: TVA-2026-0496-0001, NRCS_FRDOC_0001-0419 (Upper Maple River ROD), FWS-R7-NWRS-2024-0032-0016 (Rat Eradication draft EIS).",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "documents?filter[searchTerm]=\"environmental impact statement\"&filter[postedDate][ge]=2026-12-03 -> 65 (DEMO_KEY)"
+   ],
+   "gotchas": [
+    "Key needed; get a free key at api.data.gov before building.",
+    "Docket ids are inconsistent across agencies; many NEPA projects have no docket.",
+    "Comment periods only; no decision or milestone data."
+   ],
+   "verdict": "useful",
+   "why": "Gives comment-period dates and docket ids, and the frDocNum join to Federal Register."
+  },
+  {
+   "id": "reginfo-unified-agenda-xml",
+   "name": "reginfo.gov Unified Agenda XML and OIRA review data",
+   "owner": "OIRA / GSA",
+   "url": "https://www.reginfo.gov/public/do/eAgendaXmlReport",
+   "holds": "Semiannual Unified Agenda of regulatory actions (RIN, stage, timetable with planned NPRM/final dates) as XML per edition; plus OIRA EO 12866 review listings via HTML.",
+   "coverage": "All agencies; 61 files listed from 1995-10 to 2025-10 (REGINFO_RIN_DATA_YYYYMM.xml). Spring 2026 file (202604) not available: request returned an HTML page, not XML.",
+   "access": {
+    "method": "bulk-download",
+    "endpoint": "https://www.reginfo.gov/public/do/XMLViewFileAction?f=REGINFO_RIN_DATA_202510.xml (index page https://www.reginfo.gov/public/do/eAgendaXmlReport)",
+    "auth": "none",
+    "format": "xml",
+    "limits": "Large files (not downloaded; no size verified)."
+   },
+   "key_fields": [
+    "RIN",
+    "title",
+    "agency",
+    "rulemaking stage",
+    "timetable action and date",
+    "legal authority",
+    "abstract"
+   ],
+   "project_id": "RIN (Regulation Identifier Number), joins to FR proposed/final rules via the RIN printed in the FR header.",
+   "update_cadence": "Twice yearly; a Fall 2026 agenda has not appeared in the index as of 2026-12-13.",
+   "probe": {
+    "tested": true,
+    "url": "https://www.reginfo.gov/public/do/eAgendaXmlReport",
+    "http_status": 200,
+    "result": "Index lists 61 XML report files, newest REGINFO_RIN_DATA_202510.xml. Direct HEAD of a 202604 file returned text/html, so absent. XML contents not opened.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://www.reginfo.gov/public/do/XMLViewFileAction?f=REGINFO_RIN_DATA_202510.xml"
+   ],
+   "gotchas": [
+    "Too slow for tracking rules ordered by the law: agencies' 180-day deadline falls before the next agenda is likely to list them; use Federal Register NPRMs and regulations.gov instead.",
+    "Not opened: the XML schema and size are unverified."
+   ],
+   "verdict": "useful",
+   "why": "Only systematic list of planned rulemakings with dates, but twice-yearly and lagging."
+  },
+  {
+   "id": "govinfo-federal-register-bulk",
+   "name": "GovInfo bulk Federal Register XML and daily issues",
+   "owner": "GPO",
+   "url": "https://www.govinfo.gov/bulkdata/FR",
+   "holds": "Complete Federal Register daily issues as XML (all documents, full text) as a fallback to the FR API.",
+   "coverage": "All FR issues; 2026-12 directory lists daily files up to FR-2026-12-14.xml.",
+   "access": {
+    "method": "bulk-download",
+    "endpoint": "https://www.govinfo.gov/bulkdata/FR/2026/12/FR-2026-12-11.xml",
+    "auth": "none",
+    "format": "xml",
+    "limits": "None observed; day files are large."
+   },
+   "key_fields": [
+    "document number",
+    "agency",
+    "subject",
+    "full text, per XML tags"
+   ],
+   "project_id": "FR document number.",
+   "update_cadence": "Daily.",
+   "probe": {
+    "tested": true,
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-11/xml/FR-2026-12-11.xml",
+    "http_status": 200,
+    "result": "HEAD 200 application/xml; /bulkdata/FR/2026/12 HTML directory lists daily XML files.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://www.govinfo.gov/bulkdata/FR/2026/12"
+   ],
+   "gotchas": [
+    "The /bulkdata/json/ listing did not return JSON on 2026-12-13 (parse error)."
+   ],
+   "verdict": "skip",
+   "why": "Federal Register API already returns the same documents with filters."
+  },
+  {
+   "id": "nepatec-pnnl-huggingface",
+   "name": "PNNL NEPATEC 3.0 / 2.0 / 1.0 and PermitTEC v0.1 corpora",
+   "owner": "Pacific Northwest National Laboratory (PermitAI)",
+   "url": "https://huggingface.co/datasets/PNNL/NEPATEC3.0",
+   "holds": "Corpus of NEPA documents (EIS, EA, CE and supporting files) with project metadata, text and GIS layers, plus PermitTEC linking NEPA litigation to projects (v0.1).",
+   "coverage": "NEPATEC2.0 per search summary: 140,000+ documents, 60,000 projects, 60+ agencies (unverified). NEPATEC3.0 includes a BLM ingestion dated 2026-05-29. HF API tags: size 100K-1M.",
+   "access": {
+    "method": "bulk-download",
+    "endpoint": "https://huggingface.co/datasets/PNNL/NEPATEC3.0 (gated auto; free HF login) ; API https://huggingface.co/api/datasets/PNNL/NEPATEC3.0",
+    "auth": "login",
+    "format": "json",
+    "limits": "Repository storage about 1.99 TB (usedStorage 1988046583901), 100000+ files; README is gated. Download only metadata subsets."
+   },
+   "key_fields": [
+    "project metadata",
+    "document type",
+    "agency",
+    "text (docling)",
+    "GIS georeferenced images"
+   ],
+   "project_id": "Agency NEPA ids such as DOI-BLM-AK-F030-2026-0004-CE appear in file paths; no CEQ number verified.",
+   "update_cadence": "3.0 last modified 2026-10-09; 2.0 2025-08-21; PermitTECv0.1 2026-04-08.",
+   "probe": {
+    "tested": true,
+    "url": "https://huggingface.co/api/datasets/PNNL/NEPATEC3.0",
+    "http_status": 200,
+    "result": "license cc0-1.0, gated auto, created 2026-07-28, 508,695 downloads, file list shows BLM CE project folders from a May 2026 ingestion.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://huggingface.co/api/datasets?search=NEPATEC"
+   ],
+   "gotchas": [
+    "Gated and huge; useful for classification/benchmarks, not for a live feed.",
+    "Snapshot corpus; stale by months."
+   ],
+   "verdict": "useful",
+   "why": "CC0 retrospective corpus and project-id crosswalk for CEs and EAs that the EPA database omits."
+  },
+  {
+   "id": "breakthrough-navigating-nepa-csv",
+   "name": "Breakthrough Institute Navigating NEPA litigation export",
+   "owner": "Breakthrough Institute",
+   "url": "https://thebreakthrough.org/tools",
+   "holds": "Appellate and district NEPA court cases with plaintiffs, agency challenged, project category, ROD/FONSI date, challenge and ruling dates, disposition; unit is a case/opinion.",
+   "coverage": "Per search summary 387 appellate cases and 1,800 opinions (unverified); CSV 916,784 bytes.",
+   "access": {
+    "method": "bulk-download",
+    "endpoint": "https://navigatingnepa.com/data/nepa-export.csv",
+    "auth": "none",
+    "format": "csv",
+    "limits": "Single static file."
+   },
+   "key_fields": [
+    "Citation",
+    "Docket Number",
+    "Agency whose document is being challenged",
+    "Project Category",
+    "Contested project name",
+    "Contested document type",
+    "Date of ROD/FONSI",
+    "Challenge Filed Date",
+    "Ruling Filed Date",
+    "Case Disposition",
+    "Remand W/ Vacatur",
+    "days_to_litigation_start"
+   ],
+   "project_id": "Court docket number and citation; contested project name only as text.",
+   "update_cadence": "Unknown; no date in the file header.",
+   "probe": {
+    "tested": true,
+    "url": "https://navigatingnepa.com/data/nepa-export.csv",
+    "http_status": 200,
+    "result": "text/csv, 916,784 bytes; header begins Court Line (District Only),State (District Only),Circuit,Citation,Docket Number,Title,Plaintiffs ... Case Disposition, Injunctive Relief, Remand W/ Vacatur.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://navigatingnepa.com/data/nepa-export.csv"
+   ],
+   "gotchas": [
+    "License not stated on the tools page."
+   ],
+   "verdict": "useful",
+   "why": "Only open litigation dataset with ROD/FONSI dates for linking suits to projects."
+  }
+ ],
+ "implementation_news": [
+  {
+   "date": "2026-12-10",
+   "what": "Permitting Council signed four more federal-state memorandums, reaching 15 total state agreements.",
+   "url": "https://www.permitting.gov/newsroom/press-releases/federal-permitting-council-cuts-four-more-state-deals-reaching-15-total",
+   "quote": "Today, the Federal Permitting Improvement Steering Council (Permitting Council) announced the signing of federal-state memorandums"
+  },
+  {
+   "date": "2026-12-04",
+   "what": "K&L Gates summary says the President signed BAAJA on 2026-12-03; sets 180 days for agencies to implement NEPA changes (about 2027-06-01), CEQ standardization, CEQ categorical-exclusion database, 1-year EA and 2-year EIS deadlines. Law analysis, not an agency action.",
+   "url": "https://www.klgates.com/thought-leadership/Diving-into-BAAJA-A-Wave-of-Change-from-the-Bipartisan-Permitting-Package-12-4-2026",
+   "quote": "BAAJA gives all federal agencies 180 days to implement these changes to NEPA"
+  },
+  {
+   "date": "2026-12-09",
+   "what": "Venable alert on judicial review and CEQ dispute-resolution role under the new law. Law analysis, not an agency action.",
+   "url": "https://www.venable.com/insights/publications/2026/12/sweeping-nepa-and-judicial-review-reforms-become",
+   "quote": "Project sponsors may ask the CEQ chair to resolve interagency disputes or delays, including anticipated delays."
+  },
+  {
+   "date": "2026-11-30",
+   "what": "CRS R49510 (Senate-passed text, updated 2026-11-30; enacted text may differ): sections 1131-1134 make the Permitting Council maintain an online database within the Permitting Dashboard; section 1108 CEQ central record of CEs; section 1103 agencies revise NEPA procedures within 180 days.",
+   "url": "https://www.everycrsreport.com/files/2026-11-30_R49510_6ff764afc4cc45ece07b3f7c636b2ebcc317f084.html",
+   "quote": "Section 1103 would require federal agencies to update their agency-specific NEPA procedures and direct the Council on Environmental Quality (CEQ) to promote standardized implementation of NEPA."
+  }
+ ],
+ "not_found": [
+  "No CEQ page, guidance or rulemaking implementing the new law found on nepa.gov or permitting.innovation.gov as of 2026-12-13; the web search found none either.",
+  "Federal Register search for the exact law title returned 0 documents on 2026-12-13.",
+  "Sabin Center and Institute for Progress: no NEPA-specific project dataset found in search (not fetched).",
+  "data.gov catalog search for FAST-41 returned unrelated datasets; the dashboard data is hosted on data.permits.performance.gov, not data.gov.",
+  "No agency Federal Register notice or CEQ guidance issued under the new law found by 2026-12-13 (7 NOIs and 4 RODs since 2026-12-03 are ordinary project notices)."
+ ],
+ "dead_routes": [
+  {
+   "source": "https://www.permits.performance.gov/ and /tools/api-docs, cms.permits.performance.gov",
+   "why": "Akamai 'Access Denied' HTTP 403 to curl and WebFetch on 2026-12-13; the documented /api/v1/projects REST API (via search summary, unverified) needs an account and API key. Use data.permits.performance.gov instead."
+  },
+  {
+   "source": "NEPAccess (nepaccess.org)",
+   "why": "Site up but states public search was shut off as of May 2024 for lack of funding; no download route."
+  },
+  {
+   "source": "www.nepa.gov",
+   "why": "Connection failure (HTTP 000) on 2026-12-13; use nepa.gov or ceq.doe.gov (redirects)."
+  },
+  {
+   "source": "cdxapps.epa.gov EIS search custom filters",
+   "why": "POST form with CSRF; only the commonSearch GET shortcuts were tested."
+  }
+ ]
+}

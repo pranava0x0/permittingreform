@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Atom Feed</title>
+  <id>urn:example:feed</id>
+  <updated>2026-12-16T00:00:00Z</updated>
+  <entry>
+    <title>Notice on H.R. 2347 implementation</title>
+    <link rel="self" href="https://agency.example/atom/1/self"/>
+    <link rel="alternate" href="https://agency.example/atom/1"/>
+    <id>urn:example:1</id>
+    <published>2026-12-16T08:30:00Z</published>
+    <summary>A plain summary.</summary>
+  </entry>
+  <entry>
+    <title>Unrelated notice</title>
+    <link href="https://agency.example/atom/2"/>
+    <id>urn:example:2</id>
+    <updated>2026-12-12T08:30:00Z</updated>
+    <content type="html">&lt;p&gt;Nothing here.&lt;/p&gt;</content>
+  </entry>
+</feed>

@@ -1,0 +1,52 @@
+{
+ "_about": "Wording changes between the November 7 substitute (site/substitute.pdf) and the text both chambers passed, as printed by the Government Publishing Office (BILLS-119hr2347eas, site/passed.pdf). Spacing around dashes differs between the two prints and is not listed. tools/diff_passed.py prints the raw differences; each change here has a plain note and a verbatim span from each text, which the build finds once in its section.",
+ "source": {
+  "label": "H.R. 2347, Engrossed Amendment Senate (GPO)",
+  "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347eas/pdf/BILLS-119hr2347eas.pdf",
+  "date": "2026-11-19"
+ },
+ "changes": [
+  {
+   "section": "2101",
+   "note": "The words “or operate” are dropped from the facilities a transmission permit can cover.",
+   "old": "necessary to safely and reliably interconnect or operate 1 or more facilities",
+   "new": "necessary to safely and reliably interconnect 1 or more facilities"
+  },
+  {
+   "section": "2102",
+   "note": "“Under this Act” becomes “under the National Environmental Policy Act of 1969”.",
+   "old": "previously authorized and environmentally reviewed under this Act",
+   "new": "previously authorized and environmentally reviewed under the National Environmental Policy Act of 1969"
+  },
+  {
+   "section": "2104",
+   "note": "A cross-reference changes from section 206 to section 307 of the Federal Power Act.",
+   "old": "authority of the Commission under section 206",
+   "new": "authority of the Commission under section 307"
+  },
+  {
+   "section": "2107",
+   "note": "“Such costs” and “the” are added to the wording on how incremental cost is assigned.",
+   "old": "incremental cost shall be assigned under each respective section",
+   "new": "incremental cost shall be such costs assigned under each respective section"
+  },
+  {
+   "section": "2241",
+   "note": "Rewritten. The November 7 text struck a consultation requirement and added economic and legal work to the fields FERC can certify staff in. The passed text instead has the FERC Chairman set a pay plan for FERC employees outside the usual federal pay rules within 1 year, and review it each year.",
+   "old": "is amended by striking “or mathematical” and inserting “mathematical, economic, or legal”",
+   "new": "the Chairman shall develop and implement the initial compensation plan"
+  },
+  {
+   "section": "2242",
+   "note": "Adds “and to exercise the powers necessary to perform such duties”.",
+   "old": "Regulatory Commission to perform law enforcement duties as needed",
+   "new": "to exercise the powers necessary to perform such duties"
+  },
+  {
+   "section": "2301",
+   "note": "Two wording fixes: “the Senior Executive Service” and “programmatic agreement”.",
+   "old": "alternatives, including an alternate procedure, programmatic agreements",
+   "new": "alternatives, including an alternate procedure, programmatic agreement,"
+  }
+ ]
+}

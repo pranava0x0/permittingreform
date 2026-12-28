@@ -1,0 +1,1068 @@
+{
+ "_about": "DOE exposure and possible DOE support for the NEPA, Clean Water Act, Clean Air Act and NHPA/ACHP provisions of H.R. 2347 (BAAJA) as passed. Spans are verbatim from data/bill/passed_sections.json (whitespace collapsed, as tools/billtext.locate reads them); page and line are where the span starts. Every doe_exposure and doe_support entry is a judgment by the researcher, not a statement of what the text says; doe_support entries cite a page fetched on 2026-12-03.",
+ "provisions": [
+  {
+   "section": "1101",
+   "heading": "Purposes; procedure; savings provision",
+   "law": "NEPA",
+   "changes": "Rewrites NEPA section 2 to say the Act sets a procedure whose product is an informational document. It adds that nothing in NEPA mandates a particular outcome.",
+   "span": {
+    "text": "the result of which shall be an informational document for the purposes of consideration in Federal decisionmaking",
+    "page": 5,
+    "line": 25,
+    "end_page": 6,
+    "end_line": 1
+   },
+   "administers": "Every Federal agency; no agency is directed to act.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE's NEPA documents would be read against the new purpose language, for example in litigation over DOE records of decision.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [],
+   "open_questions": [
+    "Would DOE revise the purpose and need language in its NEPA procedures to match the new section 2(b)?"
+   ]
+  },
+  {
+   "section": "1102",
+   "heading": "Definitions",
+   "law": "NEPA",
+   "changes": "Adds NEPA definitions. DOE and the ACHP are named key permitting agencies, and a loan or loan guarantee that is the only Federal involvement is no longer a major Federal action.",
+   "span": {
+    "text": "for which the only Federal involvement is a loan guarantee or loan, excluding assistance under chapter 6 of title 23 or chapter 224 of title 49",
+    "page": 17,
+    "line": 12,
+    "end_page": 17,
+    "end_line": 16
+   },
+   "administers": "Each agency applies the definitions to its own actions; the CEQ Chairman can add key permitting agencies.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: As a named key permitting agency, DOE must have an agency CERPO appointed by the Secretary.",
+     "office": [
+      "Office of NEPA Policy and Compliance",
+      "Office of the Under Secretary of Energy"
+     ]
+    },
+    {
+     "what": "Judgment, not text: Loan-only projects financed by DOE would fall outside NEPA, and grants where DOE lacks predominant control may too, so DOE would decide which of its financial assistance still counts as a major Federal action.",
+     "office": [
+      "Office of Energy Dominance Financing",
+      "Office of Critical Minerals and Energy Innovation",
+      "Office of NEPA Policy and Compliance"
+     ]
+    },
+    {
+     "what": "Judgment, not text: Repair of lifeline infrastructure within 20 percent of original capacity is excluded; PMA line repairs after storms could fit.",
+     "office": [
+      "Bonneville Power Administration",
+      "Western Area Power Administration",
+      "Office of Electricity"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: DOE's existing categorical exclusion list and its 2025 move of procedures outside the CFR give it a base for writing down which DOE actions the new exclusions remove.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/doe-nepa-program-history",
+     "source_quote": "DOE published in the Federal Register an interim final rule to remove most of the DOE regulations that contain its procedures implementing the National Environmental Policy Act"
+    }
+   ],
+   "open_questions": [
+    "Which DOE grant programs leave DOE without predominant control over the use of funds, so that they fall outside the definition of major Federal action?",
+    "Does a DOE loan paired with any other DOE approval still count as loan-only Federal involvement?"
+   ],
+   "contradicts_existing": "Agrees with recommendations 1102-4 and 1102-5 (Office of Energy Dominance Financing lead). Adds that the grant exclusion in clause (iii) reaches DOE financial assistance offices as well."
+  },
+  {
+   "section": "1103",
+   "heading": "Implementing procedures",
+   "law": "NEPA",
+   "changes": "Each agency must change its NEPA regulations, guidance and procedures within 180 days of enactment. The CEQ Chairman works to standardize procedures and may give technical help.",
+   "span": {
+    "text": "each agency of the Federal Government shall make any changes to the existing regulations, guidance documents, procedures, or policies of the agency",
+    "page": 27,
+    "line": 22,
+    "end_page": 27,
+    "end_line": 25
+   },
+   "administers": "Every Federal agency, with CEQ standardizing.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE must revise its NEPA implementing procedures (now on its website, with only appendices A and B left in 10 CFR part 1021) within 180 days, by about June 1, 2027.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: DOE has revised its web-based procedures several times since 2025, so it may be able to turn changes around within the 180 days and share its format with other agencies.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/articles/doe-nepa-implementing-procedures-july-13-2026",
+     "source_quote": "DOE has revised its procedures for implementation of the National Environmental Policy Act (NEPA) to include a categorical exclusion adopted from the U.S. Coast Guard."
+    }
+   ],
+   "open_questions": [
+    "Does the 180-day duty reach the categorical exclusions left in 10 CFR part 1021, which would need a rulemaking to change?"
+   ]
+  },
+  {
+   "section": "1104",
+   "heading": "Cooperation of agencies; reports; availability of information; rec-ommendations; international and national coordination of ef-forts",
+   "law": "NEPA",
+   "changes": "Agencies must develop NEPA methods, in consultation with CEQ, that weigh unquantified values and fit the eNEPA data standards. The lead agency, not a responsible official, supplies the detailed statement.",
+   "span": {
+    "text": "will ensure that presently unquantified environmental amenities and values may be given appropriate consideration in decisionmaking along with economic and technical considerations",
+    "page": 28,
+    "line": 23,
+    "end_page": 29,
+    "end_line": 2
+   },
+   "administers": "Every Federal agency, in consultation with the CEQ Chairman.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE's NEPA methods must be consistent with the eNEPA minimum functional requirements CEQ issues under section 1121.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: PermitAI's document corpus could help agencies build methods that meet the data standards.",
+     "office": [
+      "Office of Critical Minerals and Energy Innovation"
+     ],
+     "source_url": "https://www.pnnl.gov/news-media/permitai-team-delivers-one-stop-shop-federal-permitting-data",
+     "source_quote": "PermitAI has been working with the federal Council on Environmental Quality (CEQ) to build a standard framework for NEPATEC3.0"
+    }
+   ],
+   "open_questions": [
+    "Would DOE's existing document formats meet the eNEPA minimum functional requirements, or need rework?"
+   ]
+  },
+  {
+   "section": "1105",
+   "heading": "Procedure for determination of level of review",
+   "law": "NEPA",
+   "changes": "Agencies may combine categorical exclusions and use congressional ones, and may skip review where a State or Tribal review or another Federal law serves a similar function. A sponsor can ask to move from an EA straight to an EIS.",
+   "span": {
+    "text": "the lead agency shall discontinue the preparation of the environmental assessment and proceed to the preparation of an environmental impact statement",
+    "page": 32,
+    "line": 23,
+    "end_page": 33,
+    "end_line": 1
+   },
+   "administers": "The lead agency for each proposed action.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE program offices could combine DOE categorical exclusions for multi-part projects, except stacking the same size- or dollar-limited exclusion.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    },
+    {
+     "what": "Judgment, not text: Where DOE is lead, a sponsor (for example a loan or grant applicant) can force a switch from an EA to an EIS.",
+     "office": [
+      "Office of Energy Dominance Financing",
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: DOE's list of exclusions, including B4.13 for upgrading and rebuilding powerlines, is a ready menu for combining exclusions.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/categorical-exclusion-cx-determinations-cx",
+     "source_quote": "B4.13 - Upgrading and rebuilding existing powerlines"
+    }
+   ],
+   "open_questions": [
+    "Which DOE categorical exclusions are based on size, acreage or dollar thresholds and so cannot be applied more than once to one action?",
+    "Which State environmental review statutes would DOE accept as serving a similar function to NEPA?"
+   ]
+  },
+  {
+   "section": "1106",
+   "heading": "Timely and unified Federal reviews",
+   "law": "NEPA",
+   "changes": "Rewrites NEPA section 107 on lead agencies, cooperating agencies, schedules and deadlines. Missed deadlines carry personnel consequences and a 25-mile travel limit on the agency head.",
+   "span": {
+    "text": "a lead agency shall complete and make public the environmental assessment, if applicable, not later than the date that is 1 year after the earlier of",
+    "page": 48,
+    "line": 22,
+    "end_page": 49,
+    "end_line": 2
+   },
+   "administers": "Lead agencies; the CEQ Chairman designates leads when agencies disagree and resolves disputes.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE as lead agency for its own projects and for FPA 216(h) transmission coordination must meet the 1-year EA and 2-year EIS deadlines and report to CEQ each April 15.",
+     "office": [
+      "Office of NEPA Policy and Compliance",
+      "Office of Electricity"
+     ]
+    },
+    {
+     "what": "Judgment, not text: DOE career SES supervisors with a substantive role in a late document face performance consequences, and the Secretary faces the 25-mile travel limit while documents are late.",
+     "office": [
+      "Office of the Under Secretary of Energy",
+      "Office of NEPA Policy and Compliance"
+     ]
+    },
+    {
+     "what": "Judgment, not text: DOE as cooperating agency must accept or decline within 7 days and keep comments within its jurisdiction.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: CITAP already runs a two-year coordinated schedule, which may serve as a working model for the section 107 schedule.",
+     "office": [
+      "Office of Electricity"
+     ],
+     "source_url": "https://www.energy.gov/oe/coordinated-interagency-transmission-authorizations-and-permits-program",
+     "source_quote": "set and maintain a schedule for environmental review of permits and authorizations for transmission projects within two years of the publication of a Notice of Intent (NOI)"
+    }
+   ],
+   "open_questions": [
+    "Which DOE official counts as the head of the key permitting agency for the 25-mile travel limit when a PMA or field office runs the review?",
+    "How would DOE track deadlines across BPA and Western, which prepare their own NEPA documents?"
+   ]
+  },
+  {
+   "section": "1107",
+   "heading": "Programmatic environmental document",
+   "law": "NEPA",
+   "changes": "Programmatic environmental documents can be relied on for 10 years instead of 5 without reevaluation.",
+   "span": {
+    "text": "by striking “5 years” and inserting “10 years”",
+    "page": 64,
+    "line": 17,
+    "end_page": 64,
+    "end_line": 18
+   },
+   "administers": "Every agency that relies on a programmatic document.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE programmatic EISs between 5 and 10 years old become usable again without reevaluation.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: DOE could publish which of its programmatic documents fall inside the 10-year window, alongside its web-based procedures, for agencies that tier to them.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/doe-nepa-program-history",
+     "source_quote": "DOE published in the Federal Register an interim final rule to remove most of the DOE regulations that contain its procedures implementing the National Environmental Policy Act"
+    }
+   ],
+   "open_questions": [
+    "Does the 10-year period run from the original record of decision or from the latest supplement?"
+   ]
+  },
+  {
+   "section": "1108",
+   "heading": "Use of categorical exclusions by other agencies",
+   "law": "NEPA",
+   "changes": "Agencies notify CEQ of all their categorical exclusions within 30 days and new ones within 7 days. CEQ keeps a public record, and an agency may adopt another agency's exclusion from that record after consulting it.",
+   "span": {
+    "text": "consult with the Federal agency that established the categorical exclusion or carries out a categorical exclusion established by Congress",
+    "page": 66,
+    "line": 17,
+    "end_page": 66,
+    "end_line": 19
+   },
+   "administers": "Each Federal agency; CEQ keeps the record.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE must send CEQ a notice of all its exclusions by about January 2, 2027, marking each as administrative, congressional or adopted.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    },
+    {
+     "what": "Judgment, not text: DOE must handle consultation requests from agencies seeking to adopt DOE exclusions.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: DHS adopted 15 DOE exclusions in August 2026; DOE could offer its exclusions to agencies with similar energy work as a matter of course.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/articles/department-homeland-security-notice-adoption-multiple-doe-cxs-8262026",
+     "source_quote": "The Department of Homeland Security (DHS) announced its adoption of 15 Department of Energy categorical exclusions."
+    },
+    {
+     "what": "Judgment, not text: The Air Force adopted 16 DOE exclusions, including powerline and battery storage exclusions, which shows demand from agencies that host energy projects.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/articles/department-air-force-notice-adoption-multiple-doe-cxs-2242026",
+     "source_quote": "The Department of the Air Force (DAF) announced its adoption of 16 Department of Energy categorical exclusions."
+    },
+    {
+     "what": "Judgment, not text: DOE already keeps a public list of exclusions it adopted from other agencies, which matches the record CEQ must now keep.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/section-109-adopting-categorical-exclusions",
+     "source_quote": "Categorical exclusions that DOE has adopted from other agencies' NEPA procedures can be found in Appendix C to DOE's NEPA Implementing Procedures"
+    }
+   ],
+   "open_questions": [
+    "Must DOE re-notify CEQ of the adopted exclusions in its appendix C, or only of its own?",
+    "Does the new text drop the old step of identifying to the public an exclusion before use, and would DOE keep that step anyway?"
+   ]
+  },
+  {
+   "section": "1109",
+   "heading": "Applications for authorizations",
+   "law": "NEPA",
+   "changes": "An agency must tell a sponsor within 60 days whether an application is complete, then within 60 more days say what level of review applies. Sponsors must list permits, engagement and purpose and need.",
+   "span": {
+    "text": "not later than 60 days after the date on which the project sponsor submits the application, the Federal agency shall",
+    "page": 67,
+    "line": 11,
+    "end_page": 67,
+    "end_line": 13
+   },
+   "administers": "Each Federal agency that receives an application.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: Loan and grant applications and Presidential permit applications for cross-border lines would run on the 60-day completeness clock.",
+     "office": [
+      "Office of Energy Dominance Financing",
+      "Office of Electricity"
+     ]
+    },
+    {
+     "what": "Judgment, not text: Interconnection and transmission service requests to the PMAs may count as applications for authorizations.",
+     "office": [
+      "Bonneville Power Administration",
+      "Western Area Power Administration",
+      "Southwestern Power Administration",
+      "Southeastern Power Administration"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: CITAP's preapplication process already collects the permit list and engagement record the section now requires of sponsors.",
+     "office": [
+      "Office of Electricity"
+     ],
+     "source_url": "https://www.energy.gov/oe/coordinated-interagency-transmission-authorizations-and-permits-program",
+     "source_quote": "authorizes DOE to serve as the lead agency for coordinating all Federal authorizations and related environmental reviews necessary to site an electric transmission facility"
+    }
+   ],
+   "open_questions": [
+    "Is a DOE loan application an application for an authorization when the loan alone is no longer a major Federal action?",
+    "Does a PMA interconnection request start the 60-day clock?"
+   ]
+  },
+  {
+   "section": "1110",
+   "heading": "Judicial review",
+   "law": "NEPA",
+   "changes": "Adds NEPA section 111. Claims must be filed within 150 days by a commenter with a direct injury, go to the court of appeals where the project sits, and the remedy is limited to remand.",
+   "span": {
+    "text": "is filed not later than 150 days after the date on which, unless a shorter deadline is specified under Federal law",
+    "page": 70,
+    "line": 22,
+    "end_page": 70,
+    "end_line": 24
+   },
+   "administers": "Courts of appeals; agencies act on remand.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: Challenges to DOE NEPA decisions would move to circuit courts with a 150-day limit; DOE would have to correct errors on remand on the court's schedule.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [],
+   "open_questions": [
+    "Does the 150-day clock for a DOE loan decision start at Federal Register publication or at posting on DOE's website?"
+   ]
+  },
+  {
+   "section": "1121",
+   "heading": "Council on Environmental Quality",
+   "law": "NEPA",
+   "changes": "CEQ sets data standards and functional requirements for eNEPA tools, builds prototypes, and develops the ePermit system and authorization portal by December 1, 2028. Agencies report progress twice a year.",
+   "span": {
+    "text": "shall design, test, and build prototype tools for environmental reviews and authorizations that will assist Federal agencies in implementing the minimum functional requirements",
+    "page": 87,
+    "line": 5,
+    "end_page": 87,
+    "end_line": 8
+   },
+   "administers": "CEQ Chairman, with GSA, OMB, the CIO Council, the Permitting Council and each key permitting agency.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: As a key permitting agency DOE must assess its systems against the standards, begin implementing them within 180 days, and report twice a year.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: PermitAI tools built at PNNL could serve as candidate prototypes for search, comment analysis and record management.",
+     "office": [
+      "Office of Critical Minerals and Energy Innovation",
+      "Office of the Under Secretary of Energy"
+     ],
+     "source_url": "https://www.pnnl.gov/projects/permitai",
+     "source_quote": "The PermitAI project is funded by the Department of Energy's Office of Policy, Office of Critical Minerals and Energy Innovation and Integrated Energy System Office"
+    },
+    {
+     "what": "Judgment, not text: PNNL's NEPATEC corpus and data services already feed CEQ work and could seed the ePermit data model.",
+     "office": [
+      "Office of Critical Minerals and Energy Innovation"
+     ],
+     "source_url": "https://www.pnnl.gov/news-media/permitai-team-delivers-one-stop-shop-federal-permitting-data",
+     "source_quote": "PermitAI has been working with the federal Council on Environmental Quality (CEQ) to build a standard framework for NEPATEC3.0"
+    },
+    {
+     "what": "Judgment, not text: The scale of the corpus makes it a test set for AI-assisted review of past decisions, which the section names.",
+     "office": [
+      "Office of Critical Minerals and Energy Innovation"
+     ],
+     "source_url": "https://www.pnnl.gov/news-media/permitai-team-delivers-one-stop-shop-federal-permitting-data",
+     "source_quote": "the NEPATEC3.0 database now contains 188,000 documents including more than 30 text and image metadata types"
+    }
+   ],
+   "open_questions": [
+    "Would CEQ adopt PermitAI components under the contracting authority in this section or build its own?",
+    "Which DOE office would carry PermitAI if CEQ adopts it, given that PNNL names three DOE funders?"
+   ],
+   "contradicts_existing": "Recommendations 1121-6 and 1121-8 name the Office of NEPA Policy and Compliance and the Under Secretary. PNNL's own page names the Office of Policy and the Office of Critical Minerals and Energy Innovation as funders; only the latter is on the office list."
+  },
+  {
+   "section": "1131",
+   "heading": "Definitions",
+   "law": "NEPA (FAST-41)",
+   "changes": "Defines terms for the new tracker. A transparency project is any EIS, or an EA running more than 13 months past its deadline.",
+   "span": {
+    "text": "a proposed agency action requiring the preparation of an environmental impact statement",
+    "page": 101,
+    "line": 1,
+    "end_page": 101,
+    "end_line": 2
+   },
+   "administers": "Definitions only; used by the Permitting Council and CEQ.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: Every DOE EIS becomes a transparency project.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [],
+   "open_questions": []
+  },
+  {
+   "section": "1132",
+   "heading": "Environmental Review and Permitting Tracker",
+   "law": "NEPA (FAST-41)",
+   "changes": "The Permitting Council's Executive Director keeps an Environmental Review and Permitting Tracker on the Dashboard for each transparency project, updated quarterly with schedule changes and who caused delays.",
+   "span": {
+    "text": "to track the status of Federal environmental documents and authorizations for each transparency project",
+    "page": 101,
+    "line": 17,
+    "end_page": 101,
+    "end_line": 19
+   },
+   "administers": "Permitting Council Executive Director, with the CEQ Chairman and GSA.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE must supply schedule and contact data for each DOE EIS and late EA within 7 days of receiving new information.",
+     "office": [
+      "Office of NEPA Policy and Compliance",
+      "Office of Electricity"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: CITAP's online portal already tracks transmission applications and could feed tracker entries for 216(h) projects.",
+     "office": [
+      "Office of Electricity"
+     ],
+     "source_url": "https://www.energy.gov/oe/coordinated-interagency-transmission-authorizations-and-permits-program",
+     "source_quote": "authorizes DOE to serve as the lead agency for coordinating all Federal authorizations and related environmental reviews necessary to site an electric transmission facility"
+    }
+   ],
+   "open_questions": [
+    "Would CITAP data flow to the tracker automatically or be re-entered by hand?"
+   ]
+  },
+  {
+   "section": "1133",
+   "heading": "Permitting Improvement Fund",
+   "law": "NEPA (FAST-41)",
+   "changes": "Creates a Permitting Improvement Fund, $20 million a year authorized for FY2027 to FY2033, that CEQ can transfer to key permitting agencies for detailees, training, project managers and similar uses.",
+   "span": {
+    "text": "Amounts in the Fund shall be available to the Chairman to transfer to a key permitting agency",
+    "page": 105,
+    "line": 19,
+    "end_page": 105,
+    "end_line": 21
+   },
+   "administers": "CEQ Chairman.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE is eligible to receive transfers as a key permitting agency.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [],
+   "open_questions": [
+    "Would DOE seek transfers for its own staff or lend NEPA staff to other agencies as detailees?"
+   ]
+  },
+  {
+   "section": "1134",
+   "heading": "Limitation on claims for FAST-41 covered projects",
+   "law": "NEPA (FAST-41)",
+   "changes": "Cuts the limit for suing over a FAST-41 covered project's authorization from 2 years to 150 days.",
+   "span": {
+    "text": "in paragraph (1)(A), by striking “2 years” and inserting “150 days”",
+    "page": 106,
+    "line": 24,
+    "end_page": 106,
+    "end_line": 25
+   },
+   "administers": "Courts; applies to Permitting Council covered projects.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE-led or DOE-financed covered projects on the Dashboard get the shorter limit.",
+     "office": [
+      "Office of NEPA Policy and Compliance",
+      "Office of Electricity"
+     ]
+    }
+   ],
+   "doe_support": [],
+   "open_questions": []
+  },
+  {
+   "section": "2229",
+   "heading": "NEPA review",
+   "law": "NEPA",
+   "changes": "Extends the Energy Policy Act section 390 rule, under which listed oil and gas activities are not major Federal actions, to geothermal. It adds short transmission lines in approved corridors and drops NEPA for activities needing drilling permits.",
+   "span": {
+    "text": "shall not be considered a major Federal action under the National Environmental Policy Act of 1969 (42 U.S.C. 4321 et seq.) if the activity is conducted pursuant to",
+    "page": 408,
+    "line": 6,
+    "end_page": 408,
+    "end_line": 9
+   },
+   "administers": "Secretary of the Interior (BLM) and Secretary of Agriculture (Forest Service).",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: Not directly. The exclusion covers Interior and Agriculture actions; DOE-funded geothermal work on public land would still face DOE's own NEPA review where DOE funding is a major Federal action.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [],
+   "open_questions": [
+    "When BLM needs no NEPA review for a geothermal well, does DOE funding for the same well still need its own review?"
+   ]
+  },
+  {
+   "section": "1201",
+   "heading": "Water quality criteria",
+   "law": "Clean Water Act",
+   "changes": "EPA must set water quality criteria under section 304(a) by notice-and-comment rulemaking. Final criteria and EPA's definition of waters of the United States become reviewable directly in the courts of appeals.",
+   "span": {
+    "text": "In developing any criterion under this subsection, the Administrator shall carry out a rulemaking under section 553 of title 5, United States Code.",
+    "page": 107,
+    "line": 13,
+    "end_page": 107,
+    "end_line": 16
+   },
+   "administers": "EPA Administrator.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: Indirect. Criteria feed State standards that set discharge limits at DOE sites and PMA facilities; DOE could comment in each rulemaking.",
+     "office": [
+      "Office of Environment, Health, Safety and Security",
+      "Office of Environmental Management"
+     ]
+    }
+   ],
+   "doe_support": [],
+   "open_questions": [
+    "Would DOE comment on criteria rulemakings that affect thermal or radionuclide discharges from its sites?"
+   ]
+  },
+  {
+   "section": "1202",
+   "heading": "Clean Water Act permitting and State certification",
+   "law": "Clean Water Act",
+   "changes": "Adds section 401(e) to (h): certification is limited to water quality requirements, denials and conditions need clear and convincing evidence, and applications have set contents and a 90-day completeness check. The Federal licensing agency sets a review period of up to 1 year, or 9 months for interstate transmission and gas pipelines.",
+   "span": {
+    "text": "The scope of a certification provided under this section shall be limited to ensuring compliance with water quality requirements.",
+    "page": 109,
+    "line": 8,
+    "end_page": 109,
+    "end_line": 11
+   },
+   "administers": "State or Tribal certifying authorities; EPA where no State can certify; the Federal licensing or permitting agency sets the reasonable period.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: PMA transmission and hydropower work that needs a Corps 404 permit also needs a State 401 certification, now on the new timelines.",
+     "office": [
+      "Bonneville Power Administration",
+      "Western Area Power Administration",
+      "Southwestern Power Administration",
+      "Southeastern Power Administration"
+     ]
+    },
+    {
+     "what": "Judgment, not text: If a DOE Presidential permit for a cross-border line is a Federal license or permit under 401, DOE would be the agency that sets the 9-month reasonable period for the certification.",
+     "office": [
+      "Office of Electricity"
+     ]
+    },
+    {
+     "what": "Judgment, not text: DOE sites that need 401 certifications for Federal permits (for example 404 permits for cleanup work) face the new application contents.",
+     "office": [
+      "Office of Environmental Management"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: Through CITAP, DOE already sets coordinated schedules that include State decisions, and could set 401 reasonable periods for transmission in one place.",
+     "office": [
+      "Office of Electricity"
+     ],
+     "source_url": "https://www.energy.gov/oe/coordinated-interagency-transmission-authorizations-and-permits-program",
+     "source_quote": "set and maintain a schedule for environmental review of permits and authorizations for transmission projects within two years of the publication of a Notice of Intent (NOI)"
+    },
+    {
+     "what": "Judgment, not text: Transmission siting grants already ask State siting authorities to commit to decision deadlines, and could help State 401 offices meet the new periods.",
+     "office": [
+      "Office of Electricity"
+     ],
+     "source_url": "https://www.energy.gov/oe/transmission-siting-and-economic-development-grants-program",
+     "source_quote": "A siting authority must agree, in writing, to reach a final siting or permitting decision not later than 2 years after the date on which a grant is provided."
+    }
+   ],
+   "open_questions": [
+    "Is a DOE Presidential permit a Federal license or permit for which DOE must set the 401 reasonable period?",
+    "Would DOE set 401 periods categorically for PMA projects, as the section allows, or case by case?",
+    "How would DOE reconcile EPA's December 2026 rule on request contents with the statute's list of complete application contents?"
+   ],
+   "related_rule": {
+    "verified": true,
+    "lead": "A Washington Sun article reported that EPA finalized a Clean Water Act 401 certification rule on December 3, 2026.",
+    "finding": "Real. EPA's final rule 'Updating the Water Quality Certification Regulations' (40 CFR part 121, RIN 2040-AG47, docket EPA-HQ-OW-2025-2929) went on public inspection at the Federal Register on December 3, 2026 at 8:45 a.m., FR document 2026-24610, 183 pages. It is scheduled for publication on December 4, 2026 and takes effect 60 days after publication. The rule text does not mention H.R. 2347 or the new statutory text.",
+    "relation_to_1202": "The rule was written under section 401 as it stood before enactment. Section 1202 now puts several of the same subjects into the statute: scope limited to water quality requirements, the contents of a complete application, the review period and when it may be extended. Two places to watch: the rule says 401 does not apply where there is no applicant, such as certain general permits, while section 1204 lengthens general permit terms to 10 years; and the rule removes regulatory text on treating Tribes in a similar manner as States, while section 1202 defines certifying authority to include Tribes treated as States under 40 CFR 131.8.",
+    "source_url": "https://www.federalregister.gov/public-inspection/2026-24610/updating-the-water-quality-certification-regulations",
+    "pdf_url": "https://public-inspection.federalregister.gov/2026-24610.pdf",
+    "source_quote": "is finalizing updates and clarifications of several substantive and procedural requirements for water quality certification under Clean Water Act (CWA or the Act) section 401"
+   },
+   "contradicts_existing": "agencies.json lists 1202-4 (the 9-month period for interstate transmission and gas pipelines) with an acting-agency lead and no DOE offices. This file adds DOE as a possible setter of that period for Presidential permits, which is a question, not a finding."
+  },
+  {
+   "section": "1203",
+   "heading": "Permit term for NPDES permits",
+   "law": "Clean Water Act",
+   "changes": "State-issued NPDES discharge permits may run up to 10 years instead of 5.",
+   "span": {
+    "text": "by striking “five years” and inserting “10 years”",
+    "page": 128,
+    "line": 5,
+    "end_page": 128,
+    "end_line": 6
+   },
+   "administers": "States with approved NPDES programs (section 402(b)); EPA approves programs.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE sites and PMA facilities holding State NPDES permits could see longer permit terms at renewal.",
+     "office": [
+      "Office of Environmental Management",
+      "Office of Environment, Health, Safety and Security",
+      "Bonneville Power Administration",
+      "Western Area Power Administration"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: EIA's cooling water data by generator could help States judge which thermoelectric permits suit a longer term.",
+     "office": [
+      "Energy Information Administration"
+     ],
+     "source_url": "https://www.eia.gov/electricity/data/water/",
+     "source_quote": "Water cooling by generator and boiler - detail"
+    }
+   ],
+   "open_questions": [
+    "Does the change reach only State-issued permits, leaving EPA-issued NPDES permits at 5 years?"
+   ]
+  },
+  {
+   "section": "1204",
+   "heading": "Permits for dredged or fill material",
+   "law": "Clean Water Act",
+   "changes": "EPA's 404(c) veto is limited to the window between a complete application and permit issuance. General permits may run 10 years, fills under 2 acres are presumed minimal, nationwide permits 12, 14, 27, 43, 57 and 58 stay in place, and reissuance skips ESA and Section 106 consultation if preconstruction rules are not loosened.",
+   "span": {
+    "text": "shall consider any effects of a discharge of dredged or fill material into less than 2 acres of navigable waters to be a minimal adverse environmental effect",
+    "page": 130,
+    "line": 19,
+    "end_page": 130,
+    "end_line": 22
+   },
+   "administers": "Secretary of the Army (Corps of Engineers); EPA for 404(c).",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: PMA line work and DOE site projects that use Nationwide Permit 12 (utility lines) gain a statutory floor for that permit and a 10-year term.",
+     "office": [
+      "Bonneville Power Administration",
+      "Western Area Power Administration",
+      "Office of Environmental Management"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: DOE's exclusions for powerline upgrades show the categories of work that typically pair with Nationwide Permit 12; DOE could share that experience with the Corps at reissuance.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/categorical-exclusion-cx-determinations-cx",
+     "source_quote": "B4.13 - Upgrading and rebuilding existing powerlines"
+    }
+   ],
+   "open_questions": [
+    "Would DOE projects that rely on Nationwide Permit 12 still need State 401 certification if EPA's new rule treats general permits without an applicant as outside 401?"
+   ]
+  },
+  {
+   "section": "1205",
+   "heading": "Judicial review timeline clarity",
+   "law": "Clean Water Act",
+   "changes": "Suits over 404 permits, general permit verifications and State program approvals must be filed within 150 days by commenters. Courts must remand rather than vacate except for imminent and substantial danger, with a 180-day schedule on remand.",
+   "span": {
+    "text": "shall be filed not later than the date that is 150 days after the date on which the permit was issued",
+    "page": 134,
+    "line": 20,
+    "end_page": 134,
+    "end_line": 22
+   },
+   "administers": "Courts; the Corps, EPA or the State acts on remand.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: 404 permits issued for DOE and PMA projects get the shorter challenge window.",
+     "office": [
+      "Bonneville Power Administration",
+      "Western Area Power Administration",
+      "Office of Environmental Management"
+     ]
+    }
+   ],
+   "doe_support": [],
+   "open_questions": []
+  },
+  {
+   "section": "2101",
+   "heading": "Transmission permitting",
+   "law": "Clean Water Act (via Federal Power Act 216(h))",
+   "changes": "Subsection (f) counts a State 401 certification, and other State approvals required under Federal law, as a Federal authorization coordinated under FPA 216(h). FERC leads coordination for its own permits and Interior for offshore leases; challenges to any such authorization go to the courts of appeals.",
+   "span": {
+    "text": "The term ‘Federal authorization’ includes a certification under section 401 of the Federal Water Pollution Control Act (33 U.S.C. 1341) from a certifying authority",
+    "page": 240,
+    "line": 19,
+    "end_page": 240,
+    "end_line": 22
+   },
+   "administers": "DOE as 216(h) lead agency, except FERC for 216(b) and 225 facilities and Interior for OCS-lease facilities.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE's 216(h) schedules would now have to cover State 401 certifications, which it coordinates but does not issue.",
+     "office": [
+      "Office of Electricity"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: CITAP is the existing 216(h) program and the place DOE would add 401 certifications to its schedules.",
+     "office": [
+      "Office of Electricity"
+     ],
+     "source_url": "https://www.energy.gov/oe/coordinated-interagency-transmission-authorizations-and-permits-program",
+     "source_quote": "authorizes DOE to serve as the lead agency for coordinating all Federal authorizations and related environmental reviews necessary to site an electric transmission facility"
+    }
+   ],
+   "open_questions": [
+    "Must DOE amend the CITAP rule at 10 CFR part 900 to bring State 401 certifications into its schedules?",
+    "How does a 216(h) deadline interact with the 401 reasonable period that the licensing agency sets under section 1202?"
+   ],
+   "contradicts_existing": "Agrees with recommendation 2101-8 that the Office of Electricity runs CITAP; the program page now sits under the Office of Electricity."
+  },
+  {
+   "section": "1601",
+   "heading": "Wildfire emissions prevention",
+   "law": "Clean Air Act",
+   "changes": "Prescribed fire, including Tribal cultural burning, can count as an exceptional event, so its smoke can be left out of attainment decisions. EPA must revise its rule, act on State petitions within 1 year or they are deemed approved, and may make smoke-ready grants.",
+   "span": {
+    "text": "the principle that prescribed fire can play an important role in reducing the magnitude and frequency of wildfires",
+    "page": 212,
+    "line": 10,
+    "end_page": 212,
+    "end_line": 12
+   },
+   "administers": "EPA Administrator, after consulting Federal land managers, States and Tribes.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: Prescribed burns on DOE land are now eligible exceptional events; DOE as a land manager would be consulted on the rule revision only if EPA treats it as a Federal land manager.",
+     "office": [
+      "Office of Environmental Management",
+      "Office of Environment, Health, Safety and Security"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: The Forest Service burns about 20,000 acres a year at the Savannah River Site; that record could inform EPA's rule and State demonstrations.",
+     "office": [
+      "Office of Environmental Management"
+     ],
+     "source_url": "https://www.energy.gov/em/articles/savannah-river-site-joins-forces-forest-service-protect-legacy-waste-sites",
+     "source_quote": "The firefighters will treat the remaining acres as part of a prescribed fire season for 20,000 acres in the area that began this month."
+    }
+   ],
+   "open_questions": [
+    "Is DOE a Federal land manager that EPA must consult before proposing the revised rule?",
+    "Would States file exceptional event petitions for smoke from burns on DOE sites?"
+   ]
+  },
+  {
+   "section": "2102",
+   "heading": "Reconductoring and other activities in existing rights-of-way",
+   "law": "NEPA, NHPA (CAA and CWA saved for gas pipelines only)",
+   "changes": "Adds FPA section 216A: work to maintain or increase capacity on existing lines within a right-of-way or a quarter mile of it, including reconductoring, voltage increases and storage, is neither a major Federal action nor a Section 106 undertaking. A parallel rule for gas pipelines keeps the Clean Water Act and Clean Air Act in force; the transmission rule has no such clause.",
+   "span": {
+    "text": "Activities to maintain or increase the transmission capacity of the electric grid within a covered area, and any Federal agency action authorizing such activities shall not be considered",
+    "page": 247,
+    "line": 4,
+    "end_page": 247,
+    "end_line": 7
+   },
+   "administers": "Any Federal agency authorizing the work; no agency acts.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: Bonneville and Western rebuilds, reconductoring and storage additions inside existing rights-of-way would leave NEPA and Section 106; Clean Water Act permits still apply under that law itself.",
+     "office": [
+      "Bonneville Power Administration",
+      "Western Area Power Administration",
+      "Southwestern Power Administration",
+      "Office of NEPA Policy and Compliance"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: DOE's own exclusion B4.13 for upgrading and rebuilding powerlines now overlaps this statutory exemption; DOE could explain how the two fit for agencies that adopted it.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/categorical-exclusion-cx-determinations-cx",
+     "source_quote": "B4.13 - Upgrading and rebuilding existing powerlines"
+    },
+    {
+     "what": "Judgment, not text: The Air Force adopted DOE's powerline exclusions, so DOE guidance on 216A would reach adopting agencies too.",
+     "office": [
+      "Office of NEPA Policy and Compliance"
+     ],
+     "source_url": "https://www.energy.gov/nepa/articles/department-air-force-notice-adoption-multiple-doe-cxs-2242026",
+     "source_quote": "The Department of the Air Force (DAF) announced its adoption of 16 Department of Energy categorical exclusions."
+    }
+   ],
+   "open_questions": [
+    "Does dropping Section 106 for PMA rebuilds change PMA programmatic agreements with State Historic Preservation Officers?",
+    "Without a savings clause in 216A, would agencies read the CWA and CAA as unaffected for transmission work?"
+   ],
+   "contradicts_existing": "The brief described 2102 as citing both the CAA and the CWA. Only subsection (b), on gas pipelines, does. The section heading says categorical exclusion, but the text removes the work from NEPA altogether."
+  },
+  {
+   "section": "2301",
+   "heading": "Historic preservation",
+   "law": "NHPA / ACHP",
+   "changes": "Rewrites Section 106. It narrows adverse effect, area of potential effects and undertaking, which now excludes projects whose only Federal role is a loan, grant or other financial aid. It sets 30, 60 and 90-day steps, a 45-day deadline for ACHP comments, a NEPA-lead presumption for the lead agency, and circuit-court review; Interior oversees State and Tribal programs more often.",
+   "span": {
+    "text": "a project, activity, or program for which the only Federal involvement is a loan, loan guarantee, grant (including a capitalization grant), cost-share award, or other form of financial assistance",
+    "page": 449,
+    "line": 5,
+    "end_page": 449,
+    "end_line": 9
+   },
+   "administers": "Each Federal agency for its own undertakings; the ACHP comments within 45 days and can stand in for a State or Tribal officer by agreement; Interior evaluates State and Tribal programs and designates a lead agency when needed.",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: Most DOE grants, loans and cost-share awards would no longer be undertakings, unless their primary purpose is historic preservation.",
+     "office": [
+      "Office of Energy Dominance Financing",
+      "Office of Critical Minerals and Energy Innovation",
+      "Office of NEPA Policy and Compliance"
+     ]
+    },
+    {
+     "what": "Judgment, not text: DOE sites with Manhattan Project and Cold War properties (Hanford, Oak Ridge, Savannah River) would run demolition and cleanup reviews on the new 30/60/90-day clock, and some remediation may fall under the exclusion for minor or routine hazardous material remediation.",
+     "office": [
+      "Office of Environmental Management",
+      "Office of Environment, Health, Safety and Security"
+     ]
+    },
+    {
+     "what": "Judgment, not text: Where DOE is NEPA lead, it is presumed the Section 106 lead too, and must start consultation no later than the start of environmental review.",
+     "office": [
+      "Office of NEPA Policy and Compliance",
+      "Office of Electricity"
+     ]
+    },
+    {
+     "what": "Judgment, not text: PMA line work needs reports limited to the area of potential effects, and visual effects no longer count unless they directly impact the property.",
+     "office": [
+      "Bonneville Power Administration",
+      "Western Area Power Administration"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: DOE's cultural resources policy already requires management plans at each site, which could become the base for the program alternatives the section asks agencies to develop with the ACHP.",
+     "office": [
+      "Office of Environment, Health, Safety and Security"
+     ],
+     "source_url": "https://www.energy.gov/sites/default/files/2019/11/f68/doe-policy-141.1-2011.pdf",
+     "source_quote": "Responsible DOE, including NNSA, managers will develop, fully implement, and periodically review the cultural resources management plan at all DOE facilities"
+    },
+    {
+     "what": "Judgment, not text: DOE's standing duty to identify and evaluate cultural resources gives it survey data to fold into the new 60-day report.",
+     "office": [
+      "Office of Environment, Health, Safety and Security",
+      "Office of Environmental Management"
+     ],
+     "source_url": "https://www.energy.gov/sites/default/files/2019/11/f68/doe-policy-141.1-2011.pdf",
+     "source_quote": "Federal laws relating to cultural resources management require that the Department identify, evaluate, and manage cultural resources under its control and jurisdiction."
+    },
+    {
+     "what": "Judgment, not text: The ACHP signed a DOE prototype programmatic agreement for weatherization; that model could be extended under the new program alternative clause.",
+     "office": [
+      "Office of Critical Minerals and Energy Innovation"
+     ],
+     "source_url": "https://www.energy.gov/sites/default/files/2025-01/achp-pgm-cmt-hsng-bldg-trans-udrtkgs-12-20-2024.pdf",
+     "source_quote": "The ACHP has also signed a Department of Energy Prototype Programmatic Agreement for weatherization activities"
+    }
+   ],
+   "open_questions": [
+    "Since an undertaking now must require a Federal permit, license or approval, are DOE's own construction projects on DOE land still undertakings?",
+    "Who is DOE's Federal Preservation Officer after the reorganization, and does that office sit within the Office of Environment, Health, Safety and Security?",
+    "Would existing DOE site programmatic agreements stay in force under the new section, or need amendment to fit the new definitions?"
+   ]
+  },
+  {
+   "section": "2302",
+   "heading": "Funding for the Historic Preservation Fund; grants for Tribal His-toric Preservation officers; additional funding",
+   "law": "NHPA / ACHP",
+   "changes": "Authorizes $200 million a year for the Historic Preservation Fund for FY2027 to FY2036, and a $20 million a year Interior grant program for Tribal Historic Preservation Officers to build databases that Federal agencies can query in consultation.",
+   "span": {
+    "text": "award to Tribal Historic Preservation Officers grants to develop an online database to maintain",
+    "page": 481,
+    "line": 12,
+    "end_page": 481,
+    "end_line": 13
+   },
+   "administers": "Secretary of the Interior (National Park Service).",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: DOE would be one of the Federal users of Tribal databases during consultation, and must protect the information, which is exempt from FOIA.",
+     "office": [
+      "Office of Environment, Health, Safety and Security",
+      "Office of Environmental Management"
+     ]
+    }
+   ],
+   "doe_support": [
+    {
+     "what": "Judgment, not text: PNNL's geo-enriched NEPA corpus shows DOE lab experience with map-based permitting data that Tribal database builders could draw on, if Tribes ask.",
+     "office": [
+      "Office of Critical Minerals and Energy Innovation"
+     ],
+     "source_url": "https://www.pnnl.gov/news-media/permitai-team-delivers-one-stop-shop-federal-permitting-data",
+     "source_quote": "the NEPATEC3.0 database now contains 188,000 documents including more than 30 text and image metadata types"
+    }
+   ],
+   "open_questions": [
+    "How would DOE staff and contractors get access to Tribal databases while keeping the FOIA exemption intact?"
+   ]
+  },
+  {
+   "section": "2215",
+   "heading": "Hardrock mining mill sites",
+   "law": "NHPA (savings clause only)",
+   "changes": "Lets mining claimants locate extra 5-acre mill sites within a plan of operations, sets a $400 annual mill site fee and opens acquired lands to hardrock leasing. Its only NHPA reference is a savings clause preserving Federal authority to regulate mining in withdrawn areas under the NHPA and other laws.",
+   "span": {
+    "text": "division A of subtitle III of title 54, United States Code (commonly referred to as the ‘National Historic Preservation Act’)",
+    "page": 370,
+    "line": 7,
+    "end_page": 370,
+    "end_line": 10
+   },
+   "administers": "Secretary of the Interior (BLM).",
+   "doe_exposure": [
+    {
+     "what": "Judgment, not text: None found. DOE does not approve mill sites or plans of operations.",
+     "office": []
+    }
+   ],
+   "doe_support": [],
+   "open_questions": []
+  }
+ ],
+ "not_found": [
+  "No section of the passed text amends the Clean Air Act other than 1601; 2102(b) only preserves the CAA and CWA for gas pipeline work.",
+  "No section amends the ACHP's membership or structure; the ACHP's new duties are inside 2301 (45-day formal comments, agreements in place of State or Tribal officers, consultation on program alternatives) and its listing as a key permitting agency in 1102.",
+  "Other sections cite NEPA or Section 106 without amending those laws: 1302, 1303, 1304, 1305 (ESA consultation and venue tied to NEPA), 1402 and 1403 (deadline suits), 1502 and 1503 (nuclear), 1602 (brownfields), 2103(k) (transmission planning approvals not a major Federal action), 2201, 2212 (Tribal rights-of-way exempt from NEPA and Section 106), 2213, 2214, 2221, 2223, 2226 and 2234 (categorical exclusions or deadlines for Interior, Agriculture or FERC). They are left out of the provision list.",
+  "No fetched source tied a DOE office on the list to Tribal energy programs; the Office of Indian Energy is not on the office list, so Tribal technical assistance is not offered as a support idea.",
+  "No office on the list clearly holds DOE's geothermal or hydropower programs (energy.gov now shows a Hydrocarbons and Geothermal Energy Office), so 2229 has no DOE support idea.",
+  "The West-wide Section 368 energy corridor site (corridoreis.anl.gov) returned HTTP 403, so the corridor PEIS DOE co-led is not cited.",
+  "DOE's current Federal Preservation Officer could not be confirmed from a fetched page; DOE Policy 141.1 (2011) assigns cultural resources guidance to the former Office of Environment, Safety and Health."
+ ]
+}

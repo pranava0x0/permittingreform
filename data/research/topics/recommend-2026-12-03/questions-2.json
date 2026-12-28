@@ -1,0 +1,873 @@
+{
+ "actions": {
+  "2104-1": {
+   "key_action": "Issue State referral procedures rule",
+   "open_questions": [
+    "Who bears the cost of a State-referred investigation, and does FERC need appropriations to staff the investigative teams?"
+   ]
+  },
+  "2104-2": {
+   "key_action": "Dismiss or open referred investigations",
+   "open_questions": [
+    "Who pays for the State appointees' time and the investigative team's work?",
+    "Does the text leave DOE's Office of Electricity any role in supplying transmission needs analysis to an investigative team?"
+   ]
+  },
+  "2104-3": {
+   "key_action": "Issue preliminary and final findings reports",
+   "open_questions": [
+    "What standard does the team use to find local planning inefficient or interfering with regional planning?",
+    "May DOE or the ERO supply analysis to the team?"
+   ]
+  },
+  "2104-4": {
+   "key_action": "Notice final report for comment",
+   "open_questions": []
+  },
+  "2104-5": {
+   "key_action": "Order remedies after investigation report",
+   "open_questions": [
+    "How does FERC measure financial harm to customers when setting a per-facility civil penalty?"
+   ]
+  },
+  "2106-1": {
+   "key_action": "Issue consolidated interconnection and planning rule",
+   "open_questions": [
+    "Which load and generation forecasts, if any, must feed the 20-year evaluation, and does DOE or EIA supply them?",
+    "How do fixed per-megawatt fees relate to existing cost allocation in approved tariffs?"
+   ]
+  },
+  "2106-2": {
+   "key_action": "Approve consolidated interconnection and planning filings",
+   "open_questions": [
+    "Does the Office of Electricity or EIA supply data for FERC to judge whether a filing is just and reasonable?",
+    "What happens to interconnection requests already in a queue when a consolidated process takes effect?"
+   ]
+  },
+  "2106-3": {
+   "key_action": "Decide compliance of existing processes",
+   "open_questions": []
+  },
+  "2107-1": {
+   "key_action": "Revise transmission pricing policy statement",
+   "open_questions": [
+    "How are eligible computational load customers identified for the policy statement before FERC defines the term by rule or order?"
+   ]
+  },
+  "2107-2": {
+   "key_action": "Propose data center transmission rule",
+   "open_questions": [
+    "Who performs the standardized incremental cost analysis, and who reviews it?",
+    "Do power marketing administrations such as WAPA count as transmitting utilities under this rule?"
+   ]
+  },
+  "2107-3": {
+   "key_action": "Issue final data center transmission rule",
+   "open_questions": [
+    "Does the one-year clock restart if FERC re-proposes the rule after comments?"
+   ]
+  },
+  "2107-4": {
+   "key_action": "Decide data center customer class treatment",
+   "open_questions": [
+    "What criteria decide between a customer class and individual cost assignment?"
+   ]
+  },
+  "2107-5": {
+   "key_action": "Define eligible computational load customer",
+   "open_questions": [
+    "Does the term cover the transmission customer, the data center owner behind it, or both?",
+    "Would EIA's new Form 861 data on computational load sites be used to identify eligible customers?"
+   ]
+  },
+  "2108-1": {
+   "key_action": "Approve distributed energy aggregation market rules",
+   "open_questions": [
+    "What shows that a Transmission Organization's terms prevent participation by qualifying aggregations?",
+    "Does DOE's Office of Electricity coordinate with FERC on distributed resource participation in wholesale markets?"
+   ]
+  },
+  "2108-2": {
+   "key_action": "Decide market-access complaints",
+   "open_questions": []
+  },
+  "2108-3": {
+   "key_action": "Decide whether to start double compensation proceeding",
+   "open_questions": [
+    "What triggers a section 206 proceeding, and who must show double payment can be avoided?",
+    "How much does DOE know about State retail program payments to inform this decision?"
+   ]
+  },
+  "2108-4": {
+   "key_action": "Order disgorgement of double compensation",
+   "open_questions": []
+  },
+  "2108-5": {
+   "key_action": "Decide penalties for retained double compensation",
+   "open_questions": [
+    "What shows that double compensation was knowingly retained?"
+   ]
+  },
+  "2108-6": {
+   "key_action": "Set aggregator certification schedule",
+   "open_questions": []
+  },
+  "2108-7": {
+   "key_action": "Enforce distribution interconnection and metering duties",
+   "open_questions": []
+  },
+  "2108-8": {
+   "key_action": "Decide distribution utility violation complaints",
+   "open_questions": []
+  },
+  "2108-9": {
+   "key_action": "Run voluntary streamlined distributed energy permitting program",
+   "open_questions": [
+    "Which DOE office runs the program, and which existing DOE work forms the exemplary streamlined permitting process?"
+   ]
+  },
+  "2108-10": {
+   "key_action": "Build online permitting platform and inspection protocol",
+   "open_questions": [
+    "Who administers the online platform after development, and who pays for it?",
+    "Which DOE office builds the platform, and does it use contractors or national laboratories?"
+   ]
+  },
+  "2108-11": {
+   "key_action": "Fund technical assistance to permitting authorities",
+   "open_questions": [
+    "What criteria guide the financial assistance the Secretary thinks appropriate?"
+   ]
+  },
+  "2108-12": {
+   "key_action": "Decide local certification and adoption prizes",
+   "open_questions": [
+    "Which existing DOE program would confer certification, and what benefit does it carry?"
+   ]
+  },
+  "2108-13": {
+   "key_action": "Spend $20 million yearly on permitting program",
+   "open_questions": [
+    "Which DOE account would request the $20,000,000 for each fiscal year, and what happens to years already past?"
+   ]
+  },
+  "2109-1": {
+   "key_action": "Require utilities to deploy grid-enhancing technologies",
+   "open_questions": [
+    "What benefit-cost method decides when benefits exceed costs, and who sets it?",
+    "Does DOE's Office of Electricity provide inputs to the evaluations beyond the conductor methodology consultation?"
+   ]
+  },
+  "2109-2": {
+   "key_action": "Presume grid-enhancing technology costs prudent",
+   "open_questions": [
+    "Can an intervenor rebut the presumption, and on what showing?"
+   ]
+  },
+  "2109-3": {
+   "key_action": "Issue grid-enhancing technology implementation order or rule",
+   "open_questions": [
+    "How are benefits to the current system counted in the benefit-cost ratio?",
+    "Beyond the conductor methodology, does the Secretary of Energy have a role in the evaluations or schedules?"
+   ]
+  },
+  "2109-4": {
+   "key_action": "Set best-available conductor methodology",
+   "open_questions": [
+    "What form does consultation with the Secretary of Energy take, and which DOE office leads it?"
+   ]
+  },
+  "2109-5": {
+   "key_action": "Set penalty for failure to deploy technologies",
+   "open_questions": []
+  },
+  "2110-1": {
+   "key_action": "Start rulemaking on advanced interconnection queue tools",
+   "open_questions": [
+    "What does sharing queue management practices mean, and with whom must transmission providers share them?"
+   ]
+  },
+  "2110-2": {
+   "key_action": "Repeat interconnection technology rulemaking every 4 years",
+   "open_questions": []
+  },
+  "2111-1": {
+   "key_action": "Identify grid data categories for studies",
+   "open_questions": [
+    "Which DOE office represents the Secretary in the consultation, and how are the National Laboratories involved?"
+   ]
+  },
+  "2111-2": {
+   "key_action": "Decide shorter or longer data deadlines",
+   "open_questions": []
+  },
+  "2111-3": {
+   "key_action": "Set material change reporting timelines",
+   "open_questions": []
+  },
+  "2111-4": {
+   "key_action": "Decide compliance orders for grid data duties",
+   "open_questions": []
+  },
+  "2111-5": {
+   "key_action": "Resolve grid data complaints within 60 days",
+   "open_questions": []
+  },
+  "2111-6": {
+   "key_action": "Issue grid data rules or orders",
+   "open_questions": [
+    "Does the Secretary of Energy have any role in rules under this section beyond the data category consultation?"
+   ]
+  },
+  "2111-7": {
+   "key_action": "Publish interconnection study reference specification",
+   "open_questions": [
+    "How do FERC and DOE split the drafting of the reference specification?",
+    "Who pays DOE's share of drafting and maintaining the specification?"
+   ]
+  },
+  "2111-8": {
+   "key_action": "Decide whether to update reference specification",
+   "open_questions": []
+  },
+  "2112-1": {
+   "key_action": "Develop power marketing administration pay plans",
+   "open_questions": [
+    "How does the locality survey define comparable utilities for administrations that span several States?"
+   ]
+  },
+  "2112-2": {
+   "key_action": "Develop initial pay plan with OPM",
+   "open_questions": [
+    "What does the Secretary of Energy's approval review, and is the plan effective before or after approval?"
+   ]
+  },
+  "2112-3": {
+   "key_action": "Review and update pay plans annually",
+   "open_questions": []
+  },
+  "2112-4": {
+   "key_action": "Review administrator pay periodically",
+   "open_questions": [
+    "What does periodically mean, and which DOE office carries out the review for administrators?"
+   ]
+  },
+  "2112-5": {
+   "key_action": "Publish pay plan and annual review",
+   "open_questions": []
+  },
+  "2112-6": {
+   "key_action": "Hire and pay staff outside civil service chapters",
+   "open_questions": [
+    "Which existing employees move to the new plan, given the exception for some bargaining-unit employees?"
+   ]
+  },
+  "2112-7": {
+   "key_action": "Preserve federal labor relations and bargaining agreements",
+   "open_questions": [
+    "How does the subsection (c) exclusion for employees under certain agreements interact with the subsection (d) restoration of bargaining rights?"
+   ]
+  },
+  "2113-1": {
+   "key_action": "Review FERC fees every 5 years",
+   "open_questions": []
+  },
+  "2113-2": {
+   "key_action": "Report fee review to Congress",
+   "open_questions": []
+  },
+  "2114-1": {
+   "key_action": "Revise Form 861 for data centers",
+   "open_questions": [
+    "Which data items about computational load sites will EIA collect, and from which utilities?",
+    "Is the 90 days before April 1 enough time to clear Paperwork Reduction Act review?"
+   ]
+  },
+  "2116-1": {
+   "key_action": "Treat transmission governance as section 205 matter",
+   "open_questions": [
+    "What counts as corporate governance of a Transmission Organization, and does it include board selection?"
+   ]
+  },
+  "2116-2": {
+   "key_action": "Treat transmission governance as section 206 matter",
+   "open_questions": []
+  },
+  "2117-1": {
+   "key_action": "Establish Data Center Community Assistance Program",
+   "open_questions": [
+    "Is any funding provided for the program, and which DOE office runs it?"
+   ]
+  },
+  "2117-2": {
+   "key_action": "Develop Data Center Community Toolkit",
+   "open_questions": [
+    "Which DOE office develops the toolkit, and does EIA or a national laboratory supply the technical content?",
+    "Who reviews the toolkit for accuracy, and how often is it updated?"
+   ]
+  },
+  "2117-3": {
+   "key_action": "Decide whether to assess developer information",
+   "open_questions": [
+    "What standard decides whether the Secretary acts on a government's request, given the word may?",
+    "Does DOE charge the requesting government for an assessment?"
+   ]
+  },
+  "2117-4": {
+   "key_action": "Disclose analysis limits without recommending outcome",
+   "open_questions": []
+  },
+  "2201-1": {
+   "key_action": "Publish final authorization decisions within 3 days",
+   "open_questions": []
+  },
+  "2201-2": {
+   "key_action": "Act on remanded decisions within court schedule",
+   "open_questions": [
+    "What counts as longer than 180 days being needed to comply with law?"
+   ]
+  },
+  "2201-3": {
+   "key_action": "Notify sponsor of challenge within 30 days",
+   "open_questions": []
+  },
+  "2211-1": {
+   "key_action": "Stop permits on non-Federal oil and gas tracts",
+   "open_questions": [
+    "How is the minerals share determined in a spacing unit, and who certifies it?"
+   ]
+  },
+  "2211-2": {
+   "key_action": "Stop bonds and mitigation on non-Federal tracts",
+   "open_questions": []
+  },
+  "2212-1": {
+   "key_action": "Decide Tribal right-of-way regulations within 180 days",
+   "open_questions": [
+    "Is there a limit on how long the 180-day review may be extended?"
+   ]
+  },
+  "2212-2": {
+   "key_action": "Approve consistent Tribal right-of-way regulations",
+   "open_questions": []
+  },
+  "2212-3": {
+   "key_action": "Review Tribal compliance petitions",
+   "open_questions": [
+    "What shows that Tribal remedies are exhausted?"
+   ]
+  },
+  "2212-4": {
+   "key_action": "Give notice and hearing before remedies",
+   "open_questions": []
+  },
+  "2212-5": {
+   "key_action": "Enforce or cancel Tribal rights-of-way",
+   "open_questions": []
+  },
+  "2212-6": {
+   "key_action": "Review Tribal right-of-way copies and payments",
+   "open_questions": []
+  },
+  "2212-7": {
+   "key_action": "Approve Tribal long-term leases without term limits",
+   "open_questions": []
+  },
+  "2213-1": {
+   "key_action": "Check renewable right-of-way applications for completeness",
+   "open_questions": [
+    "Does the added 'or store' wording extend the 30-day clocks to storage projects already pending?"
+   ]
+  },
+  "2213-2": {
+   "key_action": "Issue environmental impact statement notice within 90 days",
+   "open_questions": []
+  },
+  "2213-3": {
+   "key_action": "Issue cost recovery agreement within 30 days",
+   "open_questions": []
+  },
+  "2213-4": {
+   "key_action": "Grant, deny or defer right-of-way within 30 days",
+   "open_questions": []
+  },
+  "2213-5": {
+   "key_action": "Develop renewable energy categorical exclusions",
+   "open_questions": [
+    "The text borrows DOE's definition of previously disturbed or developed land; does DOE's NEPA office advise on applying it?",
+    "How are extraordinary circumstances defined for each activity?"
+   ]
+  },
+  "2213-6": {
+   "key_action": "Promulgate renewable review standards for coordination offices",
+   "open_questions": [
+    "How binding are the standards on the regional coordination offices?"
+   ]
+  },
+  "2214-1": {
+   "key_action": "Develop transmission and storage categorical exclusions",
+   "open_questions": [
+    "The text borrows DOE's definition of previously disturbed or developed land; is DOE expected to advise on applying it?",
+    "How do these exclusions relate to the approved corridors designated under section 368?"
+   ]
+  },
+  "2215-1": {
+   "key_action": "Collect $400 mill site fees",
+   "open_questions": []
+  },
+  "2215-2": {
+   "key_action": "Make hardrock minerals leasable on acquired lands",
+   "open_questions": [
+    "Which acquired lands are covered, and who sets royalty and lease terms?"
+   ]
+  },
+  "2215-3": {
+   "key_action": "Deposit fees into Abandoned Hardrock Mine Fund",
+   "open_questions": []
+  },
+  "2215-4": {
+   "key_action": "Spend mine fund without appropriation",
+   "open_questions": [
+    "How do fund deposits relate to the amounts already appropriated under section 40704 of the Infrastructure Investment and Jobs Act?"
+   ]
+  },
+  "2221-1": {
+   "key_action": "Develop geothermal test project categorical exclusion",
+   "open_questions": [
+    "How will agencies track the 100-acre cap when several test projects share a lease?",
+    "Who identifies the off-road route a test project may use?"
+   ]
+  },
+  "2221-2": {
+   "key_action": "Decide extensions for geothermal test projects",
+   "open_questions": [
+    "What justification is enough to extend the 1-year limit?",
+    "Does Interior consult DOE's geothermal office before deciding an extension?"
+   ]
+  },
+  "2221-3": {
+   "key_action": "Treat casual-use geothermal as non-major action",
+   "open_questions": []
+  },
+  "2222-1": {
+   "key_action": "Apply geothermal royalty rates from in-service date",
+   "open_questions": [
+    "Who certifies the in-service date, and what documentation is required?"
+   ]
+  },
+  "2223-1": {
+   "key_action": "Hold geothermal lease sales every year",
+   "open_questions": [
+    "Does BLM have the staff and funding to run annual sales and replacement sales?"
+   ]
+  },
+  "2223-2": {
+   "key_action": "Check geothermal permit applications for completeness",
+   "open_questions": []
+  },
+  "2223-3": {
+   "key_action": "Issue or defer geothermal drilling permit",
+   "open_questions": []
+  },
+  "2223-4": {
+   "key_action": "Decide deferred drilling permits within 10 days",
+   "open_questions": []
+  },
+  "2224-1": {
+   "key_action": "Appoint Geothermal Ombudsman within 60 days",
+   "open_questions": [
+    "Is the ombudsman a full-time role, and which appropriation covers it?",
+    "Does the coordination duty extend to DOE's geothermal offices, given the text names only the Permitting Council?"
+   ]
+  },
+  "2224-2": {
+   "key_action": "Establish Geothermal Permitting Task Force",
+   "open_questions": [
+    "Who besides Interior staff may serve on the task force, and may DOE staff be assigned?"
+   ]
+  },
+  "2224-3": {
+   "key_action": "Liaise on geothermal permits and monitor timelines",
+   "open_questions": []
+  },
+  "2224-4": {
+   "key_action": "Detail staff to geothermal offices",
+   "open_questions": []
+  },
+  "2224-5": {
+   "key_action": "Pay retention allowances up to 25 percent",
+   "open_questions": [
+    "Which appropriation covers the allowances?"
+   ]
+  },
+  "2224-6": {
+   "key_action": "Report annually on Task Force",
+   "open_questions": []
+  },
+  "2225-1": {
+   "key_action": "Stop requiring geothermal drilling permits on non-Federal surface",
+   "open_questions": [
+    "How does BLM verify the under-50-percent federal subsurface share?"
+   ]
+  },
+  "2225-2": {
+   "key_action": "Inspect non-Federal geothermal wells for royalty",
+   "open_questions": [
+    "How does BLM measure royalty production without a federal permit?"
+   ]
+  },
+  "2226-1": {
+   "key_action": "Decide geothermal lease applications within 60 days",
+   "open_questions": [
+    "How does the 60-day clock treat an application when a court order affects only part of an authorization?"
+   ]
+  },
+  "2227-1": {
+   "key_action": "Charge geothermal cost recovery fees",
+   "open_questions": [
+    "What are reasonable costs, and how is hardship defined for reducing the amount?"
+   ]
+  },
+  "2227-2": {
+   "key_action": "Report on geothermal cost recovery results",
+   "open_questions": [
+    "Is DOE among the stakeholders Interior must consult for the report?"
+   ]
+  },
+  "2228-1": {
+   "key_action": "Identify geothermal gaps in the Gold Book",
+   "open_questions": [
+    "Which agencies count as relevant for consultation, and does DOE contribute geothermal technical practice?"
+   ]
+  },
+  "2228-2": {
+   "key_action": "Publish updated Gold Book",
+   "open_questions": []
+  },
+  "2228-3": {
+   "key_action": "Consult agencies before Gold Book update",
+   "open_questions": []
+  },
+  "2228-4": {
+   "key_action": "Review Gold Book every 5 years",
+   "open_questions": []
+  },
+  "2229-1": {
+   "key_action": "Exempt listed activities from NEPA",
+   "open_questions": [
+    "How are the listed categories applied to a geothermal well not previously covered?"
+   ]
+  },
+  "2231-1": {
+   "key_action": "Report on hydropower market barriers",
+   "open_questions": [
+    "Which DOE office represents the Secretary in the consultation?",
+    "How does the report treat State laws and policies that FERC does not administer?"
+   ]
+  },
+  "2231-2": {
+   "key_action": "Convene hydropower technical conference",
+   "open_questions": [
+    "Does DOE participate in the conference or only comment?"
+   ]
+  },
+  "2232-1": {
+   "key_action": "Limit reservation license conditions",
+   "open_questions": []
+  },
+  "2233-1": {
+   "key_action": "Stop approval of non-substantial alterations",
+   "open_questions": []
+  },
+  "2233-2": {
+   "key_action": "Stop approval for routine maintenance",
+   "open_questions": []
+  },
+  "2233-3": {
+   "key_action": "Propose alteration categories rule",
+   "open_questions": []
+  },
+  "2233-4": {
+   "key_action": "Issue final alteration standards rule",
+   "open_questions": []
+  },
+  "2234-1": {
+   "key_action": "License micro hydrokinetic projects 10 to 20 years",
+   "open_questions": [
+    "What fixes the term within the 10 to 20 year range?"
+   ]
+  },
+  "2234-2": {
+   "key_action": "Decide micro hydrokinetic applications within 1 year",
+   "open_questions": [
+    "Can the 1-year clock stop for missing information or agency conditions?"
+   ]
+  },
+  "2234-3": {
+   "key_action": "Set joint schedule with conditioning agencies",
+   "open_questions": []
+  },
+  "2234-4": {
+   "key_action": "Issue micro hydrokinetic licensing regulations",
+   "open_questions": []
+  },
+  "2234-5": {
+   "key_action": "Report on micro hydrokinetic project effects",
+   "open_questions": [
+    "Does DOE's water power office contribute operating data, though the text does not name it?"
+   ]
+  },
+  "2241-1": {
+   "key_action": "Set up FERC pay plan within 1 year",
+   "open_questions": []
+  },
+  "2241-2": {
+   "key_action": "Review FERC pay plan annually",
+   "open_questions": []
+  },
+  "2242-1": {
+   "key_action": "Authorize FERC staff to protect Commissioners",
+   "open_questions": [
+    "Which employees would carry law enforcement duties, and who trains and arms them?"
+   ]
+  },
+  "2251-1": {
+   "key_action": "Grant transmission rights-of-way in marine sanctuaries",
+   "open_questions": [
+    "What does the savings clause preserving section 50265(b)(2) of Public Law 117-169 require for these rights-of-way?"
+   ]
+  },
+  "2251-2": {
+   "key_action": "Apply new interference test to renewable authorizations",
+   "open_questions": []
+  },
+  "2251-3": {
+   "key_action": "Issue sanctuary permits matching right-of-way term",
+   "open_questions": []
+  },
+  "2252-1": {
+   "key_action": "Identify preferred offshore transmission routes",
+   "open_questions": [
+    "How do Interior and DOE split the route work, and how does DOE's Office of Electricity contribute?",
+    "Who pays for the route studies?"
+   ]
+  },
+  "2252-2": {
+   "key_action": "Review preferred routes every 3 years",
+   "open_questions": [
+    "What triggers adding a preferred route, and how are earlier-identified routes treated?"
+   ]
+  },
+  "2252-3": {
+   "key_action": "Lead offshore transmission authorizations",
+   "open_questions": [
+    "How does lead agency status relate to Permitting Council coordination?"
+   ]
+  },
+  "2252-4": {
+   "key_action": "Issue offshore transmission final rule",
+   "open_questions": [
+    "How does the rule address overlap with FERC jurisdiction over transmission rates and interconnection?"
+   ]
+  },
+  "2252-5": {
+   "key_action": "Issue offshore transmission rights-of-way and leases",
+   "open_questions": [
+    "Which existing OCS lease and easement rules continue to apply to offshore transmission facilities?"
+   ]
+  },
+  "2261-1": {
+   "key_action": "Post DOE nuclear directive changes within 72 hours",
+   "open_questions": [
+    "Which directives and safety standards count as relating to covered facilities, and who decides?",
+    "Which DOE office is responsible for posting and for removing sensitive content?"
+   ]
+  },
+  "2261-2": {
+   "key_action": "Post documented safety analyses within 72 hours",
+   "open_questions": [
+    "Does the Office of Nuclear Energy or the Office of Environment, Health, Safety and Security post the analysis?",
+    "Who decides what is commercially sensitive, classified or controlled before posting?"
+   ]
+  },
+  "2261-3": {
+   "key_action": "Post nuclear authorization agreements within 72 hours",
+   "open_questions": [
+    "Does an agreement to authorize a privately built reactor at a DOE site count as an authorization agreement under this subsection?"
+   ]
+  },
+  "2261-4": {
+   "key_action": "Report DOE nuclear authorizations each January 31",
+   "open_questions": [
+    "What level of detail does the report need beyond the 72-hour postings?"
+   ]
+  },
+  "2301-1": {
+   "key_action": "Evaluate State preservation programs every 2 years",
+   "open_questions": [
+    "What resources does Interior have to double the evaluation frequency?"
+   ]
+  },
+  "2301-2": {
+   "key_action": "Disapprove inconsistent State preservation programs",
+   "open_questions": [
+    "What metrics define regularly meeting timelines, and who sets them?"
+   ]
+  },
+  "2301-3": {
+   "key_action": "Take over State preservation officer functions",
+   "open_questions": [
+    "Which functions can Interior take over, and who pays for doing so?"
+   ]
+  },
+  "2301-4": {
+   "key_action": "Audit State preservation programs every 4 years",
+   "open_questions": []
+  },
+  "2301-5": {
+   "key_action": "Evaluate Tribal preservation programs every 2 years",
+   "open_questions": []
+  },
+  "2301-6": {
+   "key_action": "Disapprove inconsistent Tribal preservation programs",
+   "open_questions": [
+    "Who sets the metrics used to judge Tribal programs?"
+   ]
+  },
+  "2301-7": {
+   "key_action": "Give Tribes notice and time to correct",
+   "open_questions": []
+  },
+  "2301-8": {
+   "key_action": "Set process to reinstate Tribal programs",
+   "open_questions": []
+  },
+  "2301-9": {
+   "key_action": "Establish Tribal program oversight methods",
+   "open_questions": [
+    "What counts as undue burden on a Tribal Historic Preservation Officer?"
+   ]
+  },
+  "2301-10": {
+   "key_action": "Provide Tribal oversight technical assistance",
+   "open_questions": []
+  },
+  "2301-11": {
+   "key_action": "Audit Tribal programs every 4 years",
+   "open_questions": []
+  },
+  "2301-12": {
+   "key_action": "Decide whether a project is an undertaking",
+   "open_questions": [
+    "Does the 30-day clock run from the request or from a complete request?"
+   ]
+  },
+  "2301-13": {
+   "key_action": "Prepare area of potential effects report",
+   "open_questions": [
+    "What level of identification effort is required to name historic properties?"
+   ]
+  },
+  "2301-14": {
+   "key_action": "Seek input from preservation officers and Tribes",
+   "open_questions": [
+    "Is information sent after 30 days ignored or only optional to use?"
+   ]
+  },
+  "2301-15": {
+   "key_action": "Finish report and begin consultation within 60 days",
+   "open_questions": []
+  },
+  "2301-16": {
+   "key_action": "Reach consultation determination within 90 days",
+   "open_questions": []
+  },
+  "2301-17": {
+   "key_action": "Request Advisory Council comments",
+   "open_questions": []
+  },
+  "2301-18": {
+   "key_action": "Submit Advisory Council comments within 45 days",
+   "open_questions": []
+  },
+  "2301-19": {
+   "key_action": "Issue final determination after Council comments",
+   "open_questions": []
+  },
+  "2301-20": {
+   "key_action": "Designate lead agency for Section 106",
+   "open_questions": []
+  },
+  "2301-21": {
+   "key_action": "Designate lead Federal agency within 15 days",
+   "open_questions": []
+  },
+  "2301-22": {
+   "key_action": "Start Section 106 with environmental review",
+   "open_questions": []
+  },
+  "2301-23": {
+   "key_action": "Decide extensions of consultation deadline",
+   "open_questions": [
+    "How does an agency request an extension, and what record shows circumstances were beyond the consulting parties' control?"
+   ]
+  },
+  "2301-24": {
+   "key_action": "Require supervisors to fix late consultations",
+   "open_questions": [
+    "How is a substantive role in a late consultation determined, and how is half the workweek tracked?"
+   ]
+  },
+  "2301-25": {
+   "key_action": "Respond to consulting party objections within 30 days",
+   "open_questions": []
+  },
+  "2301-26": {
+   "key_action": "Proceed when consulting parties do not respond",
+   "open_questions": [
+    "How does proceeding after a Tribe's silence fit the Tribal consultation duty preserved by section 302706(b)?"
+   ]
+  },
+  "2301-27": {
+   "key_action": "Enter agreement with Advisory Council when officer silent",
+   "open_questions": []
+  },
+  "2301-28": {
+   "key_action": "Notify consulting parties of final action",
+   "open_questions": []
+  },
+  "2301-29": {
+   "key_action": "Substitute NEPA document for Section 106 report",
+   "open_questions": []
+  },
+  "2301-30": {
+   "key_action": "Develop programmatic alternatives for routine undertakings",
+   "open_questions": []
+  },
+  "2301-31": {
+   "key_action": "Develop Tribal preservation officer standards",
+   "open_questions": [
+    "Who has final say if Tribes and Interior disagree on the standards?"
+   ]
+  },
+  "2302-1": {
+   "key_action": "Authorize $200 million yearly for preservation fund",
+   "open_questions": [
+    "Is the $200,000,000 drawn from the fund's unappropriated balance or the general fund, and who decides?"
+   ]
+  },
+  "2302-2": {
+   "key_action": "Establish Tribal preservation records grant program",
+   "open_questions": [
+    "Who sets selection criteria for the competitive grants, and by when?"
+   ]
+  },
+  "3001-1": {
+   "key_action": "Run tax exclusion awareness program",
+   "open_questions": [
+    "Is any funding provided for the awareness program?",
+    "By what date must the program begin?"
+   ]
+  }
+ }
+}

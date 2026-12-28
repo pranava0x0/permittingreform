@@ -1,0 +1,627 @@
+{
+ "generated": "2026-12-13",
+ "sources": [
+  {
+   "id": "blm-national-nepa-register",
+   "agency": "Bureau of Land Management (DOI)",
+   "name": "BLM National NEPA Register (ePlanning, rebuilt on Microsoft Power Pages)",
+   "url": "https://eplanning.blm.gov/",
+   "holds": "One record per NEPA project (BLM NEPA number), with project-detail pages carrying description, status, last-updated, documents with release dates, participation periods and Federal Register notices.",
+   "coverage": "Search form filters by type CE (37,530), DNA (11,879), EA (21,798), EIS (309), RMP-EIS (208), OTHER NEPA (12), plus RMP amendment/revision types and Undetermined; roughly 71k records, fiscal-year filter back to 1988 (counts from get_total_count=true on 2026-12-13).",
+   "access": {
+    "method": "js-app-with-json",
+    "endpoint": "POST https://eplanning.blm.gov/searchresults/ (form-urlencoded; same endpoint the DataTable uses). Filters: types=<code>, years=, states=, offices=, program=<guid>, status=, sub_status=, nepa_number=, project_name=, applicant=, open_pp=true|false, active=true. download=true returns the whole filtered set in one response; get_total_count=true returns the count in recordsFiltered. Project page: GET /Project-Home/?id=<projectid guid>; Documents tab: /documents/?id=<guid>&spid=<page guid> (server-rendered).",
+    "auth": "none (no anti-forgery token or cookie needed beyond a normal session; the legacy /_api and /_odata Dataverse routes return 404)",
+    "format": "json (search; JSON has stray whitespace and one 'Liquid error' string on bad params, so parse with strict=False) / html (project and document pages)",
+    "limits": "Paged mode returns 10 rows per call (length ignored); download=true returned all 309 EIS rows in one 142 KB response but returned 0 rows when no filter was given, so iterate type x fiscal year for CE/EA/DNA. No documented rate limit; waited 2 s between calls."
+   },
+   "key_fields": [
+    "nepanumber",
+    "projectid (GUID)",
+    "projectname",
+    "nepastatus",
+    "type",
+    "leadoffice",
+    "program",
+    "count (participation periods)",
+    "latitude",
+    "longitude",
+    "coordinates"
+   ],
+   "steps_available": "Search rows give only a current status string (e.g. 'Planned - Preparation and Planning', 'In Progress - Analysis & Document Preparation'). Dated steps need a per-project page: 'What's New' narrative (NOI date, scoping end), Documents tab by category with Release Date, Participation Periods with end dates, Federal Register notices. Timeline tab is a JS calendar with no data in the HTML.",
+   "project_id": "BLM NEPA number DOI-BLM-<state>-<office>-<FY>-<seq>-<type> plus an internal GUID projectid. No EIS number or Permitting Dashboard id in the search rows (Federal Register notice links appear on project pages).",
+   "update_cadence": "Live; sitemap lastmod stamps 12/13/2026; project 'Last Updated' field per project.",
+   "probe": {
+    "tested": true,
+    "url": "https://eplanning.blm.gov/searchresults/",
+    "http_status": 200,
+    "result": "POST types=758590003 download=true returned 309 EIS records, fields nepanumber/projectid/nepastatus/projectname/leadoffice/program/type/count/longitude/latitude/featureData/coordinates. Project-Home page for DOI-BLM-UT-0000-2026-0006-EIS (Silver Rock Transmission Line) returned status, last-updated 10/20/2026 and NOI/scoping narrative.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "POST /searchresults/ body: types=758590003&download=true&get_total_count=false&page=1&order_attribute=0&order_direction=asc",
+    "POST /searchresults/ body: types=758590003&years=2026&page=1&download=false (10 rows)",
+    "POST /searchresults/ body: types=758590002&get_total_count=true&download=false (count only, in recordsFiltered)",
+    "GET https://eplanning.blm.gov/Project-Home/?id=4e1e1343-925b-f111-bec6-001dd8029ed0"
+   ],
+   "gotchas": [
+    "Type filter values are numeric codes: CE 758590000, DNA 758590001, EA 758590002, EIS 758590003, OTHER NEPA 758590004, RMP-EIS 758590005, RMP Amendment-EA 758590006, RMP Amendment-EIS 758590007, RMP Revision-EIS 758590008, OTHER RMP 758590009, Undetermined 758590010.",
+    "Old URLs (eplanning-ui, public_projects/lup/*/home.json) now return the portal 404 shell; the platform changed to Power Pages, so older scrapers and bookmarks are dead.",
+    "recordsTotal/recordsFiltered semantics are odd: counts come back in recordsFiltered only when get_total_count=true.",
+    "Status strings contain HTML entities (&amp;).",
+    "Joining on nepa number to Federal Register requires reading the project page; the search rows carry no dates at all."
+   ],
+   "verdict": "core",
+   "why": "Only unauthenticated bulk route to BLM project status for all NEPA types, and it exposes EIS-level project ids; dates need a second pass on project pages."
+  },
+  {
+   "id": "usfs-edw-activity-project-areas-nepa",
+   "agency": "USDA Forest Service",
+   "name": "EDW Activity Project Area NEPA (FACTS) ArcGIS layer",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ActivityProjectAreas_01/MapServer/0",
+   "holds": "NEPA project-area polygons (one per decided/recorded project area) with signed decision type and date.",
+   "coverage": "4,792 records; doc types DN 2,210, DM 2,092, ROD 379, NR 110, PAD 1; signed dates 1993 to 2026-08-03 (dates before 1993 are 1899/1900 placeholders). Contains no pending proposals and no EA/EIS stage flags, only the decision document type.",
+   "access": {
+    "method": "arcgis",
+    "endpoint": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ActivityProjectAreas_01/MapServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&resultOffset=0&resultRecordCount=2000&f=json",
+    "auth": "none",
+    "format": "json (also bulk gdb/shp zip at data.fs.usda.gov/geodata/edw/edw_resources/fc/S_USA.Actv_ProjectArea_NEPA.gdb.zip, size not checked)",
+    "limits": "maxRecordCount 2000; use resultOffset paging; supports outStatistics"
+   },
+   "key_fields": [
+    "id",
+    "name",
+    "projecttype",
+    "nepa_doc_type_code",
+    "nepa_signed_date",
+    "rev_date",
+    "nepa_hfra",
+    "admin_region_name",
+    "admin_forest_name",
+    "admin_district_name",
+    "gis_acres"
+   ],
+   "steps_available": "Only the decision step (doc type and signed date). No scoping, draft or comment dates.",
+   "project_id": "FACTS project id (id) and cn; no PALS project number, EIS number or Permitting Dashboard id in the layer.",
+   "update_cadence": "Metadata says daily; metadata pubdate 2026-11-28; newest signed date 2026-08-03.",
+   "probe": {
+    "tested": true,
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ActivityProjectAreas_01/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+    "http_status": 200,
+    "result": "{\"count\":4792}; outStatistics by nepa_doc_type_code worked; 2-row query returned id/name/nepa_doc_type_code/nepa_signed_date; no 'error' key.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ActivityProjectAreas_01/MapServer/0/query?where=nepa_doc_type_code%3D%27ROD%27&outFields=id,name,nepa_signed_date,admin_forest_name&returnGeometry=false&f=json",
+    "https://apps.fs.usda.gov/arcx/rest/services/EDW?f=json (lists EDW services)"
+   ],
+   "gotchas": [
+    "EIS/EA filter by code returned 0 for 'EIS'; the layer only encodes the decision document (DN, DM, ROD, NR, PAD).",
+    "Only 4.8k rows: this is the FACTS subset, not all Forest Service NEPA projects.",
+    "Layer ids shift between services; layer 0 is NEPA, 1 SAI plan, 2 timber sale."
+   ],
+   "verdict": "useful",
+   "why": "Clean keyless ArcGIS feed of signed decisions with geometry, but it lacks pending projects and early steps."
+  },
+  {
+   "id": "usfs-forest-project-pages-and-sopa",
+   "agency": "USDA Forest Service",
+   "name": "Forest 'Projects' pages (PALS-backed) and the discontinued SOPA",
+   "url": "https://www.fs.usda.gov/r04/payette/projects",
+   "holds": "Per-forest project lists and per-project pages (project = NEPA proposal) with analysis type, lead unit, purpose, milestones (NEPA start date, finding/decision date, expected dates), contact, last-updated.",
+   "coverage": "All national forests, current and recent projects; the forest list pages are Drupal, ~220 KB each.",
+   "access": {
+    "method": "html-scrape",
+    "endpoint": "https://www.fs.usda.gov/<region>/<forest>/projects (list) and https://www.fs.usda.gov/<region>/<forest>/projects/<projectId> (detail)",
+    "auth": "none",
+    "format": "html",
+    "limits": "No JSON found (format=json just returns the HTML); www.fs.usda.gov/sopa returns 403 to a plain client and the old sopa-<unit>-YYYY-MM report files return 404. Unit list must be harvested from the site."
+   },
+   "key_fields": [
+    "project id (numeric, in URL)",
+    "Analysis Type (e.g. Categorical Exclusion)",
+    "Categorical Exclusion citation (USDA-32d-USFS)",
+    "Lead Management Unit",
+    "Project Purpose",
+    "NEPA Start Date",
+    "Finding/Decision Date",
+    "Expected dates",
+    "Last Updated"
+   ],
+   "steps_available": "NEPA start date and finding/decision date, expected decision and implementation dates, comment/objection links.",
+   "project_id": "PALS numeric project id as the last URL segment; no Federal Register number or Permitting Dashboard id on the page.",
+   "update_cadence": "Per-project 'Last Updated' (11/17/2026 on the sampled page).",
+   "probe": {
+    "tested": true,
+    "url": "https://www.fs.usda.gov/r04/payette/projects/464324",
+    "http_status": 200,
+    "result": "HTML with NEPA Start Date 10/29/2026, Analysis Type Categorical Exclusion (USDA-32d-USFS), Lead unit Weiser Ranger District, Last Updated 11/17/2026. Payette list page links 20+ project ids and states that the agency no longer issues a SOPA report.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://www.fs.usda.gov/r04/payette/projects",
+    "https://www.fs.usda.gov/r04/payette/projects/464324"
+   ],
+   "gotchas": [
+    "SOPA is discontinued: the Payette projects page and the Green Mountain/Finger Lakes page both say the new USDA NEPA regulations (7 CFR part 1b) no longer require it. Any pipeline planned on SOPA XML/HTML is dead.",
+    "Old /project/<forest>/?project=<id> URLs and the data.fs.usda.gov SOPA path now 404.",
+    "No national search API found; crawl per-forest list pages."
+   ],
+   "verdict": "useful",
+   "why": "Only public route to Forest Service pending-project dates, but it needs a per-forest HTML crawl."
+  },
+  {
+   "id": "ferc-elibrary-webapi",
+   "agency": "Federal Energy Regulatory Commission",
+   "name": "FERC eLibrary web API (undocumented JSON behind elibrary.ferc.gov)",
+   "url": "https://elibrary.ferc.gov/eLibrary/search",
+   "holds": "Document / filing (one row per accession number) in FERC dockets: applications, NOIs, scoping notices, EA/EIS notices and reports, orders, comments. Docket (CP gas certificates, P hydropower, CP LNG, RM etc.) is the project-level key.",
+   "coverage": "All FERC libraries (Electric, Gas, Hydro, General, Oil, Rulemaking); 261 class/type combinations listed by GetClassTypes. A docket-text search for CP26-82 returned 65 hits.",
+   "access": {
+    "method": "api",
+    "endpoint": "POST https://elibrary.ferc.gov/eLibrarywebapi/api/Search/AdvancedSearch (JSON body); GET https://elibrary.ferc.gov/eLibrarywebapi/api/Search/GetClassTypes",
+    "auth": "none",
+    "format": "json",
+    "limits": "resultsPerPage / curPage in the body; limits not documented; waited 2 s between calls. Undocumented API: it can change without notice."
+   },
+   "key_fields": [
+    "acesssionNumber (sic)",
+    "documentId",
+    "description",
+    "category",
+    "filedDate",
+    "issuedDate",
+    "postedDate",
+    "docketNumbers[]",
+    "classTypes[].documentClass/documentType",
+    "libraries",
+    "transmittals[].fileId/fileName/fileSize",
+    "affiliations[]"
+   ],
+   "steps_available": "Step dates are not fields; they are inferred from document class/type and issuedDate (e.g. Notice of Intent, Notice of Availability of draft/final EIS, EA, Order). A docket's document list is the timeline.",
+   "project_id": "Docket number (e.g. CP26-82-000, one project can span several: CP26-82-000, CP18-513-000, CP26-87-000) plus accession number per document. No EIS number or Permitting Dashboard id; join to dashboards by docket in titles.",
+   "update_cadence": "Daily; posted dates through 12/11/2026 returned on 2026-12-13.",
+   "probe": {
+    "tested": true,
+    "url": "https://elibrary.ferc.gov/eLibrarywebapi/api/Search/AdvancedSearch",
+    "http_status": 200,
+    "result": "POST with searchText 'environmental impact statement', libraries ['gas'], filed 2026-12-01..12-12 returned a hit for Corpus Christi Liquefaction CCL Stage 4 (CP26-82) accession 20261210-5292 with docketNumbers, classTypes, transmittal file ids. searchText 'CP26-82' returned totalHits 65.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "POST body: {\"searchText\":\"CP26-82\",\"searchFullText\":false,\"searchDescription\":true,\"dateSearches\":[],\"availability\":null,\"affiliations\":[],\"categories\":[],\"libraries\":[],\"accessionNumber\":null,\"eFiling\":false,\"docketSearches\":[],\"resultsPerPage\":5,\"curPage\":0,\"classTypes\":[],\"sortBy\":\"\",\"groupBy\":\"NONE\",\"idolResultID\":\"\",\"allDates\":true}",
+    "same body with allDates false and dateSearches [{\"dateType\":\"filed_date\",\"startDate\":\"2026-12-01\",\"endDate\":\"2026-12-12\"}]",
+    "GET https://elibrary.ferc.gov/eLibrarywebapi/api/Search/GetClassTypes (261 rows)"
+   ],
+   "gotchas": [
+    "docketSearches and classTypes filters in the shapes I tried returned 0 hits (or a 'stringToEscape' null error); free-text searchText on the docket number worked, so use that and filter by docketNumbers client-side.",
+    "A search with an issued_date range and a Notice-of-Availability phrase returned 0; verify date type names before relying on them.",
+    "Missing key returns HTTP 200 with errorMessage rather than an HTTP error.",
+    "The www.ferc.gov site (environmental documents, project pages, RSS) is behind a Cloudflare challenge ('Just a moment...', HTTP 403) for scripts; not bypassed."
+   ],
+   "verdict": "core",
+   "why": "Keyless JSON search over every FERC filing, the only route to FERC docket timelines; environmental steps must be inferred from document types."
+  },
+  {
+   "id": "usace-orm-public-api",
+   "agency": "U.S. Army Corps of Engineers (Regulatory)",
+   "name": "ORM Public Permit Finder API (permits.ops.usace.army.mil/orm-public-api)",
+   "url": "https://permits.ops.usace.army.mil/orm-public",
+   "holds": "Regulatory (Section 404 / Section 10 / 408-adjacent) permit actions: pending individual permits and public notices, issued permits, emergency permits, jurisdictional determinations, and NEPA EA/EIS markers per DA number.",
+   "coverage": "111,368 records with q=* (da=true) on 2026-12-13, 63 with q=EIS; record kinds seen in the 'vtype' property: pending, issued, emergency, jds, nepa_ea, nepa_eis; issued records from 2015 onward appear in samples.",
+   "access": {
+    "method": "js-app-with-json",
+    "endpoint": "GET https://permits.ops.usace.army.mil/orm-public-api/permits/search?q=<text or *>&da=true&start=<offset> (GeoJSON FeatureCollection); (.../permits/report is the UI's download route: HEAD returned 200 but GET with q=EIS&da=true returned HTTP 500 JSON error, so the bulk route is untested/unavailable)",
+    "auth": "none (session cookie with 600 s expiry is set but not needed)",
+    "format": "json (GeoJSON)",
+    "limits": "10 features per page, offset via start; limit/rows ignored (rows= returned HTTP 500 'Failed running search'; omitting q returns 500). Report download is capped client-side at 250,000 actions. No documented rate limit."
+   },
+   "key_fields": [
+    "identifier / daNumber (e.g. MVN-2025-00859-CW)",
+    "projectName",
+    "applicant",
+    "district / org",
+    "vtype",
+    "pnDate / publicNoticeDate",
+    "dateReceived",
+    "initialSubmissionDate / latestSubmissionDate",
+    "ormPendingOrFinal",
+    "pendingOrFinal",
+    "permitType",
+    "reviewCategory",
+    "eaActionType",
+    "noticeOfAvailDraftEisDate",
+    "noticeOfAvailFinalEisDate",
+    "finalEaPublicationDate",
+    "jdType",
+    "ajdUrl",
+    "coordinates"
+   ],
+   "steps_available": "Public notice date, receipt/submission dates, pending vs final status, draft/final EIS availability dates and EA publication date on NEPA records, JD type and date; no scoping or ROD step.",
+   "project_id": "Corps DA number <district>-<year>-<seq>-<suffix>. No Federal Register or EIS-number key; EIS rows carry projectName (e.g. 'I-270 EIS') that must be joined by name.",
+   "update_cadence": "Live; the pending sample carried a public notice date of 07/06/2026.",
+   "probe": {
+    "tested": true,
+    "url": "https://permits.ops.usace.army.mil/orm-public-api/permits/search?q=pipeline&start=0&da=true",
+    "http_status": 200,
+    "result": "total 850, 10 features with 34 distinct property names, first record MVN-2025-00859-CW (Shell Pipeline, New Orleans District, pnDate 07/06/2026, Pending); q=* total 111368; q=EIS total 63 including a jds record.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://permits.ops.usace.army.mil/orm-public-api/permits/search?q=*&da=true&start=0",
+    "https://permits.ops.usace.army.mil/orm-public-api/permits/search?q=EIS&da=true",
+    "https://permits.ops.usace.army.mil/orm-public-api/permits/search?q=pipeline&da=true&start=10"
+   ],
+   "gotchas": [
+    "The structured filter parameter names (record kind, district, dates) were found in the React bundle only as filterParams / org / vtype; passing vtype= as a query parameter did not filter (totals unchanged), so enumerate with q and offsets or use the report endpoint. Treat filters as unverified.",
+    "Page size is fixed at 10: a full harvest is ~11,000 requests at 2 s spacing (about 6 hours); the report endpoint is the bulk route but was not downloaded.",
+    "The same site serves the SPA shell for any unknown path (HTTP 200 text/html), so check content type.",
+    "The bundle's client code is the only documentation; the API is undocumented."
+   ],
+   "verdict": "core",
+   "why": "Only national machine-readable feed of Corps permit actions and public notice dates; keyless."
+  },
+  {
+   "id": "nrc-adams-public-search-api",
+   "agency": "Nuclear Regulatory Commission",
+   "name": "ADAMS Public Search (APS) API",
+   "url": "https://adams-api-developer.nrc.gov/",
+   "holds": "Document (accession number ML...) in the NRC public library: applications, environmental reports, EIS/EA, NOIs, scoping, RAIs, letters, by docket number.",
+   "coverage": "Millions of documents released since November 1999 (per the APS API Guide); up to 100K documents per query result set, 100 per response.",
+   "access": {
+    "method": "api",
+    "endpoint": "POST https://adams-api.nrc.gov/aps/api/search (JSON: q, filters, anyFilters, mainLibFilter, sort, sortDirection, skip); GET https://adams-api.nrc.gov/aps/api/search/<ML accession>",
+    "auth": "free key (register at adams-api-developer.nrc.gov, subscribe, send Ocp-Apim-Subscription-Key header)",
+    "format": "json",
+    "limits": "100 documents per response, page with skip; max 100K per result set; per-key limits not stated in the guide."
+   },
+   "key_fields": [
+    "AccessionNumber",
+    "DocumentTitle / Name",
+    "DocumentType",
+    "DocumentDate",
+    "DateAddedTimestamp",
+    "DocketNumber",
+    "Keyword",
+    "EstimatedPageCount"
+   ],
+   "steps_available": "Document-level only. Environmental milestones (draft/final EIS, scoping, NOI) must be inferred from DocumentType and DocumentDate within a docket.",
+   "project_id": "NRC docket number (e.g. 05000xxx); no EIS number or Dashboard id.",
+   "update_cadence": "Continuous.",
+   "probe": {
+    "tested": true,
+    "url": "https://adams-api.nrc.gov/aps/api/search",
+    "http_status": 401,
+    "result": "POST without a key returned 401 'Access denied due to missing subscription key' (endpoint is live; route confirmed). APS-API-Guide.pdf (531 KB, 200 application/pdf) fetched and read for the request shape. Data not retrieved because no key was created (account creation needs user consent).",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "POST https://adams-api.nrc.gov/aps/api/search with header Ocp-Apim-Subscription-Key and body {\"q\":\"environmental impact statement\",\"filters\":[],\"anyFilters\":[],\"mainLibFilter\":true,\"sort\":\"DocumentDate\",\"sortDirection\":1,\"skip\":0}"
+   ],
+   "gotchas": [
+    "The key requirement conflicts with a no-key preference; registration is free but a human must create the account.",
+    "www.nrc.gov pages (ADAMS docs, new-reactor review schedules, environmental review pages) return HTTP 403 Access Denied to scripted clients, so the licensing schedule pages are not reachable by script.",
+    "Search-result summary said the legacy ADAMS API was to be retired around June 2026 (unverified)."
+   ],
+   "verdict": "useful",
+   "why": "Authoritative per-docket document stream for NRC licensing and environmental reviews, at the cost of a free key."
+  },
+  {
+   "id": "boem-bsee-offshore",
+   "agency": "BOEM / BSEE (DOI)",
+   "name": "BOEM/BSEE GIS REST services and data.boem.gov",
+   "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/MMC_Layers/MapServer",
+   "holds": "Lease and planning-area geometry (oil and gas leases, lease blocks, planning areas) for offshore leasing; renewable-energy and NEPA project status is on html pages only.",
+   "coverage": "MMC_Layers MapServer lists lease blocks (layer 11), oil and gas leases (15), planning areas (20); no environmental review status layer found.",
+   "access": {
+    "method": "arcgis",
+    "endpoint": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/MMC_Layers/MapServer/<layer>/query?where=1%3D1&f=json",
+    "auth": "none",
+    "format": "json",
+    "limits": "ArcGIS standard; not paged-tested"
+   },
+   "key_fields": [
+    "lease and block attributes (not inspected)"
+   ],
+   "steps_available": "None for NEPA steps. Offshore wind and oil/gas EIS/EA status, NOIs and RODs are on boem.gov project pages (html) and in the Federal Register.",
+   "project_id": "Lease numbers (e.g. OCS-A ####); no NEPA or Federal Register id in the layers.",
+   "update_cadence": "unknown",
+   "probe": {
+    "tested": true,
+    "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/MMC_Layers/MapServer?f=json",
+    "http_status": 200,
+    "result": "JSON service description with layers incl. BOEM Oil and Gas Leases; BOEMRenewableEnergy service name guessed and returned an ArcGIS 404 error (HTTP 200 body with error key for service-not-found on other path). Renewable lease layer not found in this service.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE?f=json"
+   ],
+   "gotchas": [
+    "https://www.boem.gov/renewable-energy/state-activities returned a 2.3 MB PDF (an appendix) rather than a page, so project-page URLs are unstable.",
+    "Environmental review dates for wind projects must be scraped from per-project html pages."
+   ],
+   "verdict": "skip",
+   "why": "Geometry only; no environmental review status route for BOEM or BSEE found in 4 attempts."
+  },
+  {
+   "id": "doe-nepa-pages",
+   "agency": "Department of Energy",
+   "name": "DOE NEPA site: CX determinations, EIS list, CITAP",
+   "url": "https://www.energy.gov/nepa/categorical-exclusion-cx-determinations-cx",
+   "holds": "Categorical exclusion determinations (one article per CX-<6 digit id>, listed by office or by CX number), a table of DOE EISs, EAs and FONSIs, plus DOE Grid Deployment Office CITAP pages.",
+   "coverage": "CX listing page for Office of Electricity showed 25 determinations per page with ?page=N paging (page 1 started at CX-020565). EIS table 'last updated November 9, 2026'.",
+   "access": {
+    "method": "html-scrape",
+    "endpoint": "https://www.energy.gov/nepa/categorical-exclusion-determinations-office-electricity?page=<n>; individual: https://www.energy.gov/nepa/articles/cx-<id>-<slug>; EIS table https://www.energy.gov/nepa/listings/environmental-impact-statements-eis",
+    "auth": "none",
+    "format": "html",
+    "limits": "Dynatrace-instrumented Drupal; plain curl returned 200."
+   },
+   "key_fields": [
+    "CX id (CX-030138)",
+    "title",
+    "office",
+    "date signed (on article page, not checked)"
+   ],
+   "steps_available": "CX: determination date only. EIS table: year of final EIS, status filter; table body is rendered by JavaScript (DataTables) and was empty in the fetched HTML, no JSON route found.",
+   "project_id": "DOE NEPA id CX-nnnnnn or DOE/EIS-nnnn; no Federal Register or Dashboard id found.",
+   "update_cadence": "Listing pages updated as determinations are posted.",
+   "probe": {
+    "tested": true,
+    "url": "https://www.energy.gov/nepa/categorical-exclusion-determinations-office-electricity",
+    "http_status": 200,
+    "result": "25 distinct CX-ids in the HTML list, each linking to /nepa/articles/cx-... ; page=1 returned CX-020565..; EIS page returned a title and filters but no table rows.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://www.energy.gov/nepa/categorical-exclusion-determinations-office-electricity?page=1"
+   ],
+   "gotchas": [
+    "Several guessed URLs (/nepa/listings/categorical-exclusion-cx-determinations, /nepa/doe-nepa-document-search) are 404 even though energy.gov returns a 105 KB error page with HTTP 404.",
+    "DOE LNG export dockets and GDO CITAP were not probed beyond the CITAP page returning 200."
+   ],
+   "verdict": "useful",
+   "why": "Only DOE source for CX determinations; html scrape, no API, EIS table not reachable without JS."
+  },
+  {
+   "id": "nps-pepc",
+   "agency": "National Park Service",
+   "name": "Planning, Environment and Public Comment (PEPC / ParkPlanning)",
+   "url": "https://parkplanning.nps.gov/",
+   "holds": "NPS planning and NEPA project (projectID) with project home, document list, meeting notices, open comment periods.",
+   "coverage": "Search form (searchAll.cfm) filters: docTitle, inReview, parkID, docType, state, projectType, region, nepaType. Record count not obtained.",
+   "access": {
+    "method": "html-scrape",
+    "endpoint": "https://parkplanning.nps.gov/projectHome.cfm?projectID=<id>",
+    "auth": "none",
+    "format": "html",
+    "limits": "No API, RSS or export found (rss.cfm, projectSearch.cfm and projectsList.cfm are 404); search GET with loadResults=1&inReview=1 returned the form with no result links, so results probably need a different submission."
+   },
+   "key_fields": [
+    "projectID",
+    "parkID",
+    "documentID",
+    "nepaType",
+    "docType"
+   ],
+   "steps_available": "Comment period open/close dates; documents by project; no scoping/ROD dates as fields.",
+   "project_id": "Numeric projectID (e.g. 133814 Hurricane Ridge Visitor Center); no EIS number or Dashboard id.",
+   "update_cadence": "unknown",
+   "probe": {
+    "tested": true,
+    "url": "https://parkplanning.nps.gov/projectHome.cfm?projectID=133814",
+    "http_status": 200,
+    "result": "HTML: Hurricane Ridge Visitor Center, Olympic NP, comment period closes Dec 16, 2026; documentsList.cfm?projectID=133814 lists documents.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://parkplanning.nps.gov/"
+   ],
+   "gotchas": [
+    "Home page lists 6 featured projectIDs; a bulk project list was not found."
+   ],
+   "verdict": "useful",
+   "why": "Public per-project NEPA comment periods for NPS, scrape-only."
+  },
+  {
+   "id": "noaa-eco-pcts",
+   "agency": "NOAA Fisheries",
+   "name": "Environmental Consultation Organizer (ECO) Public Portal / PCTS (ESA s7 and EFH consultations)",
+   "url": "https://www.fisheries.noaa.gov/national/endangered-species-conservation/endangered-species-act-section-7-consultations",
+   "holds": "ESA section 7 and Magnuson-Stevens EFH consultations (one per consultation).",
+   "coverage": "NOAA page: ECO is searchable for ESA s7 consultations from October 1, 2016 to present; biological opinions since 2010 in the NOAA library repository.",
+   "access": {
+    "method": "none",
+    "endpoint": "n/a",
+    "auth": "login (search-result summary says outside users must register; unverified)",
+    "format": "html",
+    "limits": "Not tested: the ECO portal itself was not fetched."
+   },
+   "key_fields": [],
+   "steps_available": "Consultation status per ECO; steps not examined.",
+   "project_id": "NOAA consultation number (format not verified).",
+   "update_cadence": "unknown",
+   "probe": {
+    "tested": false
+   },
+   "example_queries": [
+    "https://www.fisheries.noaa.gov/national/endangered-species-conservation/endangered-species-act-section-7-consultations"
+   ],
+   "gotchas": [
+    "ECO portal URL not located in the fetched page; the page states the date range only."
+   ],
+   "verdict": "skip",
+   "why": "No keyless bulk route found; portal needs registration.",
+   "unverified": true
+  },
+  {
+   "id": "fws-section7",
+   "agency": "U.S. Fish and Wildlife Service",
+   "name": "ECOS / IPaC / TAILS section 7 consultation records",
+   "url": "https://www.fws.gov/services/consultation-and-technical-assistance/esa-section-7-consultation",
+   "holds": "Guidance on section 7 and IPaC consultation packages; no public bulk table of consultations located.",
+   "coverage": "n/a",
+   "access": {
+    "method": "none",
+    "endpoint": "https://www.fws.gov/services/consultation-and-technical-assistance/esa-section-7-consultation",
+    "auth": "none",
+    "format": "html",
+    "limits": "Searched ecos.fws.gov/ecp/report/ecosystem (404 JSON) and ecos.fws.gov/tails/pub/ (404); the FWS page (200, 99 KB) names no data download."
+   },
+   "key_fields": [],
+   "steps_available": "None found.",
+   "project_id": "TAILS activity code; not exposed.",
+   "update_cadence": "unknown",
+   "probe": {
+    "tested": true,
+    "url": "https://ecos.fws.gov/tails/pub/",
+    "http_status": 404,
+    "result": "Tomcat 404; ecosystem report route returned JSON 404; no consultation dataset found.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://www.fws.gov/services/consultation-and-technical-assistance/esa-section-7-consultation"
+   ],
+   "gotchas": [
+    "Do not treat TAILS as public: no route found."
+   ],
+   "verdict": "skip",
+   "why": "No machine-readable consultation list found in 4 attempts; ECOS/IPaC are tools for applicants."
+  },
+  {
+   "id": "dot-fhwa-fta-fra",
+   "agency": "Department of Transportation (FHWA, FTA, FRA)",
+   "name": "DOT environmental review pages and decision-document lists",
+   "url": "https://www.transportation.gov/nepa-timelines",
+   "holds": "EIS/EA schedule and milestone data for FHWA, FTA, FRA, FAA live on the Federal Permitting Dashboard (covered by another agent); FTA keeps a decision-documents page (FONSI, ROD lists).",
+   "coverage": "n/a",
+   "access": {
+    "method": "none",
+    "endpoint": "https://www.transportation.gov/nepa-timelines",
+    "auth": "none",
+    "format": "html",
+    "limits": "FTA decision documents page returned 403 to curl; transportation.gov/permitting-center 403; environment.fhwa.dot.gov and fhwa.dot.gov unreachable (connection failure)."
+   },
+   "key_fields": [],
+   "steps_available": "Search-result summary: FHWA, FRA enter EIS milestones in the Dashboard; FTA files EISs with EPA.",
+   "project_id": "Agency project ids; Dashboard project ids.",
+   "update_cadence": "unknown",
+   "probe": {
+    "tested": true,
+    "url": "https://transit.dot.gov/regulations-and-guidance/environmental-programs/environmental-decision-documents",
+    "http_status": 403,
+    "result": "403 to a scripted client; page content not read.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://www.transportation.gov/nepa-timelines"
+   ],
+   "gotchas": [
+    "Statements about Dashboard coverage come from a search summary and were not verified on the Dashboard itself."
+   ],
+   "verdict": "skip",
+   "why": "DOT projects are covered by the Permitting Dashboard and EPA EIS database, no separate machine route found.",
+   "unverified": true
+  },
+  {
+   "id": "achp-section106",
+   "agency": "Advisory Council on Historic Preservation",
+   "name": "Section 106 case list",
+   "url": "https://www.achp.gov/",
+   "holds": "No public case list found; ACHP e106 is a filing system for applicants.",
+   "coverage": "n/a",
+   "access": {
+    "method": "none",
+    "endpoint": "https://www.achp.gov/",
+    "auth": "none",
+    "format": "html",
+    "limits": "achp.gov/e106, /preservation_law/section106 and /protecting-historic-properties/section-106-process all returned the ACHP 404 page; e106.achp.gov did not resolve."
+   },
+   "key_fields": [],
+   "steps_available": "None.",
+   "project_id": "None.",
+   "update_cadence": "unknown",
+   "probe": {
+    "tested": true,
+    "url": "https://www.achp.gov/e106",
+    "http_status": 404,
+    "result": "Page Not Found",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://www.achp.gov/"
+   ],
+   "gotchas": [
+    "Section 106 steps appear only inside agency NEPA documents."
+   ],
+   "verdict": "skip",
+   "why": "No public machine-readable Section 106 case list found."
+  },
+  {
+   "id": "minor-reclamation-bia-rus-tva-dod",
+   "agency": "Bureau of Reclamation, BIA, USDA RUS, TVA, DoD",
+   "name": "Minor agency NEPA lists",
+   "url": "https://www.usbr.gov/nepa/",
+   "holds": "Reclamation: regional NEPA pages (usbr.gov/gp/nepa/sopa.html, usbr.gov/mp/nepa/index.php) as html. BIA, RUS, TVA, DoD: no machine route reached.",
+   "coverage": "n/a",
+   "access": {
+    "method": "html-scrape",
+    "endpoint": "https://www.usbr.gov/nepa/",
+    "auth": "none",
+    "format": "html",
+    "limits": "bia.gov/service/nepa 404; TVA environmental-reviews page Cloudflare 403; RUS environmental-assessments page 403 to curl; DoD not probed."
+   },
+   "key_fields": [],
+   "steps_available": "Per-region Reclamation pages; no common schema.",
+   "project_id": "Region-specific.",
+   "update_cadence": "unknown",
+   "probe": {
+    "tested": true,
+    "url": "https://www.usbr.gov/nepa/",
+    "http_status": 200,
+    "result": "NEPA landing page linking region pages incl. a SOPA page; no data export.",
+    "date": "2026-12-13"
+   },
+   "example_queries": [
+    "https://www.usbr.gov/nepa/"
+   ],
+   "gotchas": [
+    "TVA is behind a Cloudflare challenge; not bypassed."
+   ],
+   "verdict": "skip",
+   "why": "Per-region html only; not worth building before the core sources."
+  }
+ ],
+ "not_found": [
+  "USFS SOPA machine-readable XML/CSV (discontinued)",
+  "ACHP public Section 106 case list",
+  "FWS TAILS/ECOS public consultation table",
+  "NOAA ECO/PCTS bulk or API without registration (portal not fetched)",
+  "DOE EIS table JSON (JS-rendered, route not found)",
+  "DOE LNG export docket and GDO CITAP data (not probed beyond page 200)",
+  "BIA, DoD, TVA, RUS project lists",
+  "Federal Register numbers/EIS numbers in BLM search rows (only on project pages)"
+ ],
+ "dead_routes": [
+  {
+   "source": "USFS SOPA (www.fs.usda.gov/sopa, sopa-<unit>-YYYY-MM.html/.xml/.csv)",
+   "why": "Discontinued after the USDA NEPA rule (7 CFR 1b) dropped the requirement; index returns 403, report files 404 (tested 2026-12-13)."
+  },
+  {
+   "source": "www.ferc.gov (RSS /media/rss, environmental-documents, pipeline project pages)",
+   "why": "Cloudflare challenge returns 403 to scripted clients (tested 2026-12-13); not bypassed."
+  },
+  {
+   "source": "www.nrc.gov new-reactor review schedule and environmental review pages",
+   "why": "Akamai 'Access Denied' 403 to scripted clients (tested 2026-12-13)."
+  },
+  {
+   "source": "BLM legacy ePlanning (eplanning-ui, public_projects/lup/*/home.json)",
+   "why": "Now the Power Pages portal; legacy URLs return its 404 shell."
+  },
+  {
+   "source": "BLM Power Pages Dataverse Web API (/_api/, /_odata/)",
+   "why": "Returns 'Resource not found for the segment' JSON for entity sets tried; not enabled."
+  }
+ ]
+}

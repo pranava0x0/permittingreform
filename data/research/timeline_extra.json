@@ -1,0 +1,3023 @@
+{
+ "generated": "2026-11-03",
+ "note": "Additional sourced events, including records selected from data/research/datacenter_bills.json. Events already in the original research are omitted.",
+ "events": [
+  {
+   "id": "2026-09-02-house-passes-protecting-domestic-mining-act-218-201",
+   "date": "2026-09-02",
+   "title": "House passes the Protecting Domestic Mining Act 218-201, writing mining into FAST-41",
+   "branch": "congress_house",
+   "summary": "The House passed H.R. 1501, sponsored by Rep. Jefferson Shreve (R-Ind.), 218-201. It writes mining and mineral processing into law as a sector eligible for FAST-41, the Permitting Council's coordinated review program, and blocks a Biden-era proposed rule that would have limited that coverage to critical minerals. Rep. Adelita Grijalva (D-Ariz.) opposed it; her amendment requiring consultation with Tribal Nations before expedited permitting was not adopted. The Senate referred it to the Homeland Security and Governmental Affairs Committee on September 14.",
+   "significance": "A separate House route for FAST-41 changes. The Senate bill adds no sectors to FAST-41: its section 2201(h) says only that a project can still be designated a FAST-41 covered project, and for energy and mineral projects its 150-day limit on lawsuits is shorter than FAST-41's 2 years.",
+   "actors": [
+    "Jefferson Shreve (Representative, R-Ind.)",
+    "Blake Moore (Representative, R-Utah)",
+    "Adelita Grijalva (Representative, D-Ariz.)",
+    "Jared Huffman (Representative, D-Calif.; Ranking Member, House Natural Resources Committee)"
+   ],
+   "topics": [
+    "mining"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "H.R.1501 - Protecting Domestic Mining Act of 2025: All Actions",
+     "publisher": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/1501/all-actions",
+     "date": "2026-09-14",
+     "verified": true
+    },
+    {
+     "title": "Representatives Moore, Shreve's Protecting Domestic Mining Act Passes the House",
+     "publisher": "Office of Rep. Blake Moore",
+     "url": "https://blakemoore.house.gov/media/press-releases/representatives-moore-shreves-protecting-domestic-mining-act-passes-the-house",
+     "date": "2026-09-04",
+     "verified": true
+    },
+    {
+     "title": "Rep. Grijalva Slams Bill to Fast-Track Mining Permits",
+     "publisher": "Office of Rep. Adelita Grijalva",
+     "url": "https://grijalva.house.gov/media/press-releases/rep-grijalva-slams-bill-to-fast-track-mining-permits",
+     "date": "2026-09-03",
+     "verified": true
+    }
+   ],
+   "sections": [
+    "2201"
+   ]
+  },
+  {
+   "id": "2026-06-18-hr9340-introduced",
+   "date": "2026-06-18",
+   "title": "Reps. Evans and Castor introduce the Ratepayer Protection Act (H.R. 9340)",
+   "branch": "congress_house",
+   "summary": "H.R. 9340 would add a PURPA 111(d) standard for large loads of 100 MW or more: full incremental upgrade costs recovered from the customer, with financial assurances. Referred to Energy and Commerce.",
+   "significance": "A bipartisan House bill that sets a consider-and-decide standard for states rather than a binding federal rule.",
+   "actors": [
+    "Rep. Gabe Evans",
+    "Rep. Kathy Castor"
+   ],
+   "topics": [
+    "congress",
+    "data-centers",
+    "ratepayer-protection"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "H.R. 9340 (IH) text",
+     "publisher": "GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9340ih/html/BILLS-119hr9340ih.htm",
+     "date": "2026-06-18",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-16-s5028-introduced",
+   "date": "2026-07-16",
+   "title": "Sen. Husted introduces Senate companion S. 5028",
+   "branch": "congress_senate",
+   "summary": "Sen. Jon Husted (R-OH) introduced S. 5028, the Senate version of the Ratepayer Protection Act. Referred to Energy and Natural Resources.",
+   "significance": "Gave the House bill a Senate vehicle; Husted is in a competitive Ohio race where data centers are an issue.",
+   "actors": [
+    "Sen. Jon Husted"
+   ],
+   "topics": [
+    "congress",
+    "data-centers",
+    "ratepayer-protection"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "S. 5028 (IS) text",
+     "publisher": "GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5028is/html/BILLS-119s5028is.htm",
+     "date": "2026-07-16",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-21-rpa-energy-commerce-52-0",
+   "date": "2026-07-21",
+   "title": "House Energy and Commerce approves Ratepayer Protection Act 52-0, narrowed to data centers",
+   "branch": "congress_house",
+   "summary": "Committee adopted an Evans substitute by voice vote that limited the definition to data centers at 100 MW or more, then approved the bill 52-0. The Data Center Coalition objected that the change singled out data centers; steel and industrial customer groups backed it.",
+   "significance": "Shows the fight over whether large-load rules should cover all big users or only data centers.",
+   "actors": [
+    "Rep. Gabe Evans",
+    "Rep. Brett Guthrie",
+    "Rep. Frank Pallone",
+    "Data Center Coalition"
+   ],
+   "topics": [
+    "congress",
+    "data-centers",
+    "ratepayer-protection"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "House committee narrows data center energy bill",
+     "publisher": "E&E News",
+     "url": "https://www.eenews.net/articles/house-committee-narrows-data-center-energy-bill-3/",
+     "date": "2026-07-21",
+     "verified": true
+    },
+    {
+     "title": "Data center lobby grumbles about reworked Ratepayer Protection Act",
+     "publisher": "E&E News",
+     "url": "https://www.eenews.net/articles/data-center-lobby-grumbles-about-reworked-ratepayer-protection-act-2/",
+     "date": "2026-07-22",
+     "verified": true
+    },
+    {
+     "title": "House Energy and Commerce Advances Energy Bills ... Ratepayer Protection Act Clears 52-0",
+     "publisher": "Daily Energy Insider",
+     "url": "https://dailyenergyinsider.com/hearing-summaries/53136-house-energy-and-commerce-advances-seven-energy-bills-aimed-at-data-center-costs-grid-modernization-and-pipeline-safety-ratepayer-protection-act-clears-52-0/",
+     "date": "2026-07-21",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-09-10-hr9340-reported",
+   "date": "2026-09-10",
+   "title": "Energy and Commerce reports H.R. 9340 (H. Rept. 119-814)",
+   "branch": "congress_house",
+   "summary": "The reported version carries the data-center-only definition and added cosponsors.",
+   "significance": "Clears the bill for a House floor vote.",
+   "actors": [
+    "House Energy and Commerce Committee"
+   ],
+   "topics": [
+    "congress",
+    "data-centers",
+    "ratepayer-protection"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "H.R. 9340 (RH) text",
+     "publisher": "GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9340rh/html/BILLS-119hr9340rh.htm",
+     "date": "2026-09-10",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-02-11-grid-act-introduced",
+   "date": "2026-02-11",
+   "title": "Hawley and Blumenthal introduce the GRID Act (S. 3852)",
+   "branch": "congress_senate",
+   "summary": "Bill would require data centers of 20 MW or more to run off the grid within 180 days, give existing sites 10 years via annual Zero Rate Effect Certificates, and set public reporting rules.",
+   "significance": "First bipartisan Senate bill on data center electricity costs this Congress, per E&E News; takes the off-grid route rather than cost allocation.",
+   "actors": [
+    "Sen. Josh Hawley",
+    "Sen. Richard Blumenthal"
+   ],
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "S. 3852 (IS) text",
+     "publisher": "GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3852is/html/BILLS-119s3852is.htm",
+     "date": "2026-02-11",
+     "verified": true
+    },
+    {
+     "title": "Hawley, Blumenthal Introduce Bill to Prevent Data Centers from Increasing Electricity Costs for Americans",
+     "publisher": "Sen. Josh Hawley",
+     "url": "https://www.hawley.senate.gov/hawley-blumenthal-introduce-bill-to-prevent-data-centers-from-increasing-electricity-costs-for-americans",
+     "date": "2026-02-11",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-01-15-power-for-the-people-act-introduced",
+   "date": "2026-01-15",
+   "title": "Van Hollen introduces Power for the People Act (S. 3682)",
+   "branch": "congress_senate",
+   "summary": "Bill would have FERC require data center load queues and local transmission cost allocation, and have states consider data-center rate classes. Eight Democratic cosponsors.",
+   "significance": "The most detailed Democratic data center cost bill; combines FERC and state levers.",
+   "actors": [
+    "Sen. Chris Van Hollen"
+   ],
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "S. 3682 (IS) text",
+     "publisher": "GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3682is/html/BILLS-119s3682is.htm",
+     "date": "2026-01-15",
+     "verified": true
+    },
+    {
+     "title": "Van Hollen Leads New Bill to Ensure Americans Aren't Footing the Bill for Big Data Centers",
+     "publisher": "Sen. Chris Van Hollen",
+     "url": "https://www.vanhollen.senate.gov/news/press-releases/van-hollen-leads-new-bill-to-ensure-americans-arent-footing-the-bill-for-big-data-centers",
+     "date": "2026-01-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-04-09-power-for-the-people-act-house-companion",
+   "date": "2026-04-09",
+   "title": "Tonko introduces House companion H.R. 8241",
+   "branch": "congress_house",
+   "summary": "Rep. Paul Tonko introduced the House version of the Power for the People Act with Rep. Kathy Castor and others.",
+   "significance": "Castor co-leads the Republican-led Ratepayer Protection Act and is also on this stronger Democratic bill.",
+   "actors": [
+    "Rep. Paul Tonko",
+    "Rep. Kathy Castor"
+   ],
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "H.R. 8241 (IH) text",
+     "publisher": "GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8241ih/html/BILLS-119hr8241ih.htm",
+     "date": "2026-04-09",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-08-03-grid-savings-act-introduced",
+   "date": "2026-08-03",
+   "title": "Heinrich introduces GRID Savings Act (S. 5199)",
+   "branch": "congress_senate",
+   "summary": "Bill would add Federal Power Act section 224, giving FERC jurisdiction over interconnection of loads of 150 MW or more and requiring a final rule within a year that assigns interconnection and direct-assignment costs to the large load and requires financial security.",
+   "significance": "Democratic ENR ranking member's answer to the Ratepayer Protection Pledge; reopens whether FERC controls large-load interconnection.",
+   "actors": [
+    "Sen. Martin Heinrich"
+   ],
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Heinrich Introduces Legislation to Ensure Large Users of Electricity Pay for Grid Upgrades",
+     "publisher": "Sen. Martin Heinrich",
+     "url": "https://www.heinrich.senate.gov/newsroom/press-releases/heinrich-introduces-legislation-to-ensure-large-users-of-electricity-pay-for-grid-upgrades-protect-customers-from-costs-of-data-center-expansion",
+     "date": "2026-08-03",
+     "verified": true
+    },
+    {
+     "title": "One Senate Democrat's answer to Trump's 'ratepayer protection pledge'",
+     "publisher": "Latitude Media",
+     "url": "https://www.latitudemedia.com/news/one-senate-democrats-answer-to-trumps-ratepayer-protection-pledge/",
+     "date": "2026-08-04",
+     "verified": true
+    },
+    {
+     "title": "S. 5199 (IS) text",
+     "publisher": "GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5199is/html/BILLS-119s5199is.htm",
+     "date": "2026-07-30",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-09-17-heinrich-objects-rpa-uc-moreno-objects-grid-savings",
+   "date": "2026-09-17",
+   "title": "Heinrich blocks Ratepayer Protection Act by unanimous consent; Moreno blocks Heinrich's GRID Savings Act request",
+   "branch": "congress_senate",
+   "summary": "Heinrich said the Husted bill falls short and asked to pass his GRID Savings Act instead. Sen. Bernie Moreno (R-OH) objected.",
+   "significance": "Both parties' lead bills were blocked on the same day, each side calling the other's version inadequate.",
+   "actors": [
+    "Sen. Martin Heinrich",
+    "Sen. Jon Husted",
+    "Sen. Bernie Moreno"
+   ],
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Senate Democrat blocks House-passed bill to shield Americans from data center energy costs, proposing alternate measure",
+     "publisher": "CBS News",
+     "url": "https://www.cbsnews.com/news/senate-data-center-energy-bill-martin-heinrich/",
+     "date": "2026-09-17",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-01-08-data-center-transparency-act-introduced",
+   "date": "2026-01-08",
+   "title": "Menendez and Casar introduce Data Center Transparency Act (H.R. 6984)",
+   "branch": "congress_house",
+   "summary": "Would require EIA to collect data center energy use every 6 months and EPA to report quarterly on water and emissions.",
+   "significance": "The EIA data-collection model also appears in BAAJA section 2114 and the Clean Cloud Act.",
+   "actors": [
+    "Rep. Robert Menendez",
+    "Rep. Greg Casar"
+   ],
+   "topics": [
+    "congress",
+    "data-centers",
+    "energy-data"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "H.R. 6984 (IH) text",
+     "publisher": "GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6984ih/html/BILLS-119hr6984ih.htm",
+     "date": "2026-01-08",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-20-donalds-protecting-ratepayers-act",
+   "date": "2026-07-20",
+   "title": "Rep. Donalds introduces Protecting Ratepayers Act (H.R. 9777)",
+   "branch": "congress_house",
+   "summary": "Would bar new and existing data centers of 5 MW or more from using the grid or public water and would give the Ratepayer Protection Pledge proclamation the force of law.",
+   "significance": "A Republican off-grid bill that goes further than the Ratepayer Protection Act; Donalds is running for Florida governor.",
+   "actors": [
+    "Rep. Byron Donalds"
+   ],
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "H.R. 9777 (IH) text",
+     "publisher": "GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9777ih/html/BILLS-119hr9777ih.htm",
+     "date": "2026-07-20",
+     "verified": true
+    },
+    {
+     "title": "Byron Donalds, running for Florida governor, announces data center legislation",
+     "publisher": "Fortune",
+     "url": "https://fortune.com/2026/07/21/byron-donalds-ai-data-centers-florida-desantis/",
+     "date": "2026-07-21",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-01-blunt-rochester-curtis-data-center-transparency",
+   "date": "2026-10-01",
+   "title": "Blunt Rochester and Curtis introduce Senate Data Center Transparency Act and Community Empowerment Act",
+   "branch": "congress_senate",
+   "summary": "Senate version of the transparency bill, plus a DOE technical-assistance program for communities. House companion led by Rep. Menendez.",
+   "significance": "Bipartisan Senate push for data center energy, water and environmental reporting.",
+   "actors": [
+    "Sen. Lisa Blunt Rochester",
+    "Sen. John Curtis"
+   ],
+   "topics": [
+    "congress",
+    "data-centers",
+    "energy-data"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Senators Blunt Rochester, Curtis Introduce Bills to Help Public Understand Impacts of Data Centers",
+     "publisher": "Sen. Lisa Blunt Rochester",
+     "url": "https://www.bluntrochester.senate.gov/news/press-releases/news-senators-blunt-rochester-curtis-introduce-bills-to-help-public-understand-impacts-of-data-center/",
+     "date": "2026-10-01",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-03-04-ratepayer-protection-pledge-signed",
+   "date": "2026-03-04",
+   "title": "Seven hyperscalers sign White House Ratepayer Protection Pledge",
+   "branch": "executive",
+   "summary": "Amazon, Google, Meta, Microsoft, OpenAI, Oracle and xAI signed. President Trump issued a proclamation saying the Pledge effectuates national policy. The Federal Register published it on 2026-03-09 (91 FR 11439).",
+   "significance": "The voluntary baseline that H.R. 9340 would partly codify and H.R. 9777 would make law.",
+   "actors": [
+    "President Trump",
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "OpenAI",
+    "Oracle",
+    "xAI"
+   ],
+   "topics": [
+    "data-centers",
+    "ratepayer-protection",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Ratepayer Protection Pledge",
+     "publisher": "White House",
+     "url": "https://www.whitehouse.gov/releases/2026/03/ratepayer-protection-pledge/",
+     "date": "2026-03-04",
+     "verified": true
+    },
+    {
+     "title": "Ratepayer Protection Pledge Proclamation",
+     "publisher": "White House",
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/03/ratepayer-protection-pledge-proclamation",
+     "date": "2026-03-04",
+     "verified": true
+    },
+    {
+     "title": "Ratepayer Protection Pledge",
+     "publisher": "Federal Register",
+     "url": "https://www.federalregister.gov/documents/2026/03/09/2026-04645/ratepayer-protection-pledge",
+     "date": "2026-03-09",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-17-ratepayer-advocates-challenge-ferc-pjm-show-cause",
+   "date": "2026-07-17",
+   "title": "State ratepayer advocates say FERC's PJM show cause order leaves data center transmission costs with other customers",
+   "branch": "agency",
+   "summary": "Advocates from Delaware, Illinois, Maryland, Ohio and Pennsylvania filed at FERC, arguing the order does not fix cost allocation of network upgrades for large loads.",
+   "significance": "Shows the gap between FERC's June process and the full-cost standard in the bills.",
+   "actors": [
+    "Delaware, Illinois, Maryland and Ohio ratepayer advocates",
+    "Pennsylvania Office of Consumer Advocate",
+    "FERC"
+   ],
+   "topics": [
+    "data-centers",
+    "ferc"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "FERC fails to shield PJM consumers from data center transmission costs: ratepayer advocates",
+     "publisher": "Utility Dive",
+     "url": "https://www.utilitydive.com/news/ferc-data-center-pjm-transmission-costs/825760/",
+     "date": "2026-07-21",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-20-rtos-file-large-load-informational-reports",
+   "date": "2026-07-20",
+   "title": "Six grid operators file large-load informational reports at FERC",
+   "branch": "agency",
+   "summary": "Each RTO/ISO described its plan for resource adequacy for large loads, a first step under the June 18 show cause orders. Substantive responses were due August 17.",
+   "significance": "Regional answers rather than a national rule.",
+   "actors": [
+    "PJM",
+    "SPP",
+    "MISO",
+    "CAISO",
+    "ISO-NE",
+    "NYISO"
+   ],
+   "topics": [
+    "data-centers",
+    "ferc"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "RTOs and ISOs Answer: A National Preview of How All Six Grid Operators Plan to Respond to the Large Load Surge",
+     "publisher": "Climate Solutions Legal Digest",
+     "url": "https://www.climatesolutionslaw.com/2026/07/rtos-and-isos-answer-a-national-preview-of-how-all-six-grid-operators-plan-to-respond-to-the-large-load-surge/",
+     "date": "2026-07-27",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-23-ratepayer-protection-pledge-expanded",
+   "date": "2026-07-23",
+   "title": "Trump expands Ratepayer Protection Pledge to governors, legislators, developers and power providers",
+   "branch": "executive",
+   "summary": "At EPA headquarters, the President announced the expansion; EPA says the Pledge will cover 80 percent of power delivered to homes and businesses.",
+   "significance": "Extends the voluntary approach beyond the hyperscalers to the parties that set rates and approve projects.",
+   "actors": [
+    "President Trump",
+    "EPA Administrator Lee Zeldin",
+    "Energy Secretary Chris Wright"
+   ],
+   "topics": [
+    "data-centers",
+    "ratepayer-protection",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "President Trump Expands Historic Ratepayer Protection Pledge to Protect American Ratepayers, Lower Electricity Prices",
+     "publisher": "EPA",
+     "url": "https://www.epa.gov/newsreleases/president-trump-expands-historic-ratepayer-protection-pledge-protect-american",
+     "date": "2026-07-23",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-09-29-ferc-pjm-reliability-backstop-order",
+   "date": "2026-09-29",
+   "title": "FERC accepts but suspends PJM reliability backstop procurement for five months",
+   "branch": "agency",
+   "summary": "FERC found cost allocation, transmission owner exit rules and load-serving entity collateral may be unjust and unreasonable and suggested fixes. New effective date 2027-02-28. PJM pulled its 2026-09-30 auction.",
+   "significance": "A capacity fix driven by data center demand; FERC pressed that costs go to the customers who drive the need.",
+   "actors": [
+    "FERC",
+    "Laura Swett",
+    "Commissioner Lindsay See",
+    "PJM"
+   ],
+   "topics": [
+    "data-centers",
+    "ferc",
+    "pjm"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "FERC Suspends PJM's Backstop Procurement Five Months and PJM Pulls Its September 30 Auction",
+     "publisher": "mGrid",
+     "url": "https://mgrid.org/2026/09/29/ferc-suspends-pjm-backstop-procurement-five-months-auction-pulled/",
+     "date": "2026-09-29",
+     "verified": true
+    },
+    {
+     "title": "FERC chair slams PJM 'mess' as country's largest grid operator delays power auction",
+     "publisher": "Utility Dive",
+     "url": "https://www.utilitydive.com/news/pjm-delays-backstop-procurement-ferc-data-center/831751/",
+     "date": "2026-09-30",
+     "verified": true
+    },
+    {
+     "title": "FERC Accepts PJM Reliability Backstop Proposal",
+     "publisher": "PJM Inside Lines",
+     "url": "https://insidelines.pjm.com/ferc-accepts-pjm-reliability-backstop-proposal/",
+     "date": "2026-09-29",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-06-09-lee-nhpa-overhaul-becomes-sticking-point-in-senate-permitting-talks",
+   "date": "2026-06-09",
+   "title": "Lee's push to overhaul the National Historic Preservation Act becomes a sticking point in permitting talks",
+   "branch": "congress_senate",
+   "summary": "E&E News reported that Lee wanted to change the National Historic Preservation Act to speed energy projects on federal land, prioritizing limits on lawsuits. Some Democrats were wary because the law matters to tribes and preservation groups. Heinrich said he wanted to keep the law's intent while making reviews more predictable.",
+   "significance": "Brought a law not covered by the SPEED Act or the 2024 Manchin-Barrasso bill into the Senate talks, and threatened the goal of progress before the August recess.",
+   "actors": [
+    "Mike Lee",
+    "Martin Heinrich",
+    "Teresa Leger Fernandez",
+    "Marc Levitt"
+   ],
+   "topics": [
+    "historic-preservation",
+    "tribal",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Debate over preservation law tripping up permitting talks",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/debate-over-preservation-law-tripping-up-permitting-talks/",
+     "date": "2026-06-09",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-06-16-senate-freedom-act-released-cortez-masto-cotton",
+   "date": "2026-06-16",
+   "title": "Cortez Masto and Cotton release Senate FREEDOM Act on permit certainty",
+   "branch": "congress_senate",
+   "summary": "Sens. Catherine Cortez Masto (D-Nev.) and Tom Cotton (R-Ark.) released a Senate version of the FREEDOM Act. It would keep future presidents from interfering with permitted energy projects. Unlike the House bill it drops the de-risking compensation program, lets a court appoint a contractor to finish a stalled permit, and covers projects on the Outer Continental Shelf.",
+   "significance": "A direct precursor to the permit-certainty sections (1401 to 1403) of the final bill, which add money damages the Senate FREEDOM Act left out.",
+   "actors": [
+    "Catherine Cortez Masto",
+    "Tom Cotton"
+   ],
+   "topics": [
+    "permit-certainty",
+    "congress",
+    "offshore"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Freedom (It Won't Slow You Down)",
+     "publisher": "Heatmap News",
+     "url": "https://heatmap.news/daily/senate-bipartisan-permitting-reform",
+     "date": "2026-06-16",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-01-nearly-60-groups-urge-senate-epw-to-protect-section-401",
+   "date": "2026-07-01",
+   "title": "Nearly 60 groups urge Senate EPW not to limit state and tribal Section 401 reviews",
+   "branch": "other",
+   "summary": "National and regional groups sent a letter to the Senate Environment and Public Works Committee opposing limits on state and tribal review of water quality impacts under Clean Water Act Section 401. Republicans and the administration say blue states have used Section 401 to slow or block energy projects.",
+   "significance": "Showed organized opposition to a top Republican priority before text was released.",
+   "actors": [
+    "Shelley Moore Capito",
+    "Sheldon Whitehouse"
+   ],
+   "topics": [
+    "clean-water-act",
+    "tribal",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Groups urge lawmakers to protect state water reviews in permitting talks",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/groups-urge-lawmakers-to-protect-state-water-reviews-in-permitting-talks/",
+     "date": "2026-07-02",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-16-heinrich-introduces-connect-and-manage-interconnection-bill",
+   "date": "2026-07-16",
+   "title": "Heinrich introduces connect-and-manage interconnection bill",
+   "branch": "congress_senate",
+   "summary": "Heinrich introduced a bill that lets new power plants of any type opt into a faster safety study and 'basic access service for energy-only delivery,' as Texas does, instead of waiting for full interconnection studies and paying for network upgrades. Plants would curtail output when the grid is congested.",
+   "significance": "Heatmap read it as a sign that ranking Democrats were advancing technology-neutral grid bills that could slot into the bipartisan package.",
+   "actors": [
+    "Martin Heinrich"
+   ],
+   "topics": [
+    "transmission"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Scoop: A Key Democrat Wants to Break America's Worst Energy Bottleneck",
+     "publisher": "Heatmap News",
+     "url": "https://heatmap.news/daily/heinrich-texas-power-permitting",
+     "date": "2026-07-16",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-09-17-capito-and-whitehouse-say-permitting-talks-in-final-stages",
+   "date": "2026-09-17",
+   "title": "Capito and Whitehouse say permitting talks are in their final stages",
+   "branch": "congress_senate",
+   "summary": "Capito said a deal was very close and Whitehouse said talks were in final wrap-up, with the hardest issues resolved last. Capito said a floor vote could slip into the third week of the work session, later than the timeline she and Thune had set.",
+   "significance": "Marked the point at which negotiators publicly expected a vote before the November elections.",
+   "actors": [
+    "Shelley Moore Capito",
+    "Sheldon Whitehouse",
+    "John Thune"
+   ],
+   "topics": [
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Permitting talks reach 'final' stages",
+     "publisher": "POLITICO Pro",
+     "url": "https://subscriber.politicopro.com/article/2026/09/permitting-talks-reach-final-stages-01083362",
+     "date": "2026-09-17",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-09-22-trump-tells-advisers-he-will-clear-defense-wind-queue-to-close-permitting-deal",
+   "date": "2026-09-22",
+   "title": "Trump tells advisers he will direct Defense to clear its wind queue to close a permitting deal",
+   "branch": "executive",
+   "summary": "POLITICO Pro reported that Trump told Burgum, Wright and other advisers on Sept. 21 he would direct the Defense Department to start clearing its queue of delayed onshore wind projects to strike a deal. Thune had set a Tuesday deadline for a deal. Heatmap reported on Sept. 25 that Wright would not confirm the report, and that the White House had signaled the concession might lapse after November.",
+   "significance": "The administration's treatment of wind and solar was Democrats' stated condition for a deal. The report shows the concession was offered but not locked in.",
+   "actors": [
+    "Donald Trump",
+    "Doug Burgum",
+    "Chris Wright",
+    "John Thune",
+    "Sheldon Whitehouse"
+   ],
+   "topics": [
+    "white-house",
+    "wind-solar",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Trump will green-light wind energy projects to strike permitting deal",
+     "publisher": "POLITICO Pro",
+     "url": "https://subscriber.politicopro.com/article/2026/09/trump-will-green-light-wind-energy-projects-to-strike-permitting-deal-01087842",
+     "date": "2026-09-22",
+     "verified": true
+    },
+    {
+     "title": "Offshore Wind's Existential Crisis at Climate Week",
+     "publisher": "Heatmap News",
+     "url": "https://heatmap.news/plus/the-fight/spotlight/offshore-wind-permitting-reform",
+     "date": "2026-09-25",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-09-30-huffman-says-most-house-democrats-oppose-senate-permitting-deal",
+   "date": "2026-09-30",
+   "title": "Huffman says most House Democrats oppose the Senate permitting deal as written",
+   "branch": "congress_house",
+   "summary": "House Natural Resources ranking member Jared Huffman said most House Democrats will not back the Senate bill as written. He urged resuming talks after the midterms, expecting a better negotiating position. POLITICO reported that Energy and Commerce Chair Brett Guthrie had not endorsed it either.",
+   "significance": "The first sign of trouble in the House for the Senate package.",
+   "actors": [
+    "Jared Huffman",
+    "Brett Guthrie",
+    "Bruce Westerman"
+   ],
+   "topics": [
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Senate bipartisan permitting deal faces a House buzz saw",
+     "publisher": "POLITICO",
+     "url": "https://www.politico.com/news/2026/10/01/senate-bipartisan-permitting-deal-faces-house-buzz-saw-01102247",
+     "date": "2026-10-01",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2025-10-22-whitehouse-questions-bipartisan-permitting-reform-under-trump",
+   "date": "2025-10-22",
+   "title": "Whitehouse says it makes little sense to pursue permitting reform if the administration won't faithfully execute it",
+   "branch": "congress_senate",
+   "summary": "At an EPW hearing, Whitehouse called the administration's attacks on wind and solar 'gangster Gong Show stuff' and asked why Democrats would negotiate on permitting while it ignored congressional mandates. He cited Revolution Wind, the Energy Department's project kill list and a revoked Nevada solar approval.",
+   "significance": "Set out, two months before talks formally stopped, the condition that became central to the 2026 deal: assurances on how permits would be treated.",
+   "actors": [
+    "Sheldon Whitehouse",
+    "Shelley Moore Capito"
+   ],
+   "topics": [
+    "permit-certainty",
+    "wind-solar",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Whitehouse threatens to blow up permitting talks",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/whitehouse-threatens-to-blow-up-permitting-talks/",
+     "date": "2025-10-23",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-02-03-house-freedom-act-introduced",
+   "date": "2026-02-03",
+   "title": "House members introduce FREEDOM Act to bar presidents from revoking permits",
+   "branch": "congress_house",
+   "summary": "Reps. Josh Harder, Adam Gray, Mike Lawler, Don Bacon and Chuck Edwards introduced the 77-page FREEDOM Act. It would bar agencies from terminating or revoking a fully permitted project except to prevent clear and immediate harm, and set up a De-Risking Compensation Fund.",
+   "significance": "A direct model for the permit-certainty sections of the final Senate bill. It followed the December 2025 offshore wind stop-work orders.",
+   "actors": [
+    "Josh Harder",
+    "Adam Gray",
+    "Mike Lawler",
+    "Don Bacon",
+    "Chuck Edwards"
+   ],
+   "topics": [
+    "permit-certainty",
+    "congress",
+    "offshore"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Scoop: New Bipartisan House Bill Would Keep President From Yanking Permits",
+     "publisher": "Heatmap News",
+     "url": "https://heatmap.news/politics/freedom-act",
+     "date": "2026-02-03",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-03-13-doj-declines-to-appeal-revolution-wind-ruling",
+   "date": "2026-03-13",
+   "title": "Administration does not appeal ruling against the Revolution Wind stop-work order",
+   "branch": "executive",
+   "summary": "The Justice Department let its deadline pass without appealing a federal injunction against Interior's order to stop work on Revolution Wind. Whitehouse had said any appeal would be inconsistent with progress on permitting reform; the White House said it looked forward to ultimate victory on the issue.",
+   "significance": "Read as a sign that the administration wanted the permitting talks to continue.",
+   "actors": [
+    "Sheldon Whitehouse",
+    "Doug Burgum"
+   ],
+   "topics": [
+    "offshore",
+    "courts",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Permitting talks live on as DOJ declines to appeal ruling favoring Revolution Wind",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/permitting-talks-live-on-as-doj-declines-to-appeal-ruling-favoring-revolution-wind/",
+     "date": "2026-03-16",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-05-19-wright-dines-with-republican-lawmakers-on-permitting",
+   "date": "2026-05-19",
+   "title": "Wright dines with Republican lawmakers on permitting after a dinner of the four Senate negotiators",
+   "branch": "executive",
+   "summary": "A Monday dinner organized by Sen. Hickenlooper brought together Capito, Lee, Whitehouse and Heinrich; on Tuesday Energy Secretary Chris Wright dined with Republican lawmakers. Whitehouse said Democrats would hold an internal caucus vote before moving any bill.",
+   "significance": "Showed the executive branch and Senate leaders working in parallel in May on a summer target for a deal.",
+   "actors": [
+    "Chris Wright",
+    "John Hickenlooper",
+    "Shelley Moore Capito",
+    "Mike Lee",
+    "Sheldon Whitehouse",
+    "Martin Heinrich"
+   ],
+   "topics": [
+    "congress",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Wright meets with Republicans on permitting, but deal remains elusive as ever",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/wright-meets-with-republicans-on-permitting-but-deal-remains-elusive-as-ever/",
+     "date": "2026-05-22",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-06-10-capito-and-whitehouse-urge-white-house-to-stop-attacks-on-renewables",
+   "date": "2026-06-10",
+   "title": "Capito and Whitehouse tell the White House at POLITICO's Energy Summit to stop attacking renewables",
+   "branch": "congress_senate",
+   "summary": "Both EPW leaders said the administration's moves against offshore wind and clean energy approvals put a permitting deal at risk. Whitehouse said it was hard to ask his caucus to trust the administration. The White House energy council's director said Democrats were blocking gas pipelines.",
+   "significance": "A bipartisan message to the White House that the wind and solar holds were the main obstacle.",
+   "actors": [
+    "Shelley Moore Capito",
+    "Sheldon Whitehouse",
+    "Jarrod Agen"
+   ],
+   "topics": [
+    "congress",
+    "white-house",
+    "wind-solar"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Special edition: POLITICO's Energy Summit kicks off hot permitting summer",
+     "publisher": "POLITICO",
+     "url": "https://www.politico.com/newsletters/power-switch/2026/06/10/special-edition-politicos-energy-summit-kicks-off-hot-permitting-summer-00957736",
+     "date": "2026-06-10",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-06-16-senate-armed-services-ndaa-includes-king-amendment-on-pentagon-wind-reviews",
+   "date": "2026-06-16",
+   "title": "Senate Armed Services releases NDAA with King amendment on Pentagon wind reviews",
+   "branch": "congress_senate",
+   "summary": "The committee released its fiscal 2027 defense bill with an amendment by Sen. Angus King to curb the Pentagon's delay in processing wind project permits. Chair Roger Wicker said the dispute needed to be resolved and that there was bipartisan support.",
+   "significance": "A Republican-chaired committee moved to check the Defense Department's hold on onshore wind reviews, one of the Democrats' stated obstacles to a permitting deal.",
+   "actors": [
+    "Angus King",
+    "Roger Wicker"
+   ],
+   "topics": [
+    "wind-solar",
+    "congress",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Senate releases NDAA with permitting amendment",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/senate-releases-ndaa-with-permitting-amendment/",
+     "date": "2026-06-17",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-06-24-epa-proposes-changes-to-nepa-implementing-procedures",
+   "date": "2026-06-24",
+   "title": "EPA proposes changes to its NEPA procedures",
+   "branch": "agency",
+   "summary": "EPA proposed to conform its NEPA procedures to the 2023 Fiscal Responsibility Act (two-year, 150-page limits on impact statements), add the 2025 fee for expedited reviews, and apply last year's Supreme Court ruling narrowing the scope of review.",
+   "significance": "Another agency NEPA rule written after CEQ removed its regulations; the Senate bill would write many of the same limits into statute.",
+   "actors": [
+    "Lee Zeldin"
+   ],
+   "topics": [
+    "nepa",
+    "ceq"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "EPA floats changes to NEPA implementation rules",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/epa-floats-changes-to-nepa-implementation-rules/",
+     "date": "2026-06-24",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-06-24-pallone-calls-for-national-data-center-moratorium",
+   "date": "2026-06-24",
+   "title": "Pallone calls for a national data center moratorium",
+   "branch": "congress_house",
+   "summary": "Energy and Commerce ranking member Frank Pallone called for a nationwide moratorium on new data centers, saying the bills before the committee were 'not nearly enough.' Castor did not support a moratorium; Chair Guthrie's office called it 'not the answer.' AOC formally introduced a moratorium bill.",
+   "significance": "Split House Democrats on data center policy the day of the Ratepayer Protection Act markup.",
+   "actors": [
+    "Frank Pallone",
+    "Kathy Castor",
+    "Brett Guthrie",
+    "Alexandria Ocasio-Cortez"
+   ],
+   "topics": [
+    "data-centers",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Data center energy bill hits speed bump",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/data-center-energy-bill-hits-speed-bump/",
+     "date": "2026-06-25",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-01-epa-draft-rule-ends-federal-public-notice-for-minor-nsr-permits",
+   "date": "2026-07-01",
+   "title": "EPA draft rule would end federal public-notice requirement for minor New Source Review permits",
+   "branch": "agency",
+   "summary": "EPA's draft rule would no longer require states and tribes to give notice and take comment before permitting 'minor' pollution sources. Advocates said it could let states permit data centers and power plants without informing nearby communities.",
+   "significance": "An administration permitting change affecting data center siting, outside the bill's scope.",
+   "actors": [
+    "Lee Zeldin"
+   ],
+   "topics": [
+    "data-centers"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "EPA proposal could sideline the public on data center permits",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/epa-proposal-could-sideline-the-public-on-data-center-permits/",
+     "date": "2026-07-29",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-07-13-republicans-reported-to-have-made-broad-permitting-offer-to-democrats",
+   "date": "2026-07-13",
+   "title": "Republicans reported to have made a broad permitting offer to Democrats before the July Fourth recess",
+   "branch": "congress_senate",
+   "summary": "E&E News reported on July 13, citing a Democrat close to the talks, that Republicans made a broad offer before the recess covering faster environmental and historic preservation reviews, some transmission permitting and GOP priorities. Democrats were reviewing it and pressing for transmission measures and limits on canceling approved permits.",
+   "significance": "Shows what the Republican side put on the table and what Democrats wanted in return in July.",
+   "actors": [
+    "Shelley Moore Capito",
+    "Mike Lee",
+    "Sheldon Whitehouse",
+    "Martin Heinrich"
+   ],
+   "topics": [
+    "congress",
+    "nepa",
+    "historic-preservation",
+    "transmission",
+    "permit-certainty"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Where the permitting talks stand",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/where-the-permitting-talks-stand/",
+     "date": "2026-07-13",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-08-04-negotiators-move-permitting-target-to-september",
+   "date": "2026-08-04",
+   "title": "Negotiators move their permitting deal target to September",
+   "branch": "congress_senate",
+   "summary": "After a Tuesday meeting of Capito, Lee, Whitehouse and Heinrich, Whitehouse said negotiators were aiming for September, when the Senate returns from a five-week recess.",
+   "significance": "The August recess target was missed; the deal slipped into the pre-election weeks.",
+   "actors": [
+    "Sheldon Whitehouse",
+    "Shelley Moore Capito",
+    "Mike Lee",
+    "Martin Heinrich"
+   ],
+   "topics": [
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "It's official: Permitting deal won't happen this week",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/its-official-permitting-deal-wont-happen-this-week/",
+     "date": "2026-08-05",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-08-06-oregon-judge-orders-pentagon-to-complete-onshore-wind-reviews",
+   "date": "2026-08-06",
+   "title": "Oregon federal judge temporarily orders Pentagon to complete stalled onshore wind reviews",
+   "branch": "court",
+   "summary": "A federal judge in Oregon granted renewable energy groups' motion to temporarily force the Defense Department to finish its reviews of stalled onshore wind projects. Heatmap reported on Aug. 6 that Judge Karin Immergut had said at an Aug. 4 hearing there was strong evidence the government broke statutory and regulatory deadlines.",
+   "significance": "A court order on one of Democrats' named obstacles to a deal, though negotiators said they needed proof the administration was changing behavior on its own.",
+   "actors": [
+    "Karin Immergut"
+   ],
+   "topics": [
+    "wind-solar",
+    "courts",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Senators outline future of permitting talks",
+     "publisher": "E&E News by POLITICO",
+     "url": "https://www.eenews.net/articles/senators-outline-future-of-permitting-talks/",
+     "date": "2026-08-07",
+     "verified": true
+    },
+    {
+     "title": "Trump May Be Forced to Resume Wind Project Permits",
+     "publisher": "Heatmap News",
+     "url": "https://heatmap.news/am/trump-wind-pause",
+     "date": "2026-08-06",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-09-29-wind-developers-tell-oregon-court-pentagon-could-clear-projects-in-permitting-deal",
+   "date": "2026-09-29",
+   "title": "Wind developers tell the Oregon court the Pentagon can clear projects as part of the permitting deal",
+   "branch": "court",
+   "summary": "In the Oregon case over the Defense Department's hold on wind airspace reviews, developers filed a response saying that if the Pentagon could approve projects with mitigation agreements awaiting countersignature in a permitting deal, it was unclear why it could not approve them to comply with the court's order.",
+   "significance": "Developers used the administration's offer of project approvals in the talks as evidence in court that the freeze was extra-legal; Heatmap says it is unclear the bill would end the Pentagon slowdown.",
+   "actors": [
+    "Jael Holzman"
+   ],
+   "topics": [
+    "wind-solar",
+    "courts",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "The Senate's Big Bipartisan Permitting Deal, Explained",
+     "publisher": "Heatmap News",
+     "url": "https://heatmap.news/politics/bipartisan-permitting-reform",
+     "date": "2026-09-30",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-01-senate-schedules-november-9-cloture-vote",
+   "date": "2026-10-01",
+   "title": "Senate schedules a November 9 cloture vote to take up the permitting bill",
+   "branch": "congress_senate",
+   "summary": "The Senate's floor schedule set its first vote after the election: cloture on the motion to proceed to H.R. 2347, the Survivor Justice Tax Prevention Act, which the Senate Press Gallery describes as the legislative vehicle for the permitting reform bill. The vote is set for about 5:30 p.m. on Monday, November 9.",
+   "significance": "Makes the permitting bill the Senate's first order of business when it returns after the November 3 election.",
+   "actors": [],
+   "topics": [
+    "congress"
+   ],
+   "milestone": true,
+   "sources": [
+    {
+     "title": "Thursday, October 1, 2026",
+     "publisher": "U.S. Senate Press Gallery",
+     "url": "https://www.dailypress.senate.gov/thursday-october-1-2026/",
+     "date": "2026-10-01",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-05-environmental-coalition-letter-opposes-bill",
+   "date": "2026-10-05",
+   "title": "More than 200 environmental and local groups ask Democratic leaders to hold the bill until next Congress",
+   "branch": "other",
+   "summary": "A letter to Schumer and Jeffries, published by Punchbowl News, argues the environmental cost of the rollbacks outweighs the emissions benefits and that a better package is likely after the midterms. Signers include the Center for Biological Diversity, Food & Water Watch, Friends of the Earth Action and Greenpeace USA.",
+   "significance": "The large national groups (NRDC, EDF, the League of Conservation Voters, Earthjustice and the national Sierra Club) did not sign, which left the environmental opposition split.",
+   "actors": [
+    "Center for Biological Diversity",
+    "Friends of the Earth Action",
+    "Greenpeace USA"
+   ],
+   "topics": [
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Broad Environmental Coalition Urges Opposition to Permitting Reform Package",
+     "publisher": "Punchbowl News",
+     "url": "https://punchbowl.news/wp-content/uploads/Permitting-Reform-Opposition-Letter_10.5.26.pdf",
+     "date": "2026-10-05",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-01-republican-governors-joint-statement",
+   "date": "2026-10-01",
+   "branch": "states",
+   "title": "22 Republican governors urge Congress to pass the permitting bill",
+   "summary": "Montana Gov. Greg Gianforte and 21 other Republican governors issued a joint statement asking Congress to pass permitting reform and send the legislation to President Trump. The statement names the Bipartisan American Affordability and Jobs Act. The Senate EPW majority's October 7 roundup describes it as a statement from 21 governors.",
+   "significance": "One party's governors back the bill. No Democratic governor is listed.",
+   "actors": [
+    "Greg Gianforte",
+    "Republican governors"
+   ],
+   "topics": [
+    "congress",
+    "permit-certainty",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Gianforte urges Congress to pass federal permitting reform",
+     "publisher": "Missoulian (State of Montana Newsroom)",
+     "url": "https://missoulian.com/news/community/article_8c2bc906-1e54-5dd6-aac9-63436a1e716e.html",
+     "date": "2026-10-01",
+     "verified": true
+    },
+    {
+     "title": "What They're Saying: Bipartisan Permitting Reform Will Deliver Cheaper Energy, More Jobs, Responsible Growth",
+     "publisher": "Senate Committee on Environment and Public Works",
+     "url": "https://www.epw.senate.gov/public/index.cfm/2026/10/what-they-re-saying-bipartisan-permitting-reform-will-deliver-cheaper-energy-more-jobs-responsible-growth",
+     "date": "2026-10-07",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-01-markey-reviewing-text-statement",
+   "date": "2026-10-01",
+   "branch": "congress_senate",
+   "title": "Markey says he is still reviewing the text and takes no position",
+   "summary": "Sen. Edward Markey issued a statement saying he was still reviewing the text and would look closely at the details. He warned against locking in more fossil fuels and locking out communities.",
+   "actors": [
+    "Edward Markey"
+   ],
+   "topics": [
+    "congress",
+    "fossil"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Senator Markey Statement on Bipartisan Permitting Reform Proposal",
+     "publisher": "Office of Sen. Edward J. Markey",
+     "url": "https://www.markey.senate.gov/news/press-releases/senator-markey-statement-on-bipartisan-permitting-reform-proposal",
+     "date": "2026-10-01",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-02-blue-dog-coalition-november-vote-call",
+   "date": "2026-10-02",
+   "branch": "congress_house",
+   "title": "Blue Dog Coalition backs the Senate deal and asks for a November floor vote",
+   "summary": "The House Blue Dog Coalition backed the Senate-negotiated bill, citing the parts that came from the SPEED Act, and asked House and Senate leaders to hold a floor vote in November. The statement names no individual member.",
+   "significance": "A House bloc of Democrats is on record for a vote, while Rep. Huffman says most House Democrats will not back the text as written.",
+   "actors": [
+    "Blue Dog Coalition"
+   ],
+   "topics": [
+    "congress",
+    "permit-certainty"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Blue Dog Statement on Bipartisan Permitting Reform Agreement",
+     "publisher": "Blue Dog Coalition",
+     "url": "https://bluedogs-gluesenkampperez.house.gov/media-center/press-releases/blue-dog-statement-bipartisan-permitting-reform-agreement",
+     "date": "2026-10-02",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-06-esa-groups-letter-oppose-bill",
+   "date": "2026-10-06",
+   "branch": "other",
+   "title": "More than 200 conservation groups ask Congress to oppose the bill over its Endangered Species Act title",
+   "summary": "More than 200 conservation groups sent a letter urging Congress to oppose the bill. The Center for Biological Diversity and Friends of the Earth issued the release, which objects to the bill's changes to best available science and to state-run Section 7 consultations.",
+   "significance": "This letter is about the species provisions. The 222-group letter of October 5 and the 185-group letter of October 13 are separate.",
+   "actors": [
+    "Center for Biological Diversity",
+    "Friends of the Earth"
+   ],
+   "topics": [
+    "esa",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Hundreds of Organizations Oppose Endangered Species Attacks in Permitting Legislation",
+     "publisher": "Common Dreams (newswire)",
+     "url": "https://www.commondreams.org/newswire/hundreds-of-organizations-oppose-endangered-species-attacks-in-permitting-legislation",
+     "date": "2026-10-06",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-07-guthrie-wants-grid-section-changes",
+   "date": "2026-10-07",
+   "branch": "congress_house",
+   "title": "House Energy and Commerce Chair Guthrie says he wants changes to the bill's grid section",
+   "summary": "Speaking at the Punchbowl Tech Summit, Rep. Brett Guthrie said he would love to see changes to the grid section of the Senate bill. Punchbowl reporter Joshua Siegel posted the remark on X.",
+   "significance": "The House committee that handles electricity wants to change the transmission text, which bears on whether the Senate version survives the House.",
+   "actors": [
+    "Brett Guthrie"
+   ],
+   "topics": [
+    "transmission",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "X post by Joshua Siegel quoting Brett Guthrie",
+     "publisher": "X",
+     "url": "https://x.com/SiegelScribe/status/2107892025182114178",
+     "date": "2026-10-07",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-08-lee-confident-lame-duck-vote",
+   "date": "2026-10-08",
+   "branch": "congress_senate",
+   "title": "Lee says he is confident the Senate will pass the bill in a November lame-duck session",
+   "summary": "The Daily Caller News Foundation, citing the AP, reports that Sen. Mike Lee is confident the Senate will pass the bill in a lame-duck session in November.",
+   "actors": [
+    "Mike Lee"
+   ],
+   "topics": [
+    "congress",
+    "permit-certainty"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Senators Want To Make AI Data Centers Pay For The Grid Upgrades Driving Up Your Electric Bill",
+     "publisher": "Daily Caller News Foundation",
+     "url": "https://dailycaller.com/2026/10/08/senate-permitting-bill-data-centers-pay-grid-upgrades-electric-bills-capito-heinrich-lee-whitehouse/",
+     "date": "2026-10-08",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-09-tribal-organizations-letter-sacred-places",
+   "date": "2026-10-09",
+   "branch": "other",
+   "title": "NARF and eight other Tribal organizations ask Senate leaders to remove sacred-places provisions",
+   "summary": "In an October 9 letter, the Native American Rights Fund and eight other Tribal organizations asked Senate leaders to remove provisions that weaken protections for sacred places and to consult Tribal Nations. NARF's alert says that, as it understands it, input must be received by October 23. It names no official source for that date.",
+   "significance": "Tribal opposition centers on the National Historic Preservation Act title and Section 106 consultation.",
+   "actors": [
+    "Native American Rights Fund",
+    "National Association of Tribal Historic Preservation Officers"
+   ],
+   "topics": [
+    "tribal",
+    "historic-preservation",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "ACT NOW: Senate Permitting Reform Bill Negatively Impacts Tribes",
+     "publisher": "Native American Rights Fund",
+     "url": "https://narf.org/baaja-reform-bill/",
+     "date": "2026-10-15",
+     "verified": true
+    },
+    {
+     "title": "U.S. historic preservation law faces the most serious threat in its 60-year history",
+     "publisher": "NPR",
+     "url": "https://www.npr.org/2026/10/15/nx-s1-6001504/section-106-historic-preservation-act-threats-anniversary",
+     "date": "2026-10-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-11-capito-white-house-concessions-wind-solar",
+   "date": "2026-10-11",
+   "branch": "congress_senate",
+   "title": "Capito says the White House made wind and solar concessions and she was promised the first vote",
+   "summary": "Capito told WV MetroNews the White House has made some tremendous concessions on wind and solar projects. She said she was promised the first vote when senators return on November 8.",
+   "significance": "Her November 8 date differs from the Senate floor log, which has the Senate returning November 9.",
+   "actors": [
+    "Shelley Moore Capito",
+    "White House"
+   ],
+   "topics": [
+    "wind-solar",
+    "white-house",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Capito says permitting bill would blast away delays and protect approved projects",
+     "publisher": "WV MetroNews",
+     "url": "https://wvmetronews.com/2026/10/11/capito-says-permitting-bill-would-blast-away-delays-and-protect-approved-projects/",
+     "date": "2026-10-11",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-12-huffman-no-vote-before-election",
+   "date": "2026-10-12",
+   "branch": "congress_house",
+   "title": "Huffman says no one will vote on the Senate bill before the election",
+   "summary": "In an interview with Heatmap, Rep. Jared Huffman said no one will vote on the bill until after the election. He said its judgment-fund provision could pay developers without approving their projects.",
+   "actors": [
+    "Jared Huffman"
+   ],
+   "topics": [
+    "congress",
+    "wind-solar",
+    "permit-certainty"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Jared Huffman Wants to See Some Changes to the Senate's Permitting Bill",
+     "publisher": "Heatmap News",
+     "url": "https://heatmap.news/politics/jared-huffman-baaja",
+     "date": "2026-10-12",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-13-185-groups-back-door-deal-letter",
+   "date": "2026-10-13",
+   "branch": "other",
+   "title": "185 groups ask congressional leaders to oppose the bill as a back-door deal for data centers",
+   "summary": "A coalition of 185 community, labor, climate and environmental justice groups urged congressional leaders to oppose the bill. The Center for Biological Diversity release calls it a back-door deal to build hyperscale AI data centers and fossil fuel infrastructure. The Washington Sun reports the letter went to House Democratic leadership.",
+   "significance": "The release says congressional leaders and the Washington Sun says House Democratic leaders. The letter text was not available, so the addressee is not settled.",
+   "actors": [
+    "Center for Biological Diversity",
+    "Food & Water Watch",
+    "Third Act"
+   ],
+   "topics": [
+    "data-centers",
+    "fossil",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "185 Groups Slam Permitting Bill's Sweetheart Deal for Data Centers",
+     "publisher": "Center for Biological Diversity",
+     "url": "https://biologicaldiversity.org/w/news/press-releases/185-groups-slam-permitting-bills-sweetheart-deal-for-data-centers-2026-10-13/",
+     "date": "2026-10-13",
+     "verified": true
+    },
+    {
+     "title": "Permitting Reform Is Scrambling the Left",
+     "publisher": "The Washington Sun",
+     "url": "https://www.washingtonsun.com/energy-environment/climate-green-groups-reform-scrambling-left-democrats",
+     "date": "2026-10-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-13-revolution-wind-permit-review-request",
+   "date": "2026-10-13",
+   "branch": "executive",
+   "title": "Trump administration asks a court to re-examine the Revolution Wind permit",
+   "summary": "The Trump administration asked a court to re-examine a key permit for the Revolution Wind offshore project in Rhode Island. Heatmap reports the move as a risk to the bipartisan permitting deal.",
+   "significance": "Executive action against a permitted offshore wind project is the kind of move the bill's permit-certainty provisions address.",
+   "actors": [
+    "Trump administration",
+    "Revolution Wind"
+   ],
+   "topics": [
+    "offshore",
+    "permit-certainty",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Is Trump Trying to Blow Up the Permitting Deal?",
+     "publisher": "Heatmap News",
+     "url": "https://heatmap.news/daily/trump-permitting-deal-offshore-wind",
+     "date": "2026-10-13",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-14-nam-coalition-letter-urges-floor-vote",
+   "date": "2026-10-14",
+   "branch": "other",
+   "title": "NAM and more than 100 business groups ask Thune and Schumer to bring S. 5653 to the floor",
+   "summary": "The National Association of Manufacturers and more than 100 manufacturing and business groups wrote Majority Leader Thune and Minority Leader Schumer in support of S. 5653 and asked for immediate floor consideration. The American Supply Association says it signed on.",
+   "actors": [
+    "National Association of Manufacturers",
+    "American Supply Association",
+    "John Thune",
+    "Chuck Schumer"
+   ],
+   "topics": [
+    "congress",
+    "permit-certainty"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "100+ Manufacturing, Business Groups Urge Congress to Pass Bipartisan Permitting Deal",
+     "publisher": "National Association of Manufacturers",
+     "url": "https://nam.org/100-manufacturing-business-groups-urge-congress-to-pass-bipartisan-permitting-deal/",
+     "date": "2026-10-14",
+     "verified": true
+    },
+    {
+     "title": "ASA Supports Bipartisan Permitting Reform to Strengthen U.S. Manufacturing",
+     "publisher": "Supply House Times",
+     "url": "https://www.supplyht.com/articles/107521-asa-supports-bipartisan-permitting-reform-to-strengthen-us-manufacturing",
+     "date": "2026-10-16",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-15-chamber-letter-supports-bill",
+   "date": "2026-10-15",
+   "branch": "other",
+   "title": "U.S. Chamber of Commerce writes the four sponsors to support the bill",
+   "summary": "Neil Bradley, the Chamber's chief policy officer, wrote Sens. Capito, Lee, Whitehouse and Heinrich, with copies to Thune and Schumer, to say the Chamber supports the bill and wants it sent to the President as soon as possible.",
+   "actors": [
+    "U.S. Chamber of Commerce",
+    "Neil Bradley"
+   ],
+   "topics": [
+    "congress",
+    "permit-certainty"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Letter in support of the Bipartisan American Affordability and Jobs Act of 2026",
+     "publisher": "U.S. Chamber of Commerce",
+     "url": "https://www.uschamber.com/assets/documents/261013_Hill_Support-for-American-Affordability-and-Jobs-Act-of-2026_EPW-ENR_Clean.pdf",
+     "date": "2026-10-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-15-106-strong-coalition-launch-letter",
+   "date": "2026-10-15",
+   "branch": "other",
+   "title": "106 Strong coalition launches with 1,000 organizations and asks Congress to reject S. 5653",
+   "summary": "On the 60th anniversary of the National Historic Preservation Act, the 106 Strong coalition launched with 1,000 organizations and Tribal Nations, by its own count, and delivered a letter urging Congress to reject the Senate bill.",
+   "significance": "The coalition objects to the bill's Section 106 changes.",
+   "actors": [
+    "106 Strong",
+    "Greg Werkheiser",
+    "Ira Matt"
+   ],
+   "topics": [
+    "historic-preservation",
+    "tribal",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "On Historic Preservation Law's 60th Anniversary, 1,000 Organizations Launch Campaign to Defend America's Heritage",
+     "publisher": "106 Strong",
+     "url": "https://www.106strong.com/60th-anniversary-press-release",
+     "date": "2026-10-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-15-npr-section-106-threat-story",
+   "date": "2026-10-15",
+   "branch": "other",
+   "title": "NPR reports the bill is the biggest threat in 60 years to historic preservation review",
+   "summary": "NPR reports on the bill's Section 106 changes on the law's 60th anniversary. It quotes Greg Werkheiser and the National Association of Tribal Historic Preservation Officers' Ira Matt in opposition and says Tribal groups sent Senate leaders a letter the week before.",
+   "actors": [
+    "Greg Werkheiser",
+    "Ira Matt",
+    "National Association of Tribal Historic Preservation Officers"
+   ],
+   "topics": [
+    "historic-preservation",
+    "tribal",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "U.S. historic preservation law faces the most serious threat in its 60-year history",
+     "publisher": "NPR",
+     "url": "https://www.npr.org/2026/10/15/nx-s1-6001504/section-106-historic-preservation-act-threats-anniversary",
+     "date": "2026-10-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-15-senate-floor-log-nov-9-cloture",
+   "date": "2026-10-15",
+   "branch": "congress_senate",
+   "title": "Senate floor log lists pro forma sessions through Nov. 5 and a Nov. 9 cloture vote on H.R. 2347",
+   "summary": "The October 15 floor log lists pro forma sessions on October 19, 22, 26, 29, November 2 and November 5. The Senate returns November 9 at 3:00 p.m. and votes on cloture on the motion to proceed to H.R. 2347 at about 5:30 p.m. The log calls H.R. 2347 the legislative vehicle for the permitting reform bill.",
+   "significance": "The next scheduled Senate action on the bill is the November 9 cloture vote.",
+   "actors": [
+    "John Thune"
+   ],
+   "topics": [
+    "congress",
+    "permit-certainty"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Thursday, October 15, 2026",
+     "publisher": "U.S. Senate Press Gallery",
+     "url": "https://www.dailypress.senate.gov/thursday-october-15-2026/",
+     "date": "2026-10-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-14-stansbury-cannot-support",
+   "date": "2026-10-14",
+   "branch": "congress_house",
+   "title": "Rep. Stansbury says she cannot support the bill in its current form",
+   "summary": "Rep. Melanie Stansbury (D-N.M.) said Tribal sovereignty and consultation are her line in the sand and that she cannot support the bill as written. The day before, she had told Punchbowl she could oppose it.",
+   "significance": "The first House Democrat from Heinrich's home state to come out against the deal over the NHPA changes.",
+   "sources": [
+    {
+     "title": "Rep. Stansbury comes out against the bill",
+     "publisher": "X (Nico Portuondo)",
+     "url": "https://x.com/NicoPortuondo/status/2110422485111857425",
+     "date": "2026-10-14",
+     "verified": true
+    }
+   ],
+   "topics": [
+    "tribal",
+    "historic-preservation",
+    "congress"
+   ]
+  },
+  {
+   "id": "2026-10-16-tribal-claim-vs-fact-paper",
+   "date": "2026-10-16",
+   "branch": "other",
+   "title": "Tribal groups publish a claim-by-claim rebuttal of the bill's Section 106 defenders",
+   "summary": "A 17-page paper under the logos of NATHPO, NCAI, AAIA, NARF and Cultural Heritage Partners checks nine claims from the Searchlight memo, IFP and Chairman Lee's office against the bill text. The same day NATHPO told senators that Tribal heritage is not a bargaining chip.",
+   "significance": "Sets out the specific readings the bill's defenders answered on October 19.",
+   "sources": [
+    {
+     "title": "BAAJA's Empty Promises to Tribal Nations: Claim vs. Fact",
+     "publisher": "Cultural Heritage Partners (posted by NATHPO)",
+     "url": "https://edge.growthzonecms.com/sites/2385/2026/10/20261017_BAAJA_Tribes_Claim_vs_Fact_FINAL.pdf",
+     "date": "2026-10-16",
+     "verified": true
+    },
+    {
+     "title": "NATHPO to Senators: “Our Heritage Is Not a Bargaining Chip”",
+     "publisher": "NATHPO",
+     "url": "https://nathpo.org/2026/10/16/nathpo-october-16th-2026-news-release/",
+     "date": "2026-10-16",
+     "verified": true
+    }
+   ],
+   "topics": [
+    "tribal",
+    "historic-preservation"
+   ]
+  },
+  {
+   "id": "2026-10-19-ncai-bill-needs-to-be-killed",
+   "date": "2026-10-19",
+   "branch": "other",
+   "title": "NCAI's president says the bill needs to be killed over Section 106",
+   "summary": "Mark Macarro, president of the National Congress of American Indians, called the Section 106 changes an existential threat.",
+   "significance": "The largest national Tribal organization moved from asking for the title's removal to opposing the bill outright.",
+   "sources": [
+    {
+     "title": "NCAI calls for the Senate permitting deal to be killed",
+     "publisher": "X (Nico Portuondo)",
+     "url": "https://x.com/NicoPortuondo/status/2112269443636273207",
+     "date": "2026-10-19",
+     "verified": true
+    }
+   ],
+   "topics": [
+    "tribal",
+    "historic-preservation"
+   ],
+   "quote": {
+    "text": "This bill needs to be killed,",
+    "speaker": "Mark Macarro, NCAI",
+    "source_url": "https://x.com/NicoPortuondo/status/2112269443636273207"
+   }
+  },
+  {
+   "id": "2026-10-20-apcg-resolution-opposes",
+   "date": "2026-10-20",
+   "title": "All Pueblo Council of Governors adopts a resolution against S. 5653",
+   "branch": "other",
+   "summary": "The council of New Mexico's 19 Pueblo nations unanimously adopted a resolution opposing the bill and said Sen. Heinrich did not consult them before negotiating changes to the National Historic Preservation Act.",
+   "significance": "Brought Tribal opposition to the home state of one of the four sponsors.",
+   "actors": [
+    "All Pueblo Council of Governors",
+    "Martin Heinrich (Senator, D-N.M.)"
+   ],
+   "topics": [
+    "tribal",
+    "historic-preservation"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "APCG Resolution 2026-15 (PDF, posted by NATHPO)",
+     "publisher": "All Pueblo Council of Governors",
+     "url": "https://edge.growthzonecms.com/sites/2385/2026/10/APCG-Resolution-2026-15-Opposing-S.-5653.pdf",
+     "date": "2026-10-20",
+     "verified": true
+    },
+    {
+     "title": "Post on the APCG resolution",
+     "publisher": "Nico Portuondo, POLITICO (X)",
+     "url": "https://x.com/NicoPortuondo/status/2112571938484957230",
+     "date": "2026-10-20",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-20-former-officials-letter",
+   "date": "2026-10-20",
+   "title": "19 former economic and national security officials urge passage",
+   "branch": "other",
+   "summary": "A letter to Thune, Schumer, Johnson and Jeffries from 19 former officials who served six presidents, including four Treasury secretaries, asks Congress to pass the bill.",
+   "significance": "Bipartisan support from former cabinet officials, organized by the Institute for Progress.",
+   "actors": [
+    "Janet Yellen",
+    "Steven Mnuchin",
+    "Timothy Geithner",
+    "Henry Paulson"
+   ],
+   "topics": [
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Letter to congressional leaders (PDF)",
+     "publisher": "Institute for Progress",
+     "url": "https://ifp.org/wp-content/uploads/econ-policy-national-security-officials-endorse-baaja.pdf",
+     "date": "2026-10-20",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-20-preservation-coalition-letter",
+   "date": "2026-10-20",
+   "title": "13 preservation groups ask the sponsors to revise or remove the Section 106 provisions",
+   "branch": "other",
+   "summary": "A coalition including NATHPO, NCSHPO and the National Trust wrote the four sponsors objecting to the historic preservation title and proposing to revisit it next session.",
+   "significance": "Joined Tribal and state preservation officers in one letter against Section 2301.",
+   "actors": [
+    "NATHPO",
+    "NCSHPO",
+    "National Trust for Historic Preservation"
+   ],
+   "topics": [
+    "historic-preservation",
+    "tribal"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Coalition letter",
+     "publisher": "National Trust for Historic Preservation",
+     "url": "https://savingplaces.org/permitting-reform-coalition-letter-october-20",
+     "date": "2026-10-20",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-21-clean-energy-trades-endorse",
+   "date": "2026-10-21",
+   "title": "Clean energy trade groups endorse the bill in a joint letter",
+   "branch": "other",
+   "summary": "CEBA, ACORE, Advanced Energy United, the American Clean Power Association and SEIA wrote congressional leaders to endorse the bill.",
+   "significance": "The clean energy industry's main trade groups backed the bill together before the vote.",
+   "actors": [
+    "CEBA",
+    "ACORE",
+    "Advanced Energy United",
+    "American Clean Power Association",
+    "SEIA"
+   ],
+   "topics": [
+    "wind-solar",
+    "transmission"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Post on the joint letter",
+     "publisher": "Joshua Siegel, Punchbowl News (X)",
+     "url": "https://x.com/SiegelScribe/status/2112926458280804488",
+     "date": "2026-10-21",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-21-cgep-timeline-analysis",
+   "date": "2026-10-21",
+   "title": "Columbia's energy policy center estimates months saved under the bill",
+   "branch": "other",
+   "summary": "Columbia's Center on Global Energy Policy replayed past project reviews under the bill's deadlines and found the largest savings for transmission, while leaving state siting and the FERC backstop out of its replays.",
+   "significance": "The first published estimate of how many months the bill would cut from federal reviews.",
+   "actors": [
+    "Jack Andreasen Cavanaugh (Columbia CGEP)"
+   ],
+   "topics": [
+    "nepa",
+    "transmission"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Project timeline savings under BAAJA",
+     "publisher": "Columbia University Center on Global Energy Policy",
+     "url": "https://www.energypolicy.columbia.edu/wp-content/uploads/2026/10/baaja-timelines-v6.html",
+     "date": "2026-10-21",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-21-new-england-wind-filing",
+   "date": "2026-10-21",
+   "title": "Administration files against New England Wind; Whitehouse warns the deal is at risk",
+   "branch": "executive",
+   "summary": "A late filing by the administration targeting the New England Wind offshore project followed similar motions on Revolution Wind and Maryland Offshore Wind. Sen. Whitehouse said it is how to blow up a permitting deal.",
+   "significance": "Tested the Democratic sponsors' condition that the administration stop blocking wind and solar.",
+   "actors": [
+    "Sheldon Whitehouse (Senator, D-R.I.)"
+   ],
+   "topics": [
+    "offshore",
+    "wind-solar",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Post on the New England Wind filing",
+     "publisher": "Nico Portuondo, POLITICO (X)",
+     "url": "https://x.com/NicoPortuondo/status/2112937851931488285",
+     "date": "2026-10-21",
+     "verified": true
+    },
+    {
+     "title": "Trump administration asks courts to revoke permits for offshore wind farms",
+     "publisher": "Utility Dive",
+     "url": "https://www.utilitydive.com/news/trump-administration-asks-courts-to-revoke-permits-for-offshore-wind-farms/833735/",
+     "date": "2026-10-22",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-22-dod-advances-two-wind-projects",
+   "date": "2026-10-22",
+   "title": "Defense Department advances two onshore wind projects",
+   "branch": "executive",
+   "summary": "A White House official said the Defense Department advanced wind projects in Maine and South Dakota, with more to come, and that the administration is clearing the way for the bill. Whitehouse called it a start; Heinrich pointed to hundreds of projects still waiting.",
+   "significance": "The administration's first concession on wind after Democrats tied their votes to it.",
+   "actors": [
+    "Sheldon Whitehouse (Senator, D-R.I.)",
+    "Martin Heinrich (Senator, D-N.M.)"
+   ],
+   "topics": [
+    "wind-solar",
+    "white-house"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Post on the Defense Department wind approvals",
+     "publisher": "Joshua Siegel, Punchbowl News (X)",
+     "url": "https://x.com/SiegelScribe/status/2113249297554973141",
+     "date": "2026-10-22",
+     "verified": true
+    },
+    {
+     "title": "Whitehouse reaction",
+     "publisher": "Joshua Siegel, Punchbowl News (X)",
+     "url": "https://x.com/SiegelScribe/status/2113279782419128579",
+     "date": "2026-10-22",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-22-nine-ags-letter",
+   "date": "2026-10-22",
+   "title": "Nine Democratic attorneys general raise concerns about state authority",
+   "branch": "states",
+   "summary": "Attorneys general led by California, Massachusetts and Washington wrote Senate leaders about provisions affecting state authority under the Clean Water Act and the National Historic Preservation Act, and asked for a meeting.",
+   "significance": "State officials from the Democratic side asked for changes before the vote.",
+   "actors": [
+    "Rob Bonta (California Attorney General)"
+   ],
+   "topics": [
+    "clean-water-act",
+    "historic-preservation"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Report of the attorneys general letter",
+     "publisher": "SWACCA",
+     "url": "https://swacca.org/nine-democratic-state-attorneys-general-raise-concerns-over-bipartisan-permitting-reform-bill/",
+     "date": "2026-10-22",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-22-api-coalition-letter",
+   "date": "2026-10-22",
+   "title": "API and 137 organizations ask for a floor vote this year",
+   "branch": "other",
+   "summary": "A coalition from energy, labor, manufacturing, housing and transportation asked House and Senate leaders to bring S. 5653 to the floor and pass it before the end of the year.",
+   "significance": "The largest industry sign-on letter so far.",
+   "actors": [
+    "American Petroleum Institute"
+   ],
+   "topics": [
+    "congress",
+    "fossil"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Broad coalition of 130+ groups urge Congress to pass permitting reform",
+     "publisher": "American Petroleum Institute",
+     "url": "https://www.api.org/news-policy-and-issues/news/2026/10/22/broad-coalition-of-130-groups-urge-congress-to-pass-bipartisan-permitting-reform",
+     "date": "2026-10-22",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-22-public-lands-groups-letter",
+   "date": "2026-10-22",
+   "title": "More than 100 groups ask Congress to reject the bill over public lands",
+   "branch": "other",
+   "summary": "A coalition letter asked Congress to reject the bill because of its effects on public lands.",
+   "significance": "Widened the opposition beyond Tribal and preservation groups to public lands advocates.",
+   "actors": [
+    "Center for Western Priorities"
+   ],
+   "topics": [
+    "nepa"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "DOJ moves to kill offshore wind permits as Congress weighs permitting bill",
+     "publisher": "Center for Western Priorities",
+     "url": "https://westernpriorities.org/2026/10/doj-moves-to-kill-offshore-wind-permits-as-congress-weighs-permitting-bill/",
+     "date": "2026-10-23",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-23-johnson-supports-bill",
+   "date": "2026-10-23",
+   "title": "Speaker Johnson says he supports the Senate bill",
+   "branch": "congress_house",
+   "summary": "Asked by Punchbowl News whether he supports the Senate's bipartisan permitting bill, House Speaker Mike Johnson said yes.",
+   "significance": "The first clear signal that House Republican leaders would take up the Senate text.",
+   "actors": [
+    "Mike Johnson (Speaker of the House)"
+   ],
+   "topics": [
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Post on Johnson's answer",
+     "publisher": "Joshua Siegel, Punchbowl News (X)",
+     "url": "https://x.com/SiegelScribe/status/2113682338181779731",
+     "date": "2026-10-23",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-23-ej-caucus-opposes",
+   "date": "2026-10-23",
+   "title": "People's Environmental Justice Caucus opposes the bill",
+   "branch": "congress_house",
+   "summary": "The House caucus founded by Reps. Tlaib, Summer Lee and Grijalva came out against the bill, citing data centers, pipelines and limits on court challenges.",
+   "significance": "Organized progressive opposition in the House.",
+   "actors": [
+    "Rashida Tlaib (Rep., D-Mich.)",
+    "Summer Lee (Rep., D-Pa.)",
+    "Adelita Grijalva (Rep., D-Ariz.)"
+   ],
+   "topics": [
+    "congress",
+    "data-centers"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "People's Environmental Justice Caucus opposes Senate permitting reform bill",
+     "publisher": "Office of Rep. Rashida Tlaib",
+     "url": "https://tlaib.house.gov/posts/peoples-environmental-justice-caucus-opposes-senate-permitting-reform-bill",
+     "date": "2026-10-23",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-23-pueblo-governors-meet-heinrich",
+   "date": "2026-10-23",
+   "title": "Pueblo governors meet Heinrich over the historic preservation changes",
+   "branch": "congress_senate",
+   "summary": "POLITICO reported a tense meeting between Sen. Heinrich and Pueblo governors; one governor said afterward that the goal is to stop the bill now.",
+   "significance": "Showed the sponsor's outreach had not settled Tribal opposition in New Mexico.",
+   "actors": [
+    "Martin Heinrich (Senator, D-N.M.)"
+   ],
+   "topics": [
+    "tribal",
+    "historic-preservation"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Post on the meeting",
+     "publisher": "Nico Portuondo, POLITICO (X)",
+     "url": "https://x.com/NicoPortuondo/status/2113753815690121576",
+     "date": "2026-10-23",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-24-leger-fernandez-cannot-support",
+   "date": "2026-10-24",
+   "title": "Rep. Leger Fernández says she cannot support the bill as written",
+   "branch": "congress_house",
+   "summary": "The New Mexico Democrat, a former vice chair of the Advisory Council on Historic Preservation, cited the bill's changes to the National Historic Preservation Act and Tribal sovereignty.",
+   "significance": "A second New Mexico House Democrat, after Rep. Stansbury, opposed the bill over Section 106.",
+   "actors": [
+    "Teresa Leger Fernández (Rep., D-N.M.)"
+   ],
+   "topics": [
+    "historic-preservation",
+    "tribal",
+    "congress"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Statement on X",
+     "publisher": "Rep. Teresa Leger Fernández",
+     "url": "https://x.com/RepTeresaLF/status/2114006840979677187",
+     "date": "2026-10-24",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-27-duckworth-doe-awards",
+   "date": "2026-10-27",
+   "title": "Four senators seek action on canceled grants before cloture",
+   "branch": "congress_senate",
+   "summary": "Tammy Duckworth, Ron Wyden, Jeff Merkley and Ed Markey asked the bill’s sponsors to secure the release of canceled Energy Department grants before the November 9 vote. The senators said they were still weighing how to vote.",
+   "actors": [
+    "Tammy Duckworth",
+    "Ron Wyden",
+    "Jeff Merkley",
+    "Ed Markey"
+   ],
+   "topics": [
+    "congress",
+    "wind-solar"
+   ],
+   "milestone": true,
+   "sources": [
+    {
+     "title": "Four senators ask for energy grants to be restored before the vote",
+     "publisher": "Office of Sen. Tammy Duckworth",
+     "url": "https://www.duckworth.senate.gov/news/press-releases/duckworth-colleagues-to-committee-leadership-trump-must-begin-restoring-illegally-cancelled-energy-projects-before-critical-vote-on-bipartisan-permitting-reform-bill",
+     "date": "2026-10-27",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-10-27-new-mexico-student-walkouts",
+   "date": "2026-10-27",
+   "title": "Protesters march to Heinrich’s Albuquerque office",
+   "branch": "other",
+   "summary": "Students walked out in Santa Fe and Albuquerque. More than 100 protesters marched to Sen. Martin Heinrich’s Albuquerque office, where speakers objected to the bill’s treatment of Tribal consultation.",
+   "actors": [
+    "Youth United for Climate Crisis Action"
+   ],
+   "topics": [
+    "data-centers",
+    "tribal"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "New Mexico students walk out over data centers and permitting",
+     "publisher": "Source NM",
+     "url": "https://www.newsfromthestates.com/article/new-mexico-students-walk-out-classes-protest-data-centers-us-sen-heinrichs-permitting-bill",
+     "date": "2026-10-27",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-02-apta-transit-endorsement",
+   "date": "2026-11-02",
+   "title": "Transit association backs the bill over repair delays",
+   "branch": "other",
+   "summary": "The American Public Transportation Association endorsed the bill, citing shorter reviews for repairs to existing transit and passenger rail facilities.",
+   "actors": [
+    "American Public Transportation Association"
+   ],
+   "topics": [
+    "nepa",
+    "categorical-exclusions"
+   ],
+   "milestone": false,
+   "sources": [
+    {
+     "title": "Transit association endorses S. 5653",
+     "publisher": "American Public Transportation Association",
+     "url": "https://www.apta.com/press-release/apta-endorses-bipartisan-senate-permitting-reform-bill/",
+     "date": "2026-11-02",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-07-substitute-amendment",
+   "date": "2026-11-07",
+   "title": "Sponsors release a 494-page substitute amendment",
+   "branch": "congress_senate",
+   "summary": "Sens. Capito, Lee, Whitehouse and Heinrich released an amendment in the nature of a substitute to H.R. 2347, the vehicle for the permitting bill. It edits 43 sections of the September 30 text, adds 13 and drops one; the sponsors' release calls the changes clarifying, conforming and technical edits.",
+   "actors": [
+    "Shelley Moore Capito",
+    "Mike Lee",
+    "Sheldon Whitehouse",
+    "Martin Heinrich"
+   ],
+   "topics": [
+    "nepa"
+   ],
+   "milestone": true,
+   "sources": [
+    {
+     "title": "Lee, Capito, Heinrich, and Whitehouse Release Substitute Amendment to Bipartisan American Affordability and Jobs Act of 2026",
+     "publisher": "Senate Energy and Natural Resources Committee",
+     "url": "https://www.energy.senate.gov/press/rep/lee-capito-heinrich-and-whitehouse-release-substitute-amendment-to-bipartisan-american-affordability-and-jobs-act-of-2026/",
+     "date": "2026-11-07",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-05-jeffries-statement",
+   "date": "2026-11-05",
+   "title": "Jeffries spokesperson says he will not rubber-stamp the Senate permitting bill",
+   "branch": "congress_house",
+   "summary": "A spokesman for House Minority Leader Hakeem Jeffries said Thursday night that he will not rubber-stamp legislation from the Senate without more constructive involvement with the House Democratic Caucus. A spokesperson for Sen. Whitehouse replied that the committees had solicited input from many House members.",
+   "actors": [
+    "Hakeem Jeffries",
+    "Sheldon Whitehouse"
+   ],
+   "milestone": false,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "White House counters Jeffries on permitting",
+     "publisher": "Punchbowl News",
+     "url": "https://punchbowl.news/article/energy/trump-jeffries-senate-on-permitting/",
+     "date": "2026-11-06",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-05-davids-statement",
+   "date": "2026-11-05",
+   "title": "Rep. Sharice Davids issues statement on tribal sovereignty and the bill",
+   "branch": "congress_house",
+   "summary": "Rep. Sharice Davids (D-Kan.) urged lawmakers to advance reform while strengthening tribal protections, in a Nov. 5 statement.",
+   "actors": [
+    "Sharice Davids"
+   ],
+   "milestone": false,
+   "topics": [
+    "tribal",
+    "historic-preservation"
+   ],
+   "sources": [
+    {
+     "title": "Senators revise permitting bill ahead of Monday vote; tribal concerns remain",
+     "publisher": "Tribal Business News",
+     "url": "https://tribalbusinessnews.com/policy-and-law/senators-revise-permitting-bill-ahead-of-monday-vote-tribal-concerns-remain/",
+     "date": "2026-11-08",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-06-dod-nine-wind-projects",
+   "date": "2026-11-06",
+   "title": "White House official says Defense Department is advancing nine wind projects",
+   "branch": "executive",
+   "summary": "A White House official told Punchbowl News the Defense Department was advancing nine more wind projects held up at the Pentagon, including two in New Mexico, two in Wyoming, two in Texas, and one each in Illinois, Indiana and Kansas.",
+   "actors": [
+    "White House",
+    "Department of Defense"
+   ],
+   "milestone": false,
+   "topics": [
+    "wind-solar",
+    "white-house"
+   ],
+   "sources": [
+    {
+     "title": "White House counters Jeffries on permitting",
+     "publisher": "Punchbowl News",
+     "url": "https://punchbowl.news/article/energy/trump-jeffries-senate-on-permitting/",
+     "date": "2026-11-06",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-06-chamber-coalition-letter",
+   "date": "2026-11-06",
+   "title": "U.S. Chamber-led coalition letter urges Congress to pass BAAJA",
+   "branch": "other",
+   "summary": "A coalition letter led by the U.S. Chamber of Commerce urges Congress to pass the Bipartisan American Affordability and Jobs Act of 2026 and send it to the President.",
+   "actors": [
+    "U.S. Chamber of Commerce"
+   ],
+   "milestone": false,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Coalition in Support of the Bipartisan American Affordability and Jobs Act of 2026",
+     "publisher": "U.S. Chamber of Commerce",
+     "url": "https://www.uschamber.com/energy/coalition-in-support-of-the-bipartisan-american-affordability-and-jobs-act-of-2026",
+     "date": "2026-11-06",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-08-trump-endorsement",
+   "date": "2026-11-08",
+   "title": "Trump posts endorsement of the bill on Truth Social",
+   "branch": "executive",
+   "summary": "Per Heatmap, President Trump posted on Truth Social the night before the vote urging all senators to vote for the bill on Monday.",
+   "actors": [
+    "Donald Trump"
+   ],
+   "milestone": false,
+   "topics": [
+    "white-house"
+   ],
+   "sources": [
+    {
+     "title": "The Senate Prepares for First Vote on Permitting Reform",
+     "publisher": "Heatmap",
+     "url": "https://heatmap.news/am/baaja-senate-vote",
+     "date": "2026-11-09",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-09-house-suspension-nuclear",
+   "date": "2026-11-09",
+   "title": "House schedules four nuclear bills folded into the substitute for suspension votes",
+   "branch": "congress_house",
+   "summary": "The House majority leader's schedule lists H.R. 3978, 5549, 9084, 9612 and 9614 under suspension of the rules on Monday, with votes postponed until 6:30 p.m. BPC says four bills incorporated in the Senate bill were scheduled for a suspension vote Nov. 9. Result not yet posted at time of research.",
+   "actors": [
+    "House of Representatives"
+   ],
+   "milestone": false,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Majority Leader weekly schedule",
+     "publisher": "House Majority Leader",
+     "url": "https://www.majorityleader.gov/schedule",
+     "date": "2026-11-09",
+     "verified": true
+    },
+    {
+     "title": "Explaining the Senate Permitting Bill",
+     "publisher": "Bipartisan Policy Center",
+     "url": "https://bipartisanpolicy.org/explainer/explaining-the-senate-permitting-bill-the-bipartisan-american-affordability-and-jobs-act/",
+     "date": "2026-11-09",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-09-senate-cloture-motion-to-proceed",
+   "date": "2026-11-09",
+   "title": "Senate votes 73 to 25 to end debate on taking up H.R. 2347",
+   "branch": "congress_senate",
+   "summary": "The Senate agreed, 73 to 25, to end debate on the motion to proceed to H.R. 2347, the vehicle for the permitting bill (roll call vote 257). Two senators did not vote. Sixty votes were needed.",
+   "actors": [
+    "U.S. Senate",
+    "Majority Leader John Thune"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Monday, November 9, 2026",
+     "publisher": "U.S. Senate Daily Press",
+     "url": "https://www.dailypress.senate.gov/monday-november-9-2026/",
+     "date": "2026-11-09",
+     "verified": true
+    },
+    {
+     "title": "Roll Call Vote 119th Congress - 2nd Session, Vote 257",
+     "publisher": "U.S. Senate (senate.gov)",
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00257.htm",
+     "date": "2026-11-09",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-10-senate-motion-to-proceed",
+   "date": "2026-11-10",
+   "title": "Senate votes 62 to 21 to take up H.R. 2347",
+   "branch": "congress_senate",
+   "summary": "The Senate agreed, 62 to 21, to the motion to proceed to H.R. 2347 (roll call vote 258). Seventeen senators did not vote. The vote was not on passage.",
+   "actors": [
+    "U.S. Senate"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Tuesday, November 10, 2026",
+     "publisher": "U.S. Senate Daily Press",
+     "url": "https://www.dailypress.senate.gov/tuesday-november-10-2026/",
+     "date": "2026-11-10",
+     "verified": true
+    },
+    {
+     "title": "Roll Call Vote 119th Congress - 2nd Session, Vote 258",
+     "publisher": "U.S. Senate (senate.gov)",
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00258.htm",
+     "date": "2026-11-10",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-10-substitute-sa-6883-proposed",
+   "date": "2026-11-10",
+   "title": "Thune offers the sponsors' substitute as SA 6883, with amendments SA 6884 to SA 6890",
+   "branch": "congress_senate",
+   "summary": "The Senate floor record shows Majority Leader Thune proposed SA 6883, a full substitute, for Sen. Capito, and proposed SA 6884 through SA 6890. He also moved to commit H.R. 2347 to the Finance Committee with instructions to report it back with SA 6888.",
+   "actors": [
+    "Sen. John Thune",
+    "Sen. Shelley Moore Capito"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Senate Floor Activity - Tuesday, November 10, 2026",
+     "publisher": "U.S. Senate (senate.gov)",
+     "url": "https://www.senate.gov/legislative/LIS/floor_activity/11_10_2026_Senate_Floor.htm",
+     "date": "2026-11-10",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-11-cloture-filed-sa-6883",
+   "date": "2026-11-11",
+   "title": "Thune files cloture on SA 6883 and on H.R. 2347",
+   "branch": "congress_senate",
+   "summary": "At 12:29 p.m. Majority Leader Thune filed motions to end debate on the substitute, SA 6883, and on H.R. 2347, the Senate Press Gallery reported.",
+   "actors": [
+    "Majority Leader John Thune"
+   ],
+   "milestone": false,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Wednesday, November 11, 2026",
+     "publisher": "U.S. Senate Daily Press",
+     "url": "https://www.dailypress.senate.gov/wednesday-november-11-2026/",
+     "date": "2026-11-11",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-09-statement-of-administration-policy",
+   "date": "2026-11-09",
+   "title": "White House issues a Statement of Administration Policy on S. 5653",
+   "branch": "executive",
+   "summary": "The Office of Management and Budget's statement on S. 5653, dated November 9, says the administration strongly supports passage and that the President's advisors would recommend he sign the bill.",
+   "actors": [
+    "Office of Management and Budget",
+    "Executive Office of the President"
+   ],
+   "milestone": false,
+   "topics": [
+    "congress",
+    "white-house"
+   ],
+   "sources": [
+    {
+     "title": "S. 5653 - Bipartisan American Affordability and Jobs Act of 2026 (Statement of Administration Policy)",
+     "publisher": "whitehouse.gov",
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/11/SAP-S5653.pdf",
+     "date": "2026-11-09",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-09-trump-wind-remarks",
+   "date": "2026-11-09",
+   "title": "Trump says he backs the bill and will not approve wind turbines",
+   "branch": "executive",
+   "summary": "President Trump told reporters he was 100 percent behind the permitting bill. Asked about its wind provisions, he said he would not approve wind turbines.",
+   "actors": [
+    "President Trump"
+   ],
+   "milestone": false,
+   "topics": [
+    "white-house",
+    "wind-solar"
+   ],
+   "sources": [
+    {
+     "title": "Trump Backs Energy Bill '100%' Before Balking at Wind Turbines",
+     "publisher": "Newsweek",
+     "url": "https://newsweek.com/trump-wind-turbines-bipartisan-energy-permitting-bill-12691384",
+     "date": "2026-11-09",
+     "verified": true
+    },
+    {
+     "title": "Senate Advances Permitting Overhaul But Roadblocks Loom",
+     "publisher": "Inside Climate News",
+     "url": "https://insideclimatenews.org/?p=116018",
+     "date": "2026-11-10",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-10-apcg-after-vote",
+   "date": "2026-11-10",
+   "title": "All Pueblo Council of Governors restates its opposition after the Senate vote",
+   "branch": "other",
+   "summary": "The All Pueblo Council of Governors, which represents 19 New Mexico Pueblos, said it remains opposed to the bill after the November 9 vote.",
+   "actors": [
+    "All Pueblo Council of Governors"
+   ],
+   "milestone": false,
+   "topics": [
+    "tribal",
+    "historic-preservation"
+   ],
+   "sources": [
+    {
+     "title": "All Pueblo Council of Governors condemns US Senate vote advancing permitting reform bill",
+     "publisher": "Source New Mexico",
+     "url": "https://sourcenm.com/2026/11/10/all-pueblo-council-of-governors-condemns-us-senate-vote-advancing-permitting-reform-bill/",
+     "date": "2026-11-10",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-11-house-passes-hr5549-hr9084",
+   "date": "2026-11-11",
+   "title": "House passes H.R. 5549 and H.R. 9084 by voice vote under suspension of the rules",
+   "branch": "congress_house",
+   "summary": "The House passed H.R. 5549, and H.R. 9084 as amended, by voice vote under suspension of the rules. Both were on the majority leader's November 9 schedule with three nuclear bills passed that day.",
+   "actors": [
+    "House of Representatives"
+   ],
+   "milestone": false,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "H.R. 5549: all actions",
+     "publisher": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/5549/all-actions",
+     "date": "2026-11-16",
+     "verified": true
+    },
+    {
+     "title": "H.R. 9084: all actions",
+     "publisher": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/9084/all-actions",
+     "date": "2026-11-16",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-16-senate-cloture-substitute",
+   "date": "2026-11-16",
+   "title": "Senate votes 70 to 27 to end debate on the sponsors' substitute, SA 6883",
+   "branch": "congress_senate",
+   "summary": "The Senate agreed, 70 to 27, to end debate on the Capito substitute amendment, SA 6883, to H.R. 2347 (roll call vote 264). Three senators did not vote. Sixty votes were needed. Adopting the substitute and passing the bill are separate votes.",
+   "actors": [
+    "U.S. Senate",
+    "Sen. Shelley Moore Capito"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Roll Call Vote 119th Congress - 2nd Session, Vote 264",
+     "publisher": "U.S. Senate (senate.gov)",
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00264.htm",
+     "date": "2026-11-16",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-17-managers-amendment-sa-7022",
+   "date": "2026-11-17",
+   "title": "The four sponsors file a managers' amendment, SA 7022",
+   "branch": "congress_senate",
+   "summary": "Sen. Lee, for the four sponsors, filed SA 7022 to the substitute. Besides technical corrections it adds landowner notice, land restoration and conduct rules for transmission permits, makes federal permits public, and raises the Historic Preservation Fund from $200 million to $300 million a year.",
+   "actors": [
+    "U.S. Senate",
+    "Sen. Mike Lee"
+   ],
+   "milestone": false,
+   "topics": [
+    "congress",
+    "transmission",
+    "historic-preservation"
+   ],
+   "sources": [
+    {
+     "title": "Text of Amendments, SA 7022",
+     "publisher": "Congressional Record",
+     "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-17/html/CREC-2026-11-17-pt1-PgS5725-4.htm",
+     "date": "2026-11-17",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-18-senate-waives-merkley-point-of-order",
+   "date": "2026-11-18",
+   "title": "Senate votes 70 to 26 to waive Merkley's budget point of order against the substitute",
+   "branch": "congress_senate",
+   "summary": "Sen. Jeff Merkley raised a budget point of order against the sponsors' substitute, SA 6883. The Senate agreed, 70 to 26, to waive it (roll call vote 266). Sixty votes were needed.",
+   "actors": [
+    "U.S. Senate",
+    "Sen. Jeff Merkley"
+   ],
+   "milestone": false,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Roll Call Vote 119th Congress - 2nd Session, Vote 266",
+     "publisher": "U.S. Senate (senate.gov)",
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00266.htm",
+     "date": "2026-11-18",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-18-senate-adopts-substitute",
+   "date": "2026-11-18",
+   "title": "Senate adopts the sponsors' substitute, SA 6883, 69 to 27",
+   "branch": "congress_senate",
+   "summary": "The Senate adopted the Capito substitute amendment, SA 6883, 69 to 27 (roll call vote 267), replacing the text of H.R. 2347 with the permitting bill. Passing the bill is a later vote.",
+   "actors": [
+    "U.S. Senate",
+    "Sen. Shelley Moore Capito"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Roll Call Vote 119th Congress - 2nd Session, Vote 267",
+     "publisher": "U.S. Senate (senate.gov)",
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00267.htm",
+     "date": "2026-11-18",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-18-senate-cloture-bill",
+   "date": "2026-11-18",
+   "title": "Senate votes 65 to 31 to end debate on H.R. 2347 as amended",
+   "branch": "congress_senate",
+   "summary": "The Senate agreed, 65 to 31, to end debate on H.R. 2347, now carrying the permitting bill (roll call vote 268). Sixty votes were needed. The vote on passing the bill comes next.",
+   "actors": [
+    "U.S. Senate"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Roll Call Vote 119th Congress - 2nd Session, Vote 268",
+     "publisher": "U.S. Senate (senate.gov)",
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00268.htm",
+     "date": "2026-11-18",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-19-senate-passes-hr-2347",
+   "date": "2026-11-19",
+   "title": "Senate passes H.R. 2347 as amended, 62 to 33",
+   "branch": "congress_senate",
+   "summary": "The Senate passed H.R. 2347, now carrying the permitting bill, 62 to 33 (roll call vote 270). A majority of senators voting was needed. It passed without the managers' amendment: Sen. Jeff Merkley objected when Sen. Shelley Moore Capito asked to vote on a list of 19 amendments. The House takes up the Senate amendment next.",
+   "actors": [
+    "U.S. Senate",
+    "Sen. Jeff Merkley",
+    "Sen. Shelley Moore Capito"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Roll Call Vote 119th Congress - 2nd Session, Vote 270",
+     "publisher": "U.S. Senate (senate.gov)",
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.htm",
+     "date": "2026-11-19",
+     "verified": true
+    },
+    {
+     "title": "Congressional Record, November 19, 2026, Senate",
+     "publisher": "Congressional Record (govinfo.gov)",
+     "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-19/html/CREC-2026-11-19-pt1-PgS5797-2.htm",
+     "date": "2026-11-19",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29-house-rules-amendments-submitted",
+   "date": "2026-11-29",
+   "title": "Eight amendments submitted to the House Rules Committee",
+   "branch": "congress_house",
+   "summary": "By November 29, members had submitted eight amendments to the Senate amendment to H.R. 2347 ahead of the Rules Committee's November 30 meeting: one from Republican Chip Roy and seven from Democrats. Two would strike the historic preservation title (Title III of Division B), two from Jared Huffman, Frank Pallone and Rick Larsen would narrow Section 1401's permit protections, one from Emily Randall concerns Section 1106, and two from Sharice Davids would change the historic preservation review. The committee decides which, if any, the House may vote on.",
+   "actors": [
+    "House Rules Committee"
+   ],
+   "milestone": false,
+   "topics": [
+    "congress",
+    "house",
+    "historic-preservation"
+   ],
+   "sources": [
+    {
+     "title": "Senate amendment to H.R. 2347 - Bipartisan American Affordability and Jobs Act of 2026",
+     "publisher": "House Committee on Rules (rules.house.gov)",
+     "url": "https://rules.house.gov/bill/119/hr-2347",
+     "date": "2026-11-29",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30-house-rules-hearing",
+   "date": "2026-11-30",
+   "title": "House Rules Committee reports a rule, 8 to 5",
+   "branch": "congress_house",
+   "summary": "On November 30 the House Rules Committee held a hearing on the Senate amendment to H.R. 2347 and reported a rule by a record vote of 8 to 5. The rule allows one motion, by the Natural Resources Committee chair, that the House concur in the Senate amendment, with one hour of debate, and makes none of the 112 submitted amendments in order: 93 from Democrats, 16 from Republicans and 3 from members of both parties.",
+   "actors": [
+    "House Rules Committee"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress",
+    "house"
+   ],
+   "sources": [
+    {
+     "title": "Senate amendment to H.R. 2347 - Bipartisan American Affordability and Jobs Act of 2026",
+     "publisher": "House Committee on Rules (rules.house.gov)",
+     "url": "https://rules.house.gov/bill/119/hr-2347",
+     "date": "2026-11-30",
+     "verified": true
+    },
+    {
+     "title": "Rules Committee Hearing H.R. 11142, H.R. 3495, H.R. 5267, Senate Amendment to H.R. 2347",
+     "publisher": "House Committee on Rules (rules.house.gov)",
+     "url": "https://rules.house.gov/media/videos/rules-committee-hearing-hr-11142-hr-3495-hr-5267-senate-amendment-hr-2347",
+     "date": "2026-11-30",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-house-adopts-rule-hres-1678",
+   "date": "2026-12-01",
+   "title": "House adopts the rule for the Senate amendment, 213 to 210",
+   "branch": "congress_house",
+   "summary": "The House ordered the previous question on H. Res. 1678, the rule providing for consideration of the Senate amendment to H.R. 2347, 214 to 211 (roll call 330), then agreed to the rule 213 to 210 (roll call 331).",
+   "actors": [
+    "U.S. House of Representatives"
+   ],
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Roll Call 330, 119th Congress, 2nd Session",
+     "publisher": "Office of the Clerk, U.S. House of Representatives (clerk.house.gov)",
+     "url": "https://clerk.house.gov/Votes/2026330",
+     "date": "2026-12-01",
+     "verified": true
+    },
+    {
+     "title": "Roll Call 331, 119th Congress, 2nd Session",
+     "publisher": "Office of the Clerk, U.S. House of Representatives (clerk.house.gov)",
+     "url": "https://clerk.house.gov/Votes/2026331",
+     "date": "2026-12-01",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-house-passes-hr-2347",
+   "date": "2026-12-01",
+   "title": "House agrees to the Senate amendment, 249 to 176",
+   "branch": "congress_house",
+   "summary": "The House agreed to the motion to concur in the Senate amendment to H.R. 2347, 249 to 176 (roll call 332), so both chambers have passed the same text. The bill goes to the President.",
+   "actors": [
+    "U.S. House of Representatives"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Roll Call 332, 119th Congress, 2nd Session",
+     "publisher": "Office of the Clerk, U.S. House of Representatives (clerk.house.gov)",
+     "url": "https://clerk.house.gov/Votes/2026332",
+     "date": "2026-12-01",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-white-house-sap-house",
+   "date": "2026-12-01",
+   "title": "White House statement supports House passage",
+   "branch": "executive",
+   "summary": "The Office of Management and Budget's Statement of Administration Policy on the Senate amendment to H.R. 2347 says the Administration strongly supports passage. After the vote the White House issued releases praising the bill.",
+   "actors": [
+    "Office of Management and Budget",
+    "The White House"
+   ],
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Statement of Administration Policy: Senate Amendment to H.R. 2347",
+     "publisher": "Office of Management and Budget (whitehouse.gov)",
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SAP-HR2347SAmend.pdf",
+     "date": "2026-12-01",
+     "verified": true
+    },
+    {
+     "title": "“Most Significant Bipartisan Victory in Decades”: Congress Sends Landmark Permitting Reform to President Trump’s Desk",
+     "publisher": "The White House",
+     "url": "https://www.whitehouse.gov/releases/2026/12/most-significant-bipartisan-victory-in-decades-congress-sends-landmark-permitting-reform-to-president-trumps-desk/",
+     "date": "2026-12-01",
+     "verified": true
+    },
+    {
+     "title": "President Trump’s Historic Permitting Reform Legislation Will Lower Costs, Unleash American Energy, and Get America Building Again",
+     "publisher": "The White House",
+     "url": "https://www.whitehouse.gov/releases/2026/12/president-trumps-historic-permitting-reform-legislation-will-lower-costs-unleash-american-energy-and-get-america-building-again/",
+     "date": "2026-12-01",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-signed-into-law",
+   "date": "2026-12-03",
+   "title": "President signs H.R. 2347 into law",
+   "branch": "executive",
+   "summary": "The White House says the President signed H.R. 2347, the Bipartisan American Affordability and Jobs Act of 2026, into law on December 3. The National Archives lists it as Public Law 119-155, 140 Stat. 1142. The Congressional Record's Daily Digest for December 7 lists it among new public laws.",
+   "actors": [
+    "The White House"
+   ],
+   "milestone": true,
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Congressional Bill H.R. 2347 Signed into Law",
+     "publisher": "The White House",
+     "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law/",
+     "date": "2026-12-03",
+     "verified": true
+    },
+    {
+     "title": "President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again",
+     "publisher": "The White House",
+     "url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+     "date": "2026-12-03",
+     "verified": true
+    },
+    {
+     "title": "Public Laws, 119th Congress",
+     "publisher": "National Archives, Office of the Federal Register",
+     "url": "https://www.archives.gov/federal-register/laws/current.html",
+     "date": "2026-12-07",
+     "verified": true
+    },
+    {
+     "title": "New Public Laws",
+     "publisher": "Congressional Record, Daily Digest, December 7, 2026 (D1098)",
+     "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-07/html/CREC-2026-12-07-pt1-PgD1098-4.htm",
+     "date": "2026-12-07",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-senate-passes-s-5848",
+   "date": "2026-12-03",
+   "title": "Senate passes S. 5848, changes to the new law, by consent",
+   "branch": "congress_senate",
+   "summary": "The Senate passed S. 5848 by unanimous consent, a separate bill making technical changes to the Bipartisan American Affordability and Jobs Act. Sen. Whitehouse called it a final managers' amendment. The Record prints its text: the changes SA 7030 proposed, written as amendments to the new law. It needs a House vote and a signature.",
+   "actors": [
+    "U.S. Senate",
+    "Sen. Brian Schatz"
+   ],
+   "topics": [
+    "congress",
+    "tribal"
+   ],
+   "sources": [
+    {
+     "title": "Making technical changes to the Bipartisan Affordability and Jobs Act of 2026 and the amendments made by that Act",
+     "publisher": "Congressional Record, Senate, December 3, 2026 (S5932-S5934)",
+     "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-03/html/CREC-2026-12-03-pt1-PgS5932-5.htm",
+     "date": "2026-12-03",
+     "verified": true
+    },
+    {
+     "title": "The #Senate passed by unanimous consent: S. 5848",
+     "publisher": "X / @SenatePress (Senate Press Gallery)",
+     "url": "https://x.com/SenatePress/status/2128515385821397395",
+     "date": "2026-12-03",
+     "verified": true
+    },
+    {
+     "title": "A final manager’s amendment – a bundle of changes to BAAJA – was just approved by unanimous consent.",
+     "publisher": "X / @SenWhitehouse",
+     "url": "https://x.com/SenWhitehouse/status/2128569681413853648",
+     "date": "2026-12-03",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-house-passes-s-5848",
+   "date": "2026-12-09",
+   "title": "House passes S. 5848, changes to the new law, by voice vote",
+   "branch": "congress_house",
+   "summary": "The House passed S. 5848 by voice vote under suspension of the rules, after Rep. Bilirakis moved it and the House debated it. The Senate passed the same bill on December 3, so it goes to the President. It makes technical changes to the Bipartisan American Affordability and Jobs Act, Public Law 119-155.",
+   "actors": [
+    "U.S. House of Representatives",
+    "Rep. Gus Bilirakis"
+   ],
+   "topics": [
+    "congress",
+    "tribal"
+   ],
+   "sources": [
+    {
+     "title": "House floor proceedings, legislative day of December 9, 2026",
+     "publisher": "Office of the Clerk, U.S. House of Representatives (clerk.house.gov)",
+     "url": "https://clerk.house.gov/floor/20261209.xml",
+     "date": "2026-12-09",
+     "verified": true
+    },
+    {
+     "title": "Congressional Record, December 9, 2026, pages H6688 to H6691: the House debate and passage of S. 5848",
+     "publisher": "Congressional Record (govinfo.gov)",
+     "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6688.htm",
+     "date": "2026-12-09",
+     "verified": true
+    },
+    {
+     "title": "The House is beginning up to 40 mins debate on S. 5848",
+     "publisher": "X / @HouseDailyPress (House Press Gallery)",
+     "url": "https://x.com/HouseDailyPress/status/2130806157140730249",
+     "date": "2026-12-09",
+     "verified": true
+    },
+    {
+     "title": "The House by voice vote passed a manager’s amendment to the bipartisan energy permitting reform law",
+     "publisher": "X / @SiegelScribe (Joshua Siegel, Punchbowl News)",
+     "url": "https://x.com/SiegelScribe/status/2130809512042909903",
+     "date": "2026-12-09",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-s-5848-presented",
+   "date": "2026-12-18",
+   "title": "S. 5848, changes to the new law, presented to the President",
+   "branch": "congress_senate",
+   "summary": "The Secretary of the Senate presented S. 5848 to the President, the step after both chambers pass a bill and their leaders sign it. It makes technical changes to the Bipartisan American Affordability and Jobs Act, Public Law 119-155.",
+   "actors": [
+    "U.S. Senate"
+   ],
+   "topics": [
+    "congress"
+   ],
+   "sources": [
+    {
+     "title": "Enrolled bills presented",
+     "publisher": "Congressional Record, Senate, December 18, 2026 (S6745)",
+     "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-18/html/CREC-2026-12-18-pt1-PgS6745-2.htm",
+     "date": "2026-12-18",
+     "verified": true
+    },
+    {
+     "title": "Actions: S. 5848",
+     "publisher": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5848/all-actions",
+     "date": "2026-12-18",
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

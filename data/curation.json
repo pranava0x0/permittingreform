@@ -1,0 +1,2068 @@
+{
+ "_about": "Edits applied on top of the research agents' files by tools/integrate_research.py. 'set' overrides fields; 'drop' removes the record. Every entry carries a reason.",
+ "timeline": {
+  "2025-04-23-interior-emergency-permitting-procedures": {
+   "reason": "House style: state the targets as numbers.",
+   "set": {
+    "summary": "Citing the national energy emergency, Interior announced alternative NEPA procedures for energy and critical-minerals projects, with targets of 14 days for environmental assessments and 28 days for environmental impact statements. It also set expedited ESA Section 7 consultation and a seven-day Section 106 comment window under the National Historic Preservation Act."
+   }
+  },
+  "2024-07-31-senate-enr-advances-energy-permitting-reform-act": {
+   "reason": "House style: a plainer significance line that states what happened next. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from.",
+   "set": {
+    "significance": "Paired limits on lawsuits with transmission and fossil-fuel permitting, the trade the 2026 Senate bill returns to.",
+    "summary": "The Senate Energy and Natural Resources Committee advanced S. 4753, the Energy Permitting Reform Act of 2024, by 15-4; Sens. Sanders, Wyden, Hirono and Hawley voted no. Chairman Joe Manchin and ranking member John Barrasso had released it on July 22 and introduced it July 23. It never received a floor vote and died with the 118th Congress. House Republicans rejected it, in part over provisions easing large power lines, and co-ops and public power providers lobbied against wider FERC jurisdiction.",
+    "sources": [
+     {
+      "title": "Senate Energy & Natural Resources Committee Passes Permitting Bill",
+      "publisher": "American Public Power Association",
+      "url": "https://www.publicpower.org/periodical/article/senate-energy-natural-resources-committee-passes-permitting-bill",
+      "date": "2024-08-01",
+      "verified": true
+     },
+     {
+      "title": "Energy Chairman Manchin's Permitting Bill Moves Through Committee in Careful Balancing Act",
+      "publisher": "Holland & Knight",
+      "url": "https://www.hklaw.com/en/insights/publications/2024/08/energy-chairman-manchins-permitting-bill-moves-through-committee",
+      "date": "2024-08-05",
+      "verified": true
+     },
+     {
+      "title": null,
+      "publisher": null,
+      "url": "https://www.eenews.net/articles/where-the-permitting-talks-stand/",
+      "date": null,
+      "verified": true
+     }
+    ]
+   }
+  },
+  "2025-01-20-eo-14156-national-energy-emergency": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "Agencies cited it for their compressed emergency reviews of energy and minerals projects."
+   }
+  },
+  "2025-04-16-empire-wind-stop-work-order": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "A permitted project was halted mid-construction. Democrats later demanded permit certainty in statute."
+   }
+  },
+  "2025-05-19-empire-wind-stop-work-lifted": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "The order ended through talks with the administration; no court ruled on it."
+   }
+  },
+  "2025-05-29-seven-county-v-eagle-county": {
+   "reason": "House style: a plainer significance line that states what happened next. Editorial audit 2026-11-16: the site's own wording judged or characterized; restated as a plain fact or attributed to the source.",
+   "set": {
+    "significance": "Made NEPA challenges harder to win. The Senate bill writes the same deference into the statute.",
+    "title": "Supreme Court decides Seven County v. Eagle County, 8-0 in the judgment"
+   }
+  },
+  "2025-07-04-one-big-beautiful-bill-act-nepa-opt-in-fee": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "Added a statutory option to pay for a faster NEPA review, which CEQ's September 2025 guidance put into practice."
+   }
+  },
+  "2025-08-22-revolution-wind-stop-work-order": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "Halted a permitted project under construction. Orsted, Connecticut and Rhode Island sued."
+   }
+  },
+  "2025-09-22-revolution-wind-preliminary-injunction": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "The first injunction against an offshore wind stop-work order; five more followed in January and February 2026."
+   }
+  },
+  "2025-12-09-senate-democrats-oppose-passing-house-speed-act": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "Democrats named renewables and transmission as their conditions for a Senate deal."
+   }
+  },
+  "2026-01-12-courts-enjoin-offshore-wind-stop-work-orders": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "No court accepted the national-security rationale for the December halt."
+   }
+  },
+  "2026-03-23-interior-totalenergies-offshore-wind-lease-buyout": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "Talks continued. Whitehouse said such actions could accumulate to a breaking point."
+   }
+  },
+  "2026-05-13-burgum-says-interior-will-appeal-wind-solar-injunction": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "Interior kept defending its secretary-review policy while Democrats asked for its repeal."
+   }
+  },
+  "2026-09-24-permitting-talks-stall-vote-slips-past-midterms": {
+   "reason": "House style: a plainer significance line that states what happened next. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "significance": "The open issue was wind and solar 'regular order'. The Senate was not due back until November 9.",
+    "summary": "Roll Call and Deseret News reported that Senate permitting talks had stalled and the Senate would likely wait until after the midterms to consider a permitting deal. Whitehouse said negotiators were 'over the hump on the deal-break issues' and that colleagues' feedback could go into a manager's amendment, but wanted clarity on 'regular order' for wind and solar; Thune and Barrasso accused Democrats of backing away. POLITICO reported that Democrats wanted strong interstate transmission measures and limits on the administration's power to cancel projects, and Republicans wanted to limit state reviews under Clean Water Act section 401.",
+    "sources": [
+     {
+      "title": "Permitting reform talks fall apart in the Senate, deal punted until after midterms",
+      "publisher": "Deseret News",
+      "url": "https://www.deseret.com/politics/2026/09/24/permitting-reform-talks-fall-apart-in-senate/",
+      "date": "2026-09-24",
+      "verified": true
+     },
+     {
+      "title": "Permitting bill off until after midterms even as talks close in",
+      "publisher": "Roll Call",
+      "url": "https://rollcall.com/2026/09/24/permitting-bill-off-until-after-midterms-even-as-talks-close-in/",
+      "date": "2026-09-24",
+      "verified": true
+     },
+     {
+      "title": "Permitting won't get vote ahead of election",
+      "publisher": "POLITICO",
+      "url": "https://www.politico.com/live-updates/2026/09/24/congress/permitting-deal-fails-ahead-of-senate-break-01089500",
+      "date": "2026-09-24",
+      "verified": true
+     }
+    ],
+    "title": "Senate permitting talks stall; senators expect to take up a deal after the midterms"
+   }
+  },
+  "2026-09-30-senate-leaders-release-bipartisan-american-affordability-and-jobs-act": {
+   "reason": "House style: a plainer significance line that states what happened next. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "significance": "The first full bipartisan Senate text since the 2024 Manchin-Barrasso bill. The wind and solar question is unresolved.",
+    "summary": "Sens. Capito, Lee, Whitehouse and Heinrich released the 417-page bill at a press conference. It sets a 150-day limit for NEPA claims, bars agencies from revoking issued permits except in listed cases (Sec. 1401), and requires data centers to pay their transmission costs. Wind and solar 'regular order' terms remain under negotiation with the White House, with amendment work in parallel and sponsors hoping the Senate would take up the bill in November. In the House, Natural Resources ranking member Jared Huffman said most Democrats would not support the bill as written, and Energy and Commerce Chair Brett Guthrie had not endorsed it.",
+    "sources": [
+     {
+      "title": "Bipartisan American Affordability and Jobs Act of 2026 (bill text, 417 pages)",
+      "publisher": "U.S. Senate Committee on Energy and Natural Resources",
+      "url": "https://www.energy.senate.gov/wp-content/uploads/2026/09/Bipartisan-American-Affordability-and-Jobs-Act.pdf",
+      "date": "2026-09-30",
+      "verified": true
+     },
+     {
+      "title": "Senate unveils bipartisan deal tackling energy and data centers, but wind and solar questions remain",
+      "publisher": "Deseret News",
+      "url": "https://www.deseret.com/politics/2026/09/30/republicans-democrats-release-permitting-reform-text/",
+      "date": "2026-09-30",
+      "verified": true
+     },
+     {
+      "title": "Senate bipartisan permitting deal faces a House buzz saw",
+      "publisher": "POLITICO",
+      "url": "https://www.politico.com/news/2026/10/01/senate-bipartisan-permitting-deal-faces-house-buzz-saw-01102247",
+      "date": "2026-10-01",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "2026-07-21-dc-circuit-save-the-sound-v-faa-seven-county-deference": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "Applied Seven County deference to an environmental assessment."
+   }
+  },
+  "2026-06-18-ferc-large-load-show-cause-orders": {
+   "reason": "House style: a plainer significance line that states what happened next. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "significance": "FERC chose regional tariff changes over one national rule. The Senate bill would set a national cost rule by statute.",
+    "summary": "In place of a single national rule, FERC voted unanimously on June 18, 2026 to issue Section 206 show cause orders to PJM, MISO, SPP, CAISO, ISO-NE and NYISO, preliminarily finding their tariffs may be unjust and unreasonable for lacking clear large-load and co-location provisions. Responses were due in 60 days, with generation-adequacy reports due in 30 days; DOE had asked for final action on its October 2025 proposal by April 30. All five commissioners backed the orders. The orders cover five areas: study rules, safeguards against cost shifts, co-location, flexible service and generation near load.",
+    "sources": [
+     {
+      "title": "FERC Issues Large Load Interconnection Show Cause Orders to Each RTO/ISO",
+      "publisher": "Ashurst Perkins Coie",
+      "url": "https://www.ashurstperkinscoie.com/en/insights/ferc-issues-large-load-interconnection-show-cause-orders-to-each-rto-and-iso/",
+      "date": "2026-06-29",
+      "verified": true
+     },
+     {
+      "title": "FERC Targets Large Load Interconnection Rules Across All Regional Grid Operators",
+      "publisher": "Climate Solutions Legal Digest",
+      "url": "https://www.climatesolutionslaw.com/2026/07/ferc-targets-large-load-interconnection-rules-across-all-regional-grid-operators/",
+      "date": "2026-07-07",
+      "verified": true
+     },
+     {
+      "title": "FERC Has a New Plan for Data Centers",
+      "publisher": "Heatmap News",
+      "url": "https://heatmap.news/energy/ferc-data-center-plan",
+      "date": "2026-06-18",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "2025-07-23-eo-14318-data-center-permitting": {
+   "reason": "House style: a plainer significance line that states what happened next.",
+   "set": {
+    "significance": "Tied federal permitting to data-center construction. The Senate bill addresses who pays for their power lines."
+   }
+  },
+  "2026-10-01-blunt-rochester-curtis-data-center-transparency": {
+   "reason": "The second bill's name trips the register rule; the title names what both bills do instead.",
+   "set": {
+    "title": "Blunt Rochester and Curtis introduce two Senate bills on data center disclosure"
+   }
+  },
+  "2026-09-30-senate-rejects-cloture-on-ratepayer-protection-act": {
+   "reason": "Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "The Senate voted 57-43 to end debate on whether to take up H.R. 9340, the Ratepayer Protection Act. The motion needed 60 votes and failed. The Senate did not vote on passage. Sen. Jon Husted (R-Ohio) had sought unanimous consent on September 17, when Sen. Martin Heinrich objected, arguing that Congress needs legislation that requires, not merely asks states to consider, that data centers pay for grid upgrades. Democratic Sens. Ossoff, Warnock, Klobuchar and Hassan voted yes with all Republicans.",
+    "sources": [
+     {
+      "title": "Roll Call Votes, 119th Congress, 2nd Session (Vote 254, September 30, 2026)",
+      "publisher": "U.S. Senate",
+      "url": "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm",
+      "date": "2026-09-30",
+      "verified": true
+     },
+     {
+      "title": "Senate Fails To Advance GOP-Led Data Center Bill That Had No Teeth",
+      "publisher": "The Daily Caller",
+      "url": "https://dailycaller.com/2026/09/30/senate-passes-ratepayer-protection-act/",
+      "date": "2026-09-30",
+      "verified": true
+     },
+     {
+      "title": "Capitol agenda: One day more? (Inside Congress live updates)",
+      "publisher": "POLITICO",
+      "url": "https://www.politico.com/live-updates/2026/09/30/congress/one-day-more-01098791",
+      "date": "2026-09-30",
+      "verified": true
+     }
+    ],
+    "title": "Senate falls three votes short of ending debate on taking up the Ratepayer Protection Act"
+   }
+  },
+  "2025-12-18-house-passes-speed-act-221-196": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "The House passed H.R. 4776 on Roll Call 356 by 221-196: 210 Republicans and 11 Democrats voted yes, 195 Democrats and one Republican voted no. Before the House voted on the rules for debating the SPEED Act, leaders agreed to text exempting agency decisions since January 20, 2025 to reopen permits from the bill's anti-revocation language, at the urging of offshore wind opponents including Reps. Andy Harris and Jeff Van Drew."
+   }
+  },
+  "2026-05-19-wright-dines-with-republican-lawmakers-on-permitting": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "A Monday dinner organized by Sen. Hickenlooper brought together Capito, Lee, Whitehouse and Heinrich; on Tuesday Energy Secretary Chris Wright dined with Republican lawmakers. Whitehouse said Democrats would decide within their caucus whether to back a permitting deal before bringing one to the floor."
+   }
+  },
+  "2026-09-10-hr9340-reported": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "significance": "Cleared the Ratepayer Protection Act for the full House to decide on passage."
+   }
+  },
+  "2026-09-17-capito-and-whitehouse-say-permitting-talks-in-final-stages": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Capito said a deal was very close and Whitehouse said talks were in final wrap-up, with the hardest issues resolved last. Capito said Senate consideration of the permitting deal could slip into the third week of the work session, later than the timeline she and Thune had set.",
+    "significance": "Marked the point at which negotiators publicly expected the Senate to consider the permitting deal before the November elections."
+   }
+  },
+  "2026-10-01-senate-schedules-november-9-cloture-vote": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "title": "Senate sets November 9 decision on ending debate over taking up permitting reform",
+    "summary": "The Senate's floor schedule set November 9 for a decision on whether to end debate on taking up H.R. 2347, the Survivor Justice Tax Prevention Act, which the Senate Press Gallery describes as the legislative vehicle for the permitting reform bill. The procedural decision is scheduled for about 5:30 p.m.; passing the bill would require a separate vote."
+   }
+  },
+  "2026-10-02-blue-dog-coalition-november-vote-call": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "title": "Blue Dog Coalition asks both chambers to pass the permitting bill in November",
+    "summary": "The House Blue Dog Coalition backed the Senate-negotiated bill, citing the parts that came from the SPEED Act, and asked House and Senate leaders to bring the permitting bill to the floor in November. The statement names no individual member.",
+    "significance": "A House bloc of Democrats wants Congress to take up the Senate deal, while Rep. Huffman says most House Democrats will not back the text as written."
+   }
+  },
+  "2026-10-11-capito-white-house-concessions-wind-solar": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "title": "Capito says the White House made wind and solar concessions to advance permitting reform",
+    "summary": "Capito told WV MetroNews the White House has made some tremendous concessions on wind and solar projects. She said leaders promised to put permitting reform first when the Senate reconvened."
+   }
+  },
+  "2026-10-12-huffman-no-vote-before-election": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "title": "Huffman expects Congress to wait until after the election to consider the permitting bill",
+    "summary": "In an interview with Heatmap, Rep. Jared Huffman said Congress would wait until after the election to consider the permitting bill. He said its judgment-fund provision could pay developers without approving their projects."
+   }
+  },
+  "2026-10-15-senate-floor-log-nov-9-cloture": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "title": "Senate schedule: November 9 decision on ending debate over taking up the permitting bill",
+    "summary": "The October 15 floor log lists pro forma sessions on October 19, 22, 26, 29, November 2 and November 5. The Senate returns November 9 at 3:00 p.m. and decides whether to end debate on taking up H.R. 2347 at about 5:30 p.m. The log calls H.R. 2347 the legislative vehicle for the permitting reform bill.",
+    "significance": "Ending debate on the motion would bring the Senate closer to taking up the bill. It would not pass the bill."
+   }
+  },
+  "2026-10-21-clean-energy-trades-endorse": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "significance": "The clean energy industry's main trade groups jointly endorsed passage of the permitting bill."
+   }
+  },
+  "2026-10-22-api-coalition-letter": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "title": "API and 137 other organizations ask Congress to pass S. 5653 this year"
+   }
+  },
+  "2026-10-22-dod-advances-two-wind-projects": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "significance": "The administration's first concession on wind after Democrats linked their support for permitting reform to action on wind projects."
+   }
+  },
+  "2026-10-22-nine-ags-letter": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "significance": "State officials from the Democratic side asked senators to change the permitting bill before taking it up."
+   }
+  },
+  "2026-10-27-duckworth-doe-awards": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "title": "Four senators seek restored grants ahead of Senate motion to take up permitting reform",
+    "summary": "Tammy Duckworth, Ron Wyden, Jeff Merkley and Ed Markey asked the bill’s sponsors to secure the release of canceled Energy Department grants before the Senate decides on November 9 whether to end debate on taking up the permitting bill. They did not commit to supporting that motion."
+   }
+  },
+  "2025-12-11-house-passes-permit-act-and-companion-bills": {
+   "set": {
+    "title": "House passes the PERMIT Act 221-205 after unanimously passing the ePermit Act"
+   },
+   "reason": "Distinguish the two House passage decisions."
+  },
+  "2026-04-21-casper-enjoins-directives-stalling-wind-and-solar-permits": {
+   "reason": "Editorial audit 2026-11-16: the site's own wording judged or characterized; restated as a plain fact or attributed to the source.",
+   "set": {
+    "title": "Judge Casper preliminarily enjoins five directives on federal wind and solar permitting"
+   }
+  },
+  "2026-10-15-npr-section-106-threat-story": {
+   "reason": "Editorial audit 2026-11-16: the site's own wording judged or characterized; restated as a plain fact or attributed to the source.",
+   "set": {
+    "title": "NPR reports on the bill's Section 106 changes; advocates it quotes call them the biggest threat in 60 years"
+   }
+  },
+  "2026-06-09-lee-nhpa-overhaul-becomes-sticking-point-in-senate-permitting-talks": {
+   "reason": "Editorial audit 2026-11-16: the site's own wording judged or characterized; restated as a plain fact or attributed to the source.",
+   "set": {
+    "title": "E&E News reports Lee's push to change the preservation law is tripping up permitting talks"
+   }
+  },
+  "2026-11-09-house-suspension-nuclear": {
+   "reason": "2026-11-16 vote refresh: the result was posted. Tallies and roll-call numbers are from the House Clerk's roll-call records 315 and 316; the voice votes are from the Congress.gov action lists.",
+   "set": {
+    "title": "House passes H.R. 3978, H.R. 9612 and H.R. 9614 under suspension of the rules",
+    "summary": "The House passed H.R. 3978, 397 to 2 (roll call 315), and H.R. 9612, 394 to 3 (roll call 316), both as amended and each needing two-thirds. It passed H.R. 9614 by voice vote. The majority leader's schedule had listed these with H.R. 5549 and H.R. 9084; BPC says four bills on the list are incorporated in the Senate bill.",
+    "sources": [
+     {
+      "title": "Roll call 315, H.R. 3978",
+      "publisher": "Office of the Clerk, U.S. House of Representatives",
+      "url": "https://clerk.house.gov/evs/2026/roll315.xml",
+      "date": "2026-11-09",
+      "verified": true
+     },
+     {
+      "title": "Roll call 316, H.R. 9612",
+      "publisher": "Office of the Clerk, U.S. House of Representatives",
+      "url": "https://clerk.house.gov/evs/2026/roll316.xml",
+      "date": "2026-11-09",
+      "verified": true
+     },
+     {
+      "title": "H.R. 9614: all actions",
+      "publisher": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9614/all-actions",
+      "date": "2026-11-16",
+      "verified": true
+     },
+     {
+      "title": "Majority Leader weekly schedule",
+      "publisher": "House Majority Leader",
+      "url": "https://www.majorityleader.gov/schedule",
+      "date": "2026-11-09",
+      "verified": true
+     },
+     {
+      "title": "Explaining the Senate Permitting Bill",
+      "publisher": "Bipartisan Policy Center",
+      "url": "https://bipartisanpolicy.org/explainer/explaining-the-senate-permitting-bill-the-bipartisan-american-affordability-and-jobs-act/",
+      "date": "2026-11-09",
+      "verified": true
+     }
+    ]
+   }
+  }
+ },
+ "people": {
+  "shelley-moore-capito": {
+   "reason": "Stance is the position on the September 30, 2026 Senate bill; the note about which stance was meant is folded into the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Updated 2026-10-18 with the October 11 WV MetroNews interview. Name the measure and decision; distinguish taking up a bill from passing it. 2026-11-16: newest quote from the person, copied from the coverage item 2026-11-15-santa-fe-new-how-they-voted-nov, already checked by make quotes. The quote's page is added to the sources.",
+   "set": {
+    "position": "Co-negotiated and co-introduced the bill. She says its reforms will 'transform our nation's ability to power our economy' while protecting land, water and wildlife, and that a permitting bill must be bipartisan and 'project neutral.' On October 11 she said the White House had made concessions on wind and solar projects and that leaders promised to put permitting reform first when the Senate reconvened.",
+    "key_actions": [
+     "2026-01-28: Chaired the EPW hearing 'Federal Environmental Review and Permitting Processes, Part II' to get talks 'back on the path to fruitful compromise'",
+     "2026-06-10: Warned the White House that favoring some projects over others could cost the deal",
+     "2026-08-07: Said a September deal would be a policy and political win for both parties",
+     "2026-09-17: Said a deal was 'very close' and that the Senate might take up a permitting deal later than planned",
+     "2026-09-30: Co-introduced the Bipartisan American Affordability and Jobs Act; said at the press conference that negotiators want the Senate to take up the permitting bill first when it returns",
+     "2026-10-11: Told WV MetroNews the White House has made concessions on wind and solar and that leaders promised to put permitting reform first when the Senate reconvened"
+    ],
+    "sources": [
+     {
+      "title": "How they voted, Nov. 15, 2026",
+      "publisher": "Santa Fe New Mexican",
+      "url": "https://www.santafenewmexican.com/news/briefs/how-they-voted-nov-15-2026/article_9f223b42-50ef-45d1-95a4-0f0a54bed5c3.html",
+      "date": "2026-11-15",
+      "verified": true
+     },
+     {
+      "title": "Capito, Lee, Whitehouse, and Heinrich Introduce Bipartisan American Affordability and Jobs Act of 2026",
+      "publisher": "U.S. Senate Committee on Environment and Public Works",
+      "url": "https://www.epw.senate.gov/public/index.cfm/press-releases-republican?ID=D3555B5D-34C2-4D95-B99B-5B460BB9895D",
+      "date": "2026-09-30",
+      "verified": true
+     }
+    ],
+    "quote": {
+     "text": "creates predictability, consistency, and finality in securing a permit. And it will allow our laws to balance public health, the environment, and the needs of our economy.",
+     "source_url": "https://www.santafenewmexican.com/news/briefs/how-they-voted-nov-15-2026/article_9f223b42-50ef-45d1-95a4-0f0a54bed5c3.html",
+     "date": "2026-11-15"
+    }
+   }
+  },
+  "mike-lee": {
+   "reason": "Stance is the position on the September 30, 2026 Senate bill; the note about which stance was meant is folded into the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Updated 2026-10-18 with the October 8 Daily Caller report. Updated 2026-11-15 with the senator's statement on the November 9 vote, read on the cited page. 2026-11-16: newest quote from the person, copied from the coverage item 2026-11-10-congressional-record-senate-congressional-record-senate-november, already checked by make quotes. The quote's page is added to the sources.",
+   "set": {
+    "position": "Co-introduced the bill, describing a permitting system that 'takes too long and costs too much.' He says the deal should hold through the midterm elections. On October 8 the Daily Caller News Foundation, citing the AP, reported he is confident the Senate will pass it in a November lame-duck session.",
+    "key_actions": [
+     "2026-03-25: Chaired the ENR hearing on the state of the bulk power system, a transmission and data-center cost discussion tied to the permitting talks",
+     "2026-06-09: Pressed for National Historic Preservation Act changes in the talks, with limits on lawsuits as a priority",
+     "2026-07-21: Said data center legislation was not currently a priority",
+     "2026-09-30: Co-introduced the Bipartisan American Affordability and Jobs Act and posted the bill text on X",
+     "2026-10-08: Reported by the Daily Caller News Foundation, citing the AP, as confident the Senate will pass the bill in a November lame-duck session",
+     "2026-11-10: Spoke for the bill on the Senate floor after the motion to proceed was adopted"
+    ],
+    "sources": [
+     {
+      "title": "Congressional Record, Senate, November 10, 2026 (floor remarks, permitting reform)",
+      "publisher": "Congressional Record (Senate)",
+      "url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/pdf/CREC-2026-11-10-senate.pdf",
+      "date": "2026-11-10",
+      "verified": true
+     },
+     {
+      "title": "Lee, Capito, Heinrich, and Whitehouse Introduce Bipartisan American Affordability and Jobs Act of 2026",
+      "publisher": "U.S. Senate Committee on Energy and Natural Resources",
+      "url": "https://www.energy.senate.gov/press/rep/lee-capito-heinrich-and-whitehouse-introduce-bipartisan-american-affordability-and-jobs-act-of-2026/",
+      "date": "2026-09-30",
+      "verified": true
+     }
+    ],
+    "quote": {
+     "text": "Today, a company can spend years trying to get permission just to build a powerplant, and a transmission line",
+     "source_url": "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/pdf/CREC-2026-11-10-senate.pdf",
+     "date": "2026-11-10"
+    }
+   }
+  },
+  "sheldon-whitehouse": {
+   "reason": "Stance is the position on the September 30, 2026 Senate bill; the note about which stance was meant is folded into the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Updated 2026-11-15 with the senator's statement on the November 9 vote, read on the cited page.",
+   "set": {
+    "position": "Co-introduced the bill and ties final Democratic support to the administration's treatment of wind and solar, calling the question of 'returning to regular order' unresolved. He and Heinrich ended talks in December 2025 over the offshore wind halt.",
+    "key_actions": [
+     "2025-12-22: With Heinrich, ended permitting talks after Interior paused five offshore wind projects",
+     "2026-01-28: Told the EPW hearing that reviving talks needs 'credible confidence that the nonsense will stop'",
+     "2026-03-12: Said any appeal of the Revolution Wind ruling would be inconsistent with progress on permitting; the administration did not appeal",
+     "2026-03-23: Called the Interior-TotalEnergies lease buyout 'not good' but did not end talks again",
+     "2026-06-10: Said it was hard to ask his caucus to trust the administration to carry out even a good bill",
+     "2026-08-07: Said Democrats had a strong hand in the talks and he preferred not to push the deal into the lame duck",
+     "2026-09-17: Said talks were in final wrap-up, with the hardest issues resolved last",
+     "2026-09-24: Said negotiators were 'over the hump on the deal-break issues'",
+     "2026-09-30: Co-introduced the Bipartisan American Affordability and Jobs Act",
+     "2026-11-09: At a press conference before the vote, called the bill 'the floor, not the ceiling' of Democrats' climate and environmental aims"
+    ],
+    "sources": [
+     {
+      "title": "Whitehouse, Capito, Heinrich, Lee Introduce Bipartisan American Affordability and Jobs Act of 2026",
+      "publisher": "U.S. Senate Committee on Environment and Public Works (Minority News)",
+      "url": "https://www.epw.senate.gov/public/index.cfm/press-releases-democratic?ID=4B732BD5-283C-48CF-8A78-DE96E56C22B4",
+      "date": "2026-09-30",
+      "verified": true
+     },
+     {
+      "title": "Senate Democrats end permitting reform talks over offshore wind freeze",
+      "publisher": "Utility Dive",
+      "url": "https://www.utilitydive.com/news/senate-democrats-permitting-reform-offshore-wind/808580/",
+      "date": "2025-12-23",
+      "verified": true
+     },
+     {
+      "title": "Permitting talks live on as DOJ declines to appeal ruling favoring Revolution Wind",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/permitting-talks-live-on-as-doj-declines-to-appeal-ruling-favoring-revolution-wind/",
+      "date": "2026-03-16"
+     },
+     {
+      "title": "Special edition: POLITICO's Energy Summit kicks off hot permitting summer (Power Switch)",
+      "publisher": "POLITICO",
+      "url": "https://www.politico.com/newsletters/power-switch/2026/06/10/special-edition-politicos-energy-summit-kicks-off-hot-permitting-summer-00957736",
+      "date": "2026-06-10"
+     },
+     {
+      "title": "Senators outline future of permitting talks",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/senators-outline-future-of-permitting-talks/",
+      "date": "2026-08-07"
+     },
+     {
+      "title": "Permitting talks reach 'final' stages",
+      "publisher": "POLITICO Pro",
+      "url": "https://subscriber.politicopro.com/article/2026/09/permitting-talks-reach-final-stages-01083362",
+      "date": "2026-09-17"
+     },
+     {
+      "title": "Senate advances energy permitting bill opposed by some Democrats, tribes",
+      "publisher": "Reuters (via KFGO)",
+      "url": "https://kfgo.com/?p=1372744",
+      "date": "2026-11-09",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "martin-heinrich": {
+   "reason": "Stance is the position on the September 30, 2026 Senate bill; the note about which stance was meant is folded into the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from.",
+   "set": {
+    "position": "Co-introduced the bill, saying it will help projects get to 'yes' or 'no' faster while protecting environmental safeguards and Tribal consultation, and make data centers pay for the grid upgrades they require. He has pressed Burgum to rescind the July 2025 wind and solar directive.",
+    "key_actions": [
+     "2025-12-22: With Whitehouse, ended permitting talks over the offshore wind halt",
+     "2026-01-23: Led a letter with Sens. Wyden, Van Hollen and Rosen asking Burgum to revoke the July 15, 2025 wind and solar review directive",
+     "2026-03-25: Questioned Niskanen, Cato and EPSA witnesses at the ENR hearing on the grid",
+     "2026-05-22: Named the administration's stalled solar, wind and battery permits as the biggest threat to a deal",
+     "2026-07-16: Introduced a bill letting new power plants connect faster in return for accepting curtailment, as in Texas",
+     "2026-08-03: Released the GRID Savings Act (S. 5199), under which FERC would make large loads pay for the grid upgrades needed to connect them",
+     "2026-09-17: Objected to a unanimous-consent request on the House-passed Ratepayer Protection Act, arguing for mandatory data-center cost rules",
+     "2026-09-25: Said with Whitehouse that getting the deal right had to matter more than election-year deadlines",
+     "2026-09-30: Co-introduced the Bipartisan American Affordability and Jobs Act"
+    ],
+    "sources": [
+     {
+      "title": "Heinrich, Lee, Capito, and Whitehouse Introduce Bipartisan American Affordability and Jobs Act of 2026",
+      "publisher": "U.S. Senate Committee on Energy and Natural Resources (Democratic press)",
+      "url": "https://www.energy.senate.gov/press/dem/heinrich-lee-capito-and-whitehouse-introduce-bipartisan-american-affordability-and-jobs-act-of-2026/",
+      "date": "2026-09-30",
+      "verified": true
+     },
+     {
+      "title": "With Electricity Costs Rising Nationwide, Heinrich Leads Letter with Wyden, Van Hollen, and Rosen in Calling on Burgum to Revoke July Directive Blocking New, Cheaper Energy From the Grid",
+      "publisher": "U.S. Senate Committee on Energy and Natural Resources (Democratic press)",
+      "url": "https://www.energy.senate.gov/press/dem/with-electricity-costs-rising-nationwide-heinrich-leads-letter-with-wyden-van-hollen-and-rosen-in-calling-on-burgum-to-revoke-july-directive-blocking-new-cheaper-energy-from-the-grid/",
+      "date": "2026-01-23",
+      "verified": true
+     },
+     {
+      "title": "Wright meets with Republicans on permitting, but deal remains elusive as ever",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/wright-meets-with-republicans-on-permitting-but-deal-remains-elusive-as-ever/",
+      "date": "2026-05-22"
+     },
+     {
+      "title": "Scoop: A Key Democrat Wants to Break America's Worst Energy Bottleneck",
+      "publisher": "Heatmap News",
+      "url": "https://heatmap.news/daily/heinrich-texas-power-permitting",
+      "date": "2026-07-16"
+     },
+     {
+      "title": "Heinrich releases data center energy plan",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/heinrich-releases-data-center-energy-plan/",
+      "date": "2026-08-03"
+     },
+     {
+      "title": "The Wright Interview and Permitting's Peril",
+      "publisher": "Heatmap News",
+      "url": "https://heatmap.news/daily/wright-recording-permitting",
+      "date": "2026-09-25"
+     }
+    ]
+   }
+  },
+  "john-thune": {
+   "reason": "Stance is the position on the September 30, 2026 Senate bill; the note about which stance was meant is folded into the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Name the measure and decision; distinguish taking up a bill from passing it. 2026-11-16: the stance must rest on a quote made after the bill text was public (September 30, 2026). His only quote is from September 24, before the text, and is about Democrats, not the bill; no later statement of his position on the bill was found, so the stance is 'no clear public position'. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): newer quote from Senate floor remarks titled 'Thune on Congress' Generational Opportunity to Reform the Permitting Pr; the quote states a position on the bill, so the stance is 'supports'.",
+   "set": {
+    "position": "Says Republicans and the White House 'closed the deal' on permitting legislation that 'incorporated essentially all' of Democrats' asks, and accuses Democrats of wanting to deny Republicans a legislative win before the midterms.",
+    "key_actions": [
+     "2026-09-22: Set a deadline for negotiators to strike a deal; it passed without one",
+     "2026-09-24: Told the Senate that Democrats 'can't take yes for an answer' on permitting reform",
+     "2026-09-30: Republican leaders brought the Ratepayer Protection Act to the Senate floor. Ending debate on taking it up drew 57 votes in favor and 43 against, short of the 60 needed."
+    ],
+    "sources": [
+     {
+      "title": "Senate floor remarks titled 'Thune on Congress' Generational Opportunity to Reform the Permitting Process, Lower Energy ",
+      "publisher": "Office of Senate Majority Leader John Thune",
+      "url": "https://www.republicanleader.senate.gov/newsroom/remarks/thune-on-congress-generational-opportunity-to-reform-the-permitting-process-lower-energy-costs/",
+      "date": "2026-11-12",
+      "verified": true
+     },
+     {
+      "title": "Permitting bill off until after midterms even as talks close in",
+      "publisher": "Roll Call",
+      "url": "https://rollcall.com/2026/09/24/permitting-bill-off-until-after-midterms-even-as-talks-close-in/",
+      "date": "2026-09-24",
+      "verified": true
+     }
+    ],
+    "stance": "supports",
+    "quote": {
+     "text": "The Bipartisan American Affordability and Jobs Act would streamline and reform the permitting process to ensure that projects are approved or rejected in a timely fashion.",
+     "source_url": "https://www.republicanleader.senate.gov/newsroom/remarks/thune-on-congress-generational-opportunity-to-reform-the-permitting-process-lower-energy-costs/",
+     "date": "2026-11-12"
+    }
+   }
+  },
+  "jared-golden": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "stance": "neutral",
+    "position": "Co-led the SPEED Act with Chairman Westerman and won committee adoption of an amendment blocking the executive branch from revoking energy permits after approval, noting both Trump and Biden used that tactic. No statement on the Senate bill was found.",
+    "general_stance": "supports"
+   }
+  },
+  "john-barrasso": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "stance": "neutral",
+    "position": "Co-wrote the 2024 Manchin-Barrasso permitting bill. In September 2026 he said Republicans are '100% committed to permitting reform' and blamed Schumer and Democrats for the stall. He is not a sponsor of the Senate bill.",
+    "general_stance": "supports"
+   }
+  },
+  "chuck-schumer": {
+   "reason": "Stance is the position on the September 30, 2026 Senate bill; the note about which stance was meant is folded into the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Updated 2026-11-15 with the senator's statement on the November 9 vote, read on the cited page.",
+   "set": {
+    "position": "Voted on November 9 to end debate on taking up the bill and said he has outstanding concerns with parts of it that he will try to address through amendments. On September 29 he called the House-passed Ratepayer Protection Act a 'toothless messaging bill' and 'a fraud', saying data center cost rules should be mandatory, not optional.",
+    "key_actions": [
+     "2026-09-24: Joined Sen. Whitehouse at a news conference on a 79-page staff report on oil and gas industry political spending",
+     "2026-09-29: Called the House-passed Ratepayer Protection Act a 'toothless messaging bill' and 'a fraud' on the Senate floor",
+     "2026-11-09: Issued a statement after the bill advanced, saying he would seek changes through amendments"
+    ],
+    "sources": [
+     {
+      "title": "Permitting bill off until after midterms even as talks close in",
+      "publisher": "Roll Call",
+      "url": "https://rollcall.com/2026/09/24/permitting-bill-off-until-after-midterms-even-as-talks-close-in/",
+      "date": "2026-09-24",
+      "verified": true
+     },
+     {
+      "title": "Senators strike bipartisan permitting deal",
+      "publisher": "Latitude Media",
+      "url": "https://www.latitudemedia.com/news/senators-strike-bipartisan-permitting-deal/",
+      "date": "2026-09-30",
+      "verified": true
+     },
+     {
+      "title": "Senate Democrats sink 'toothless' stock trading ban, data center bill in last act before election recess",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/2026/09/30/senate-stock-trading-ban-data-center-election.html",
+      "date": "2026-09-30"
+     },
+     {
+      "title": "Leader Schumer Statement After Permitting Reform Bill Advances In The Senate",
+      "publisher": "Senate Democratic Caucus",
+      "url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-statement-after-permitting-reform-bill-advances-in-the-senate",
+      "date": "2026-11-09",
+      "verified": true
+     }
+    ],
+    "quote": {
+     "text": "While I have outstanding concerns with parts of the bill that I’ll fight to address through the amendment process, I’m voting today to move this debate forward.",
+     "source_url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-statement-after-permitting-reform-bill-advances-in-the-senate",
+     "date": "2026-11-09"
+    },
+    "stance": "mixed"
+   }
+  },
+  "katherine-scarlett": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "stance": "neutral",
+    "position": "Signed CEQ's removal of its NEPA regulations and the guidance that replaced them, and backs legislation to digitize permitting. CEQ has not commented on the Senate bill.",
+    "general_stance": "supports"
+   }
+  },
+  "donald-trump": {
+   "reason": "The White House issued a statement of support on September 30, 2026 (AP); the stance is the position on the Senate bill. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. 2026-11-16: the stance must rest on a quote made after the bill text was public (September 30, 2026). The January 2025 executive-order quote was replaced with his November 9 post as quoted by Bloomberg (media item 2026-11-09-bloomberg-via-energyconnectscom-trump-says-he-backs).",
+   "set": {
+    "stance": "supports",
+    "position": "Signed the executive orders that began the NEPA rollback and declared an energy emergency, while his administration froze wind permitting and halted offshore wind projects. The White House said on September 30, 2026 that the Senate bill would “deliver transformative policies to lower Americans’ energy and housing costs”. Its offer to ease the hold on wind and solar projects is still being negotiated with Senate Democrats.",
+    "sources": [
+     {
+      "title": "Unleashing American Energy (Executive Order 14154)",
+      "publisher": "The White House",
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/01/unleashing-american-energy/",
+      "date": "2025-01-20"
+     },
+     {
+      "title": "Senate reaches bipartisan deal on permitting bill to speed approvals of new energy projects",
+      "publisher": "Associated Press (PBS NewsHour)",
+      "url": "https://www.pbs.org/newshour/politics/senate-reaches-bipartisan-deal-on-permitting-bill-to-speed-approvals-of-new-energy-projects",
+      "date": "2026-09-30"
+     },
+     {
+      "title": "Senate unveils bipartisan deal tackling energy and data centers, but wind and solar questions remain",
+      "publisher": "Deseret News",
+      "url": "https://www.deseret.com/politics/2026/09/30/republicans-democrats-release-permitting-reform-text/",
+      "date": "2026-09-30"
+     },
+     {
+      "title": "Trump will green-light wind energy projects to strike permitting deal",
+      "publisher": "POLITICO Pro",
+      "url": "https://subscriber.politicopro.com/article/2026/09/trump-will-green-light-wind-energy-projects-to-strike-permitting-deal-01087842",
+      "date": "2026-09-22"
+     }
+    ],
+    "key_actions": [
+     "2025-01-20: Signed EO 14154 (Unleashing American Energy), EO 14156 (national energy emergency) and the memorandum pausing wind leasing and permitting",
+     "2025-04-15: Signed the memorandum on permitting technology",
+     "2025-07-04: Signed the One Big Beautiful Bill Act, which added NEPA's paid expedited-review option",
+     "2025-07-23: Signed EO 14318 on federal permitting of data center infrastructure",
+     "2026-09-21: Told advisers he would direct the Defense Department to start clearing delayed onshore wind projects to close a permitting deal (POLITICO Pro, two unnamed sources)"
+    ],
+    "quote": {
+     "text": "This Landmark Permitting Reform Legislation will codify our America First Energy Agenda, and ensure that we can build Pipelines, Mines, and Power Plants faster than ever before",
+     "source_url": "https://www.energyconnects.com/news/renewables/2026/november/trump-says-he-backs-energy-permitting-bill-on-eve-of-senate-vote/",
+     "date": "2026-11-09"
+    }
+   }
+  },
+  "doug-burgum": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): newer quote from Said at a Daily Caller permitting event in Washington, answering concern over President Trump's rema; the quote states a position on the bill, so the stance is 'supports'.",
+   "set": {
+    "stance": "supports",
+    "position": "Drove Interior's emergency permitting procedures for energy and minerals while his department froze and slowed wind and solar approvals. He told the House in May 2026 that Interior would appeal the injunction against those policies. Interior's wind and solar 'regular order' terms are still being negotiated with Senate Democrats.",
+    "quote": {
+     "text": "Folks that are concerned about that should just read the bill because that's what will become law, and this is an administration that follows the law",
+     "source_url": "https://www.washingtonexaminer.com/?p=4799215",
+     "date": "2026-11-10"
+    },
+    "sources": [
+     {
+      "title": "Said at a Daily Caller permitting event in Washington, answering concern over President Trump's remarks that he would no",
+      "publisher": "Washington Examiner",
+      "url": "https://www.washingtonexaminer.com/?p=4799215",
+      "date": "2026-11-10",
+      "verified": true
+     },
+     {
+      "title": "Department of the Interior Implements Emergency Permitting Procedures to Strengthen Domestic Energy Supply",
+      "publisher": "U.S. Department of the Interior",
+      "url": "https://www.doi.gov/pressreleases/department-interior-implements-emergency-permitting-procedures-strengthen-domestic",
+      "date": "2025-04-23",
+      "verified": true
+     },
+     {
+      "title": "Establishing the National Energy Dominance Council",
+      "publisher": "The White House",
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/02/establishing-the-national-energy-dominance-council/",
+      "date": "2025-02-14",
+      "verified": true
+     },
+     {
+      "title": "Burgum: DOI will fight judge's ruling lifting renewable energy blockade",
+      "publisher": "Latitude Media",
+      "url": "https://www.latitudemedia.com/news/burgum-doi-will-fight-judges-ruling-lifting-renewable-energy-blockade/",
+      "date": "2026-05-13",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "chris-wright": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "stance": "neutral",
+    "position": "Used Section 403 of the DOE Organization Act to direct FERC to start a large-load interconnection rulemaking aimed at data centers, asking for final action by April 30, 2026. Whitehouse has accused the Energy and Interior secretaries of misstating the cost of the halted wind projects.",
+    "key_actions": [
+     "2025-02-14: Named Vice Chair of the National Energy Dominance Council",
+     "2025-10-23: Sent FERC an advance notice of proposed rulemaking on interconnecting loads above 20 MW, citing data-center growth",
+     "2026-09-23: Told Heatmap a permitting deal would change the playing field for everything built in the country, including wind"
+    ],
+    "sources": [
+     {
+      "title": "Told Politico, as quoted in the Washington Examiner's Daily on Energy on Sept. 24, before the bill text was released",
+      "publisher": "Washington Examiner",
+      "url": "https://www.washingtonexaminer.com/?p=4741806",
+      "date": "2026-09-24",
+      "verified": true
+     },
+     {
+      "title": "Establishing the National Energy Dominance Council",
+      "publisher": "The White House",
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/02/establishing-the-national-energy-dominance-council/",
+      "date": "2025-02-14",
+      "verified": true
+     }
+    ],
+    "quote": {
+     "text": "If it gets passed in November instead of September, it's still a big win for the American people",
+     "source_url": "https://www.washingtonexaminer.com/?p=4741806",
+     "date": "2026-09-24"
+    },
+    "general_stance": "supports"
+   }
+  },
+  "emily-domenech": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "stance": "neutral",
+    "position": "Runs the FAST-41 permitting process and has signed federal-state agreements that commit states to opt in to FAST-41 and align state and federal review timelines. She was the top House Republican staffer on permitting and energy policy.",
+    "general_stance": "supports"
+   }
+  },
+  "mike-johnson": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "stance": "neutral",
+    "position": "Framed the House's December 2025 permitting package, including the SPEED Act, as fixing a 'broken permitting system' and codifying President Trump's executive orders. He also backed the Ratepayer Protection Act on data-center costs. No statement on the Senate bill was found.",
+    "general_stance": "supports"
+   }
+  },
+  "jared-huffman": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Updated 2026-10-18 with the October 12 Heatmap interview. Name the measure and decision; distinguish taking up a bill from passing it. 2026-11-16: the stance must rest on a quote made after the bill text was public (September 30, 2026). The December 2025 SPEED Act quote was replaced with his October 1 POLITICO quote on the Senate deal.",
+   "set": {
+    "stance": "opposes",
+    "position": "Opposed the SPEED Act in committee and on the floor, calling the administration's posture on renewable permitting a 'war on renewable energy'. On September 30 he said most House Democrats will not support the Senate bill as written and urged them to resume talks after the midterms. On October 12 he told Heatmap that he expected no congressional action on the permitting bill before the election.",
+    "key_actions": [
+     "2025-11-20: Voiced opposition as the House Natural Resources Committee advanced the SPEED Act 25-18",
+     "2025-12-17: Said the House deal on offshore wind language spoke volumes about the inability to deal with Trump's war on clean energy",
+     "2026-09-30: Said most House Democrats will not back the Senate bill as written and should reassess after the November 3 election",
+     "2026-10-12: Told Heatmap Congress would wait until after the election to consider the permitting bill and that its judgment-fund provision could pay developers without approving their projects"
+    ],
+    "sources": [
+     {
+      "title": "House Natural Resources Committee Passes SPEED Act",
+      "publisher": "American Public Power Association",
+      "url": "https://www.publicpower.org/periodical/article/house-natural-resources-committee-passes-speed-act",
+      "date": "2025-11-20",
+      "verified": true
+     },
+     {
+      "title": "How Republicans saved the 'SPEED Act' from oblivion",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/how-republicans-saved-the-speed-act-from-oblivion/",
+      "date": "2025-12-17",
+      "verified": true
+     },
+     {
+      "title": "Senate bipartisan permitting deal faces a House buzz saw",
+      "publisher": "POLITICO",
+      "url": "https://www.politico.com/news/2026/10/01/senate-bipartisan-permitting-deal-faces-house-buzz-saw-01102247",
+      "date": "2026-10-01"
+     },
+     {
+      "title": "The Permitting Reform Bill Just Dropped",
+      "publisher": "Heatmap News",
+      "url": "https://heatmap.news/am/permitting-reform-baaja",
+      "date": "2026-10-01"
+     },
+     {
+      "title": "Jared Huffman Wants to See Some Changes to the Senate's Permitting Bill",
+      "publisher": "Heatmap News",
+      "url": "https://heatmap.news/politics/jared-huffman-baaja",
+      "date": "2026-10-12",
+      "verified": true
+     }
+    ],
+    "quote": {
+     "text": "Folding our hand now or in the lame duck makes no sense when we can keep working on this and, in a few more months, have a much better deal that works for everyone.",
+     "source_url": "https://www.politico.com/news/2026/10/01/senate-bipartisan-permitting-deal-faces-house-buzz-saw-01102247",
+     "date": "2026-10-01"
+    }
+   }
+  },
+  "scott-peters": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): newer quote from Press release on his House site welcoming the Senate permitting package the day it was released; he ; the quote states a position on the bill, so the stance is 'supports'.",
+   "set": {
+    "stance": "supports",
+    "position": "Long-time advocate of NEPA changes who co-led the ePermit Act, which passed the House unanimously. He opposed the SPEED Act as passed and said it would not be fixed until it reached the Senate. On September 18, before the text was out, he said the Senate package was coming together and expected NEPA timelines, limits on presidents cancelling projects and Section 401 changes. No statement on the released bill was found.",
+    "key_actions": [
+     "2025-12-09: The ePermit Act he co-led with Rep. Dusty Johnson passed the House unanimously",
+     "2025-12-17: Said of the SPEED Act that it was progress but would not be fixed until it reached the Senate",
+     "2026-09-18: With Rep. Gabe Evans, released the CLEAR Act to hold transmission lawsuits to the Federal Power Act standard for gas and hydropower projects"
+    ],
+    "sources": [
+     {
+      "title": "Press release on his House site welcoming the Senate permitting package the day it was released",
+      "publisher": "Office of Rep. Scott Peters",
+      "url": "https://scottpeters.house.gov/press-releases/peters-applauds-senate-permitting-package-touts-his-priorities-to-speed-up-clean-energy-and-lower-costs",
+      "date": "2026-09-30",
+      "verified": true
+     },
+     {
+      "title": "How Republicans saved the 'SPEED Act' from oblivion",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/how-republicans-saved-the-speed-act-from-oblivion/",
+      "date": "2025-12-17",
+      "verified": true
+     }
+    ],
+    "quote": {
+     "text": "A permitting reform agreement with this much support from Republicans and Democrats should pass this Congress.",
+     "source_url": "https://scottpeters.house.gov/press-releases/peters-applauds-senate-permitting-package-touts-his-priorities-to-speed-up-clean-energy-and-lower-costs",
+     "date": "2026-09-30"
+    }
+   }
+  },
+  "brian-schatz": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. Heatmap and POLITICO sweep, 2026-10-02: each added line cites the article it came from. Updated 2026-11-15 with the senator's statement on the November 9 vote, read on the cited page. Updated 2026-11-15 with the senator's own November 9 release, read on the cited page.",
+   "set": {
+    "stance": "supports",
+    "position": "Said on November 9 that the bill is not perfect and that he will vote to pass it. He voted that day to end debate on taking up the bill. In December 2025 he joined Heinrich and Whitehouse in opposing the House SPEED Act over its treatment of renewables and transmission.",
+    "key_actions": [
+     "2025-12-09: Issued, with Heinrich and Whitehouse, a joint statement opposing passage of the SPEED Act (Heatmap exclusive)",
+     "2025-12: Posted on X criticizing American Clean Power's deal with the American Petroleum Institute on the House bill",
+     "2026-05-22: Said he could not whip votes for any permitting bill while the administration stalled solar and wind permits",
+     "2026-08-03: Said a deal could come together quickly once the administration lifted its holds",
+     "2026-11-09: Voted to end debate and issued a statement saying he will vote to pass the bill"
+    ],
+    "sources": [
+     {
+      "title": "Exclusive: Key Senate Democrats Oppose Permitting Bill",
+      "publisher": "Heatmap News",
+      "url": "https://heatmap.news/politics/schatz-whitehouse-heinrich-speed-act",
+      "date": "2025-12-09",
+      "verified": true
+     },
+     {
+      "title": "Lawmakers question clean energy group's tactics on permitting",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/lawmakers-question-clean-energy-groups-tactics-on-permitting/",
+      "date": "2025-12-19",
+      "verified": true
+     },
+     {
+      "title": "Wright meets with Republicans on permitting, but deal remains elusive as ever",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/wright-meets-with-republicans-on-permitting-but-deal-remains-elusive-as-ever/",
+      "date": "2026-05-22"
+     },
+     {
+      "title": "Permitting deal may come after recess. Negotiators say that's OK.",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/permitting-deal-may-come-after-recess-negotiators-say-thats-ok/",
+      "date": "2026-08-03"
+     },
+     {
+      "title": "Senators Advance Bipartisan Permitting Reform. Democrats Were Divided.",
+      "publisher": "The Washington Sun",
+      "url": "https://www.washingtonsun.com/energy-environment/senate-advanced-bipartisan-permitting-reform?redirected=notus_org",
+      "date": "2026-11-09",
+      "verified": true
+     },
+     {
+      "title": "Schatz Statement on Bipartisan American Affordability and Jobs Act",
+      "publisher": "Sen. Schatz",
+      "url": "https://www.schatz.senate.gov/news/press-releases/schatz-statement-on-bipartisan-american-affordability-and-jobs-act",
+      "date": "2026-11-09",
+      "verified": true
+     }
+    ],
+    "quote": {
+     "text": "While BAAJA is not perfect, it represents a rare opportunity to pass strong, bipartisan legislation that will help lower costs and make it easier for American workers to build the things our country needs. I will vote to pass it",
+     "source_url": "https://www.schatz.senate.gov/news/press-releases/schatz-statement-on-bipartisan-american-affordability-and-jobs-act",
+     "date": "2026-11-09"
+    }
+   }
+  },
+  "john-hickenlooper": {
+   "reason": "The earlier record stays in the text. Updated 2026-11-15 with the senator's own November 9 release, read on the cited page.",
+   "set": {
+    "stance": "supports",
+    "position": "Voted on November 9 to end debate on taking up the bill. His statement says the bill is not perfect and that work with Tribal Nations and environmental groups to strengthen it should continue. It does not say how he will vote on passage. In December 2025 he predicted a Senate agreement in the first quarter of 2026.",
+    "key_actions": [
+     "2025-12: Told a Washington event a Senate permitting deal could come in the first quarter of 2026, even if some environmental groups were unhappy",
+     "2026-11-09: Issued a statement on his vote to advance the bill"
+    ],
+    "quote": {
+     "text": "This bill isn’t perfect. No bill is. We should continue working with Tribal Nations and environmental groups to strengthen it as it moves through the legislative process.",
+     "source_url": "https://www.hickenlooper.senate.gov/press_releases/hickenlooper-votes-to-advance-long-overdue-permitting-reform-bill/",
+     "date": "2026-11-09"
+    },
+    "sources": [
+     {
+      "title": "House passes SPEED Act, a first step toward broader permitting reform",
+      "publisher": "Latitude Media",
+      "url": "https://www.latitudemedia.com/news/house-passes-speed-act-a-first-step-toward-broader-permitting-reform/",
+      "date": "2025-12-18",
+      "verified": true
+     },
+     {
+      "title": "Hickenlooper Votes to Advance Long-Overdue Permitting Reform Bill",
+      "publisher": "Sen. Hickenlooper",
+      "url": "https://www.hickenlooper.senate.gov/press_releases/hickenlooper-votes-to-advance-long-overdue-permitting-reform-bill/",
+      "date": "2026-11-09",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "alan-armstrong": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. Updated 2026-11-15 with the senator's statement on the November 9 vote, read on the cited page.",
+   "set": {
+    "stance": "supports",
+    "position": "Called the Senate's 73 to 25 vote of November 9 a major step and urged the Senate to finish the bill. Pipeline-industry executive appointed to Markwayne Mullin's seat after Mullin became Homeland Security Secretary. In September 2026 he said Democratic leadership was blocking permitting reform to deny Republicans a win before the midterms.",
+    "key_actions": [
+     "2026-03-24: Appointed by Gov. Kevin Stitt to the Senate seat vacated by Markwayne Mullin; under Oklahoma law he pledged not to run for a full term",
+     "2026-09-24: Issued a statement blaming Democratic leadership for the stalled permitting talks",
+     "2026-11-10: Issued a statement on the Senate vote to advance the bill"
+    ],
+    "sources": [
+     {
+      "title": "Governor Stitt Appoints Alan Armstrong as U.S. Senator",
+      "publisher": "Office of Oklahoma Governor Kevin Stitt",
+      "url": "https://oklahoma.gov/governor/newsroom/newsroom/2026/governor-stitt-appoints-alan-armstrong-as-us-senator.html",
+      "date": "2026-03-24",
+      "verified": true
+     },
+     {
+      "title": "Permitting reform talks fall apart in the Senate, deal punted until after midterms",
+      "publisher": "Deseret News",
+      "url": "https://www.deseret.com/politics/2026/09/24/permitting-reform-talks-fall-apart-in-senate/",
+      "date": "2026-09-24",
+      "verified": true
+     },
+     {
+      "title": "Senator Armstrong Praises Senate Vote to Advance Landmark Bipartisan Permitting Reform Legislation",
+      "publisher": "Office of Sen. Alan Armstrong",
+      "url": "https://www.armstrong.senate.gov/senator-armstrong-praises-senate-vote-to-advance-landmark-bipartisan-permitting-reform-legislation/",
+      "date": "2026-11-10",
+      "verified": true
+     }
+    ],
+    "quote": {
+     "text": "Tonight’s vote marks a major step forward. I applaud my colleagues on both sides of the aisle for coming together to advance meaningful permitting reforms",
+     "source_url": "https://www.armstrong.senate.gov/senator-armstrong-praises-senate-vote-to-advance-landmark-bipartisan-permitting-reform-legislation/",
+     "date": "2026-11-10"
+    }
+   }
+  },
+  "hakeem-jeffries": {
+   "reason": "Stance is the position on the September 30, 2026 Senate bill; the note about which stance was meant is folded into the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): newer quote from Post-election comments to Politico about the Senate bill, quoted as a fragment in a Center Square ar; the quoted fragment criticizes the bill but states no position, so the stance stays 'no clear public position'.",
+   "set": {
+    "position": "No public position on the Senate bill was found. He called the House-passed Ratepayer Protection Act 'a step forward' but said more needed to be done. On December 18, 2025, 195 of the 206 House Democrats voting opposed the SPEED Act.",
+    "quote": {
+     "text": "falls short in several areas",
+     "source_url": "https://justthenews.com/nation/states/center-square/democrats-midterm-gains-complicate-path-forward-permitting-bill",
+     "date": "2026-11-07"
+    },
+    "stance": "neutral",
+    "sources": [
+     {
+      "title": "Post-election comments to Politico about the Senate bill, quoted as a fragment in a Center Square article (Nov. 7)",
+      "publisher": "Just the News (The Center Square)",
+      "url": "https://justthenews.com/nation/states/center-square/democrats-midterm-gains-complicate-path-forward-permitting-bill",
+      "date": "2026-11-07",
+      "verified": true
+     },
+     {
+      "title": "Roll Call 356, H.R. 4776 (SPEED Act), On Passage",
+      "publisher": "Office of the Clerk, U.S. House of Representatives",
+      "url": "https://clerk.house.gov/Votes/2025356",
+      "date": "2025-12-18",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "brent-booker": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): newer quote from LIUNA press statement by General President Brent Booker on S. 5653; the quote states a position on the bill, so the stance is 'supports'.",
+   "set": {
+    "stance": "supports",
+    "position": "Told the Senate EPW Committee in January 2026 that LIUNA, representing more than 530,000 construction workers, has supported permitting reform for more than a decade and that fully permitted projects are routinely derailed by litigation. No LIUNA statement on the Senate bill was found.",
+    "quote": {
+     "text": "We urge lawmakers in both parties to seize this moment, pass the Bipartisan American Affordability and Jobs Act of 2026, and finally deliver meaningful permitting reform.",
+     "source_url": "https://www.liuna.org/news/story/liuna-general-president-brent-bookers-statement-on-permitting-reform",
+     "date": "2026-10-02"
+    },
+    "sources": [
+     {
+      "title": "LIUNA press statement by General President Brent Booker on S. 5653",
+      "publisher": "LIUNA",
+      "url": "https://www.liuna.org/news/story/liuna-general-president-brent-bookers-statement-on-permitting-reform",
+      "date": "2026-10-02",
+      "verified": true
+     },
+     {
+      "title": "Testimony of General President Brent Booker, Senate EPW Committee hearing, Part II",
+      "publisher": "U.S. Senate Committee on Environment and Public Works",
+      "url": "https://www.epw.senate.gov/public/_cache/files/a/9/a99fa191-51ec-433e-b7b1-ebee3409471a/BAB28A9720FCB677BECB159BF0F8F3D61C2E42BFE3B856E1EBC17A754B2464FE.01-28-2026-booker-testimony.pdf",
+      "date": "2026-01-28",
+      "verified": true
+     },
+     {
+      "title": "Hearing to Examine the Federal Environmental Review and Permitting Processes, Part II",
+      "publisher": "U.S. Senate Committee on Environment and Public Works",
+      "url": "https://www.epw.senate.gov/public/index.cfm/2026/1/hearing-to-improve-the-federal-environmental-review-and-permitting-processes-part-ii",
+      "date": "2026-01-28",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "lee-zeldin": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text.",
+   "set": {
+    "stance": "neutral",
+    "position": "EPA under Zeldin issued a May 2025 memorandum limiting states' and tribes' use of Clean Water Act Section 401 to water-quality purposes and proposed revised Section 401 rules in January 2026. EPA has not commented on the Senate bill."
+   }
+  },
+  "brent-gardner": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): newer quote from Americans for Prosperity press release after the 73-25 cloture vote, titled 'Congress cannot let thi; the quote states a position on the bill, so the stance is 'supports'.",
+   "set": {
+    "stance": "supports",
+    "position": "AFP celebrated House passage of the SPEED Act as the most significant NEPA reform in more than 50 years and urged the Senate to take it up. No AFP statement on the Senate bill was found.",
+    "quote": {
+     "text": "Energy powers nearly every part of our economy, and BAAJA would help expand energy supply and make life more affordable by cutting red tape that drives up costs throughout our economy, from housing to groceries to infrastructure.",
+     "source_url": "https://americansforprosperity.org/press-release/congress-cannot-let-this-moment-pass-we-must-fix-our-broken-permitting-system/",
+     "date": "2026-11-09"
+    },
+    "sources": [
+     {
+      "title": "Americans for Prosperity press release after the 73-25 cloture vote, titled 'Congress cannot let this moment pass. We mu",
+      "publisher": "Americans for Prosperity",
+      "url": "https://americansforprosperity.org/press-release/congress-cannot-let-this-moment-pass-we-must-fix-our-broken-permitting-system/",
+      "date": "2026-11-09",
+      "verified": true
+     },
+     {
+      "title": "Americans for Prosperity Celebrates Bipartisan Passage of the SPEED Act in the House",
+      "publisher": "Americans for Prosperity",
+      "url": "https://americansforprosperity.org/press-release/americans-for-prosperity-celebrates-bipartisan-passage-of-the-speed-act-in-the-house/",
+      "date": "2025-12-18",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "joe-manchin": {
+   "reason": "No statement on the Senate bill was found, so the stance is 'no position stated'; the earlier record stays in the text. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "stance": "neutral",
+    "position": "Co-wrote the 2024 Energy Permitting Reform Act with John Barrasso. It cleared the Senate Energy Committee 15-4 and never reached a floor vote. He has left office, and no statement from him on the Senate bill was found.",
+    "general_stance": "supports"
+   }
+  },
+  "liza-reed": {
+   "reason": "House style: the paraphrase repeated a register word from the quote, which is kept verbatim below it.",
+   "set": {
+    "position": "Niskanen backed the Senate bill for its transmission provisions and urged Congress to pass it. Reed testified at the March 2026 Senate Energy hearing on the grid."
+   }
+  },
+  "aidan-mackenzie": {
+   "reason": "House style: cut a tail that characterized a movement and added no fact.",
+   "set": {
+    "position": "Called the Senate deal the best permitting bill yet."
+   }
+  },
+  "rich-powell": {
+   "reason": "House style: the paraphrase borrowed the release's superlative without quotation marks.",
+   "set": {
+    "position": "CEBA backed the Senate bill for faster permitting and better transmission planning. It had criticized the December 2025 House floor changes to the SPEED Act."
+   }
+  },
+  "rodney-davis": {
+   "reason": "House style: shorter.",
+   "set": {
+    "position": "Said the Senate's progress toward a bipartisan deal brings the country closer to fixing a process that holds up energy, water, road, broadband and manufacturing projects, and urged Congress to act quickly. The Chamber's Global Energy Institute, led by Marty Durbin, has also pressed for permitting reform."
+   }
+  },
+  "jael-holzman": {
+   "set": {
+    "social": {}
+   },
+   "reason": "The X profile link returned 404 on 2026-10-01 and no working handle was found."
+  },
+  "josh-siegel": {
+   "reason": "He moved to Punchbowl News in late September 2026; his earlier employer was POLITICO, whose E&E News carried his August reporting.",
+   "set": {
+    "role": "Senior energy reporter, Punchbowl News",
+    "affiliation": "Punchbowl News (earlier POLITICO)",
+    "sources": [
+     {
+      "title": "Senators outline future of permitting talks",
+      "publisher": "E&E News by POLITICO",
+      "url": "https://www.eenews.net/articles/senators-outline-future-of-permitting-talks/",
+      "date": "2026-08-07",
+      "verified": true
+     },
+     {
+      "title": "Post by Joshua Siegel (@SiegelScribe) on the permitting deal, Sept. 30, 2026",
+      "publisher": "X",
+      "url": "https://x.com/SiegelScribe/status/2105273084173484140",
+      "date": "2026-09-30",
+      "verified": true
+     },
+     {
+      "title": "Punchbowl News hires Siegel to cover energy",
+      "publisher": "Talking Biz News",
+      "url": "https://talkingbiznews.com/media-news/punchbowl-news-hires-siegel-to-cover-energy/",
+      "date": "2026-09-28",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "daniel-palken": {
+   "reason": "The Heatmap podcast page does not carry the transcript the research agent summarized; neither the quote nor the summary could be found on the page. His entry rests only on that episode.",
+   "drop": true
+  },
+  "brett-guthrie": {
+   "reason": "Stance moved from neutral to mixed on 2026-10-07: at the Punchbowl Tech Summit he said he would love to see changes to the Senate bill's grid section, as posted by Punchbowl's Joshua Siegel. He has not endorsed or opposed the bill. 2026-11-16: the stance must rest on a quote made after the bill text was public (September 30, 2026). The June Ratepayer Protection Act quote was replaced with his October 7 words on the Senate bill's grid section, as posted by Joshua Siegel.",
+   "set": {
+    "stance": "mixed",
+    "position": "Backed the Ratepayer Protection Act as a way to build power for AI responsibly. POLITICO reported on Oct. 1 that he had not endorsed the Senate permitting bill. On Oct. 7 he said he would love to see changes to its grid section.",
+    "key_actions": [
+     "2026-06-24: Praised the Ratepayer Protection Act before the Energy and Commerce markup",
+     "2026-10-01: Reported by POLITICO as not yet endorsing the Senate deal",
+     "2026-10-07: Said at the Punchbowl Tech Summit that he would love to see changes to the Senate bill's grid section"
+    ],
+    "sources": [
+     {
+      "title": "The Mystery of the Ratepayer Protection Act",
+      "url": "https://heatmap.news/politics/ratepayer-protection-act-explained"
+     },
+     {
+      "title": "Senate bipartisan permitting deal faces a House buzz saw",
+      "url": "https://www.politico.com/news/2026/10/01/senate-bipartisan-permitting-deal-faces-house-buzz-saw-01102247"
+     },
+     {
+      "title": "X post by Joshua Siegel quoting Brett Guthrie",
+      "url": "https://x.com/SiegelScribe/status/2107892025182114178"
+     }
+    ],
+    "quote": {
+     "text": "we absolutely would love to see changes to the",
+     "source_url": "https://x.com/SiegelScribe/status/2107892025182114178",
+     "date": "2026-10-07"
+    }
+   }
+  },
+  "melanie-stansbury": {
+   "reason": "2026-10-20: On October 14 she said she cannot support the bill in its current form (Portuondo, X), which moves her from mixed to opposes. 2026-11-16: quote dated October 13 from the Punchbowl story it was read in.",
+   "set": {
+    "stance": "opposes",
+    "position": "Says she cannot support the bill in its current form, citing Tribal sovereignty and consultation.",
+    "key_actions": [
+     "2026-10-13: Told Punchbowl that Tribal sovereignty, community rights and the environment are her line in the sand",
+     "2026-10-14: Said she cannot support the bill in its current form"
+    ],
+    "sources": [
+     {
+      "title": "Martin Heinrich faces backlash from tribes over permitting deal",
+      "url": "https://punchbowl.news/article/energy/heinrich-faces-backlash-over-permitting-deal/"
+     },
+     {
+      "title": "Rep. Stansbury comes out against the bill",
+      "publisher": "X (Nico Portuondo)",
+      "url": "https://x.com/NicoPortuondo/status/2110422485111857425",
+      "date": "2026-10-14",
+      "verified": true
+     }
+    ],
+    "quote": {
+     "text": "tribal sovereignty, the rights of our communities, and the environment will always be my line in the sand",
+     "source_url": "https://punchbowl.news/article/energy/heinrich-faces-backlash-over-permitting-deal/",
+     "date": "2026-10-13"
+    }
+   }
+  },
+  "jon-husted": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it. 2026-11-16: quote dated 2026-09-17 from the coverage item with the same page. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "key_actions": [
+     "2026-07-16: Introduced S. 5028",
+     "2026-09-17: Sought unanimous consent",
+     "Urged Senate leaders to end debate on taking up the Ratepayer Protection Act on September 30"
+    ],
+    "quote": {
+     "text": "Ohio's economy is growing, and the grid has to keep up. We can't build Ohio's energy future and lower costs for working families if it takes up to a decade just to get a permit.",
+     "source_url": "https://www.husted.senate.gov/media/press-releases/husted-barrasso-host-permitting-reform-roundtable-in-columbus/",
+     "date": "2026-10-13"
+    },
+    "sources": [
+     {
+      "title": "Quoted in his Senate press release on a permitting reform roundtable in Columbus with Sen. Barrasso, at which participan",
+      "publisher": "Office of Sen. Jon Husted",
+      "url": "https://www.husted.senate.gov/media/press-releases/husted-barrasso-host-permitting-reform-roundtable-in-columbus/",
+      "date": "2026-10-13",
+      "verified": true
+     },
+     {
+      "title": "Husted release",
+      "url": "https://www.husted.senate.gov/media/press-releases/husted-bill-to-protect-americans-from-footing-the-bill-for-new-data-centers-blocked-from-passage/"
+     }
+    ],
+    "general_stance": "supports"
+   }
+  },
+  "teresa-leger-fernandez": {
+   "reason": "2026-11-16: newest quote from the person, copied from the coverage item 2026-10-24-repteresalf-x-nhpa, already checked by make quotes. The quote states a position, so the stance is 'opposes'. The quote's page is added to the sources.",
+   "set": {
+    "quote": {
+     "text": "I cannot support the Bipartisan American Affordability and Jobs Act in its current form.",
+     "source_url": "https://x.com/RepTeresaLF/status/2114006840979677187",
+     "date": "2026-10-24"
+    },
+    "stance": "opposes",
+    "sources": [
+     {
+      "title": "Statement opposing the bill over historic preservation",
+      "publisher": "X",
+      "url": "https://x.com/RepTeresaLF/status/2114006840979677187",
+      "date": "2026-10-24",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "frank-macchiarola": {
+   "reason": "2026-11-16: newest quote from the person, copied from the coverage item 2026-11-09-american-clean-power-acp-urges-senators-to, already checked by make quotes. The quote states a position, so the stance is 'supports'. The quote's page is added to the sources.",
+   "set": {
+    "quote": {
+     "text": "Today's vote is a critical step toward modernizing our outdated permitting process and getting ready-to-build clean energy projects moving.",
+     "source_url": "https://cleanpower.org/news/acp-urges-senators-to-move-permitting-reform-forward/",
+     "date": "2026-11-09"
+    },
+    "stance": "supports",
+    "sources": [
+     {
+      "title": "ACP Urges Senators to Move Permitting Reform Forward",
+      "publisher": "American Clean Power Association",
+      "url": "https://cleanpower.org/news/acp-urges-senators-to-move-permitting-reform-forward/",
+      "date": "2026-11-09",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "tim-pawlenty": {
+   "reason": "2026-11-16: newest quote from the person, copied from the coverage item 2026-11-09-solar-energy-industries-solar-and-storage-industry, already checked by make quotes. The quote's page is added to the sources.",
+   "set": {
+    "quote": {
+     "text": "Americans urgently need lower energy costs, a better electric grid and more energy made in the U.S.A. This bipartisan legislation delivers all three.",
+     "source_url": "https://seia.org/?p=18691",
+     "date": "2026-11-09"
+    },
+    "sources": [
+     {
+      "title": "Solar and Storage Industry Statement on Bipartisan Permitting Reform Bill Passing First Procedural Vote",
+      "publisher": "Solar Energy Industries Association",
+      "url": "https://seia.org/?p=18691",
+      "date": "2026-11-09",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "ben-schifman": {
+   "reason": "2026-11-16: newest quote from the person, copied from the coverage item 2026-10-13-ifp-baaja-protects-tribal-consultation, already checked by make quotes. The quote's page is added to the sources. 2026-11-16: quote dated October 13 from the Punchbowl story it was read in.",
+   "set": {
+    "quote": {
+     "text": "This was a pretty even compromise – changing around the edges some excesses of the 106 process, but writing into the law for the first time stuff that's important to tribes,",
+     "source_url": "https://punchbowl.news/article/energy/heinrich-faces-backlash-over-permitting-deal/",
+     "date": "2026-10-13"
+    }
+   }
+  },
+  "ira-matt": {
+   "reason": "2026-11-16: newest quote from the person, copied from the coverage item 2026-10-16-nathpo-heritage-not-a-bargaining-chip, already checked by make quotes. The quote's page is added to the sources.",
+   "set": {
+    "quote": {
+     "text": "Our heritage is not a bargaining chip, and the sovereignty and sacred places of Tribal Nations are not leverage for Senators’ backroom negotiations.",
+     "source_url": "https://nathpo.org/2026/10/16/nathpo-october-16th-2026-news-release/",
+     "date": "2026-10-16"
+    },
+    "sources": [
+     {
+      "title": "NATHPO to Senators: “Our Heritage Is Not a Bargaining Chip”",
+      "publisher": "National Association of Tribal Historic Preservation Officers",
+      "url": "https://nathpo.org/2026/10/16/nathpo-october-16th-2026-news-release/",
+      "date": "2026-10-16",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "jeff-merkley": {
+   "reason": "2026-11-16: newest quote from the person, copied from the coverage item 2026-11-10-common-dreams-days-after-midterm-blowout, already checked by make quotes. The quote's page is added to the sources.",
+   "set": {
+    "quote": {
+     "text": "It shortens timelines that make it hard-to-impossible for grassroots and community groups to raise concerns about projects.",
+     "source_url": "https://www.commondreams.org/news/senate-advances-permitting-reform",
+     "date": "2026-11-10"
+    },
+    "sources": [
+     {
+      "title": "Days After Midterm Blowout, 22 Democrats Join GOP to Advance 'Massive Giveaway' to Big Oil",
+      "publisher": "Common Dreams",
+      "url": "https://www.commondreams.org/news/senate-advances-permitting-reform",
+      "date": "2026-11-10",
+      "verified": true
+     },
+     {
+      "title": "Sen. Merkley Statement on Senate Permitting Legislation",
+      "publisher": "Office of Sen. Jeff Merkley",
+      "url": "https://www.merkley.senate.gov/sen-merkley-statement-on-senate-permitting-legislation/",
+      "date": "2026-11-09",
+      "verified": true
+     }
+    ]
+   }
+  },
+  "gabe-evans": {
+   "reason": "2026-11-16: quote dated 2026-09-16 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "My bipartisan Ratepayer Protection Act ensures large data centers pay for the infrastructure they require while giving states the flexibility to determine what works best for their communities.",
+     "source_url": "https://gabeevans.house.gov/media/press-releases/congressman-gabe-evans-bipartisan-ratepayer-protection-act-passes-house",
+     "date": "2026-09-16"
+    }
+   }
+  },
+  "kathy-castor": {
+   "reason": "2026-11-16: quote dated 2026-09-16 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "The bipartisan Ratepayer Protection Act is an important first step that can help lower costs for our neighbors back home and empower states to set additional, strict guardrails.",
+     "source_url": "https://gabeevans.house.gov/media/press-releases/congressman-gabe-evans-bipartisan-ratepayer-protection-act-passes-house",
+     "date": "2026-09-16"
+    }
+   }
+  },
+  "josh-hawley": {
+   "reason": "2026-11-16: quote dated 2026-02-11 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "American families should not have to shoulder the burden of the rising electricity costs produced by data centers in Missouri and across the country.",
+     "source_url": "https://www.hawley.senate.gov/hawley-blumenthal-introduce-bill-to-prevent-data-centers-from-increasing-electricity-costs-for-americans",
+     "date": "2026-02-11"
+    }
+   }
+  },
+  "paul-tonko": {
+   "reason": "2026-11-16: quote dated 2026-07-21 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "We are not doing what this moment demands of us,",
+     "source_url": "https://www.eenews.net/articles/house-committee-narrows-data-center-energy-bill-3/",
+     "date": "2026-07-21"
+    }
+   }
+  },
+  "byron-donalds": {
+   "reason": "2026-11-16: quote dated 2026-07-21 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "It’s in their interest to make sure that we can construct these centers, and I think the number one way you address and mitigate the concerns that people are having is to just ensure their utility bills aren’t going up in the process.",
+     "source_url": "https://fortune.com/2026/07/21/byron-donalds-ai-data-centers-florida-desantis/",
+     "date": "2026-07-21"
+    }
+   }
+  },
+  "lisa-blunt-rochester": {
+   "reason": "2026-11-16: quote dated 2026-10-01 from the coverage item with the same page. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): newer quote from Statement in her Senate press release titled 'Senator Blunt Rochester Opposes Senate Permitting Refo; the quote states a position on the bill, so the stance is 'opposes'.",
+   "set": {
+    "quote": {
+     "text": "My goals for this bill were to create a strong economy with clean energy, lower costs, and protect our health and environment. While I commend the work Senators Heinrich and Whitehouse put into the negotiations of this updated permitting reform package, and I’m grateful two of my bills were included, this bill still falls short.",
+     "source_url": "https://www.bluntrochester.senate.gov/news/press-releases/statement-senator-blunt-rochester-opposes-senate-permitting-reform-bill/",
+     "date": "2026-11-09"
+    },
+    "stance": "opposes",
+    "sources": [
+     {
+      "title": "Statement in her Senate press release titled 'Senator Blunt Rochester Opposes Senate Permitting Reform Bill', on the Bip",
+      "publisher": "Office of Sen. Lisa Blunt Rochester",
+      "url": "https://www.bluntrochester.senate.gov/news/press-releases/statement-senator-blunt-rochester-opposes-senate-permitting-reform-bill/",
+      "date": "2026-11-09",
+      "verified": true
+     },
+     {
+      "title": "Blunt Rochester release",
+      "url": "https://www.bluntrochester.senate.gov/news/press-releases/news-senators-blunt-rochester-curtis-introduce-bills-to-help-public-understand-impacts-of-data-center/"
+     }
+    ]
+   }
+  },
+  "john-curtis": {
+   "reason": "2026-11-16: quote dated 2026-10-01 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "Americans are rightly skeptical when a large company tells them not to worry about the impacts of a new data center in their community,",
+     "source_url": "https://www.bluntrochester.senate.gov/news/press-releases/news-senators-blunt-rochester-curtis-introduce-bills-to-help-public-understand-impacts-of-data-center/",
+     "date": "2026-10-01"
+    }
+   }
+  },
+  "angus-king": {
+   "reason": "2026-11-16: quote dated 2026-09-30 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "All the issues are solved in concept",
+     "source_url": "https://www.politico.com/live-updates/2026/09/30/congress/one-day-more-01098791",
+     "date": "2026-09-30"
+    }
+   }
+  },
+  "jarrod-agen": {
+   "reason": "2026-11-16: quote dated 2026-06-10 from the coverage item with the same page. 2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "quote": {
+     "text": "We’re not going to give bad projects at the cost of good projects",
+     "source_url": "https://www.politico.com/newsletters/power-switch/2026/06/10/special-edition-politicos-energy-summit-kicks-off-hot-permitting-summer-00957736",
+     "date": "2026-06-10"
+    },
+    "general_stance": "supports"
+   }
+  },
+  "ari-peskoe": {
+   "reason": "2026-11-16: quote dated 2026-06-23 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "largely symbolic",
+     "source_url": "https://heatmap.news/politics/ratepayer-protection-act-explained",
+     "date": "2026-06-23"
+    }
+   }
+  },
+  "alex-epstein": {
+   "reason": "2026-11-16: quote dated 2026-05-22 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "I’m against any sort of technology-related crackdown of any kind by any administration",
+     "source_url": "https://www.eenews.net/articles/wright-meets-with-republicans-on-permitting-but-deal-remains-elusive-as-ever/",
+     "date": "2026-05-22"
+    }
+   }
+  },
+  "rob-gramlich": {
+   "reason": "2026-11-16: quote dated 2026-10-01 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "The transmission title as well as the impact of the other sections on transmission development are very well-crafted.",
+     "source_url": "https://www.utilitydive.com/news/senate-permitting-bill-would-expand-federal-role-in-electric-transmission-s/831886/",
+     "date": "2026-10-01"
+    }
+   }
+  },
+  "devin-hartman": {
+   "reason": "2026-11-16: quote dated 2026-10-01 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "This is what stakeholders have been working on — permitting and transmission reform — for the last several Congresses",
+     "source_url": "https://www.utilitydive.com/news/senate-permitting-bill-would-expand-federal-role-in-electric-transmission-s/831886/",
+     "date": "2026-10-01"
+    }
+   }
+  },
+  "nathaniel-keohane": {
+   "reason": "2026-11-16: quote dated 2026-09-30 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "Really simply, we need to build more energy infrastructure in this country... We need to do that faster, and these reforms will help.",
+     "source_url": "https://www.canarymedia.com/articles/transmission/senate-permitting-bill-power-lines",
+     "date": "2026-09-30"
+    }
+   }
+  },
+  "greg-werkheiser": {
+   "reason": "2026-11-16: quote dated 2026-10-15 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "It will effectively rewrite the National Historic Preservation Act in ways that, for all intents and purposes, gut its meaning and protections for hundreds of thousands of sites across the country,",
+     "source_url": "https://www.npr.org/2026/10/15/nx-s1-6001504/section-106-historic-preservation-act-threats-anniversary",
+     "date": "2026-10-15"
+    }
+   }
+  },
+  "terry-klein": {
+   "reason": "2026-11-16: quote dated 2026-10-14 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "in the context of historic preservation, it does exactly the opposite",
+     "source_url": "https://www.washingtontimes.com/news/2026/oct/14/rush-cut-permitting-red-tape-runs-law-protect-americas-historic-sites/",
+     "date": "2026-10-14"
+    }
+   }
+  },
+  "roger-wicker": {
+   "reason": "2026-11-16: quote dated 2026-10-13 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "would fundamentally update the way the government approves new domestic energy and infrastructure projects.",
+     "source_url": "https://www.wicker.senate.gov/2026/10/13/wicker-backs-landmark-permit-reform-bill/",
+     "date": "2026-10-13"
+    }
+   }
+  },
+  "brandon-tatum": {
+   "reason": "2026-11-16: quote dated 2026-10-01 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "The National Governors Association and its partners are encouraged by the introduction of the Bipartisan American Affordability and Jobs Act of 2026 and look forward to working with Congress to further develop this legislation.",
+     "source_url": "https://www.nga.org/?p=81333",
+     "date": "2026-10-01"
+    }
+   }
+  },
+  "bill-owens": {
+   "reason": "2026-11-16: quote dated 2026-10-01 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "NAHB applauds Senators Lee, Capito, Heinrich and Whitehouse and for their leadership and bipartisan approach to crafting the most meaningful reforms in decades to several key federal environmental permitting programs.",
+     "source_url": "https://www.nahb.org/news-and-economics/press-releases/2026/10/nahb-applauds-bipartisan-american-affordability-and-jobs-act",
+     "date": "2026-10-01"
+    }
+   }
+  },
+  "joshua-bolten": {
+   "reason": "2026-11-16: quote dated 2026-10-07 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "Business Roundtable strongly supports the Bipartisan American Affordability and Jobs Act of 2026.",
+     "source_url": "https://www.epw.senate.gov/public/index.cfm/2026/10/what-they-re-saying-bipartisan-permitting-reform-will-deliver-cheaper-energy-more-jobs-responsible-growth",
+     "date": "2026-10-07"
+    }
+   }
+  },
+  "xan-fishman": {
+   "reason": "2026-11-16: quote dated 2026-10-07 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "This bill would fix our permitting processes so that we can review and build efficiently, reducing costs, improving quality of life, growing our economy, and improving economic outcomes.",
+     "source_url": "https://www.epw.senate.gov/public/index.cfm/2026/10/what-they-re-saying-bipartisan-permitting-reform-will-deliver-cheaper-energy-more-jobs-responsible-growth",
+     "date": "2026-10-07"
+    }
+   }
+  },
+  "bill-mckibben": {
+   "reason": "2026-11-16: quote dated 2026-10-13 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "It would be highly ironic if the first action Congress took after an election largely defined by opposition to data centers would be to make it easier to build them,",
+     "source_url": "https://biologicaldiversity.org/w/news/press-releases/185-groups-slam-permitting-bills-sweetheart-deal-for-data-centers-2026-10-13/",
+     "date": "2026-10-13"
+    }
+   }
+  },
+  "neil-bradley": {
+   "reason": "2026-11-16: quote dated 2026-10-15 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "Congress should seize this bipartisan opportunity and send the bill to the President's desk as soon as possible",
+     "source_url": "https://www.uschamber.com/assets/documents/261013_Hill_Support-for-American-Affordability-and-Jobs-Act-of-2026_EPW-ENR_Clean.pdf",
+     "date": "2026-10-15"
+    }
+   }
+  },
+  "greg-gianforte": {
+   "reason": "2026-11-16: quote dated 2026-10-01 from the coverage item with the same page.",
+   "set": {
+    "quote": {
+     "text": "Republican governors urge Congress to act swiftly, pass meaningful permitting reform, and send this legislation to President Trump's desk.",
+     "source_url": "https://missoulian.com/news/community/article_8c2bc906-1e54-5dd6-aac9-63436a1e716e.html",
+     "date": "2026-10-01"
+    }
+   }
+  },
+  "laura-swett": {
+   "reason": "2026-11-16 quote sweep (data/research/sweeps/2026-11-16): the quote supports permitting reform but names no position on this bill, so the bill stance stays neutral and the page says the person supports permitting reform generally.",
+   "set": {
+    "quote": {
+     "text": "we need durable, consistent, efficient regulatory frameworks for permitting new infrastructure.",
+     "source_url": "https://www.utilitydive.com/news/ferc-gas-pipeline-lng-blanket-authorization-permitting-reform/833234/",
+     "date": "2026-10-15"
+    },
+    "sources": [
+     {
+      "title": "Said at FERC's monthly meeting on Oct. 15, 2026, per Utility Dive (published Oct. 16), which reports she was encouraged ",
+      "publisher": "Utility Dive",
+      "url": "https://www.utilitydive.com/news/ferc-gas-pipeline-lng-blanket-authorization-permitting-reform/833234/",
+      "date": "2026-10-15",
+      "verified": true
+     },
+     {
+      "title": "Trump taps Swett to lead FERC",
+      "publisher": "Utility Dive",
+      "url": "https://www.utilitydive.com/news/trump-taps-swett-to-lead-ferc/803735/",
+      "date": "2025-10-24",
+      "verified": true
+     }
+    ],
+    "general_stance": "supports"
+   }
+  },
+  "thomas-hochman": {
+   "reason": "The X post returned HTTP 404 on 2026-12-04 from the oEmbed endpoint (another post answered 200 the same minute), and Wayback holds no capture; the post is gone, so the record has no source to link. His profile rested only on this thread.",
+   "drop": true
+  }
+ },
+ "media": {
+  "2026-09-30-niskanen-center-supports-affordability-jobs-act": {
+   "reason": "House style: plain verb in place of caption register.",
+   "set": {
+    "summary": "Niskanen Center supports the bill and calls its transmission planning and siting provisions the most consequential congressional transmission policy in two decades."
+   }
+  },
+  "2025-12-19-bpc-whats-in-the-speed-act": {
+   "reason": "House style: plain verb in place of caption register.",
+   "set": {
+    "summary": "BPC issue brief, updated for the House-passed text, explaining the SPEED Act's changes to NEPA procedures and judicial review."
+   }
+  },
+  "2025-02-19-youtube-epw-gop-capito-consensus-nepa-permitting-reform": {
+   "reason": "House style: plain verb in place of caption register.",
+   "set": {
+    "summary": "Capito's remarks at an EPW hearing on improving federal environmental review and permitting processes, noting agreement across the committee on the need for legislation."
+   }
+  },
+  "2026-06-23-heatmap-the-mystery-of-the-ratepayer-protection-act": {
+   "reason": "House style: no unnamed attribution; the analysts' point is dropped and the named source kept.",
+   "set": {
+    "summary": "Explains why hyperscalers back the bill. Harvard's Ari Peskoe calls its PURPA standard largely symbolic because Congress cannot force state regulators to act."
+   }
+  },
+  "2026-06-18-heatmap-heinrich-interview-sunzia-and-permitting-reform": {
+   "reason": "House style: cut the intensifier, keep the fact.",
+   "set": {
+    "summary": "In an interview marking SunZia's completion, Heinrich said he was working to get to yes and that transmission is an essential piece of a balanced package that could reach 65 or 70 votes."
+   }
+  },
+  "2026-09-28-politico-senate-negotiators-reach-deal-on-permitting-text": {
+   "reason": "Same story as the held Yahoo syndication, which is readable in full; this copy was read only as a preview.",
+   "drop": true
+  },
+  "2026-08-03-heatmap-shift-key-heinrich-and-granholm": {
+   "reason": "The Heatmap podcast page does not carry the transcript the research agent summarized; neither the quote nor the summary could be found on the page.",
+   "drop": true
+  },
+  "2026-07-29-heatmap-shift-key-what-a-permitting-reform-deal-could-look-like": {
+   "reason": "The Heatmap podcast page does not carry the transcript the research agent summarized; neither the quote nor the summary could be found on the page.",
+   "drop": true
+  },
+  "2026-10-05-coalition-letter-opposing-permitting-package": {
+   "reason": "Positions page, 2026-10-18: letter metadata read from the PDF. The signature block lists 222 organizations; the letter itself gives no count.",
+   "set": {
+    "letter": {
+     "to": "Senate Minority Leader Schumer and House Minority Leader Jeffries",
+     "signer_count": 222,
+     "signers_sample": [
+      "Center for Biological Diversity",
+      "Food & Water Watch",
+      "Friends of the Earth Action",
+      "Greenpeace USA",
+      "Defenders of Wildlife",
+      "Earthworks",
+      "Clean Water Action",
+      "WildEarth Guardians"
+     ],
+     "ask": "Do not support or move the Senate permitting bill in the remaining months of this Congress."
+    }
+   }
+  },
+  "2026-04-16-welc-73-western-groups-no-deal-with-devil-on-permit-reform": {
+   "reason": "Positions page, 2026-10-18: letter metadata from the Western Environmental Law Center release. The sector value follows the vocabulary.",
+   "set": {
+    "sector": "environmental_group",
+    "letter": {
+     "to": "Schumer, Heinrich, Whitehouse and Jeffries",
+     "signer_count": 73,
+     "signers_sample": [
+      "Western Environmental Law Center"
+     ],
+     "ask": "Reconsider pursuing permitting legislation under the current Congress and administration."
+    }
+   }
+  },
+  "2026-09-30-ap-abc-news-senate-reaches-bipartisan-deal-permitting": {
+   "reason": "2026-10-20: ABC News's copy of the AP story now returns 404. PBS NewsHour carries the same Matthew Daly story with the quote intact and is readable by script (Sen. Capito's reprint renders the article only in a browser).",
+   "set": {
+    "url": "https://www.pbs.org/newshour/politics/senate-reaches-bipartisan-deal-on-permitting-bill-to-speed-approvals-of-new-energy-projects",
+    "outlet": "Associated Press (via PBS NewsHour)"
+   }
+  },
+  "2026-10-27-duckworth-doe-awards": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "title": "Four senators seek restored grants before Senate considers taking up the bill",
+    "summary": "Tammy Duckworth, Ron Wyden, Jeff Merkley and Ed Markey asked the bill’s sponsors to secure the release of canceled Energy Department grants before the Senate decides on November 9 whether to end debate on taking up the permitting bill. They did not commit to supporting that motion."
+   }
+  },
+  "2026-10-22-siegelscribe-x-dod-wind": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "A White House official says the Defense Department advanced two wind projects in Maine and South Dakota, with more to come, as the administration seeks Democratic support for the permitting bill."
+   }
+  },
+  "2026-10-22-rollcall-aides-seek-industry-aid": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Top aides to the four lead senators told an ACORE conference that the bill is a compromise and asked developers to speak up before the November 9 decision on ending debate on whether to take up the permitting bill. Roll Call also reports Democratic concern over offshore wind filings and House GOP skepticism."
+   }
+  },
+  "2026-10-16-tribal-claim-vs-fact": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "A 17-page paper under the logos of NATHPO, NCAI, AAIA, NARF and Cultural Heritage Partners checks nine supporter claims about Title III against the bill text and asks senators to remove Title III or reject the bill."
+   }
+  },
+  "2026-10-15-senate-floor-log-h-r-2347-cloture": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "The floor log lists pro forma sessions through November 5, the Senate's return on November 9 at 3:00 p.m. and a decision on whether to end debate on taking up H.R. 2347, the vehicle for the permitting bill."
+   }
+  },
+  "2026-10-12-heatmap-huffman-wants-changes-bill": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Rep. Jared Huffman tells Heatmap that Congress would wait until after the election to consider the permitting bill and says its judgment-fund provision could pay developers without approving their projects."
+   }
+  },
+  "2026-10-11-wv-metronews-capito-white-house-wind-solar": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Capito tells MetroNews the White House has made concessions on wind and solar projects and that leaders promised to put permitting reform first when the Senate reconvened."
+   }
+  },
+  "2026-10-09-heatmap-data-centers-permitting-collide": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Reports that LCV, NRDC, Wilderness Society and Earthjustice are pressing the data center fight as the Senate prepares to consider whether to take up the permitting bill, and weighs the case that the bill speeds gas-fired data centers through federal land and pipeline permits."
+   }
+  },
+  "2026-10-02-blue-dog-coalition-floor-vote-call": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "The House Blue Dog Coalition backs the Senate bill, notes that it carries parts of the SPEED Act, and asks House and Senate leaders to bring the permitting bill before both chambers in November."
+   }
+  },
+  "2026-10-01-heatmap-am-permitting-reform-bill-dropped": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "The morning newsletter's lead item reports the 417-page bill and links Heatmap's explainer. It says the bill would change how data centers are built and whether transmission lines get constructed, then focuses on passage odds: House Democrats are weighing whether to wait past the November election, and a Republican source says the House will not return to consider the permitting bill before the election."
+   }
+  },
+  "rollcall-2026-09-30-voluntary-rpa": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Four Democrats joined Republicans in the 57-43 Senate vote to end debate on whether to take up the Ratepayer Protection Act. The motion needed 60 votes. Schumer objected that states need only consider the proposed standard, starting within a year and finishing within two."
+   }
+  },
+  "heinrich-2026-09-30-statement-rpa-vote": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Heinrich explains why he voted against ending debate on whether to take up the Ratepayer Protection Act and points to the GRID Savings Act."
+   }
+  },
+  "cnn-2026-09-30-rpa-senate-vote": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "CNN covers the failed Senate motion to end debate on taking up the Ratepayer Protection Act and the Husted-Brown race in Ohio. Democrats called the standard optional and without enforcement."
+   }
+  },
+  "cnbc-2026-09-30-rpa-senate-vote": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Reports the 57-43 Senate vote that fell short of ending debate on whether to take up the Ratepayer Protection Act, Warren's call for a moratorium, and that Heinrich blocked the unanimous-consent request earlier in September."
+   }
+  },
+  "2026-09-30-wv-metronews-capito-colleagues-praise-deal": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Reports Sen. Capito and her Republican and Democratic co-negotiators announcing the permitting deal and calling for the Senate to take up their bill after the midterm elections."
+   }
+  },
+  "2026-09-30-the-hill-senators-reach-bipartisan-deal-permitting": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Reports the four senators announced the deal and want the Senate to take up the bill after the election, that Whitehouse says wind and solar permitting under the Trump administration remains unresolved, and that a White House official expressed support."
+   }
+  },
+  "2026-09-30-politico-capitol-agenda-one-day-more": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Live-update page for the day the bill text was due and the Senate considered ending debate on whether to take up the Ratepayer Protection Act. A summary of the permitting package had circulated and senators wanted the text, especially on issues that could determine support for the permitting package after the election. The motion to end debate on taking up the Ratepayer Protection Act fell three votes short, 57-43; four Democrats joined all Republicans in favor."
+   }
+  },
+  "2026-09-30-green-tape-permitting-grand-bargain-is-here": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Hochman walks through each title of the bill and calls it more aggressive than he expected on both grid and conventional permitting reform. He highlights the 150-day NEPA limitations period, the end of injunctions and vacatur for NEPA-only claims, new revocation limits with damages, FERC backstop siting without a designated corridor, and the state referral power over local transmission spending. He expects both chambers to consider the permitting deal after the election. His account of the NEPA remedies, revocation damages and FERC siting matches the text (sections 1110, 1401 and 2101)."
+   }
+  },
+  "2026-09-30-cnbc-senators-clinch-construction-permitting-deal": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Reports senators reached the permitting deal just before leaving for the midterm recess, that the bill makes data center developers pay their own transmission costs, and that negotiators want the Senate to take up the permitting deal first after the election."
+   }
+  },
+  "2026-09-29-politico-senate-negotiators-reach-deal-permitting-text": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Reports Senate negotiators from both parties reached a deal on bill text, with release expected that week but did not expect the Senate to take up the deal before recess."
+   }
+  },
+  "2026-09-29-politico-democrats-gear-up-to-oppose-data-center-legislation": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Senate Democrats prepared to block the Wednesday motion to end debate on taking up the House-passed Ratepayer Protection Act. Schumer called it a fraud and pointed to the Van Hollen and Heinrich bills as stronger options."
+   }
+  },
+  "2026-09-24-roll-call-permitting-bill-off-until-after-midterms": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Reports Whitehouse saying the Senate will likely wait until November to take up a permitting deal and that negotiators were close to finalizing text."
+   }
+  },
+  "2026-09-24-politico-permitting-wont-get-vote-ahead-of-election": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Senate negotiators did not close a deal that week, so the Senate would wait until after the elections to consider a permitting deal. Democrats wanted more review time and firmer assurances that the administration would stop attacking clean energy projects. The story lists Section 401, NEPA limits and NHPA as likely parts of any package."
+   }
+  },
+  "2026-09-17-politico-pro-permitting-talks-reach-final-stages": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Capito said a deal was very close and Whitehouse said talks were in their final wrap-up, with the hardest issues resolved last. Capito conceded Senate consideration of the permitting deal could slip a week from the timeline she and Thune had set."
+   }
+  },
+  "2026-07-21-politico-power-switch-can-congress-get-behind-this-data-center-bill": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "After the House Energy and Commerce Committee voted 52-0 to advance the Ratepayer Protection Act, the newsletter notes the bill echoes a voluntary White House pledge and has a shot in the Senate, though Mike Lee had called data center legislation not a priority. It also reports Sen. David McCormick in line to chair the Energy Committee next Congress."
+   }
+  },
+  "2026-07-13-politico-where-the-permitting-talks-stand": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Negotiators agreed on the broad contours but were haggling over details. A Democrat close to the talks said Republicans made a broad offer before the July Fourth recess covering faster environmental and historic preservation reviews, some transmission permitting and GOP priorities. Democrats wanted stronger transmission and limits on the president's power to cancel permits, and advocates worried Congress would wait until after the election to consider a permitting deal."
+   }
+  },
+  "2026-06-25-ee-news-data-center-energy-bill-hits-speed-bump": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "Frank Pallone's call for a national data center moratorium overshadowed House Energy and Commerce Committee consideration of whether to advance the Ratepayer Protection Act. The bill would require states to consider a federal cost standard that state regulators could reject. Google, Microsoft and the Data Center Coalition backed it; environmental groups opposed it."
+   }
+  },
+  "2026-05-22-ee-news-wright-meets-with-republicans-on-permitting": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "After a dinner of the four Senate committee leaders and a separate Wright dinner with Republicans, E&E reported broad support for a deal but no clear path. Heinrich said the administration's stalled solar, wind and battery permits were the biggest threat. Whitehouse said Democrats would decide within their caucus whether to back a permitting deal before bringing one to the floor."
+   }
+  },
+  "2025-11-25-heatmap-trump-is-the-biggest-wild-card-in-permitting-reform": {
+   "reason": "Name the measure and decision; distinguish taking up a bill from passing it.",
+   "set": {
+    "summary": "After the House Natural Resources Committee voted 25-18 to advance the SPEED Act, Holzman reports that Democrats in both chambers would not back a deal without limits on the president's power over wind and solar permits. Reps. Levin and Casten proposed a parity rule between fossil and non-fossil projects; Golden's no-rescission language was added in committee."
+   }
+  },
+  "2026-10-26-thomashochman-x-survey-scope": {
+   "reason": "The X post returned HTTP 404 on 2026-11-15 from x.com and from the oEmbed endpoint; the post is gone, so the item has no source to link.",
+   "drop": true
+  },
+  "2026-10-15-npr-section-106-threat-anniversary": {
+   "reason": "Editorial audit 2026-11-16: the site's own wording judged or characterized; restated as a plain fact or attributed to the source.",
+   "set": {
+    "summary": "NPR reports on the bill's Section 106 changes, quotes NATHPO's executive director, and says Tribal groups sent Senate leaders a letter the week before."
+   }
+  },
+  "2026-10-14-heatmap-mini-marine-power": {
+   "reason": "Editorial audit 2026-11-16: the site's own wording judged or characterized; restated as a plain fact or attributed to the source.",
+   "set": {
+    "summary": "Heatmap reports that the bill's marine and hydrokinetic licensing provisions apply to small wave, tidal and river-current projects."
+   }
+  },
+  "2026-06-09-ee-news-debate-over-preservation-law-tripping-up-permitting-talks": {
+   "reason": "Editorial audit 2026-11-16: the site's own wording judged or characterized; restated as a plain fact or attributed to the source.",
+   "set": {
+    "summary": "E&E News reported that Mike Lee's push to change the National Historic Preservation Act was tripping up the talks. Lee wanted limits on lawsuits; some Democrats were wary because the law matters to tribes and preservation groups. Heinrich said the aim was to preserve the law's intent while making reviews more predictable."
+   }
+  },
+  "2025-10-23-ee-news-whitehouse-threatens-to-blow-up-permitting-talks": {
+   "reason": "Editorial audit 2026-11-16: the site's own wording judged or characterized; restated as a plain fact or attributed to the source.",
+   "set": {
+    "summary": "At an EPW hearing Whitehouse said it made little sense to pursue bipartisan permitting reform while the administration would not faithfully execute the law, citing the Revolution Wind stop-work order and canceled solar approvals. He also said he might oppose routine water and highway bills."
+   }
+  },
+  "2026-10-21-nationaltrust-coalition-letter-post": {
+   "reason": "2026-11-22 section-refs pass (data/research/sweeps/2026-11-22): stance on the bill re-read from the page; backs faster, more predictable reviews and objects only to the historic preservation provisions.",
+   "set": {
+    "stance": "mixed"
+   }
+  },
+  "2026-11-06-center-for-climate-new-nationwide-analysis-bipartisan": {
+   "reason": "2026-11-22 section-refs pass (data/research/sweeps/2026-11-22): stance on the bill re-read from the page; a modeling release that argues for the bill.",
+   "set": {
+    "stance": "supports"
+   }
+  },
+  "2026-11-16-canary-media-permitting-reform-is-a-big-controversial-bet-fo": {
+   "reason": "2026-11-22 section-refs pass (data/research/sweeps/2026-11-22): stance on the bill re-read from the page; a news analysis that sets out both sides and takes none.",
+   "set": {
+    "stance": "reporting"
+   }
+  },
+  "2026-11-20-heatmap-the-permitting-bill-s-next-battleground": {
+   "reason": "2026-11-22 section-refs pass (data/research/sweeps/2026-11-22): stance on the bill re-read from the page; a news analysis of the House vote count that quotes both sides and takes none.",
+   "set": {
+    "stance": "reporting"
+   }
+  },
+  "2026-11-20-american-enterprise-institut-baaja-now-or-baaja-later": {
+   "reason": "2026-11-22 section-refs pass (data/research/sweeps/2026-11-22): stance on the bill re-read from the page; the piece ends \"Pass BAAJA now.\".",
+   "set": {
+    "stance": "supports"
+   }
+  },
+  "2026-11-10-congressional-record-senate-congressional-record-senate-november": {
+   "reason": "2026-11-22 section-refs pass (data/research/sweeps/2026-11-22): stance on the bill re-read from the page; the full Senate daily Record for the day, which takes no position.",
+   "set": {
+    "stance": "reporting"
+   }
+  },
+  "2026-11-14-x-thomashochman-only-56-percent-opposed-the-bill-incredible": {
+   "reason": "The X post returned HTTP 404 on 2026-11-30 from x.com and from the oEmbed endpoint; the post is gone, so the item has no source to link.",
+   "drop": true
+  },
+  "2026-11-19-x-thomashochman-senator-merkley-is-currently-on-the-floor-implying-th": {
+   "reason": "The X post returned HTTP 404 on 2026-11-30 from x.com and from the oEmbed endpoint; the post is gone, so the item has no source to link.",
+   "drop": true
+  },
+  "2026-10-19-hochman-x-nhpa-thread": {
+   "reason": "The X post returned HTTP 404 on 2026-12-04 from the oEmbed endpoint (another post answered 200 the same minute), and Wayback holds no capture; the post is gone, so the record has no source to link.",
+   "drop": true
+  },
+  "2026-11-18-x-aidanrmackenzie-baaja-is-not-a-blank-check-in-fact-it-does-not-give": {
+   "reason": "The X post returned HTTP 404 on 2026-12-18 from x.com and from the oEmbed endpoint (another post answered 200 the same minute); the post is gone, so the item has no source to link.",
+   "drop": true
+  },
+  "2026-11-17-x-aidanrmackenzie-senator-merkley-s-sign-is-false-baaja-do": {
+   "reason": "The X post returned HTTP 404 on 2026-12-18 from x.com and from the oEmbed endpoint (another post answered 200 the same minute); the post is gone, so the item has no source to link.",
+   "drop": true
+  },
+  "2026-10-22-aidanrmackenzie-x-certainty-thread": {
+   "reason": "The X post returned HTTP 404 on 2026-12-18 from x.com and from the oEmbed endpoint (another post answered 200 the same minute); the post is gone, so the item has no source to link.",
+   "drop": true
+  }
+ }
+}

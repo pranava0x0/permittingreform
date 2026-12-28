@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.local
+credentials.json
+secrets/
+
+# caches and build scratch
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.test-artifacts/
+
+# fetched pages: reproducible from the URLs, large, and third-party content
+data/cache/
+
+# UAT captures: reproducible with tools/uat_shots.py
+uat-screenshots/
+data/research/claims_draft.json
+
+# session handoff notes: machine-local, they hold personal paths
+.sessions/

@@ -1,0 +1,1735 @@
+{
+ "agencies": {
+  "ceq": {
+   "overview": "CEQ comes out of the bill with three jobs it does not have today: referee of NEPA lead-agency fights and interagency disputes (with final, unreviewable orders), builder of the eNEPA data standards, prototype tools and ePermit system, and keeper of a deadline-performance record it reports to Congress. It also creates the Tracker entries the Permitting Council fills, and transfers money from a new $20 million a year Permitting Improvement Fund. Its NEPA and permitting staff would likely carry the referee, reporting and procedure work; the Permitting Innovation Center it set up in April 2025 would likely carry the technology work.",
+   "offices": [
+    {
+     "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+     "what": "It would likely draft the Chairman's lead-agency designations and dispute orders (with the General Counsel), the annual deadline compilation and recommendations, the performance measures, the work to standardize agency procedures, and Fund transfers. It wrote CEQ's 2025 guidance telling agencies how to rewrite their procedures after CEQ removed its own NEPA regulations, so it is already the office agencies call.",
+     "actions": [
+      "1102-2",
+      "1103-2",
+      "1103-3",
+      "1104-1",
+      "1106-3",
+      "1106-9",
+      "1106-30",
+      "1106-31",
+      "1106-33",
+      "1106-35",
+      "1106-36",
+      "1108-1",
+      "1108-2",
+      "1121-12",
+      "1121-14",
+      "1121-15",
+      "1133-1",
+      "1302-3",
+      "1304-5",
+      "1503-1",
+      "1602-15",
+      "2103-14",
+      "2212-2",
+      "2213-2",
+      "2213-5",
+      "2214-1",
+      "2221-1",
+      "2229-1",
+      "2234-4",
+      "2301-12",
+      "2301-20",
+      "2301-29"
+     ]
+    },
+    {
+     "office": "Permitting Innovation Center",
+     "what": "It would likely own section 209: data standards, implementation guidance, prototype tools, the shared-services pilot, the ePermit system and help to Congress on using the portal. CEQ created it under the April 2025 permitting technology memorandum, staffed with support from GSA's Technology Transformation Services, and its first tool (CE Explorer) is already a public list of agency categorical exclusions, which is close to the record section 109(b) now requires.",
+     "actions": [
+      "1108-3",
+      "1121-1",
+      "1121-2",
+      "1121-3",
+      "1121-5",
+      "1121-6",
+      "1121-7",
+      "1121-8",
+      "1121-9",
+      "1121-11",
+      "1121-13",
+      "1132-1",
+      "1132-2"
+     ]
+    }
+   ],
+   "gaps": [
+    "1121-13: CEQ has no contracting office of its own; contracts would likely run through the Executive Office of the President's Office of Administration or an interagency agreement with GSA, so the authority is CEQ's but the paperwork sits elsewhere.",
+    "1132-2: the Chairman creates each Tracker entry but the Permitting Council's Executive Director posts the content, so the split between CEQ and the Council for one database is unusual and could slip.",
+    "1106-31: a dispute order counts as full compliance with every interagency consultation (ESA, section 106 and others); placing the drafting in the NEPA staff is a guess, since the General Counsel would likely insist on owning orders that stand in for other statutes."
+   ]
+  },
+  "fpisc": {
+   "overview": "The bill gives the Permitting Council one new job: run the Environmental Review and Permitting Tracker as part of its Permitting Dashboard, covering every EIS and every late EA, not only FAST-41 covered projects. It is also consulted on the eNEPA standards, tools and annual report, and the BLM Geothermal Ombudsman must coordinate with it. All of this would likely sit in the Executive Director's office, which already runs the Dashboard; there is no other office to name.",
+   "offices": [
+    {
+     "office": "Office of the Executive Director",
+     "what": "It maintains the Permitting Dashboard and FAST-41 permitting timetables today, so it would likely build and post the Tracker, merge covered-project entries, and represent the Council in CEQ's eNEPA consultations.",
+     "actions": [
+      "1132-1",
+      "1132-3",
+      "1132-4",
+      "1121-1",
+      "1121-6",
+      "1121-14",
+      "2224-3",
+      "1102-1",
+      "1102-2",
+      "1106-2",
+      "1106-3",
+      "1106-5",
+      "1106-30",
+      "1121-12",
+      "1132-2",
+      "2101-8",
+      "2213-1"
+     ]
+    }
+   ],
+   "gaps": [
+    "1132-1: the Tracker reaches every project with an EIS, far beyond the FAST-41 covered projects the Dashboard tracks today, and the bill adds no money for it; the Council's Environmental Review Improvement Fund was built around covered projects."
+   ]
+  },
+  "achp": {
+   "overview": "The bill shortens and restructures section 106 review: agencies run their own clocks, ACHP gives formal advisory comments within 45 days when consultation fails, and its comments close the agency's obligations. ACHP also becomes a named key permitting agency under NEPA, which brings a CERPO and the eNEPA reporting duties, and it loses consultation on several new NEPA exclusions and on nationwide permit reissuance. Its Office of Federal Agency Programs would likely carry nearly all of it; the Office of Native American Affairs would take the Tribal program pieces.",
+   "offices": [
+    {
+     "office": "Office of Federal Agency Programs",
+     "what": "It runs ACHP's section 106 case work, agreements and program alternatives today, so it would likely draft the 45-day formal comments, sign agreements in place of silent State officers, consult on program alternatives and track the exclusions that remove section 106 review.",
+     "actions": [
+      "2301-17",
+      "2301-18",
+      "2301-19",
+      "2301-27",
+      "2301-29",
+      "2301-30",
+      "2301-12",
+      "2301-13",
+      "2301-14",
+      "2301-15",
+      "2301-16",
+      "2301-21",
+      "2301-26",
+      "2301-1",
+      "2301-3",
+      "1105-3",
+      "1106-10",
+      "1106-15",
+      "1106-17",
+      "1106-31",
+      "1204-6",
+      "2102-1",
+      "2102-2",
+      "2212-2",
+      "2226-1"
+     ]
+    },
+    {
+     "office": "Office of Native American Affairs",
+     "what": "It advises ACHP on Tribal consultation and Tribal Historic Preservation Officers, so it would likely handle the 2-year Tribal program evaluations, the audit copies and the Tribal database grants.",
+     "actions": [
+      "2301-5",
+      "2301-11",
+      "2302-2"
+     ]
+    }
+   ],
+   "gaps": [
+    "ACHP is named a key permitting agency (new NEPA section 3(15)(B)(xiii)), so it would need a CERPO and twice-yearly eNEPA reports from its chief information officer; the first pass lists no ACHP equity on those actions, and a small staff has no obvious owner beyond the Executive Director.",
+    "2301-18: formal comments are the Council's, adopted by its members or a panel the Chairman names; staff would draft, but the 45-day clock depends on member availability."
+   ]
+  },
+  "omb": {
+   "overview": "OMB is consulted rather than in charge: on CEQ's eNEPA data standards and prototype tools, on performance measures, and as a recipient of each key permitting agency's twice-yearly eNEPA progress report. Its other stakes are the usual ones: budget requests for the new authorizations, Paperwork Reduction Act clearance, and review of agency procedures. The Office of the Federal Chief Information Officer would likely carry the eNEPA work, which also chairs the Chief Information Officers Council the bill names.",
+   "offices": [
+    {
+     "office": "Office of the Federal Chief Information Officer",
+     "what": "It sets Federal IT, cloud and privacy policy and the Federal CIO chairs the CIO Council, so it would likely be OMB's voice on the data standards, guidance, prototypes and ePermit, and the reader of the progress reports.",
+     "actions": [
+      "1104-1",
+      "1121-1",
+      "1121-2",
+      "1121-3",
+      "1121-4",
+      "1121-5",
+      "1121-6",
+      "1121-7",
+      "1121-10"
+     ]
+    },
+    {
+     "office": "Office of Performance and Personnel Management",
+     "what": "It runs the Performance Improvement Officer network and agency performance reviews, so it would likely be OMB's party to the outcome-based measures and the deadline data.",
+     "actions": [
+      "1102-1",
+      "1106-35",
+      "1121-12"
+     ]
+    },
+    {
+     "office": "Office of Information and Regulatory Affairs",
+     "what": "It clears information collections under the Paperwork Reduction Act and reviews significant rules and guidance.",
+     "actions": [
+      "1103-2",
+      "2114-1"
+     ]
+    },
+    {
+     "office": "Resource Management Offices",
+     "what": "The program examiners (General Government Programs for the Executive Office accounts, Natural Resource Programs for DOE, Interior, EPA and FERC) would carry each new authorization into the President's budget and apportion the money.",
+     "actions": [
+      "1121-15",
+      "1133-1",
+      "1133-3",
+      "1307-1",
+      "1602-8",
+      "1602-13",
+      "2108-11",
+      "2108-13",
+      "2112-1",
+      "2112-2",
+      "2113-1",
+      "2227-1"
+     ]
+    }
+   ],
+   "gaps": []
+  },
+  "gsa": {
+   "overview": "GSA must host the authorization portal as a shared service and is consulted on prototype tools and the Tracker. Technology Transformation Services, part of the Federal Acquisition Service, already supports CEQ's Permitting Innovation Center and runs the Digital Analytics Program the text names, so it would likely carry all of this.",
+   "offices": [
+    {
+     "office": "Technology Transformation Services (Federal Acquisition Service)",
+     "what": "It builds shared Federal digital services (cloud.gov, Login.gov, the Digital Analytics Program) and supports CEQ's Permitting Innovation Center, so it would likely host the portal and build tools with CEQ.",
+     "actions": [
+      "1121-10",
+      "1121-6",
+      "1132-1",
+      "1102-2",
+      "1104-1",
+      "1108-3",
+      "1121-1",
+      "1121-2",
+      "1121-3",
+      "1132-4"
+     ]
+    },
+    {
+     "office": "Office of Assisted Acquisition Services (Federal Acquisition Service)",
+     "what": "It buys IT services for other agencies on a reimbursable basis and is a likely route for CEQ's section 209 contracts.",
+     "actions": [
+      "1121-13"
+     ]
+    }
+   ],
+   "gaps": [
+    "1121-10: the text says GSA hosts the portal but gives it no money and no deadline of its own; hosting would ride on CEQ's 1-year pilot and the 2028 target."
+   ]
+  },
+  "opm": {
+   "overview": "OPM has one named role: the power marketing administrations develop their new pay plans in consultation with the OPM Director. Everything else is equity: the bill moves pay, hiring, SES time and retention rules for several agencies outside the title 5 systems OPM runs. Workforce Policy and Innovation, which writes pay, SES and performance policy, would likely field all of it.",
+   "offices": [
+    {
+     "office": "Workforce Policy and Innovation",
+     "what": "It writes government-wide pay and leave, SES, performance management, details and labor-relations guidance, so it would likely be consulted on the PMA pay plans and see each departure from title 5.",
+     "actions": [
+      "2112-2",
+      "1106-33",
+      "1121-12",
+      "1133-1",
+      "1133-2",
+      "1504-1",
+      "2112-1",
+      "2112-4",
+      "2112-6",
+      "2112-7",
+      "2224-4",
+      "2224-5",
+      "2241-1",
+      "2301-24"
+     ]
+    }
+   ],
+   "gaps": [
+    "2112-7: the text applies chapter 71 to PMA employees as it stood on March 26, 2025, the day before Executive Order 14251 excluded many agencies from collective bargaining, which reads as a carve-out from that order; OPM's guidance on the order would need to reflect it, though labor-relations rules sit with the Federal Labor Relations Authority."
+   ]
+  },
+  "treasury": {
+   "overview": "Treasury has two concrete jobs: pay court awards under the bill's project certainty sections from the Judgment Fund without appropriations, and send appropriated Coastal State Fund money to the National Fish and Wildlife Foundation within 60 days. The Bureau of the Fiscal Service does both. The IRS, as the Secretary's delegate, would likely run the public awareness program for the new tax exclusion for damages from sexual acts or contact.",
+   "offices": [
+    {
+     "office": "Bureau of the Fiscal Service",
+     "what": "Its Judgment Fund staff certify and pay judgments after the litigating agency (usually DOJ) submits the paperwork, and it keeps the Treasury accounts and disburses appropriated funds, so it would likely pay the new awards, make the NFWF transfer and keep the new fund accounts.",
+     "actions": [
+      "1308-4",
+      "1401-5",
+      "1402-2",
+      "1133-1",
+      "1133-3",
+      "2113-1",
+      "2215-3",
+      "2222-1"
+     ]
+    },
+    {
+     "office": "Internal Revenue Service (Communications and Liaison, with the Office of Chief Counsel)",
+     "what": "It runs taxpayer outreach and writes forms and guidance, so it would likely run the awareness program and update guidance on section 104(a)(2).",
+     "actions": [
+      "3001-1"
+     ]
+    }
+   ],
+   "gaps": [
+    "1401-5 and 1402-2: the bill does not require the agency at fault to repay the Judgment Fund (as the Contract Disputes Act and No FEAR Act do), so awards of up to 100 percent of project cost would come from a permanent appropriation with no hit to the agency's budget."
+   ]
+  },
+  "doj": {
+   "overview": "DOJ is named once, as a consultee: its Office on Violence Against Women advises Treasury on the tax exclusion awareness program. Its bigger stake is defense: the Environment and Natural Resources Division would likely defend agencies under the new remand clocks, 150-day filing windows, the burden of proof in the project certainty sections, and the damages suits whose awards the Judgment Fund pays. The first pass also gives DOJ a stake in four FERC enforcement actions where FERC litigates for itself.",
+   "offices": [
+    {
+     "office": "Environment and Natural Resources Division",
+     "what": "It defends NEPA, ESA, Clean Water Act and public-lands decisions in court today, so it would likely handle remand schedules, the 150-day limitation, the burden-shifting suits under sections 1401 to 1403 and the Judgment Fund paperwork for awards in its cases.",
+     "actions": [
+      "1110-1",
+      "1132-3",
+      "1205-1",
+      "1302-2",
+      "1304-3",
+      "1304-13",
+      "1305-1",
+      "1401-1",
+      "1401-4",
+      "1401-5",
+      "1402-1",
+      "1402-2",
+      "1403-2",
+      "1403-3",
+      "2201-1",
+      "2201-2",
+      "2201-3",
+      "2226-1",
+      "2301-28"
+     ]
+    },
+    {
+     "office": "Office on Violence Against Women",
+     "what": "It is named as Treasury's consultee on the awareness program and works with survivor service providers who would spread the word.",
+     "actions": [
+      "3001-1"
+     ]
+    },
+    {
+     "office": "United States Marshals Service",
+     "what": "It grants special deputations for Federal protective details and would likely deputize FERC officers.",
+     "actions": [
+      "2242-1"
+     ]
+    }
+   ],
+   "gaps": [
+    "1401-5 and 1402-2: suits over non-environmental permits (for example NRC or FAA decisions) could fall to the Civil Division rather than ENRD; the split would follow the agency whose permit is challenged."
+   ]
+  },
+  "dot": {
+   "overview": "DOT gets one rule written for it: projects with more than $10 million of DOT financial assistance count as under DOT's predominant control, so they stay major Federal actions. Its other stakes are as a heavy NEPA user: FHWA, FTA and FRA share the NEPA rule at 23 CFR part 771, run the largest categorical exclusion lists and the State NEPA assignment program, and lead many of the EISs the Tracker would list. FHWA's Office of Project Development and Environmental Review would likely carry most of it; FAA's Office of Airports and PHMSA's Office of Pipeline Safety each have one stake.",
+   "offices": [
+    {
+     "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+     "what": "It writes the joint FHWA-FTA-FRA NEPA rule and categorical exclusions and runs the 23 U.S.C. 327 assignment program, so it would likely apply the $10 million rule, the lifeline exclusion and the new procedure changes.",
+     "actions": [
+      "1102-6",
+      "1102-7",
+      "1103-1",
+      "1105-1",
+      "1105-2",
+      "1108-4",
+      "1204-5",
+      "1303-1"
+     ]
+    },
+    {
+     "office": "Infrastructure Permitting Improvement Center (Office of the Secretary)",
+     "what": "It tracks DOT permitting projects and coordinates with the Permitting Council today, so it would likely feed DOT projects to the Tracker.",
+     "actions": [
+      "1132-1"
+     ]
+    },
+    {
+     "office": "FAA Office of Airports (Airport Planning and Environmental Division)",
+     "what": "It runs NEPA for airport projects and would face the 60-day decision on the level of review.",
+     "actions": [
+      "1109-2"
+     ]
+    },
+    {
+     "office": "PHMSA Office of Pipeline Safety",
+     "what": "It regulates the design, construction and operation of the gas pipelines whose expansions leave NEPA.",
+     "actions": [
+      "2102-2"
+     ]
+    }
+   ],
+   "gaps": [
+    "1102-6: the $10 million rule decides which grant-funded projects stay under NEPA; whether FHWA's office, the Office of the General Counsel or each operating administration issues DOT's reading is not settled by the text."
+   ]
+  },
+  "gao": {
+   "overview": "GAO owes two brownfield studies: a report by September 30, 2028 on revolving loan funds capitalized with brownfield grants in fiscal years 2015 to 2025, and an undated study of barriers to deleting sites from the National Priorities List. Both would sit with its Natural Resources and Environment team, which audits EPA's Superfund and brownfields programs.",
+   "offices": [
+    {
+     "office": "Natural Resources and Environment team",
+     "what": "It audits EPA's Superfund and brownfields programs and would likely do both studies.",
+     "actions": [
+      "1602-10",
+      "1602-14"
+     ]
+    }
+   ],
+   "gaps": [
+    "1602-14: the NPL deletion study has no deadline."
+   ]
+  },
+  "nfwf": {
+   "overview": "The Foundation must set up a Coastal State Fund within a year (subject to appropriations) and give grants to coastal States by a fixed formula, with no State over 5 percent; Congress authorizes $50 million a year for 2028 through 2032. It already runs the National Coastal Resilience Fund with NOAA, so its coastal program staff would likely run this one too.",
+   "offices": [
+    {
+     "office": "Conservation programs staff (coastal resilience programs)",
+     "what": "It runs competitive coastal grant programs such as the National Coastal Resilience Fund and would likely run this formula fund.",
+     "actions": [
+      "1308-1",
+      "1308-2",
+      "1308-3"
+     ]
+    }
+   ],
+   "gaps": [
+    "1308-2: the allocation is a formula to States rather than the competitive grants NFWF usually runs, so the Foundation would mostly pass money through."
+   ]
+  }
+ },
+ "action_offices": {
+  "1102-2": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The Chairman decides which other agencies become key permitting agencies; the NEPA staff tracks which agencies run reviews today and would draft the designation."
+   },
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "Council member agencies are the core of the key permitting agency list the Chairman can extend."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "Each agency added to the key permitting list becomes another user of the shared portal."
+   }
+  ],
+  "1103-2": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "It already reviews agency NEPA procedures under CEQ's 2025 implementation guidance and would run the push to standardize them."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of Information and Regulatory Affairs",
+    "why": "Standardized agency NEPA procedures would change what agencies send it for review."
+   }
+  ],
+  "1103-3": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "It is the staff agencies consult today when they revise NEPA procedures, so requested technical assistance would come from it."
+   }
+  ],
+  "1104-1": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Agencies develop the methods 'in consultation with the Chairman'; the NEPA staff would handle that consultation, with the Permitting Innovation Center on the eNEPA standards part."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of the Federal Chief Information Officer",
+    "why": "Agency methods must meet the eNEPA standards and minimum requirements, which have to fit Federal IT policy this office sets."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "Agency methods must meet standards built to feed the portal it hosts."
+   }
+  ],
+  "1106-3": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "It would draft the Chairman's lead-agency designation within 21 days, with the General Counsel reviewing because the designation is final and unreviewable."
+   },
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "A Chairman designation could differ from the Council's facilitating-agency choice on a covered project."
+   }
+  ],
+  "1106-9": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Lead-agency notices of schedule failures would land with the NEPA staff, which would use them in the deadline compilation and in dispute orders."
+   }
+  ],
+  "1106-30": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "It would run the 30-day facilitation of disputes and delays between agencies after a sponsor's notice."
+   },
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "Its FAST-41 dispute elevation runs in parallel with the Chairman's new process."
+   }
+  ],
+  "1106-31": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "It would draft the Chairman's 14-day resolution order with the General Counsel; the order stands in for interagency consultation duties under other laws."
+   },
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "A CEQ dispute order would count as completed section 106 consultation."
+   }
+  ],
+  "1106-33": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The Chairman's finding that an agency ignored a dispute order triggers the 50 percent workweek rule for SES staff and CERPOs; the NEPA staff would make that finding."
+   },
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "A 50 percent workweek assignment for SES members and CERPOs cuts across SES duty and appraisal rules it sets."
+   }
+  ],
+  "1106-35": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The annual April 15 deadline reports now go to the Chairman instead of the committees, so the NEPA staff would receive them."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of Performance and Personnel Management",
+    "why": "The on-time completion rates would feed agency performance reviews."
+   }
+  ],
+  "1106-36": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "It would compile the reports, write the recommendations and send them to the committees by June 15."
+   }
+  ],
+  "1108-1": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "It would receive every agency's list of categorical exclusions within 30 days and pass them to the Permitting Innovation Center for the public record."
+   }
+  ],
+  "1108-2": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "It would receive the 7-day notices of new, adopted or statutory categorical exclusions."
+   }
+  ],
+  "1108-3": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "Its CE Explorer, launched in June 2025, already publishes agency categorical exclusions and is the natural base for the required public record."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "It helped build CE Explorer with CEQ and would likely host the categorical exclusion record."
+   }
+  ],
+  "1121-1": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "It is building permitting data standards under the May 2025 Permitting Technology Action Plan and would publish the statutory standards within 60 days."
+   },
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "It would represent the Council in CEQ's consultation on data standards, which must fit the Dashboard's existing data."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of the Federal Chief Information Officer",
+    "why": "OMB and the CIO Council, which the Federal CIO chairs, are named consultees on the data standards."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "The standards define the data its hosted portal ingests; the metrics also draw on its Digital Analytics Program."
+   }
+  ],
+  "1121-2": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "It would turn the action plan's minimum requirements into the 120-day implementation guidance."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of the Federal Chief Information Officer",
+    "why": "The implementation guidance on cloud storage and APIs has to fit OMB's cloud and data policies."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "The guidance on APIs and cloud storage would shape what it hosts."
+   }
+  ],
+  "1121-3": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "Agency gap assessments and implementation plans would go to the Center, which reviews agency adoption of its prototypes today."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of the Federal Chief Information Officer",
+    "why": "It would see agency gap assessments and plans through the same CIOs it oversees."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "Agency gap assessments would show which agencies need its shared services."
+   }
+  ],
+  "1121-5": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "The twice-yearly CIO progress reports would land with the Center, which tracks agency technology adoption."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of the Federal Chief Information Officer",
+    "why": "The twice-yearly CIO reports go to the OMB Director; this office would read them."
+   }
+  ],
+  "1121-6": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "Designing, testing and building prototype tools is the Center's charter under the April 2025 memorandum."
+   },
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "It would advise on prototype tools, several of which (application and schedule tracking) overlap the Dashboard."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of the Federal Chief Information Officer",
+    "why": "The OMB Director is a named consultee on prototype tools."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "The Administrator is a named consultee, and its staff already support CEQ's Permitting Innovation Center."
+   }
+  ],
+  "1121-7": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "It would coordinate the ePermit system with each key permitting agency."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of the Federal Chief Information Officer",
+    "why": "The portal must comply with the Privacy Act, FISMA and FedRAMP, whose government-wide policy this office issues."
+   }
+  ],
+  "1121-8": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "It would carry the December 1, 2028 build target for ePermit."
+   }
+  ],
+  "1121-9": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "It would oversee the one-year shared-services pilot, with GSA hosting."
+   }
+  ],
+  "1121-11": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "It would give congressional staff technical help with the portal and the AI tools it helped specify."
+   }
+  ],
+  "1121-12": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Performance measures rest on deadline data the NEPA staff collects; it would coordinate with CERPOs, Performance Improvement Officers, Chief Human Capital Officers and OMB."
+   },
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "Its FAST-41 performance reporting would overlap CEQ's outcome measures."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of Performance and Personnel Management",
+    "why": "The OMB Director is a named coordinator on the outcome-based performance measures."
+   },
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "Personnel performance measures must fit appraisal rules it sets; agency Chief Human Capital Officers are named coordinators."
+   }
+  ],
+  "1121-13": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "The contracting authority exists to buy analyses, services and products for section 209, which is the Center's work; the Executive Office's Office of Administration would likely process the contracts."
+   },
+   {
+    "agency": "gsa",
+    "office": "Office of Assisted Acquisition Services (Federal Acquisition Service)",
+    "why": "CEQ has no contracting office and would likely buy through GSA's assisted acquisition or its schedules."
+   }
+  ],
+  "1121-14": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The annual report covers both ePermit progress (from the Permitting Innovation Center) and agency performance (from the NEPA staff); the NEPA staff would likely assemble it."
+   },
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "CEQ consults the Council on the annual ePermit and performance report."
+   }
+  ],
+  "1121-15": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The $5 million a year authorization covers carrying out NEPA generally, which is the NEPA staff's work and the Center's."
+   },
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "CEQ's $5 million a year authorization would be carried by the examiners for the Executive Office accounts."
+   }
+  ],
+  "1132-1": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "The Chairman coordinates with the Executive Director on the Tracker; the Center's data standards and portal would feed it."
+   },
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "It runs the Permitting Dashboard, of which the Tracker becomes a component, and would build it with GSA and CEQ."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "The Executive Director maintains the Tracker in coordination with GSA, whose staff support the Dashboard's web infrastructure."
+   },
+   {
+    "agency": "dot",
+    "office": "Infrastructure Permitting Improvement Center (Office of the Secretary)",
+    "why": "It tracks DOT projects on the Permitting Dashboard today and would supply Tracker data for DOT-led EISs."
+   }
+  ],
+  "1132-2": [
+   {
+    "agency": "ceq",
+    "office": "Permitting Innovation Center",
+    "why": "The Chairman creates each Tracker entry 14 days after an EIS notice of intent; the Center's tooling could do this from Federal Register notices."
+   },
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "It fills each Tracker entry the Chairman creates."
+   }
+  ],
+  "1133-1": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The Chairman decides Fund transfers; the NEPA staff would tie them to the performance measures under section 209(e)."
+   },
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "It would apportion the Fund and the transfers from it."
+   },
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "Detailee and rotation uses of the Fund draw on details rules it administers."
+   },
+   {
+    "agency": "treasury",
+    "office": "Bureau of the Fiscal Service",
+    "why": "It would keep the Permitting Improvement Fund account the Chairman transfers from; it takes no decisions."
+   }
+  ],
+  "1302-3": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Tying ESA consultation to the NEPA document's completion date puts consultation inside the deadlines the NEPA staff tracks."
+   }
+  ],
+  "1304-5": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Missing the 180-day State decision counts as a failure to act under NEPA section 107(g)(3), which the NEPA staff oversees."
+   }
+  ],
+  "1503-1": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The NRC carve-out from the section 107(g) deadlines would show up as an exception in the deadline reports it compiles."
+   }
+  ],
+  "1602-15": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "EPA's brownfield guidance on faster reviews would need to fit the NEPA staff's government-wide guidance."
+   }
+  ],
+  "2103-14": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "It would field questions on whether FERC's 'not a major Federal action' treatment fits the statutory definition."
+   }
+  ],
+  "2212-2": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Approval of Tribal right-of-way regulations drops a NEPA review, which narrows what the NEPA staff oversees."
+   },
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "Tribal right-of-way approvals would skip the section 306108 consultation it advises on."
+   }
+  ],
+  "2213-2": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The 90-day notice-of-intent clock would feed the Tracker entries and deadline reports the NEPA staff handles."
+   }
+  ],
+  "2213-5": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Interior and USDA would develop the categorical exclusions in consultation with the Chairman under NEPA section 102(2)(B)."
+   }
+  ],
+  "2214-1": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Same consultation on new transmission categorical exclusions under section 102(2)(B)."
+   }
+  ],
+  "2221-1": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Same consultation on the geothermal observation-well categorical exclusion."
+   }
+  ],
+  "2229-1": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Taking a set of oil, gas and geothermal actions out of NEPA would shrink the deadline and Tracker universe it reports on."
+   }
+  ],
+  "2234-4": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "FERC's micro hydrokinetic categorical exclusions would be developed in consultation with the Chairman."
+   }
+  ],
+  "2301-12": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The new section 106 clock runs beside NEPA reviews the NEPA staff tracks; questions about running them together would reach it."
+   },
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "The 30-day undertaking decision replaces the first step of the 36 CFR part 800 process it administers."
+   }
+  ],
+  "2301-20": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "The section 106 lead is presumed to be the NEPA lead, so the Chairman's lead-agency designations under section 107(a)(1)(B) would carry over."
+   }
+  ],
+  "2301-29": [
+   {
+    "agency": "ceq",
+    "office": "NEPA and permitting staff (Principal Deputy Director for NEPA)",
+    "why": "Letting a draft NEPA document stand in for the section 106 report ties historic review to the NEPA documents it oversees."
+   },
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It would receive notice when an agency uses a draft NEPA document as the section 106 report."
+   }
+  ],
+  "1132-3": [
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "It posts project schedules and milestones on the Dashboard today and would post the Tracker fields within 7 days of receipt."
+   },
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "The litigation status posted for each project would come from its case files and court dockets."
+   }
+  ],
+  "1132-4": [
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "It owns the covered-project Dashboard entries that double as Tracker entries."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "It supports the Dashboard infrastructure that carries covered-project entries."
+   }
+  ],
+  "2224-3": [
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "The Geothermal Ombudsman coordinates with the Council; the Executive Director's staff would be the contact, especially for geothermal projects on the Dashboard."
+   }
+  ],
+  "1102-1": [
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "It convenes agency CERPO-level officials for FAST-41 projects and would deal with the new CERPOs."
+   },
+   {
+    "agency": "omb",
+    "office": "Office of Performance and Personnel Management",
+    "why": "CERPOs would be new senior performance owners inside each agency's performance framework."
+   }
+  ],
+  "1106-2": [
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "It names facilitating agencies for FAST-41 projects, so lead-agency letters would need to match its records."
+   }
+  ],
+  "1106-5": [
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "FAST-41 permitting timetables are the model for, and could conflict with, the new NEPA schedules."
+   }
+  ],
+  "2101-8": [
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "Transmission lines are FAST-41 covered projects today, so it would coordinate schedules with FERC and Interior as lead agencies."
+   }
+  ],
+  "2213-1": [
+   {
+    "agency": "fpisc",
+    "office": "Office of the Executive Director",
+    "why": "Completeness dates for renewable rights-of-way would feed covered-project timetables on the Dashboard."
+   }
+  ],
+  "2301-17": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It receives requests for formal comments today under 36 CFR 800.7 and would log the new requests."
+   }
+  ],
+  "2301-18": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It drafts Council comments after failed consultation today under 36 CFR 800.7(c), which already uses a 45-day period."
+   }
+  ],
+  "2301-19": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "The agency's final determination must show how its comments were considered; it would review that showing."
+   }
+  ],
+  "2301-27": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It would sign agreements in place of a State or Tribal officer who does not respond."
+   }
+  ],
+  "2301-30": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It negotiates programmatic agreements, exempted categories and program comments today under 36 CFR 800.14."
+   }
+  ],
+  "2301-13": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It advises agencies on areas of potential effects and effect findings."
+   }
+  ],
+  "2301-14": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It reviews consultation records and would see the new single report."
+   }
+  ],
+  "2301-15": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It takes part in consultations the report starts."
+   }
+  ],
+  "2301-16": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It signs or comments on the agreements this step produces."
+   }
+  ],
+  "2301-21": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It helps agencies sort out lead-agency roles in section 106 cases and would deal with Interior's designations."
+   }
+  ],
+  "2301-26": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It could be the consulting party when a State or Tribal officer is silent."
+   }
+  ],
+  "2301-1": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It relies on State Historic Preservation Officer performance in every case and is consulted on State program reviews."
+   }
+  ],
+  "2301-3": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It would deal with Interior instead of the State officer where the Secretary takes over."
+   }
+  ],
+  "1105-3": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "Section 106 compliance could be cited as a similar process that ends NEPA review."
+   }
+  ],
+  "1106-10": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "Section 106 consultation is an authorization lead agencies would have to identify within 30 days."
+   }
+  ],
+  "1106-15": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "Section 106 review would run inside the single NEPA document schedule."
+   }
+  ],
+  "1106-17": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "Waiting for ACHP comments could no longer push a document past its deadline."
+   }
+  ],
+  "1204-6": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "It would no longer be consulted when the Corps reissues nationwide permits."
+   }
+  ],
+  "2102-1": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "Transmission maintenance in existing rights-of-way leaves NEPA, and with it a common trigger for joint section 106 review."
+   }
+  ],
+  "2102-2": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "The same for covered pipeline work in existing corridors."
+   },
+   {
+    "agency": "phmsa",
+    "office": "PHMSA Office of Pipeline Safety",
+    "why": "It sets and enforces the safety rules for the pipelines whose covered work leaves NEPA, so its standards become the main Federal check."
+   }
+  ],
+  "2226-1": [
+   {
+    "agency": "achp",
+    "office": "Office of Federal Agency Programs",
+    "why": "Section 106 review is a listed prerequisite for geothermal lease decisions."
+   },
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It defends geothermal lease decisions while litigation continues and the agency keeps processing."
+   }
+  ],
+  "2301-5": [
+   {
+    "agency": "achp",
+    "office": "Office of Native American Affairs",
+    "why": "Interior must consult the Council on each 2-year Tribal program evaluation; this office handles ACHP's Tribal relationships."
+   }
+  ],
+  "2301-11": [
+   {
+    "agency": "achp",
+    "office": "Office of Native American Affairs",
+    "why": "ISDEAA audits sent to the Council would reach this office."
+   }
+  ],
+  "2302-2": [
+   {
+    "agency": "achp",
+    "office": "Office of Native American Affairs",
+    "why": "Tribal records databases would be used in section 106 consultation and ACHP's Tribal work."
+   }
+  ],
+  "1121-4": [
+   {
+    "agency": "omb",
+    "office": "Office of the Federal Chief Information Officer",
+    "why": "Agency IT spending to implement the standards would show up in its IT portfolio reviews."
+   }
+  ],
+  "1121-10": [
+   {
+    "agency": "omb",
+    "office": "Office of the Federal Chief Information Officer",
+    "why": "It sets the cloud authorization policy (OMB memorandum M-24-15) the GSA-hosted portal must meet."
+   },
+   {
+    "agency": "gsa",
+    "office": "Technology Transformation Services (Federal Acquisition Service)",
+    "why": "It runs shared hosting platforms such as cloud.gov and would host the portal for Congress, agencies and the public."
+   }
+  ],
+  "2114-1": [
+   {
+    "agency": "omb",
+    "office": "Office of Information and Regulatory Affairs",
+    "why": "A revised Form EIA-861 is an information collection it must clear under the Paperwork Reduction Act."
+   }
+  ],
+  "1133-3": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "The $20 million a year authorization would need a request in the President's budget."
+   },
+   {
+    "agency": "treasury",
+    "office": "Bureau of the Fiscal Service",
+    "why": "It would record the account and any appropriations to it."
+   }
+  ],
+  "1307-1": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "It decides how much of the $150 million a year consultation authorization reaches the budget request."
+   }
+  ],
+  "1602-8": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "It decides how much of the $200 million a year brownfield authorization reaches the budget request."
+   }
+  ],
+  "1602-13": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "A Federal brownfield loan program would need a credit subsidy estimate under the Federal Credit Reform Act, which OMB sets."
+   }
+  ],
+  "2108-11": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "It would apportion and score DOE's distributed energy permitting assistance."
+   }
+  ],
+  "2108-13": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "Same for the $20 million a year authorization."
+   }
+  ],
+  "2112-1": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "PMA pay plans must fit each administration's budget, which it reviews."
+   },
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "PMA pay plans set by utility surveys would depart from title 5 pay it administers."
+   }
+  ],
+  "2112-2": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "It would review the budget effect of higher PMA pay."
+   },
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "Each Administrator develops the initial plan in consultation with the OPM Director; this office would conduct that consultation."
+   }
+  ],
+  "2113-1": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "FERC's budget is offset by the annual charges the review covers."
+   },
+   {
+    "agency": "treasury",
+    "office": "Bureau of the Fiscal Service",
+    "why": "FERC's annual charges are deposited to Treasury as offsetting receipts it accounts for."
+   }
+  ],
+  "2227-1": [
+   {
+    "agency": "omb",
+    "office": "Resource Management Offices",
+    "why": "Cost-recovery collections available only as appropriated are scored and apportioned through it."
+   }
+  ],
+  "1133-2": [
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "Professional development and detail spending must follow its rules."
+   }
+  ],
+  "1504-1": [
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "NRC SES pay up to 110 percent of the maximum departs from the SES pay system it certifies."
+   }
+  ],
+  "2112-4": [
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "PMA heads' pay would be set notwithstanding other pay law it administers."
+   }
+  ],
+  "2112-6": [
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "Hiring and pay outside chapters 34, 43, 51, 53, 57 and 59 of title 5 removes PMA staff from rules it runs."
+   }
+  ],
+  "2112-7": [
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "Its guidance on the March 2025 labor-relations order would no longer cover PMA staff."
+   }
+  ],
+  "2224-4": [
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "Details of Interior staff to BLM geothermal offices follow its details rules."
+   }
+  ],
+  "2224-5": [
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "Retention allowances up to 25 percent follow its 5 CFR part 575 rules."
+   }
+  ],
+  "2241-1": [
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "FERC's direct-hire and pay flexibilities work around its hiring rules."
+   }
+  ],
+  "2301-24": [
+   {
+    "agency": "opm",
+    "office": "Workforce Policy and Innovation",
+    "why": "Same SES 50 percent rule for late section 106 consultations."
+   }
+  ],
+  "1308-4": [
+   {
+    "agency": "treasury",
+    "office": "Bureau of the Fiscal Service",
+    "why": "It disburses appropriated funds and would transfer Coastal State Fund money to the Foundation within 60 days."
+   }
+  ],
+  "1401-5": [
+   {
+    "agency": "treasury",
+    "office": "Bureau of the Fiscal Service",
+    "why": "Its Judgment Fund staff pay final court judgments against agencies under 31 U.S.C. 1304 and would pay these awards on DOJ's request."
+   },
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It would submit the Judgment Fund payment requests for awards in its cases."
+   }
+  ],
+  "1402-2": [
+   {
+    "agency": "treasury",
+    "office": "Bureau of the Fiscal Service",
+    "why": "Same for disparate-treatment damages of 50 to 100 percent of expected project cost."
+   },
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "Same Judgment Fund role for disparate-treatment damages."
+   }
+  ],
+  "2215-3": [
+   {
+    "agency": "treasury",
+    "office": "Bureau of the Fiscal Service",
+    "why": "It would set up and account for the new Abandoned Hardrock Mine Fund receipts."
+   }
+  ],
+  "2222-1": [
+   {
+    "agency": "treasury",
+    "office": "Bureau of the Fiscal Service",
+    "why": "Geothermal royalties collected by Interior's Office of Natural Resources Revenue are deposited in accounts it keeps; the rate change shifts timing."
+   }
+  ],
+  "3001-1": [
+   {
+    "agency": "irs",
+    "office": "Internal Revenue Service (Communications and Liaison, with the Office of Chief Counsel)",
+    "why": "The IRS is the Secretary's delegate for taxpayer outreach; its Communications and Liaison division runs public awareness campaigns, with Chief Counsel updating guidance on section 104."
+   },
+   {
+    "agency": "doj",
+    "office": "Office on Violence Against Women",
+    "why": "Treasury must consult this office by name on the awareness program."
+   }
+  ],
+  "1110-1": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It defends NEPA claims and would negotiate the 180-day remand schedule."
+   }
+  ],
+  "1205-1": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It defends section 404 permits and State program approvals and would handle the remand schedule."
+   }
+  ],
+  "1302-2": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It would defend suits under APA section 706(1) when a consultation runs past 145 days."
+   }
+  ],
+  "1304-3": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It would defend the Federal side of suits over State-assumed consultations."
+   }
+  ],
+  "1304-13": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It would defend a termination of a State's participation."
+   }
+  ],
+  "1305-1": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It defends biological opinions in court, where the publication rule would make the record easier to reach."
+   }
+  ],
+  "1401-1": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It defends agency actions and would carry the burden the section places on the Government."
+   }
+  ],
+  "1401-4": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It would run the litigation and the sealed or in camera filings."
+   }
+  ],
+  "1402-1": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It would assemble 11 years of raw permit data from the defendant agencies for the court."
+   }
+  ],
+  "1403-2": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It would carry the clear and convincing showing for a missed deadline."
+   }
+  ],
+  "1403-3": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It would handle the 60-day decision order and any request to extend."
+   }
+  ],
+  "2201-1": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It would litigate inside the new 150-day filing window."
+   }
+  ],
+  "2201-2": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It negotiates remand schedules with the court."
+   }
+  ],
+  "2201-3": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "It is usually served first and would pass notice to the agency to tell the sponsor."
+   }
+  ],
+  "2301-28": [
+   {
+    "agency": "doj",
+    "office": "Environment and Natural Resources Division",
+    "why": "The notice of final section 106 action starts a 150-day clock for claims it would defend."
+   }
+  ],
+  "2242-1": [
+   {
+    "agency": "doj",
+    "office": "United States Marshals Service",
+    "why": "It grants special deputation to non-DOJ officers who protect officials; FERC's protective staff would likely need it."
+   }
+  ],
+  "1102-6": [
+   {
+    "agency": "dot",
+    "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+    "why": "It applies the joint NEPA rule to FHWA- and FTA-funded projects and would decide which grants cross the $10 million line, with the General Counsel issuing a department-wide reading."
+   }
+  ],
+  "1102-7": [
+   {
+    "agency": "dot",
+    "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+    "why": "Highways and bridges are lifeline infrastructure; it would apply the 20 percent capacity and no-new-through-lane limits."
+   }
+  ],
+  "1103-1": [
+   {
+    "agency": "dot",
+    "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+    "why": "It would revise 23 CFR part 771 with FTA and FRA within 180 days."
+   }
+  ],
+  "1105-1": [
+   {
+    "agency": "dot",
+    "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+    "why": "Its categorical exclusion lists at 23 CFR 771.116 to 771.118 could be combined."
+   }
+  ],
+  "1105-2": [
+   {
+    "agency": "dot",
+    "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+    "why": "It runs the 23 U.S.C. 327 NEPA assignment program with States, the closest model for State review standing in."
+   }
+  ],
+  "1108-4": [
+   {
+    "agency": "dot",
+    "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+    "why": "Its categorical exclusions would be on CEQ's record for other agencies to adopt."
+   }
+  ],
+  "1204-5": [
+   {
+    "agency": "dot",
+    "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+    "why": "Nationwide permit 14 covers linear transportation crossings it funds."
+   }
+  ],
+  "1303-1": [
+   {
+    "agency": "dot",
+    "office": "Federal Highway Administration Office of Project Development and Environmental Review",
+    "why": "It applies the MAP-21 section 1316 categorical exclusion for work in operational right-of-way."
+   }
+  ],
+  "1109-2": [
+   {
+    "agency": "faa",
+    "office": "FAA Office of Airports (Airport Planning and Environmental Division)",
+    "why": "It runs NEPA for airport improvement projects and would have to decide the level of review within 60 days of a complete application."
+   }
+  ],
+  "1602-10": [
+   {
+    "agency": "gao",
+    "office": "Natural Resources and Environment team",
+    "why": "It audits EPA's brownfields grants and would review the revolving loan funds' balances, loans and barriers."
+   }
+  ],
+  "1602-14": [
+   {
+    "agency": "gao",
+    "office": "Natural Resources and Environment team",
+    "why": "It has reported on Superfund cleanups before and would study the deletion process and Federal-State coordination."
+   }
+  ],
+  "1308-1": [
+   {
+    "agency": "nfwf",
+    "office": "Conservation programs staff (coastal resilience programs)",
+    "why": "It runs the National Coastal Resilience Fund for nature-based coastal projects today and would set up the State fund."
+   }
+  ],
+  "1308-2": [
+   {
+    "agency": "nfwf",
+    "office": "Conservation programs staff (coastal resilience programs)",
+    "why": "It would compute the 70/15/15 split from NOAA shoreline and Census population data and apply the 5 percent cap."
+   }
+  ],
+  "1308-3": [
+   {
+    "agency": "nfwf",
+    "office": "Conservation programs staff (coastal resilience programs)",
+    "why": "It would receive and manage the $50 million a year authorized for 2028 through 2032."
+   }
+  ]
+ },
+ "corrections": [
+  {
+   "action": "2213-2",
+   "field": "equities",
+   "change": "Reword the ceq reason: NEPA section 107(c) and each agency's own procedures govern the notice of intent; CEQ's stake is the Tracker entry it must create 14 days after the notice.",
+   "why": "CEQ removed its NEPA regulations from the CFR by an interim final rule in February 2025, so 'CEQ's NEPA rules' no longer govern the notice."
+  },
+  {
+   "action": "2301-20",
+   "field": "equities",
+   "change": "Reword the ceq reason: the NEPA lead is chosen under NEPA section 107(a)(1) as amended, and the Chairman's designation under section 107(a)(1)(B)(ii) would carry over to section 106.",
+   "why": "The lead-agency rules are now statutory; the former CEQ regulation at 40 CFR 1501.7 was rescinded in 2025."
+  },
+  {
+   "action": "2301-12",
+   "field": "equities",
+   "change": "Reword the ceq reason to drop 'CEQ's rules govern'; CEQ's stake is that the section 106 clock now runs beside the NEPA deadlines it tracks.",
+   "why": "CEQ rescinded its NEPA regulations in 2025."
+  },
+  {
+   "action": "2301-29",
+   "field": "equities",
+   "change": "Reword the ceq reason to drop 'the NEPA document CEQ's rules govern'; agency procedures and NEPA section 107 govern it now.",
+   "why": "CEQ rescinded its NEPA regulations in 2025."
+  },
+  {
+   "action": "2229-1",
+   "field": "equities",
+   "change": "Reword the ceq reason: the actions leave NEPA altogether; CEQ's stake is the narrower set of reviews it tracks and reports on, not rules it no longer has.",
+   "why": "CEQ rescinded its NEPA regulations in 2025."
+  },
+  {
+   "action": "1133-1",
+   "field": "support",
+   "change": "Move treasury from support to equities (the Bureau of the Fiscal Service keeps the account).",
+   "why": "'Established in the Treasury of the United States' is the standard phrase for creating a Treasury account; Treasury takes no action in the Chairman's transfers."
+  },
+  {
+   "action": "1102-1",
+   "field": "equities",
+   "change": "Add achp: it is a named key permitting agency and would have to appoint a CERPO.",
+   "why": "New NEPA section 3(15)(B)(xiii) lists the Advisory Council on Historic Preservation among key permitting agencies."
+  },
+  {
+   "action": "1121-10",
+   "field": "equities",
+   "change": "Reword the omb reason: OMB issues the cloud authorization policy (M-24-15); the FedRAMP program office itself sits in GSA.",
+   "why": "FedRAMP is run by GSA under 44 U.S.C. 3608; OMB sets policy but does not operate it."
+  },
+  {
+   "action": "1602-13",
+   "field": "equities",
+   "change": "Replace treasury with omb.",
+   "why": "A Federal loan program's cost would be scored under the Federal Credit Reform Act with OMB setting the subsidy rules; no Treasury office has a role in EPA's feasibility report."
+  },
+  {
+   "action": "3001-1",
+   "field": "support",
+   "change": "Add irs as support with the span '(or the Secretary’s delegate)'.",
+   "why": "The IRS is the delegate that would in practice run the program, so it is more than an equity."
+  },
+  {
+   "action": "2302-1",
+   "field": "equities",
+   "change": "Drop treasury.",
+   "why": "The Historic Preservation Fund is an Interior account; Treasury only books the deposit and makes no decision."
+  },
+  {
+   "action": "2104-5",
+   "field": "equities",
+   "change": "Drop doj.",
+   "why": "FERC's Office of the General Counsel defends its own orders in the courts of appeals under FPA section 313, and FERC brings its own district court penalty actions under FPA section 31(d)(3); DOJ is not the litigating counterpart."
+  },
+  {
+   "action": "2108-4",
+   "field": "equities",
+   "change": "Drop doj.",
+   "why": "FERC's Office of the General Counsel defends its own orders in the courts of appeals under FPA section 313, and FERC brings its own district court penalty actions under FPA section 31(d)(3); DOJ is not the litigating counterpart."
+  },
+  {
+   "action": "2109-5",
+   "field": "equities",
+   "change": "Drop doj.",
+   "why": "FERC's Office of the General Counsel defends its own orders in the courts of appeals under FPA section 313, and FERC brings its own district court penalty actions under FPA section 31(d)(3); DOJ is not the litigating counterpart."
+  },
+  {
+   "action": "2111-4",
+   "field": "equities",
+   "change": "Drop doj.",
+   "why": "FERC's Office of the General Counsel defends its own orders in the courts of appeals under FPA section 313, and FERC brings its own district court penalty actions under FPA section 31(d)(3); DOJ is not the litigating counterpart."
+  },
+  {
+   "action": "2108-9",
+   "field": "equities",
+   "change": "Drop dot.",
+   "why": "The program is DOE's local permitting program for small solar, storage and home EV chargers; DOT funds public charging under separate programs and has no role in local building permits."
+  },
+  {
+   "action": "2108-10",
+   "field": "equities",
+   "change": "Drop dot.",
+   "why": "The program is DOE's local permitting program for small solar, storage and home EV chargers; DOT funds public charging under separate programs and has no role in local building permits."
+  },
+  {
+   "action": "1402-1",
+   "field": "equities",
+   "change": "Add fpisc: the Permitting Dashboard holds years of covered-project schedules a court could demand as raw data.",
+   "why": "The section requires 11 years of permit decision and delay data; the Dashboard is the only government-wide source of such timelines today."
+  }
+ ]
+}

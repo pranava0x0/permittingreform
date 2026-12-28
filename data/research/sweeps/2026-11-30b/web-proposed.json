@@ -1,0 +1,508 @@
+{
+ "items": [
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "The Well News",
+   "author": "Dan McCue",
+   "title": "House Rules Committee Weighs Path for Bipartisan Permitting Reform Bill",
+   "url": "https://thewellnews.com/congress/house-rules-committee-weighs-path-for-bipartisan-permitting-reform-bill/",
+   "summary": "The Well News reports that the Rules Committee meets November 30 on a bifurcated rule, that Minority Leader Jeffries urged Democrats to vote no on the rule, and that 15 Democrats asked Speaker Johnson for amendment votes.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The Club for Growth has taken the unusual step of scoring the vote on the rule as a “yes,” urging members to support the bill as a way to cut bureaucratic red tape.",
+    "speaker": "Dan McCue, The Well News"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "r.jina.ai"
+  },
+  {
+   "date": "2026-11-30",
+   "type": "analysis",
+   "outlet": "Legal Planet",
+   "author": "Alejandro Camacho",
+   "title": "Legal Scholars Raise New Alarms About BAAJA",
+   "url": "https://legal-planet.org/2026/11/30/legal-scholars-raise-new-alarms-about-baaja/",
+   "summary": "UCLA law professor Alejandro Camacho describes a letter from more than 120 legal scholars urging House members to amend or vote down the bill, citing twelve provisions including limits on judicial remedies and the data center provisions.",
+   "stance": "opposes",
+   "quote": {
+    "text": "more than 120 legal scholars have expressed in a new letter that representatives should either significantly amend or vote it down",
+    "speaker": "Alejandro Camacho"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "academic",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "1110",
+     "quote": "No Remedy for a Proven Violation (Section 1110) Closing the Courthouse Doors (Section 1110)"
+    },
+    {
+     "n": "1401",
+     "quote": "“Forever Permits” (Section 1401)"
+    },
+    {
+     "n": "1402",
+     "quote": "A Taxpayer-Funded Windfall for Developers (Section 1402)"
+    }
+   ],
+   "claims": [
+    {
+     "text": "Developers could collect 50 to 100 percent of construction costs from taxpayers by showing a substantial rise in denials for their type of project.",
+     "speaker": "Alejandro Camacho",
+     "about": "taxpayer payments to developers",
+     "sections_hint": [
+      "1402"
+     ]
+    },
+    {
+     "text": "Developers could also sue to force fast approvals, while affected communities could not get a court to pause a project for violating environmental review or historic preservation law.",
+     "speaker": "Alejandro Camacho",
+     "about": "court remedies for project sponsors",
+     "sections_hint": [
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "KOSA (First Alert 7)",
+   "author": "Tamlyn Price",
+   "title": "‘I urge my colleagues’: Rep. Pfluger urges house to pass permitting reform bill",
+   "url": "https://firstalert7.com/2026/11/30/i-urge-my-colleagues-rep-pfluger-urges-house-pass-permitting-reform-bill/",
+   "summary": "Rep. August Pfluger (R-TX) urges House colleagues to pass the bill, saying it delivers conservative reforms while acknowledging more work remains on landowner protections.",
+   "stance": "supports",
+   "quote": {
+    "text": "I urge my colleagues to seize this once-in-a-generation moment and send BAAJA to be signed into law.",
+    "speaker": "Rep. August Pfluger"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "congress",
+   "route": "direct"
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "Buffalo's Fire",
+   "author": "Shaun Griswold",
+   "title": "Senate-approved permitting reform legislation begins path in House",
+   "url": "https://buffalosfire.com/senate-approved-permitting-reform-legislation-begins-path-in-house",
+   "summary": "Buffalo's Fire reports the Rules Committee hearing at 4 p.m. Monday, 23 House amendments including three from Rep. Sharice Davids on tribal sovereignty, and a November 24 letter from seven Democrats calling the bill fatally flawed.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Currently, tribes are consulted at each stage during the Section 106 process, which would no longer be the case under BAAJA,",
+    "speaker": "letter from seven House Democrats, as quoted by Buffalo's Fire"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "2301",
+     "quote": "They seek to address potential harms to tribal sovereignty under changes to the National Historic Preservation Act."
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "Smart Cities Dive",
+   "author": "Ryan Kushner",
+   "title": "Permitting reform bill benefits local housing, infrastructure projects, county group says",
+   "url": "https://www.smartcitiesdive.com/news/city-county-groups-back-bipartisan-permitting-reform-bill/875869/",
+   "summary": "Smart Cities Dive reports the National Association of Counties and National League of Cities signed a letter urging Congress to pass the bill, which NACo says sets clear deadlines for environmental review.",
+   "stance": "supports",
+   "quote": {
+    "text": "“Projects would no longer be considered a major federal action solely because they receive federal grant or loan funding,” NACo said.",
+    "speaker": "NACo, as quoted by Smart Cities Dive"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "state_local",
+   "route": "direct"
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "Washington Examiner",
+   "author": "Callie Patteson",
+   "title": "Daily on Energy, presented by PAGE: BAAJA in the House",
+   "url": "https://www.washingtonexaminer.com/daily-on-energy/4817936/daily-on-energy-presented-baaja-in-the-house/",
+   "summary": "The Washington Examiner reports the Rules Committee hearing at 4 p.m. on nearly 60 proposed amendments, including two from Rep. Chip Roy and several from Rep. Jared Huffman, with a final floor vote planned for Tuesday afternoon.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Amendments or not, a final floor vote on BAAJA is planned for tomorrow afternoon.",
+    "speaker": "Callie Patteson, Washington Examiner"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "The first aims to tweak BAAJA’s permit certainty section, which would block future administrations from revoking approvals for already permitted projects, with some exceptions.",
+     "speaker": "Callie Patteson, Washington Examiner",
+     "about": "permit certainty limits on revocation",
+     "sections_hint": [
+      "1401"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "WV MetroNews",
+   "author": "Brad McElhinny",
+   "title": "Democratic leader in U.S. House hedges on permitting reform; Senate’s Thune urges passage",
+   "url": "https://wvmetronews.com/2026/11/30/democratic-leader-in-u-s-house-hedges-on-permitting-reform-senates-thune-urges-passage/",
+   "summary": "WV MetroNews reports House Democratic Leader Hakeem Jeffries said most House Democrats have real concerns with the bill and that the Rules Committee should consider Democratic amendments, while Senate Majority Leader John Thune urged the House to pass it.",
+   "stance": "reporting",
+   "quote": {
+    "text": "There are several different perspectives, but I think the overwhelming majority of House Democrats have real concerns with the legislation,",
+    "speaker": "Hakeem Jeffries"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct"
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "The Hill (via Yahoo News)",
+   "author": "Rachel Frazin",
+   "title": "Jeffries urges Democrats to oppose procedural vote on permitting reform",
+   "url": "https://www.yahoo.com/news/politics/articles/jeffries-urges-democrats-oppose-procedural-210611427.html",
+   "summary": "The Hill reports House Minority Leader Hakeem Jeffries urged Democrats to vote against the rule on the permitting bill even if they support the bill, and that the rule vote is expected Tuesday.",
+   "stance": "reporting",
+   "quote": {
+    "text": "We always and will continue to strongly more than encourage that House Democrats vote 'no' on the rule every time there's a rule until January 2nd,",
+    "speaker": "Hakeem Jeffries"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct"
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "Reuters (via WHTC)",
+   "author": "Nichola Groom",
+   "title": "US House Democratic leader says permitting bill concerns most party members",
+   "url": "https://whtc.com/2026/11/30/us-house-democratic-leader-says-most-house-democrats-have-concerns-about-permitting-bill/",
+   "summary": "Reuters reports Jeffries said most House Democrats have deep concerns about the bill, including NEPA changes that limit legal challenges and effects on tribal sovereignty, and that 15 Democrats asked Speaker Johnson to allow amendments.",
+   "stance": "reporting",
+   "quote": {
+    "text": "We are convinced that these and other imperfections in the bill could be addressed through a robust amendment or negotiation process and an opportunity for debate in the House of Representatives,",
+    "speaker": "letter from 15 House Democrats to Speaker Mike Johnson"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "Jeffries said at a news conference that Democrats objected to changes to the National Environmental Policy Act that limit legal challenges to projects, and said the Bipartisan American Affordability and Jobs Act could undermine tribal sovereignty while failing to ensure that permitted projects will be built.",
+     "speaker": "Reuters, summarizing Hakeem Jeffries",
+     "about": "NEPA legal challenges and tribal sovereignty",
+     "sections_hint": [
+      "1110"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "org_statement",
+   "outlet": "League of Conservation Voters",
+   "author": "League of Conservation Voters",
+   "title": "LETTER: Vote No on Closed Rule & H.R. 2347, BAAJA, if Not Amended",
+   "url": "https://www.lcv.org/media-center/letter-vote-no-on-closed-rule-h-r-2347-baaja-if-not-amended/",
+   "summary": "LCV tells the House to vote no on any closed rule and no on the bill unless it is amended, while supporting its transmission and data center cost provisions, and says it will strongly consider scoring the vote.",
+   "stance": "mixed",
+   "quote": {
+    "text": "LCV urges you to VOTE NO on any closed rule for H.R. 2347, the Bipartisan American Affordability and Jobs Act (BAAJA) and to VOTE NO on BAAJA if it is not amended.",
+    "speaker": "League of Conservation Voters"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "environmental_group",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "2101",
+     "quote": "Specifically, we support the transmission planning, permitting and cost allocation, interconnection, and grid improvement provisions, including on advanced transmission technologies and virtual power plants."
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "org_statement",
+   "outlet": "Club for Growth",
+   "author": "Scott Parkinson",
+   "title": "KEY VOTE ALERT – House – YES on the Rule providing for consideration of the Senate Amendment to H.R. 2347, the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA)",
+   "url": "https://www.clubforgrowth.org/key-vote-alert-house-yes-on-the-rule-providing-for-consideration-of-the-senate-amendment-to-hr-2347-the-bipartisan-american-affordability-and-jobs-act-of-2026-baaja/",
+   "summary": "Club for Growth urges all Representatives to vote yes on the rule for the Senate amendment and says the vote will count in its 2026 scorecard.",
+   "stance": "supports",
+   "quote": {
+    "text": "The results of this vote will be included in the Club for Growth Foundation’s 2026 congressional scorecard.",
+    "speaker": "Scott Parkinson, Club for Growth"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "think_tank",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "1110",
+     "quote": "The bill sets a 150-day deadline to challenge a federal permit, requires challengers to show a direct injury and to have raised their concerns during the comment period, and makes remand without vacatur the default remedy."
+    },
+    {
+     "n": "1102",
+     "quote": "It narrows what counts as a “major federal action,” designates a single lead agency, expands categorical exclusions, and lets agencies rely on equivalent state, tribal, and federal reviews instead of duplicating them."
+    },
+    {
+     "n": "1202",
+     "quote": "States can no longer use Clean Water Act Section 401 certifications to veto projects for reasons unrelated to water quality."
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "NPR",
+   "author": "Rachel Treisman",
+   "title": "House mulls BAAJA, a sweeping permitting reform bill",
+   "url": "https://www.npr.org/2026/11/30/nx-s1-6054091/baaja-permitting-reform-bill-controversy",
+   "summary": "NPR reports the House is expected to take up the Senate-passed bill as early as Tuesday, with critics from environmental, tribal and preservation groups urging a rewrite or rejection and supporters citing jobs and lower costs.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The House is expected to consider the bill after returning from Thanksgiving recess, as early as Tuesday.",
+    "speaker": "Rachel Treisman, NPR"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "1110",
+     "quote": "It would establish a 150-day deadline for concerned parties to challenge permitting decisions."
+    },
+    {
+     "n": "1401",
+     "quote": "Critics are especially concerned about the \"project certainty\" provision, which effectively locks in any permits authorized after September 2026."
+    }
+   ],
+   "claims": [
+    {
+     "text": "The bill would require data centers to cover their own electricity costs, but critics say it could make it easier for data centers to be built on public lands (which Whitehouse denies).",
+     "speaker": "Rachel Treisman, NPR",
+     "about": "data centers and public lands",
+     "sections_hint": [
+      "2117"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "gov_press_release",
+   "outlet": "Office of Rep. Paul Tonko",
+   "author": "Rep. Paul Tonko",
+   "title": "Tonko Statement on BAAJA Senate Permitting Bill",
+   "url": "https://tonko.house.gov/news/documentsingle.aspx?DocumentID=4683",
+   "summary": "Rep. Paul Tonko (D-NY) says he plans to vote no because the bill weakens the Clean Water Act and the National Historic Preservation Act and Democratic amendment requests were shut out.",
+   "stance": "opposes",
+   "quote": {
+    "text": "For these reasons, I plan to vote NO.",
+    "speaker": "Rep. Paul Tonko"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "This bill would put these waterways at greater risk by weakening the Clean Water Act and stripping New York of critical tools to protect them.",
+     "speaker": "Rep. Paul Tonko",
+     "about": "Clean Water Act state tools",
+     "sections_hint": []
+    },
+    {
+     "text": "This bill would also gut the National Historic Preservation Act, which has been used to preserve and protect our cultural heritage.",
+     "speaker": "Rep. Paul Tonko",
+     "about": "National Historic Preservation Act changes",
+     "sections_hint": []
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "The New Republic",
+   "author": "Ellie Quinlan Houghtaling",
+   "title": "Hakeem Jeffries Urges Democrats to Oppose BAAJA After Massive Protest",
+   "url": "https://newrepublic.com/post/218435/hakeem-jeffries-democrats-oppose-baaja-permitting-reform",
+   "summary": "The New Republic reports Jeffries said most House Democrats have real concerns, named amendments from Pallone, Huffman and Larsen that the Rules Committee should make in order, and that protesters gathered outside his office.",
+   "stance": "reporting",
+   "quote": {
+    "text": "These are all concerns that I have previously expressed were going to be challenging in terms of the ability of a significant number of House Democrats to get to yes. Those concerns still remain,",
+    "speaker": "Hakeem Jeffries"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct"
+  },
+  {
+   "date": "2026-11-30",
+   "type": "gov_press_release",
+   "outlet": "Office of Rep. Sean Casten",
+   "author": "Rep. Sean Casten",
+   "title": "House Dem Climate Hawks Urge Speaker Johnson to Allow Amendment Votes for BAAJA",
+   "url": "https://casten.house.gov/media/press-releases/house-dem-climate-hawks-urge-speaker-johnson-to-allow-amendment-votes-for-baaja",
+   "summary": "Sixteen House Democrats led by Reps. Casten, Matsui and Levin urge Speaker Johnson to allow amendments or negotiation before the final vote, citing limits on judicial remedies and changes to the Clean Water Act, Endangered Species Act and National Historic Preservation Act.",
+   "stance": "mixed",
+   "quote": {
+    "text": "These are not insurmountable issues,",
+    "speaker": "House Democrats' letter to Speaker Johnson"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "congress",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "1110",
+     "quote": "the elimination of any meaningful judicial remedies for violating the National Environmental Policy Act (NEPA), Clean Water Act Sec. 404 permits, and the National Historic Preservation Act (NHPA) make these laws effectively unenforceable."
+    },
+    {
+     "n": "2301",
+     "quote": "The changes to the NHPA undermine Tribal sovereignty and could result in irreparable damages to sacred sites that could be avoided through appropriate consultation."
+    }
+   ],
+   "claims": [
+    {
+     "text": "The restrictions on what data can be considered under the Endangered Species Act also has the potential to significantly impact wildlife management decisions.",
+     "speaker": "House Democrats' letter to Speaker Johnson",
+     "about": "Endangered Species Act data restrictions",
+     "sections_hint": []
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "American Public Power Association",
+   "author": "Paul Ciampoli",
+   "title": "House Scheduled to Vote on Permitting Bill This Week",
+   "url": "https://www.publicpower.org/periodical/article/house-scheduled-vote-permitting-bill-week",
+   "summary": "APPA says it has endorsed the bill and is urging members to ask their representatives to support it, and that APPA and NRECA asked Speaker Johnson and Leader Jeffries to pass it before the 119th Congress ends.",
+   "stance": "supports",
+   "quote": {
+    "text": "This legislation presents an important opportunity to reform the federal environmental permitting process, increasing reliability and reducing costs for electric utilities and the people they serve,",
+    "speaker": "APPA and NRECA letter to Speaker Johnson and Leader Jeffries"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "trade_association",
+   "route": "direct"
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "Native News Online (via Yahoo News)",
+   "author": "Levi Rickert",
+   "title": "Pueblo Governors Take Fight Against BAAJA Directly to Congress",
+   "url": "https://www.yahoo.com/news/politics/articles/pueblo-governors-fight-against-baaja-193420382.html",
+   "summary": "Native News Online reports Pueblo governors and tribal officials lobbied House Democratic offices against the bill on Monday, and gives the expected Tuesday timing of the rule and the first vote.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The rule is expected to be sent to the House floor on Tuesday at approximately 1:30 p.m. Eastern Time.",
+    "speaker": "Levi Rickert, Native News Online"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "route": "direct",
+   "claims": [
+    {
+     "text": "BAAJA's 'project certainty' provisions offer a blank check to the Trump administration to lock in place vanity projects and others unrelated to energy production—even when a project is illegally approved.",
+     "speaker": "All Pueblo Council of Governors fact sheet, as quoted by Native News Online",
+     "about": "project certainty lock-in",
+     "sections_hint": []
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "type": "news",
+   "outlet": "The World (Coos Bay)",
+   "author": "Staff Report",
+   "title": "Confederated Tribes oppose BAAJA",
+   "url": "https://theworldlink.com/news/confederated-tribes-oppose-baaja/article_1cb7cfcd-41c3-4722-bc79-f33506a54b11.html",
+   "summary": "The Confederated Tribes of Coos, Lower Umpqua and Siuslaw Indians urge the House to oppose the bill if it comes up without significant amendments protecting tribal sovereignty and the Section 106 process.",
+   "stance": "opposes",
+   "quote": {
+    "text": "We support responsible permitting reform, but it must be achieved partnership with Tribal Nations—not at the expense of our sovereignty and cultural heritage.",
+    "speaker": "Confederated Tribes of Coos, Lower Umpqua and Siuslaw Indians"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "state_local",
+   "route": "direct",
+   "sections": [
+    {
+     "n": "2301",
+     "quote": "By weakening the Section 106 review process, limiting meaningful Tribal participation, and severely limited judicial remedies available, the legislation moves in the wrong direction,”"
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "what": "Reporting on the outcome of the Rules Committee's November 30 meeting (rule reported, amendments made in order)",
+   "why": "No fetchable page dated November 30 reported the outcome; E&E, POLITICO, Punchbowl, Roll Call and Heatmap pages were not returned or were paywalled."
+  },
+  {
+   "what": "The Hill: Jeffries urges Dems to vote against rule (thehill.com/policy/energy-environment/6249528) and its rule-vote newsletter (6249859)",
+   "why": "403 blocked directly and via r.jina.ai; the first was read through its Yahoo syndication."
+  },
+  {
+   "what": "Statement of Administration Policy on the House vote",
+   "why": "No SAP for the Senate amendment found; only the November 9 SAP described in secondary coverage."
+  },
+  {
+   "what": "NAM, Chamber, API, ACORE, Heritage Action, Sierra Club, Earthjustice, NCAI and NATHPO notices dated November 29-30 on the House vote",
+   "why": "None found dated within the window."
+  }
+ ]
+}
