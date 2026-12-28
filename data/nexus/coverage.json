@@ -1,0 +1,38 @@
+{
+ "_about": "What each source of the federal project list covers and leaves out, and the sources that were not read. tools/federal_projects.py prints it on the page, with the counts from summary.json.",
+ "sources": [
+  {"key": "dashboard", "name": "Permitting Dashboard", "url": "https://www.permits.performance.gov/projects",
+   "covers": "Every project posted, FAST-41 projects since 2016 included, with the ones that finished or were cancelled."},
+  {"key": "epa_eis", "name": "EPA impact statement database", "url": "https://cdxapps.epa.gov/cdx-enepa-II/public/action/eis/search",
+   "covers": "Draft and final impact statements from every agency since 1987.",
+   "misses": "Impact statements before 1987, and every environmental assessment."},
+  {"key": "blm", "name": "BLM project register", "url": "https://eplanning.blm.gov/eplanning-ui/home",
+   "covers": "BLM impact statements, environmental assessments and resource plans.",
+   "misses": "Most entries give a fiscal year and no day."},
+  {"key": "doe", "name": "Energy Department review lists", "url": "https://www.energy.gov/nepa/nepa-documents",
+   "covers": "Energy Department impact statements and environmental assessments since 1977."},
+  {"key": "corps", "name": "Army Corps permit site", "url": "https://permits.ops.usace.army.mil/orm-public",
+   "covers": "Impact statements and environmental assessments the Corps posts for permits.",
+   "misses": "Rows give no state. A file number can be years older than the first public notice."},
+  {"key": "federal_register", "name": "Federal Register", "url": "https://www.federalregister.gov/",
+   "covers": "Notices since 1994 whose title names an environmental review, from every agency.",
+   "misses": "Notices whose title does not mention the review. A project renamed between notices, with no docket number in common, is listed twice."},
+  {"key": "council", "name": "Permitting Council website", "url": "https://www.permitting.gov/newsroom/press-releases",
+   "covers": "Every press release and success story on the site that links to a project."}
+ ],
+ "never": [
+  "Projects cleared without an impact statement or environmental assessment (categorical exclusions), which are most federal actions.",
+  "Projects that received federal money and have no review record in these sources."
+ ],
+ "unread": [
+  {"name": "Archived copies of agency pages (Internet Archive, Common Crawl)", "why": "The network this list was read from blocks both. Pages an agency took down are missing."},
+  {"name": "Forest Service schedule of proposed actions and project pages", "why": "The site refuses scripts."},
+  {"name": "FERC's own website and docket system", "why": "The site refuses scripts."},
+  {"name": "Federal Highway, Federal Railroad and Pipeline Safety websites", "why": "The sites refuse scripts."},
+  {"name": "Bureau of Reclamation website", "why": "The site did not answer."},
+  {"name": "National Park Service planning site", "why": "Its project search page returned an error."},
+  {"name": "Pacific Northwest National Laboratory's NEPATEC collection", "why": "It asks for an account and an agreement."},
+  {"name": "Nuclear Regulatory Commission, Bureau of Ocean Energy Management and other agencies' own lists", "why": "Not read."}
+ ],
+ "unread_note": "These agencies' projects are here only when the sources above list them."
+}

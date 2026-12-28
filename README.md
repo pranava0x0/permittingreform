@@ -51,6 +51,7 @@ Open http://127.0.0.1:8766. The site has no backend and loads nothing from anoth
 | `data/research/topics/` | One-off studies: agency duties by section, DOE support, government data sources, the SA 7022 map, opposition records. |
 | `data/research/sources/` | `registry.json`, the agency newsrooms and feeds the release collector reads, and `data-sources.md`, which sources answer a script. |
 | `data/research/releases/` | Agency release leads, the stored responses behind them, and which were read or dismissed. |
+| `data/nexus/` | The federal project list, before and after signing: `projects.csv` (one row a project, its records in the last column), `coverage.json` (what each source covers, and the sources not read), `same_project.json` (records joined by hand), `summary.json`, and the responses under `raw/`. `make nexus` rebuilds it; `tools/federal_projects.py` makes the page and `site/data/federal/`. |
 | `data/curation.json` | Edits to the research, each with a reason. |
 | `data/timeline.json`, `people.json`, `media.json` | Research after curation. The build reads these. |
 | `data/checks/` | Results of the last link, quote and inference checks. |

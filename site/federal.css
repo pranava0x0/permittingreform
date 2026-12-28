@@ -1,0 +1,12 @@
+/* The federal project list: a row's records, and the folds that say what the list covers. The rest is signal.css. */
+.recs li { padding: 4px 0; font-size: 13px; color: var(--sg-muted); }
+.recs li + li { border-top: 1px solid var(--sg-rule); }
+.recs a { display: flex; align-items: center; min-height: 44px; margin-bottom: -10px; color: var(--sg-accent); font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.pt { overflow-wrap: anywhere; }
+.cover { margin-top: 12px; background: var(--sg-surface); border-radius: 14px; box-shadow: var(--sg-shadow); }
+.cover summary { display: flex; align-items: center; min-height: 48px; padding: 0 14px; font-weight: 700; cursor: pointer; }
+.cover summary::after { content: "\203a"; margin-left: auto; padding-left: 12px; font-weight: 700; color: var(--sg-muted); }
+.cover[open] summary::after { rotate: 90deg; padding: 0; }
+.cover li, .cover > p { padding: 8px 14px; border-top: 1px solid var(--sg-rule); font-size: 14px; }
+.cover h3 { margin: 0; font-size: 14px; font-weight: 700; }
+.cover h3 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sg-accent); }

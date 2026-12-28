@@ -1,0 +1,14 @@
+{
+ "https://permits.ops.usace.army.mil/orm-public-api/permits/search?da=true&datype=nepa_ea&max=10000&start=0&q=vtype%3Anepa_ea": {
+  "byte_size": 646824,
+  "content_type": "application/json",
+  "fetched_at": "2026-12-28T18:39:31Z",
+  "sha256": "95d914a8218826ea574263783bd3a3bfc5d41d47d357070b01bf5501bff49ab8"
+ },
+ "https://permits.ops.usace.army.mil/orm-public-api/permits/search?da=true&datype=nepa_eis&max=10000&start=0&q=vtype%3Anepa_eis": {
+  "byte_size": 5887,
+  "content_type": "application/json",
+  "fetched_at": "2026-12-28T18:39:28Z",
+  "sha256": "49ea5d23d3786431396ed1d776802c2fb7939b14327b5754ef27eacf1590221e"
+ }
+}

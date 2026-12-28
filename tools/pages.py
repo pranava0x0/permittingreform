@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agencies  # noqa: E402
+import federal_projects  # noqa: E402
 import project_list  # noqa: E402
 import s5848  # noqa: E402
 import section_details  # noqa: E402
@@ -604,7 +605,7 @@ def history_page(events: list[dict]) -> str:
 
 def asset_versions(site: Path) -> dict[str, str]:
     import hashlib
-    return {name: hashlib.sha256((site / name).read_bytes()).hexdigest()[:8] for name in ("shell.css", "signal.css", "shell.js", "projects.js")}
+    return {name: hashlib.sha256((site / name).read_bytes()).hexdigest()[:8] for name in ("shell.css", "signal.css", "shell.js", "projects.js", "federal.js", "federal.css")}
 
 
 def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -> list[str]:
@@ -651,6 +652,13 @@ def write(today: dt.date, as_of: str, site_url: str, site: Path | None = None) -
         body=project_list.body(plist, psum), current="Projects", body_class="projects", script="projects.js",
         head_extra='<script>document.documentElement.classList.add("js")</script>\n')
     project_list.write_payload(plist, psum, site)
+    fed, fed_sum, cover = federal_projects.load()
+    put(federal_projects.PATH, title=f"Federal projects before and after signing · {SITE_NAME}",
+        description=f"{len(fed):,} projects a federal agency reviewed, led or permitted, sorted by whether their records fall before or after the 2026 "
+                    "permitting law was signed. Search by name, agency, state and source.",
+        body=federal_projects.body(fed, fed_sum, cover), current="Projects", body_class="projects", script="federal.js",
+        head_extra=f'<script>document.documentElement.classList.add("js")</script>\n<link rel="stylesheet" href="federal.css?v={v["federal.css"]}">\n')
+    federal_projects.write_data(fed, cover, site)
     put(LAW, title=f"The law · {SITE_NAME}",
         description=f'The {len(data["sections"])} sections of Public Law 119-155 (H.R. 2347), each with what it orders agencies to do and by when.',
         body=law_page(data, extra, today), current="The law", body_class="law", head_extra=old_routes)
@@ -676,7 +684,7 @@ def main() -> int:
     import build  # noqa: E402  (BUILD_DAY and DATA_AS_OF)
     written = write(dt.date.fromisoformat(build.BUILD_DAY), build.DATA_AS_OF, build.SITE_URL)
     n_law = sum(p.startswith("law/") for p in written)
-    print(f"pages: {len(written)} pages -> site/ (index.html, agencies.html, {len(written) - 5 - n_law} agency pages, projects.html, law.html, "
+    print(f"pages: {len(written)} pages -> site/ (index.html, agencies.html, {len(written) - 6 - n_law} agency pages, projects.html, federal-projects.html, law.html, "
           f"{n_law} section pages, history.html)")
     return 0
 
