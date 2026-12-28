@@ -10,3 +10,7 @@
 .cover li, .cover > p { padding: 8px 14px; border-top: 1px solid var(--sg-rule); font-size: 14px; }
 .cover h3 { margin: 0; font-size: 14px; font-weight: 700; }
 .cover h3 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sg-accent); }
+@media (min-width: 768px) {
+  .p-projects .filters { grid-template-columns: minmax(0, 1fr); }
+  .p-projects .f-sel, .js .p-projects .f-sel { grid-column: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
