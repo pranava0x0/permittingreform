@@ -34,6 +34,7 @@ Open http://127.0.0.1:8766. The site has no backend and loads nothing from anoth
 | `data/bill/point_cites.json` | The passage that backs each key point. |
 | `site/substitute.pdf`, `data/bill/substitute_sections.json` | The November 7 substitute (KAT26764) and its parse, from `tools/parse_bill.py --version substitute`. |
 | `data/bill/substitute_diff.json` | Section matching and word-level hunks, from `tools/diff_bill.py`. |
+| `tools/section_details.py` | The folds on each section page of the law (`site/law/<n>.html`): the passages of the U.S. Code the section changes with struck and inserted words (from `data/statute_as_amended.json`), the summary and key text (from `data/bill/analysis.json` where the section's words never changed after the draft, otherwise from `data/bill/signed_summaries.json`, read against the signed text), and how the text changed in Congress. |
 | `data/bill/substitute_notes.json` | One or more change notes per changed section, each with a verbatim span from the text it describes. The build locates every span. |
 | `data/amendments.json` | The substitute's sponsors and links, the sponsors' staff summary mapped to sections, source bills for added sections, other amendments, reactions with verbatim quotes, and the next vote. |
 | `data/compare.json`, `data/overview.json` | The comparison tables (including `bills`, the data center bills table) and the overview page. |

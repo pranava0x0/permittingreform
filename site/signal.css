@@ -125,6 +125,22 @@ a.act { text-decoration: none; }
 .note-fold > p { padding: 0 14px 10px; font-size: 14px; }
 .note-fold a { text-underline-offset: 3px; }
 
+/* a section of the law: existing law as amended, the summary, the text's path through Congress */
+.dfold { margin-top: 10px; }
+.dgroup + .dfold { margin-top: 0; }
+.dfold summary .ft { margin-left: auto; font-size: 13px; color: var(--sg-muted); }
+.fold-p { padding: 0 14px 8px; font-size: 14px; line-height: 1.45; }
+.fold-p a, .orow .who a { color: var(--sg-accent); text-underline-offset: 3px; }
+.pts { padding-left: 32px; list-style: disc; }
+.pts li + li { margin-top: 3px; }
+.key { font-size: 13px; color: var(--sg-muted); }
+.fold-q { margin: 0 14px 10px; padding-left: 10px; border-left: 3px solid var(--sg-rule); font-size: 14px; line-height: 1.45; }
+.fold-q .who { display: block; margin-top: 2px; }
+.uctx { font-size: 13px; color: var(--sg-muted); }
+.usc { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.dfold del { color: var(--sg-late); }
+.dfold ins { text-decoration: none; background: var(--sg-ok-bg); border-radius: 3px; padding: 0 2px; }
+
 /* one agency */
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0 -6px; color: var(--sg-accent); font-size: 14px; font-weight: 700; text-decoration: none; }
 .crumb a::before { content: ""; width: 7px; height: 7px; margin-right: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }

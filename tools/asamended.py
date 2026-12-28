@@ -13,6 +13,7 @@ A passage that ends by introducing a list says where the list is, rather than st
 """
 from __future__ import annotations
 
+import difflib
 import html
 import json
 import re
@@ -105,6 +106,95 @@ def build(errors: list[str]) -> dict[str, str]:
         if t.rstrip().endswith("—"):
             t += f"\n[The list that follows is in {e['law']}.]"
         out[aid] = "\n".join(filter(None, [lead, t]))
+    return out
+
+
+def segments(e: dict) -> list[tuple[str, str]]:
+    """One entry of the file as a redline: runs of ("eq" | "del" | "ins", text), the current passage with each
+    edit's struck words and inserted words in place. Words an edit's old and new phrases share at either end stay
+    "eq", whole words only. Where the bill writes the text in whole, one "ins" run. An edit whose old phrase is not in the current
+    passage as it stands (it rewrites an earlier edit's words) falls back to a word comparison of the passage
+    before and after all edits."""
+    if "amended" in e:
+        return [("ins", "\n".join(e["amended"]))]
+    cur = "\n".join(e["current"])
+    spans = []
+    for old, new in e["edits"]:
+        at = cur.find(old)
+        if at < 0 or cur.count(old) != 1:
+            spans = None
+            break
+        spans.append((at, old, new))
+    if spans is not None:
+        spans.sort()
+        if any(a[0] + len(a[1]) > b[0] for a, b in zip(spans, spans[1:])):
+            spans = None
+    out: list[tuple[str, str]] = []
+    if spans is None:
+        after = cur
+        for old, new in e["edits"]:
+            after = after.replace(old, new)
+        a, b = cur.split(" "), after.split(" ")
+        for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+            if op == "equal":
+                out.append(("eq", " ".join(a[i1:i2])))
+                continue
+            if i2 > i1:
+                out.append(("del", " ".join(a[i1:i2])))
+            if j2 > j1:
+                out.append(("ins", " ".join(b[j1:j2])))
+        return [(k, t if n == len(out) - 1 else t + " ") for n, (k, t) in enumerate(out)]
+    pos = 0
+    for at, old, new in spans:
+        i = 0
+        while i < min(len(old), len(new)) and old[i] == new[i]:
+            i += 1
+        while 0 < i < max(len(old), len(new)) and not old[i - 1].isspace():
+            i -= 1
+        j = 0
+        while j < min(len(old), len(new)) - i and old[-1 - j] == new[-1 - j]:
+            j += 1
+        while 0 < j and not old[len(old) - j].isspace():
+            j -= 1
+        out.append(("eq", cur[pos:at + i]))
+        out.append(("del", old[i:len(old) - j]))
+        out.append(("ins", new[i:len(new) - j]))
+        pos = at + len(old) - j
+    out.append(("eq", cur[pos:]))
+    merged: list[tuple[str, str]] = []
+    for k, t in out:
+        if not t:
+            continue
+        if merged and merged[-1][0] == k:
+            merged[-1] = (k, merged[-1][1] + t)
+        else:
+            merged.append((k, t))
+    return merged
+
+
+def redlines(errors: list[str]) -> dict[str, list[dict]]:
+    """By bill section, each passage of existing law the section changes, in the file's order: the citation, the
+    govinfo address, the law's unchanged lead-in and the runs from segments(). An entry with a lead-in only is left
+    out. Reading the runs back must give the current passage (eq + del) and the amended one (eq + ins); a run that
+    does not goes to errors."""
+    doc = json.loads((DATA / "statute_as_amended.json").read_text(encoding="utf-8"))
+    out: dict[str, list[dict]] = {}
+    for aid, e in doc["actions"].items():
+        if "amended" not in e and "current" not in e:
+            continue
+        segs = segments(e)
+        if "current" in e:
+            before = "".join(t for k, t in segs if k != "ins")
+            after = "".join(t for k, t in segs if k != "del")
+            want = "\n".join(e["current"])
+            for old, new in e["edits"]:
+                want = want.replace(old, new)
+            squash = lambda t: re.sub(r"\s+", " ", t).strip()  # noqa: E731
+            if squash(before) != squash("\n".join(e["current"])) or squash(after) != squash(want):
+                errors.append(f"statute_as_amended {aid}: the redline does not read back to the passage before and after")
+        out.setdefault(aid.split("-")[0], []).append(
+            {"id": aid, "law": e.get("law", ""), "source": e.get("source", ""), "context": e.get("context", []),
+             "new": "current" not in e, "segments": segs})
     return out
 
 

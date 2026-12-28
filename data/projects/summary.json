@@ -1,60 +1,60 @@
 {
  "as_of": {
-  "dashboard": "2026-12-12",
+  "dashboard": "2026-12-28",
   "fr_notices": "2026-12-14"
  },
  "crosswalk proposed": 107,
- "events": 16306,
+ "events": 16328,
  "excluded timeline rows": {
   "no_action": 49,
-  "no_dates": 8867
+  "no_dates": 8876
  },
  "fetched_at": {
-  "dashboard": "2026-12-14T01:29:14Z",
+  "dashboard": "2026-12-28T10:45:14Z",
   "fr_notices": "2026-12-14T01:29:37Z"
  },
  "file bytes": {
-  "clocks.json": 870177,
+  "clocks.json": 870780,
   "crosswalk.json": 29074,
-  "events.json": 3697628,
-  "excluded.json": 3129737,
+  "events.json": 3702946,
+  "excluded.json": 3132807,
   "notices.json": 503133,
-  "processes.json": 1705460,
-  "projects.json": 1196465
+  "processes.json": 1707721,
+  "projects.json": 1197043
  },
  "law clock results": {
   "law_2023:ended": 17,
-  "law_2023:met": 198,
+  "law_2023:met": 199,
   "law_2023:missed": 76,
-  "law_2023:overdue": 90,
-  "law_2023:running": 77
+  "law_2023:overdue": 91,
+  "law_2023:running": 76,
+  "law_2026:running": 1
  },
  "notices": 841,
  "notices joined to a project by exact id": 0,
- "processes": 5564,
- "projects": 1779,
- "projects open": 582,
+ "processes": 5571,
+ "projects": 1780,
+ "projects open": 581,
  "projects open by status": {
-  "In Progress": 464,
-  "Paused": 99,
+  "In Progress": 462,
+  "Paused": 100,
   "Planned": 19
  },
- "projects_with_events": 1709,
+ "projects_with_events": 1710,
  "record of decision clocks": {},
- "reviews (Dashboard EA and EIS)": 1743,
+ "reviews (Dashboard EA and EIS)": 1744,
  "reviews by law basis": {
-  "law_2023": 458,
-  "none": 1285
+  "law_2023": 459,
+  "law_2026": 1,
+  "none": 1284
  },
  "reviews open": 306,
  "source stats": {
   "dashboard": {
-   "conflicting project_lat": 1,
-   "conflicting project_lon": 1,
    "events flagged actual_after_data_date": 3,
    "events flagged implausible_date": 6,
    "milestones marked not applicable but dated (kept)": 304,
-   "milestones with no date (dropped)": 8867,
+   "milestones with no date (dropped)": 8876,
    "rows without an action": 49
   },
   "fr_notices": {
@@ -73,6 +73,6 @@
    "weekly entries unparsed": 0
   }
  },
- "undated not applicable": 8364,
+ "undated not applicable": 8373,
  "undated unknown": 503
 }

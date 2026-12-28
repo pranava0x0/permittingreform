@@ -1,6 +1,110 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "items": [
+  {
+   "id": "2026-12-28-sheppard-pipelines",
+   "date": "2026-12-28",
+   "type": "analysis",
+   "outlet": "Sheppard",
+   "author": "Jennifer Brough and Mosby G. Perrow",
+   "title": "BAAJA: What Interstate Natural Gas Pipeline Developers Need To Know",
+   "url": "https://www.legal500.com/intelligence/united-states/energy-and-natural-resources/baaja-what-interstate-natural-gas-pipeline-developers-need-to-know",
+   "summary": "The law firm describes what the law changes for interstate gas pipelines: review exemptions for work in existing corridors, agency deadlines and limits on court remedies. It notes that Clean Air Act, Clean Water Act and FERC permits still apply.",
+   "stance": "neutral",
+   "quote": {
+    "text": "Projects remain subject to the Clean Air Act, the Clean Water Act and applicable Federal Energy Regulatory Commission (FERC) permitting requirements.",
+    "speaker": "Sheppard"
+   },
+   "topics": [
+    "fossil",
+    "nepa",
+    "courts"
+   ],
+   "sector": "industry",
+   "verified": false
+  },
+  {
+   "id": "2026-12-27-x-whitehouse-interior-year",
+   "date": "2026-12-27",
+   "type": "social_x",
+   "outlet": "X / @WhiteHouse",
+   "author": "The White House",
+   "title": "From American energy dominance to the Bipartisan American Affordability and Jobs Act (BAAJA) of 2026, the Department of @Interior spent the year…",
+   "url": "https://x.com/WhiteHouse/status/2137261291085447197",
+   "summary": "The White House lists the law among the Interior Department’s results for the year.",
+   "stance": "supports",
+   "quote": {
+    "text": "From American energy dominance to the Bipartisan American Affordability and Jobs Act (BAAJA) of 2026, the Department of @Interior spent the year delivering results under President Trump and building a stronger, more prosperous future for all Americans.",
+    "speaker": "The White House"
+   },
+   "topics": [
+    "white-house"
+   ],
+   "sector": "white_house",
+   "verified": false
+  },
+  {
+   "id": "2026-12-27-washington-times-mckenna",
+   "date": "2026-12-27",
+   "type": "analysis",
+   "outlet": "The Washington Times",
+   "author": "Michael McKenna",
+   "title": "Permitting reform law will not have a happy ending",
+   "url": "https://www.washingtontimes.com/news/2026/dec/27/permitting-reform-law-not-happy-ending/",
+   "summary": "Columnist Michael McKenna argues that moving disputes over power lines from states to FERC will not settle them, and that builders should pay affected landowners.",
+   "stance": "opposes",
+   "quote": {
+    "text": "Moving these decisions to the federal government is not going to change the number, intensity or arguments of the malcontents",
+    "speaker": "Michael McKenna, The Washington Times"
+   },
+   "topics": [
+    "transmission"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-27-crypto-briefing-data-centers",
+   "date": "2026-12-27",
+   "type": "news",
+   "outlet": "Crypto Briefing",
+   "author": "John Chen",
+   "title": "New federal law makes data centers pay for the grid costs they create",
+   "url": "https://cryptobriefing.com/federal-law-data-centers-pay-grid-costs/",
+   "summary": "Crypto Briefing reports on the law’s rules for who pays when data centers and crypto mining sites connect to the grid, and compares White House and Rhodium Group estimates of household savings.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The law does nothing about the other things pushing bills up, such as fuel prices, storm repairs, extreme weather and aging equipment.",
+    "speaker": "Crypto Briefing"
+   },
+   "topics": [
+    "data-centers",
+    "transmission"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-27-cleantechnica-der",
+   "date": "2026-12-27",
+   "type": "analysis",
+   "outlet": "CleanTechnica",
+   "author": "Tina Casey",
+   "title": "It’s Game On For Big Power Vs. Little Power",
+   "url": "https://cleantechnica.com/2026/12/27/ders-distributed-energy-resources-baaja-solar-storage-coal/",
+   "summary": "CleanTechnica argues that the law opens wholesale markets to rooftop solar, home batteries and other small sources, and expects coal plants to lose ground.",
+   "stance": "supports",
+   "quote": {
+    "text": "Now here come the new BAAJA permitting reforms to add a jolt of federal energy policy to the movement.",
+    "speaker": "Tina Casey, CleanTechnica"
+   },
+   "topics": [
+    "wind-solar",
+    "fossil"
+   ],
+   "sector": "media",
+   "verified": false
+  },
   {
    "id": "2026-12-27-aspen-entrance-review",
    "date": "2026-12-27",
@@ -20,6 +124,45 @@
     "courts"
    ],
    "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-27-arizona-daily-star-stumpf",
+   "date": "2026-12-27",
+   "type": "analysis",
+   "outlet": "Arizona Daily Star",
+   "author": "Christian Stumpf",
+   "title": "New federal law could help Arizona meet growing energy demands",
+   "url": "https://tucson.com/opinion/column/article_6b3c6965-6271-4a32-afe8-67717ee96335.html",
+   "summary": "Christian Stumpf of the Arizona Business Roundtable, an association of chief executives, argues that the law will help Arizona add power lines while data centers cover the cost of serving them.",
+   "stance": "supports",
+   "quote": {
+    "text": "As projects move forward, we must listen to local communities and tribal nations early in the planning process.",
+    "speaker": "Christian Stumpf, Arizona Business Roundtable"
+   },
+   "topics": [
+    "transmission",
+    "data-centers"
+   ],
+   "sector": "trade_association",
+   "verified": false
+  },
+  {
+   "id": "2026-12-26-x-co2coalition-christmas-gift",
+   "date": "2026-12-26",
+   "type": "social_x",
+   "outlet": "X / @CO2Coalition",
+   "author": "CO2 Coalition",
+   "title": "As the year closes, some lawmakers and advocates have described the newly signed Bipartisan American Affordability and Jobs Act (BAAJA) as a…",
+   "url": "https://x.com/CO2Coalition/status/2136884752237940781",
+   "summary": "The CO2 Coalition opens a longer post on how lawmakers and advocates have described the law. Only the start of the post could be read.",
+   "stance": "neutral",
+   "quote": {
+    "text": "As the year closes, some lawmakers and advocates have described the newly signed Bipartisan American Affordability and Jobs Act (BAAJA) as a timely Christmas gift of permitting reform, cheaper energy, and more jobs.",
+    "speaker": "CO2 Coalition"
+   },
+   "topics": [],
+   "sector": "think_tank",
    "verified": false
   },
   {
@@ -110,6 +253,49 @@
    "verified": false
   },
   {
+   "id": "2026-12-24-washington-examiner-climate",
+   "date": "2026-12-24",
+   "type": "news",
+   "outlet": "Washington Examiner",
+   "author": "Callie Patteson",
+   "title": "Climate change legislation will never look the same after BAAJA",
+   "url": "https://www.washingtonexaminer.com/policy/energy-and-environment/4840016/climate-change-legislation-never-the-same-baaja/",
+   "summary": "The Washington Examiner reports that the law reflects a change of strategy by climate advocates, from limiting fossil fuels to making clean energy easier to build. Only the opening was read; the rest is for subscribers.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The recent passage of the permitting reform bill known as BAAJA marks a massive shift in the strategy employed by climate hawks in Washington, D.C.,",
+    "speaker": "Callie Patteson, Washington Examiner"
+   },
+   "topics": [
+    "congress",
+    "wind-solar"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-24-truthdig-populists",
+   "date": "2026-12-24",
+   "type": "analysis",
+   "outlet": "Truthdig",
+   "author": "Conor Lynch",
+   "title": "Populists Versus ‘Abundists’",
+   "url": "https://www.truthdig.com/articles/populists-versus-abundists/",
+   "summary": "Columnist Conor Lynch argues that the Democrats who backed the law chose business interests over the populist message of the midterms, and expects small savings for households.",
+   "stance": "opposes",
+   "quote": {
+    "text": "BAAJA will mostly aid the industry’s continued expansion by removing regulatory obstacles.",
+    "speaker": "Conor Lynch, Truthdig"
+   },
+   "topics": [
+    "data-centers",
+    "congress",
+    "fossil"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "id": "2026-12-24-power-great-start",
    "date": "2026-12-24",
    "type": "analysis",
@@ -128,6 +314,26 @@
     "nepa"
    ],
    "sector": "industry",
+   "verified": false
+  },
+  {
+   "id": "2026-12-24-new-american-lame-duck",
+   "date": "2026-12-24",
+   "type": "analysis",
+   "outlet": "The New American",
+   "author": "Peter Rykowski",
+   "title": "119th Congress Wraps Up Work Before Christmas",
+   "url": "https://thenewamerican.com/us/politics/congress/119th-congress-wraps-up-work-before-christmas/",
+   "summary": "The New American, a conservative magazine, reviews the lame-duck session and describes the permitting law as a mixed bag that reduces state control.",
+   "stance": "mixed",
+   "quote": {
+    "text": "which further erodes state control over permitting and infrastructure decisions, although the bill is a mixed bag overall",
+    "speaker": "Peter Rykowski, The New American"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
    "verified": false
   },
   {
@@ -154,6 +360,126 @@
    "verified": false
   },
   {
+   "id": "2026-12-23-x-tomsteyer-two-democrats",
+   "date": "2026-12-23",
+   "type": "social_x",
+   "outlet": "X / @TomSteyer",
+   "author": "Tom Steyer",
+   "title": "BAAJA was co-authored by @SenatorHeinrich and @SenWhitehouse, two Democrats with long climate records.",
+   "url": "https://x.com/TomSteyer/status/2135819191311905111",
+   "summary": "Tom Steyer defends the law’s Democratic authors and asks climate advocates to stop fighting each other over it.",
+   "stance": "supports",
+   "quote": {
+    "text": "BAAJA was co-authored by @SenatorHeinrich and @SenWhitehouse, two Democrats with long climate records.",
+    "speaker": "Tom Steyer"
+   },
+   "topics": [
+    "congress"
+   ],
+   "verified": false
+  },
+  {
+   "id": "2026-12-23-x-siegelscribe-grid-import-rules",
+   "date": "2026-12-23",
+   "type": "social_x",
+   "outlet": "X / @SiegelScribe",
+   "author": "Joshua Siegel",
+   "title": "New in AM: Trump grid import rules tests BAAJA.",
+   "url": "https://x.com/SiegelScribe/status/2135776264023924961",
+   "summary": "A POLITICO reporter says planned limits on imported grid equipment could test the law, since that equipment will be in demand.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Grid equipment subject to potential restrictions is expected to be in high demand from BAAJA.",
+    "speaker": "Joshua Siegel"
+   },
+   "topics": [
+    "transmission"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-23-x-senmccormickpa-eight-ways",
+   "date": "2026-12-23",
+   "type": "social_x",
+   "outlet": "X / @SenMcCormickPA",
+   "author": "Sen. Dave McCormick",
+   "title": "A nation that can’t build can’t lead. I made permitting reform a day-one priority when I took office.",
+   "url": "https://x.com/SenMcCormickPA/status/2135842053099815001",
+   "summary": "Sen. McCormick calls the law one of the biggest wins of 2026 and lists eight ways it will move projects.",
+   "stance": "supports",
+   "quote": {
+    "text": "Now BAAJA is one of the biggest WINS of 2026.",
+    "speaker": "Sen. Dave McCormick"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "congress",
+   "verified": false
+  },
+  {
+   "id": "2026-12-23-x-seia-167-gw",
+   "date": "2026-12-23",
+   "type": "social_x",
+   "outlet": "X / @SEIA",
+   "author": "Solar and Storage Industry (SEIA)",
+   "title": "SEIA finds that BAAJA will unlock an additional 167 GW of solar capacity by 2035.",
+   "url": "https://x.com/SEIA/status/2135736684239302748",
+   "summary": "The solar trade association gives its estimate of the solar capacity the law will add by 2035.",
+   "stance": "supports",
+   "quote": {
+    "text": "SEIA finds that BAAJA will unlock an additional 167 GW of solar capacity by 2035.",
+    "speaker": "Solar and Storage Industry (SEIA)"
+   },
+   "topics": [
+    "wind-solar"
+   ],
+   "sector": "trade_association",
+   "verified": false
+  },
+  {
+   "id": "2026-12-23-x-democracynow-lummi-nation",
+   "date": "2026-12-23",
+   "type": "social_x",
+   "outlet": "X / @democracynow",
+   "author": "Democracy Now!",
+   "title": "The DOJ is asking a court to dismiss a lawsuit brought by the Lummi Nation, citing the newly-passed BAAJA permitting reform bill.",
+   "url": "https://x.com/democracynow/status/2135786523098226868",
+   "summary": "The news program reports that the Justice Department cites the law in asking a court to dismiss a Lummi Nation lawsuit.",
+   "stance": "reporting",
+   "quote": {
+    "text": "The DOJ is asking a court to dismiss a lawsuit brought by the Lummi Nation, citing the newly-passed BAAJA permitting reform bill.",
+    "speaker": "Democracy Now!"
+   },
+   "topics": [
+    "tribal",
+    "courts"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-23-x-climatedefiance-catastrophic-vote",
+   "date": "2026-12-23",
+   "type": "social_x",
+   "outlet": "X / @ClimateDefiance",
+   "author": "Climate Defiance",
+   "title": "Your catastrophic vote for the BAAJA bill will make every single one of these things exponentially worse",
+   "url": "https://x.com/ClimateDefiance/status/2135774966134063553",
+   "summary": "Climate Defiance criticizes a vote for the bill in reply to another post.",
+   "stance": "opposes",
+   "quote": {
+    "text": "Your catastrophic vote for the BAAJA bill will make every single one of these things exponentially worse",
+    "speaker": "Climate Defiance"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "environmental_group",
+   "verified": false
+  },
+  {
    "id": "2026-12-23-wyoming-public-media-grand-teton",
    "date": "2026-12-23",
    "type": "news",
@@ -170,6 +496,28 @@
    "topics": [
     "courts",
     "nepa"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-23-townhall-ganske",
+   "date": "2026-12-23",
+   "type": "analysis",
+   "outlet": "Townhall",
+   "author": "Greg Ganske",
+   "title": "A Christmas Miracle — Congress Passes a Bipartisan Bill",
+   "url": "https://townhall.com/columnists/gregganske/2026/12/23/a-christmas-miracle-congress-passes-a-bipartisan-bill-n2688512",
+   "summary": "Greg Ganske, a former Republican congressman from Iowa, praises the law as a compromise that speeds approvals for both renewable and fossil fuel projects.",
+   "stance": "supports",
+   "quote": {
+    "text": "It required give and take from both parties; neither side got everything it wanted but enough to make it work.",
+    "speaker": "Greg Ganske, former U.S. representative from Iowa"
+   },
+   "topics": [
+    "congress",
+    "courts",
+    "data-centers"
    ],
    "sector": "media",
    "verified": false
@@ -392,6 +740,27 @@
    "verified": false
   },
   {
+   "id": "2026-12-23-beveridge-diamond-401",
+   "date": "2026-12-23",
+   "type": "analysis",
+   "outlet": "Beveridge & Diamond",
+   "author": "Eric Christensen, Jesse Miles, Andrew Silton, Erika Spanton and Allyn Stern",
+   "title": "Turning the Tide: BAAJA and EPA’s Final Rule Reshape Clean Water Act Section 401 Permitting",
+   "url": "https://www.jdsupra.com/legalnews/turning-the-tide-baaja-and-epa-s-final-9807866/",
+   "summary": "The law firm compares the law with EPA’s December 4 rule on state water quality certification and points out where the two set different procedures.",
+   "stance": "neutral",
+   "quote": {
+    "text": "BAAJA establishes statutory limits on state and Tribal certification authority that cannot change through future EPA rulemaking.",
+    "speaker": "Beveridge & Diamond"
+   },
+   "topics": [
+    "clean-water-act",
+    "tribal"
+   ],
+   "sector": "industry",
+   "verified": false
+  },
+  {
    "id": "2026-12-22-winstead-real-estate",
    "date": "2026-12-22",
    "type": "analysis",
@@ -410,6 +779,28 @@
     "clean-water-act",
     "historic-preservation",
     "courts"
+   ],
+   "sector": "industry",
+   "verified": false
+  },
+  {
+   "id": "2026-12-22-wilmerhale-overview",
+   "date": "2026-12-22",
+   "type": "analysis",
+   "outlet": "WilmerHale",
+   "author": "Tommy Beaudreau, H. David Gold, Barak Kamelgard and Peggy Otum",
+   "title": "BAAJA Rewrites Federal Permitting",
+   "url": "https://www.jdsupra.com/legalnews/baaja-rewrites-federal-permitting-4742696/",
+   "summary": "The law firm explains the law’s changes to environmental review, deadlines and lawsuits, lists what S. 5848 would adjust, and expects opponents to rely more on other statutes and on state law.",
+   "stance": "neutral",
+   "quote": {
+    "text": "For project developers, BAAJA promises faster and more predictable reviews, but it will also change where and how projects are likely to be contested.",
+    "speaker": "WilmerHale"
+   },
+   "topics": [
+    "nepa",
+    "courts",
+    "permit-certainty"
    ],
    "sector": "industry",
    "verified": false
@@ -562,6 +953,28 @@
    "verified": false
   },
   {
+   "id": "2026-12-22-miller-nash-west-coast",
+   "date": "2026-12-22",
+   "type": "analysis",
+   "outlet": "Miller Nash",
+   "author": "Julianne Avery and Jessica Ann Bernardini",
+   "title": "State Permitting and Ratepayer Protections Related to Data Center and Critical Infrastructure Development: a West Coast Perspective",
+   "url": "https://www.jdsupra.com/legalnews/state-permitting-and-ratepayer-3181497/",
+   "summary": "The law firm says the law will do little for projects that need only state permits, and compares its data center cost rules with measures in Oregon, Washington and California.",
+   "stance": "neutral",
+   "quote": {
+    "text": "BAAJA’s changes to permitting timelines under NEPA will have no impact on state NEPA equivalents.",
+    "speaker": "Miller Nash"
+   },
+   "topics": [
+    "data-centers",
+    "nepa",
+    "clean-water-act"
+   ],
+   "sector": "industry",
+   "verified": false
+  },
+  {
    "id": "2026-12-22-ict-lummi-dismissal",
    "date": "2026-12-22",
    "type": "news",
@@ -644,6 +1057,28 @@
     "data-centers"
    ],
    "sector": "state_local",
+   "verified": false
+  },
+  {
+   "id": "2026-12-22-axios-stock-study",
+   "date": "2026-12-22",
+   "type": "news",
+   "outlet": "Axios",
+   "author": "Ben Geman",
+   "title": "A new window into permitting winners and losers",
+   "url": "https://www.axios.com/2026/12/22/window-permitting-winners-losers",
+   "summary": "Axios reports on a study, not yet peer-reviewed, of 521 energy-related share prices from October 2 to December 1. It links the bill’s progress to higher values for renewable power and data center companies and lower values for oil and coal producers. The authors disclosed unpaid roles with environmental groups that advocated on the bill.",
+   "stance": "reporting",
+   "quote": {
+    "text": "We find that renewable power generators gain 4.3% in firm value on average, while upstream oil producers and coal producers lose 7.1% and 3.2%, respectively,",
+    "speaker": "Study by economists at UC Santa Barbara and Cornell, quoted by Axios"
+   },
+   "topics": [
+    "wind-solar",
+    "fossil",
+    "data-centers"
+   ],
+   "sector": "media",
    "verified": false
   },
   {
@@ -857,6 +1292,27 @@
    "verified": false
   },
   {
+   "id": "2026-12-21-politico-lacerte-interview",
+   "date": "2026-12-21",
+   "type": "news",
+   "outlet": "POLITICO",
+   "author": "Zack Colman",
+   "title": "‘Monumental’: Energy regulator sees major power shift from permitting law",
+   "url": "https://www.politico.com/news/2026/12/21/energy-regulator-permitting-law-lacerte-01222604",
+   "summary": "FERC Commissioner David LaCerte tells POLITICO the law gives the agency much more power over how large energy projects are built, and that the work strains an agency already short of staff. LaCerte expects data centers to choose the grid over building their own power plants. POLITICO counts at least eight new rulemakings, the first a proposal on data center transmission charges due by March 3.",
+   "stance": "reporting",
+   "quote": {
+    "text": "I think we were probably over capacity before the permitting bill was implemented and passed, and now it’s even more of a challenge.",
+    "speaker": "FERC Commissioner David LaCerte"
+   },
+   "topics": [
+    "transmission",
+    "data-centers"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "id": "2026-12-21-ogj-ferc-pipelines-permitting-law",
    "date": "2026-12-21",
    "type": "news",
@@ -875,6 +1331,28 @@
     "clean-water-act"
    ],
    "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-21-nossaman-eminent-domain",
+   "date": "2026-12-21",
+   "type": "analysis",
+   "outlet": "Nossaman",
+   "author": "Bradford Kuhn",
+   "title": "BAAJA is Now Law: What Does It Mean for Right-of-Way Acquisition and Eminent Domain?",
+   "url": "https://www.jdsupra.com/legalnews/baaja-is-now-law-what-does-it-mean-for-1710633/",
+   "summary": "The law firm says faster federal permits do not give a project the property it needs, and advises sponsors to check existing easements and plan early for buying land.",
+   "stance": "neutral",
+   "quote": {
+    "text": "An environmental-review exemption does not itself expand a recorded easement or grant permission to occupy additional private property.",
+    "speaker": "Nossaman"
+   },
+   "topics": [
+    "transmission",
+    "fossil",
+    "nepa"
+   ],
+   "sector": "industry",
    "verified": false
   },
   {
@@ -1397,6 +1875,28 @@
    "verified": false
   },
   {
+   "id": "2026-12-18-politico-washington-monuments",
+   "date": "2026-12-18",
+   "type": "news",
+   "outlet": "POLITICO",
+   "author": "Ian M. Stevenson and Heather Richards",
+   "title": "Permitting law could bolster Trump’s monumental plans",
+   "url": "https://www.politico.com/news/2026/12/18/how-the-permitting-law-could-boost-d-c-s-designer-in-chief-01220615",
+   "summary": "POLITICO reports that the law’s historic preservation changes could make it easier to build President Trump’s planned projects in Washington and harder for opponents to stop them. A White House spokesperson says the law ends abusive lawsuits; a preservation lawyer says the Justice Department sees it as a free pass. A judge declined to apply the law to a pending golf course case, and the government is appealing.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Congress dramatically reshaped the remedies available for future NEPA claims",
+    "speaker": "Judge Ana Reyes, U.S. District Court for the District of Columbia"
+   },
+   "topics": [
+    "historic-preservation",
+    "courts",
+    "white-house"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "id": "2026-12-18-holland-knight-oil-gas",
    "date": "2026-12-18",
    "type": "analysis",
@@ -1439,6 +1939,49 @@
     "permit-certainty"
    ],
    "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-18-cascadia-lummi",
+   "date": "2026-12-18",
+   "type": "news",
+   "outlet": "Cascadia Daily News",
+   "author": "Isaac Stone Simonelli",
+   "title": "Controversial new federal law cited to undermine Lummi effort to protect burial grounds",
+   "url": "https://www.cascadiadaily.com/2026/dec/18/controversial-new-federal-law-cited-to-undermine-lummi-effort-to-protect-burial-grounds/",
+   "summary": "The Justice Department cites the law in asking a court to dismiss the Lummi Nation’s suit over burial grounds at Point Roberts. The Nation’s lawyer notes a broad presumption against applying new laws to past events.",
+   "stance": "reporting",
+   "quote": {
+    "text": "This is the first instance that we’re aware of in which the Department of Justice is attempting to leverage BAAJA as a get-out-of-jail-free card in a case in Indian Country,",
+    "speaker": "Greg Werkheiser, Cultural Heritage Partners, counsel to the Lummi Nation"
+   },
+   "topics": [
+    "tribal",
+    "courts",
+    "historic-preservation"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-18-brownstein-water",
+   "date": "2026-12-18",
+   "type": "analysis",
+   "outlet": "Brownstein",
+   "author": "Daniel P. Brunton, Michelle C. DeVoe, Annick Miller, Michael Smith, Aaron Thiele and Tracy Tolk",
+   "title": "Permitting Reform: Focus on Water",
+   "url": "https://www.jdsupra.com/legalnews/permitting-reform-focus-on-water-5817047/",
+   "summary": "The law firm goes through the law’s Clean Water Act and hydropower sections, including state certification, longer permit terms and a FERC report on barriers to hydropower.",
+   "stance": "neutral",
+   "quote": {
+    "text": "BAAJA increases the authorized term of general dredge and fill permits from five years to 10 years.",
+    "speaker": "Brownstein"
+   },
+   "topics": [
+    "clean-water-act",
+    "hydropower"
+   ],
+   "sector": "industry",
    "verified": false
   },
   {
@@ -1565,6 +2108,27 @@
    "verified": false
   },
   {
+   "id": "2026-12-17-venable-ferc",
+   "date": "2026-12-17",
+   "type": "analysis",
+   "outlet": "Venable",
+   "author": "Joseph R. Hicks, Jay C. Johnson and Tyler G. Welti",
+   "title": "New Energy Permitting Reform Law Sets the Stage for Major FERC Rulemakings: What Oil and Natural Gas Companies Should Expect",
+   "url": "https://www.jdsupra.com/legalnews/new-energy-permitting-reform-law-sets-6499686/",
+   "summary": "The law firm lists the FERC proceedings the law requires and others it may prompt, starting with the agency’s environmental review procedures, due by June 1, 2027.",
+   "stance": "neutral",
+   "quote": {
+    "text": "The statute does not require automatic approval of delayed applications.",
+    "speaker": "Venable"
+   },
+   "topics": [
+    "fossil",
+    "nepa"
+   ],
+   "sector": "industry",
+   "verified": false
+  },
+  {
    "id": "2026-12-17-utility-dive-sen-planning",
    "date": "2026-12-17",
    "type": "analysis",
@@ -1671,6 +2235,24 @@
    "verified": false
   },
   {
+   "id": "2026-12-17-rto-insider-ferc-plans",
+   "date": "2026-12-17",
+   "type": "news",
+   "outlet": "RTO Insider",
+   "author": "James Downing",
+   "title": "FERC Lays out Initial Plans for BAAJA Implementation",
+   "url": "https://www.rtoinsider.com/153640-ferc-lays-out-plans-baaja-implementation/",
+   "summary": "RTO Insider reports that FERC is hiring to meet the law’s deadlines and has named a special adviser for the work. Only the opening was read; the rest is for subscribers.",
+   "stance": "reporting",
+   "quote": {
+    "text": "FERC is on a hiring spree as it faces deadlines for implementing key sections of the recently passed BAAJA transmission and permitting bill.",
+    "speaker": "James Downing, RTO Insider"
+   },
+   "topics": [],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "id": "2026-12-17-renewable-energy-world-2027",
    "date": "2026-12-17",
    "type": "analysis",
@@ -1689,6 +2271,28 @@
     "data-centers"
    ],
    "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-17-paul-hastings-pipelines",
+   "date": "2026-12-17",
+   "type": "analysis",
+   "outlet": "Paul Hastings",
+   "author": "Tyler R. Brown and Clarence R. Hawkes III",
+   "title": "Interstate Pipeline Companies Are Poised to Benefit From the BAAJA",
+   "url": "https://www.jdsupra.com/legalnews/interstate-pipeline-companies-are-2163310/",
+   "summary": "The law firm lists the sections that matter most to interstate gas pipelines, including a review exemption for work on existing lines and protection against later revocation of permits.",
+   "stance": "neutral",
+   "quote": {
+    "text": "Section 7(i) does not relieve the pipeline of the requirement to obtain a CPCN prior to constructing the facility",
+    "speaker": "Paul Hastings, on FERC certificates of public convenience and necessity (CPCN)"
+   },
+   "topics": [
+    "fossil",
+    "nepa",
+    "permit-certainty"
+   ],
+   "sector": "industry",
    "verified": false
   },
   {
@@ -1839,6 +2443,28 @@
    "verified": false
   },
   {
+   "id": "2026-12-17-allen-matkins-nepa",
+   "date": "2026-12-17",
+   "type": "analysis",
+   "outlet": "Allen Matkins",
+   "author": "Jacob Aronson and Nicholas DuBroff",
+   "title": "BAAJA Includes Major Reforms to National Environmental Policy Act",
+   "url": "https://www.jdsupra.com/legalnews/baaja-includes-major-reforms-to-7889881/",
+   "summary": "The law firm lists the law’s changes to NEPA: which projects need review, deadlines, public comment and lawsuits. It notes that a project outside NEPA may still need review under other laws.",
+   "stance": "neutral",
+   "quote": {
+    "text": "Even if a project is not subject to NEPA, it may still be an “undertaking” that requires compliance with Section 106 of the National Historic Preservation Act",
+    "speaker": "Allen Matkins"
+   },
+   "topics": [
+    "nepa",
+    "categorical-exclusions",
+    "courts"
+   ],
+   "sector": "industry",
+   "verified": false
+  },
+  {
    "id": "2026-12-16-x-siegelscribe-trump-s-permitcouncil-says-it-finished-permitting-for-royal",
    "date": "2026-12-16",
    "type": "social_x",
@@ -1966,6 +2592,26 @@
    "verified": false
   },
   {
+   "id": "2026-12-16-tdworld-etcc",
+   "date": "2026-12-16",
+   "type": "news",
+   "outlet": "T&D World",
+   "author": "T&D World Staff",
+   "title": "Based on BAAJA, ETCC Files to Dismiss Utility Complaint to Eliminate Transmission Competition in MISO, SPP",
+   "url": "https://www.tdworld.com/policy/article/55425766/based-on-baaja-etcc-files-to-dismiss-utility-complaint-to-eliminate-transmission-competition-in-miso-spp",
+   "summary": "Four groups asked FERC to dismiss a complaint in which utilities seek to end competitive bidding for power lines in two regional grids. The groups say the new law makes the utilities’ request unlawful.",
+   "stance": "reporting",
+   "quote": {
+    "text": "We believe that our motion to dismiss is the first use of the BAAJA and will improve affordability.",
+    "speaker": "Paul Cicio, chairman, Electricity Transmission Competition Coalition"
+   },
+   "topics": [
+    "transmission"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "id": "2026-12-16-source-nm-heinrich-chair",
    "date": "2026-12-16",
    "type": "news",
@@ -1983,6 +2629,27 @@
     "congress"
    ],
    "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-16-renewable-energy-world-hayes",
+   "date": "2026-12-16",
+   "type": "analysis",
+   "outlet": "Renewable Energy World",
+   "author": "Christina Hayes",
+   "title": "BAAJA meets AI demand without breaking the grid — now let’s make it create affordability",
+   "url": "https://www.renewableenergyworld.com/energy-business/policy-and-regulation/baaja-meets-ai-demand-without-breaking-the-grid-now-lets-make-it-create-affordability/",
+   "summary": "Christina Hayes of GridCARE, which sells grid capacity software, argues that data centers willing to cut use at peak times can connect sooner and lower other customers’ bills.",
+   "stance": "supports",
+   "quote": {
+    "text": "FERC should finish its new pricing rules on schedule, and states should run open seasons that reward flexible loads.",
+    "speaker": "Christina Hayes, GridCARE"
+   },
+   "topics": [
+    "data-centers",
+    "transmission"
+   ],
+   "sector": "industry",
    "verified": false
   },
   {
@@ -2244,6 +2911,67 @@
    "verified": false
   },
   {
+   "id": "2026-12-15-swacca-pallone-priorities",
+   "date": "2026-12-15",
+   "type": "org_statement",
+   "outlet": "Signatory Wall and Ceiling Contractors Alliance",
+   "author": "SWACCA",
+   "title": "Incoming House Energy and Commerce Chair Outlines Permitting Reform and AI Priorities for Next Congress",
+   "url": "https://swacca.org/incoming-house-energy-and-commerce-chair-outlines-permitting-reform-and-ai-priorities-for-next-congress",
+   "summary": "The contractors’ group, which backed the bill, says incoming House Energy and Commerce Chair Frank Pallone plans to revisit the law’s environmental permitting provisions next year.",
+   "stance": "supports",
+   "quote": {
+    "text": "revisiting environmental permitting provisions of the recently enacted, SWACCA-championed Bipartisan American Affordability and Jobs Act (BAAJA).",
+    "speaker": "SWACCA"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "trade_association",
+   "verified": false
+  },
+  {
+   "id": "2026-12-15-jenner-transmission",
+   "date": "2026-12-15",
+   "type": "analysis",
+   "outlet": "Jenner & Block",
+   "author": "Suedeen G. Kelly and Anne McDonough",
+   "title": "Electric Transmission Provisions of the Bipartisan American Affordability and Jobs Act of 2026",
+   "url": "https://www.jenner.com/en/news-insights/client-alerts/electric-transmission-provisions-of-the-bipartisan-american-affordability-and-jobs-act-of-2026",
+   "summary": "The law firm introduces a paper on how the law and S. 5848 change rules for power lines, agency denials, tribal leasing and wildfire prevention. Only the introduction was read.",
+   "stance": "neutral",
+   "quote": {
+    "text": "This article explains how the provisions in the Act and the pending Manager’s Amendment relating to electric transmission, adverse agency action, tribal leasing and rights-of-way, and wildfire prevention change current law.",
+    "speaker": "Jenner & Block"
+   },
+   "topics": [
+    "transmission",
+    "tribal"
+   ],
+   "sector": "industry",
+   "verified": false
+  },
+  {
+   "id": "2026-12-15-governing-transit",
+   "date": "2026-12-15",
+   "type": "news",
+   "outlet": "Governing",
+   "author": "Jared Brey",
+   "title": "Will Federal Permitting Reform Finally Speed Up Transit Construction?",
+   "url": "https://www.governing.com/transportation/federal-permitting-reform-baaja-transit-projects",
+   "summary": "Governing reports that some transit agencies hope the law will speed repairs and station upgrades, while others await federal guidance and researchers point to funding and labor costs as larger obstacles.",
+   "stance": "reporting",
+   "quote": {
+    "text": "But if the federal government is literally preventing anything from being funded, then, you know, it doesn’t matter.",
+    "speaker": "Yonah Freemark, Urban Institute"
+   },
+   "topics": [
+    "nepa"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "date": "2026-12-15",
    "type": "gov_press_release",
    "outlet": "Federal Communications Commission",
@@ -2283,6 +3011,27 @@
     "wind-solar"
    ],
    "sector": "think_tank",
+   "verified": false
+  },
+  {
+   "id": "2026-12-15-duluth-enberg",
+   "date": "2026-12-15",
+   "type": "analysis",
+   "outlet": "Duluth News Tribune",
+   "author": "Eric Enberg",
+   "title": "Local View: Democrats had good reason to also embrace permitting reform",
+   "url": "https://www.duluthnewstribune.com/opinion/columns/local-view-democrats-had-good-reason-to-also-embrace-permitting-reform",
+   "summary": "Eric Enberg, a Citizens’ Climate Lobby volunteer in Duluth, argues that the law will help clean energy by easing limits on transmission lines and simplifying rooftop solar permits.",
+   "stance": "supports",
+   "quote": {
+    "text": "BAAJA finally addresses the transmission bottlenecks and resolves them.",
+    "speaker": "Eric Enberg, Citizens’ Climate Lobby Northland Chapter"
+   },
+   "topics": [
+    "transmission",
+    "wind-solar"
+   ],
+   "sector": "media",
    "verified": false
   },
   {
@@ -2563,6 +3312,28 @@
    "verified": false
   },
   {
+   "id": "2026-12-12-native-news-murkowski",
+   "date": "2026-12-12",
+   "type": "analysis",
+   "outlet": "Native News Online",
+   "author": "Sen. Lisa Murkowski",
+   "title": "What Permitting Reform Means for Tribes",
+   "url": "https://nativenewsonline.net/opinion/what-permitting-reform-means-for-tribes/",
+   "summary": "Sen. Lisa Murkowski, who chairs the Indian Affairs Committee, defends the law’s historic preservation changes, describes what S. 5848 would adjust, and says some Tribal leaders remain concerned.",
+   "stance": "supports",
+   "quote": {
+    "text": "While this would not fully restore the previous definition of a federal undertaking, it would narrow BAAJA’s exclusion of federally funded projects.",
+    "speaker": "Sen. Lisa Murkowski (R-Alaska), on S. 5848"
+   },
+   "topics": [
+    "tribal",
+    "historic-preservation",
+    "congress"
+   ],
+   "sector": "congress",
+   "verified": false
+  },
+  {
    "id": "2026-12-11-x-nathpo_org-congress-passed-a-few-technical-amendments-to-baaja-but-even",
    "date": "2026-12-11",
    "type": "social_x",
@@ -2772,6 +3543,29 @@
    "sector": "media",
    "id": "2026-12-11-heatmap-news-shift-key-transcript-permitting-reform-s-next-bi",
    "verified": true
+  },
+  {
+   "id": "2026-12-11-grist-climate-questions",
+   "date": "2026-12-11",
+   "type": "news",
+   "outlet": "Grist",
+   "author": "Jake Bittle",
+   "title": "The 4 big questions that will determine BAAJA’s climate impact",
+   "url": "https://grist.org/energy/permitting-reform-trump-baaja-wind-solar-transmission-climate/",
+   "summary": "Grist compares models of the law’s effect on emissions, which range from a drop of more than 10 percent in the power sector to an increase, and names four things the outcome depends on: power lines, gas pipelines, permit protections and data centers.",
+   "stance": "reporting",
+   "quote": {
+    "text": "BAAJA is going to have a positive effect on emissions, but it’s not going to solve the climate problem by itself",
+    "speaker": "Ben King, Rhodium Group"
+   },
+   "topics": [
+    "transmission",
+    "fossil",
+    "wind-solar",
+    "data-centers"
+   ],
+   "sector": "media",
+   "verified": false
   },
   {
    "date": "2026-12-11",
@@ -3797,6 +4591,27 @@
    "verified": true
   },
   {
+   "id": "2026-12-09-politico-constitution-pipeline",
+   "date": "2026-12-09",
+   "type": "news",
+   "outlet": "POLITICO",
+   "author": "Scott Waldman and Marie J. French",
+   "title": "New permitting law sets up clash over Trump-backed New York pipeline",
+   "url": "https://www.politico.com/news/2026/12/09/pipeline-trump-permitting-new-york-01199470",
+   "summary": "POLITICO reports that the law’s limits on state water quality reviews could help the Constitution gas pipeline, which New York turned down before. A spokesperson for Gov. Kathy Hochul says the developer is trying to go around the state’s process, and the state has sued. An environmental group expects more pipelines to be approved.",
+   "stance": "reporting",
+   "quote": {
+    "text": "We do foresee many more pipeline projects being authorized simply because the state is not allowed to look at their impacts on their lands and water.",
+    "speaker": "Vanessa Fajans Turner, Environmental Advocates NY"
+   },
+   "topics": [
+    "fossil",
+    "clean-water-act"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "date": "2026-12-09",
    "type": "analysis",
    "outlet": "Mintz",
@@ -4129,6 +4944,26 @@
    "sector": "trade_association",
    "id": "2026-12-08-x-apienergy-this-is-going-to-make-it-easier-to-build-infrastructure-that",
    "verified": true
+  },
+  {
+   "id": "2026-12-08-deseret-lee",
+   "date": "2026-12-08",
+   "type": "analysis",
+   "outlet": "Deseret News",
+   "author": "Sen. Mike Lee",
+   "title": "Opinion: It’s time for Americans to build. A bipartisan group of senators made that happen",
+   "url": "https://www.deseret.com/opinion/2026/12/08/how-senators-passed-the-bipartisan-american-affordability-and-jobs-act/",
+   "summary": "Sen. Mike Lee describes how four senators reached the deal after talks broke down twice, and why each side accepted rules that apply to every kind of project.",
+   "stance": "supports",
+   "quote": {
+    "text": "We only needed to agree on the rules under which Americans could build them.",
+    "speaker": "Sen. Mike Lee (R-Utah)"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "congress",
+   "verified": false
   },
   {
    "date": "2026-12-08",
@@ -4763,6 +5598,26 @@
    "verified": true
   },
   {
+   "id": "2026-12-06-politico-four-senators",
+   "date": "2026-12-06",
+   "type": "news",
+   "outlet": "POLITICO",
+   "author": "Nico Portuondo and Scott Waldman",
+   "title": "How 4 senators finally cracked permitting reform",
+   "url": "https://www.politico.com/news/2026/12/06/senators-permitting-reform-energy-01193741",
+   "summary": "POLITICO recounts how Sens. Capito, Lee, Heinrich and Whitehouse reached the deal, including points at which Lee and Capito say it nearly fell apart.",
+   "stance": "reporting",
+   "quote": {
+    "text": "This thing darn near died at the rule stage",
+    "speaker": "Sen. Mike Lee (R-Utah)"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "date": "2026-12-06",
    "type": "news",
    "outlet": "Newsmax (via Yahoo News)",
@@ -5136,6 +5991,28 @@
    "sector": "industry",
    "id": "2026-12-04-sidley-austin-llp-baaja-is-now-law-sweeping-changes-to-environmental-review-permitting-an",
    "verified": true
+  },
+  {
+   "id": "2026-12-04-new-republic-regunberg",
+   "date": "2026-12-04",
+   "type": "analysis",
+   "outlet": "The New Republic",
+   "author": "Aaron Regunberg",
+   "title": "The Abundance Movement Shows Its True Colors",
+   "url": "https://newrepublic.com/article/218525/abundance-movement-miller-trump-baaja",
+   "summary": "Aaron Regunberg, a climate lawyer, argues that the law serves fossil fuel and technology companies and that the abundance movement helped the Trump administration pass it.",
+   "stance": "opposes",
+   "quote": {
+    "text": "The measure will eviscerate the Clean Water Act, the National Environmental Policy Act, the Endangered Species Act, and the National Historic Preservation Act,",
+    "speaker": "Aaron Regunberg, The New Republic"
+   },
+   "topics": [
+    "congress",
+    "data-centers",
+    "fossil"
+   ],
+   "sector": "media",
+   "verified": false
   },
   {
    "date": "2026-12-04",
@@ -6578,6 +7455,28 @@
    "verified": false
   },
   {
+   "id": "2026-12-03-washington-times-signing",
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "The Washington Times",
+   "author": "Jeff Mordock",
+   "title": "Trump signs permitting overhaul bill to fast-track energy production",
+   "url": "https://www.washingtontimes.com/news/2026/dec/3/trump-signs-permitting-overhaul-bill-fast-track-energy-production/",
+   "summary": "The Washington Times reports on the signing at the Interior Department, the White House’s estimates of savings, and the split among Democrats and environmental groups.",
+   "stance": "reporting",
+   "quote": {
+    "text": "With this landmark bill, we'll be unleashing trillions and trillions of dollars of economic growth, rapidly,",
+    "speaker": "President Trump"
+   },
+   "topics": [
+    "white-house",
+    "permit-certainty",
+    "data-centers"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "date": "2026-12-03",
    "type": "news",
    "outlet": "Washington Examiner",
@@ -6596,6 +7495,26 @@
    ],
    "sector": "media",
    "id": "2026-12-03-washington-examiner-here-s-how-much-permitting-reform-is-ex",
+   "verified": false
+  },
+  {
+   "id": "2026-12-03-washington-examiner-editorial",
+   "date": "2026-12-03",
+   "type": "analysis",
+   "outlet": "Washington Examiner",
+   "author": "Washington Examiner editorial board",
+   "title": "Permitting reform is Trump’s biggest accomplishment yet",
+   "url": "https://www.washingtonexaminer.com/opinion/4820327/permitting-reform-baaja-trump-biggest-accomplishment/",
+   "summary": "The editorial board calls the bill the biggest legislative achievement of Trump’s presidency. Only the opening was read; the rest is for subscribers.",
+   "stance": "supports",
+   "quote": {
+    "text": "This is not legislation that would have passed next year with Democrats in control of the House and Senate.",
+    "speaker": "Washington Examiner editorial board"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
    "verified": false
   },
   {
@@ -7052,6 +7971,67 @@
    "verified": false
   },
   {
+   "id": "2026-12-03-politico-trump-signs",
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "POLITICO",
+   "author": "Nico Portuondo",
+   "title": "Trump signs permitting bill into law",
+   "url": "https://www.politico.com/news/2026/12/03/trump-signs-permitting-bill-01191732",
+   "summary": "POLITICO reports the signing at the Interior Department. The administration says the law will bring $1.5 trillion in new energy investment; the article expects a dispute between Trump and Democrats over which projects benefit.",
+   "stance": "reporting",
+   "quote": {
+    "text": "We will be building, at record levels at record pace, the biggest projects anywhere in the world",
+    "speaker": "President Donald Trump"
+   },
+   "topics": [
+    "white-house"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-03-politico-tax-provision",
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "POLITICO",
+   "author": "Debra Kahn and Nico Portuondo",
+   "title": "Permitting reform’s strange bedfellow: Sexual assault tax break",
+   "url": "https://www.politico.com/news/2026/12/03/permitting-bill-sexual-assault-lawsuits-01191222",
+   "summary": "POLITICO explains why the law ends with a tax provision for people who receive damages in sexual assault cases: the Senate used a House-passed tax bill as the vehicle for the permitting text. An unnamed Senate aide says negotiators had seven or eight such bills to choose from.",
+   "stance": "reporting",
+   "quote": {
+    "text": "When I wrote this bill, I thought about the survivors who were being forced through an unfair process just to get the full settlements that they deserved",
+    "speaker": "Sen. Catherine Cortez Masto (D-Nev.)"
+   },
+   "topics": [
+    "congress"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-03-politico-ferc-workload",
+   "date": "2026-12-03",
+   "type": "news",
+   "outlet": "POLITICO",
+   "author": "Francisco “A.J.” Camacho and Kelsey Tamborrino",
+   "title": "Congress notched the permitting reform win. This agency has to figure out how to make it work.",
+   "url": "https://www.politico.com/news/2026/12/03/congress-notched-the-permitting-reform-win-this-agency-has-to-figure-out-how-to-make-it-work-01190810",
+   "summary": "POLITICO looks at the rules the law tells FERC to write, on data center costs, grid technology and power plant hookups. A former FERC general counsel calls it the agency’s largest workload ever; Chair Laura Swett says FERC is ready. The agency lost more than 10% of its staff in 2025, the article says.",
+   "stance": "reporting",
+   "quote": {
+    "text": "Congress should be prepared to give FERC whatever support it needs to do all this work.",
+    "speaker": "Matthew Christiansen, Wilson Sonsini, former FERC general counsel"
+   },
+   "topics": [
+    "transmission",
+    "data-centers"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
    "date": "2026-12-03",
    "type": "news",
    "outlet": "New York Times (via The Philadelphia Inquirer)",
@@ -7387,6 +8367,27 @@
    ],
    "sector": "media",
    "id": "2026-12-03-grist-trump-signed-a-bill-that-speeds-up-clean-energy-envir",
+   "verified": false
+  },
+  {
+   "id": "2026-12-03-fseee-house-passage",
+   "date": "2026-12-03",
+   "type": "org_statement",
+   "outlet": "Forest Service Employees for Environmental Ethics",
+   "author": "Forest Service Employees for Environmental Ethics",
+   "title": "BAAJA Passes House 249-176",
+   "url": "https://nationalforestadvocates.org/baaja-passes-house-249-176",
+   "summary": "The group, which opposed the bill, responds to the House vote and says it will keep holding federal land managers accountable.",
+   "stance": "opposes",
+   "quote": {
+    "text": "We have serious, justifiable concerns about what this law will mean on the ground — from sidelining public participation and tribal consultation to weakening bedrock environmental safeguards and locking in flawed permits.",
+    "speaker": "Forest Service Employees for Environmental Ethics"
+   },
+   "topics": [
+    "tribal",
+    "permit-certainty"
+   ],
+   "sector": "environmental_group",
    "verified": false
   },
   {
@@ -7770,6 +8771,26 @@
     "courts"
    ],
    "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-03-appa-signing",
+   "date": "2026-12-03",
+   "type": "org_statement",
+   "outlet": "American Public Power Association",
+   "author": "American Public Power Association",
+   "title": "President Trump Signs Permitting Bill into Law",
+   "url": "https://www.publicpower.org/periodical/article/president-trump-signs-permitting-bill-law",
+   "summary": "The association of community-owned utilities welcomes the signing and repeats its strong support for the law.",
+   "stance": "supports",
+   "quote": {
+    "text": "The Bipartisan American Affordability and Jobs Act of 2026 will help reduce costly delays, strengthen grid reliability, and give public power utilities greater certainty as they work to meet growing electricity demand,",
+    "speaker": "Scott Corwin, president and CEO, American Public Power Association"
+   },
+   "topics": [
+    "transmission"
+   ],
+   "sector": "trade_association",
    "verified": false
   },
   {
@@ -8237,6 +9258,28 @@
     "data-centers",
     "nepa",
     "permit-certainty"
+   ],
+   "sector": "media",
+   "verified": false
+  },
+  {
+   "id": "2026-12-02-politico-democrats-split",
+   "date": "2026-12-02",
+   "type": "news",
+   "outlet": "POLITICO",
+   "author": "Nico Portuondo, Pavan Acharya and Amelia Davidson",
+   "title": "Permitting reform is headed to Trump. The fight’s just begun.",
+   "url": "https://www.politico.com/news/2026/12/02/democrats-permitting-reform-baaja-passage-01187939",
+   "summary": "POLITICO reports on the split among Democrats after the House vote. Several incoming committee leaders want changes to the Tribal and court provisions, while Sens. Heinrich, Whitehouse and King defend the bill as good for clean energy and climate policy.",
+   "stance": "reporting",
+   "quote": {
+    "text": "There was a very big divide",
+    "speaker": "Sen. Jeff Merkley (D-Ore.)"
+   },
+   "topics": [
+    "congress",
+    "tribal",
+    "courts"
    ],
    "sector": "media",
    "verified": false
@@ -18730,6 +19773,27 @@
    "verified": true
   },
   {
+   "id": "2026-11-05-fseee-bad-bills",
+   "date": "2026-11-05",
+   "type": "org_statement",
+   "outlet": "Forest Service Employees for Environmental Ethics",
+   "author": "Kevin Hood",
+   "title": "Bad Bills Threaten Public Lands: BAAJA and the 2026 Farm Bill",
+   "url": "https://nationalforestadvocates.org/bad-bills-threaten-public-lands-baaja-and-the-2026-farm-bill",
+   "summary": "The group urges senators to vote no, arguing that the bill cuts environmental review and court challenges on public lands. It also opposes the forestry title of the farm bill.",
+   "stance": "opposes",
+   "quote": {
+    "text": "BAAJA severely curtails National Environmental Policy Act (NEPA) reviews, setting arbitrary deadlines, capping document lengths, and vastly expanding categorical exclusions (CEs).",
+    "speaker": "Kevin Hood, Forest Service Employees for Environmental Ethics"
+   },
+   "topics": [
+    "nepa",
+    "courts"
+   ],
+   "sector": "environmental_group",
+   "verified": false
+  },
+  {
    "id": "2026-11-05-catf-interconnection-report-release",
    "date": "2026-11-05",
    "type": "org_statement",
@@ -18767,6 +19831,27 @@
    ],
    "sector": "environmental_group",
    "verified": true
+  },
+  {
+   "id": "2026-11-04-western-priorities-map",
+   "date": "2026-11-04",
+   "type": "org_statement",
+   "outlet": "Center for Western Priorities",
+   "author": "Center for Western Priorities",
+   "title": "Map: BAAJA would lock in destruction at Bears Ears and beyond",
+   "url": "https://westernpriorities.org/resource/baaja-would-lock-in-destruction-at-bears-ears-and-beyond",
+   "summary": "The group introduces a map of public lands where it says the bill would make drilling, mining, logging and development approvals hard to reverse.",
+   "stance": "opposes",
+   "quote": {
+    "text": "If it passes, a future president, the courts, and the public would be nearly powerless to challenge or reverse approvals issued under the Trump administration.",
+    "speaker": "Center for Western Priorities"
+   },
+   "topics": [
+    "permit-certainty",
+    "courts"
+   ],
+   "sector": "environmental_group",
+   "verified": false
   },
   {
    "id": "2026-11-04-semiconductor-industry-association-sia-urges-senate-to",

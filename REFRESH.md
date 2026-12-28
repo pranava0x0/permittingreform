@@ -31,6 +31,7 @@ The Amendments view compares `site/substitute.pdf` with the September 30 text. T
 2. Put corrections in `data/curation.json` with a reason. Do not edit the agent files.
 3. `python3 tools/integrate_research.py && python3 tools/build.py`
 4. `make links && make quotes`, then set `DATA_AS_OF` in `tools/build.py` and repeat integration and build. Both the research datasets and the site use that date.
+5. `python3 tools/blocked_reads.py` reads 29 sites that refused the scheduled run's address on December 27, 2026, from an address they accept. It needs `NODE_PATH` set to a folder that holds playwright. Each page it lists is a lead: open the saved text, check that the story is about the law, and copy quotes from there. The first run took 26 minutes and read 14 sites; ferc.gov, congress.gov, The Hill, USDA, DOT and nine others refused it, and two said the reader was blocked. It never retries a block another way.
 
 ## Agency releases
 

@@ -1,6 +1,7 @@
 """Home, as tools/pages.py writes it: what the hero leads with, when met and late counts show, and the
 day counts site/shell.js works out again in the browser."""
 import datetime as dt
+from html import escape as html_escape
 import json
 import subprocess
 import sys
@@ -178,7 +179,7 @@ class Sections(unittest.TestCase):
         self.assertGreater(checked, 90)
 
     def test_a_section_only_in_the_signed_text_does_not_link_to_the_draft(self):
-        self.assertNotIn("September 30 draft", self.page("1501"))
+        self.assertNotIn("#/bill/sec/", self.page("1501"))
         self.assertIn("September 30 draft", self.page("1110"))
         self.assertIn('href="../passed.pdf#page=', self.page("1501"))
 
@@ -188,7 +189,7 @@ class Sections(unittest.TestCase):
         self.assertIn('#/bill/sec/2243"', self.page("2242"))
         self.assertNotIn("#/bill/sec/2242", self.page("2242"))
         self.assertIn('#/bill/sec/2115"', self.page("2118"))
-        self.assertNotIn("September 30 draft", self.page("2115"))
+        self.assertNotIn("#/bill/sec/", self.page("2115"))
 
     def test_the_draft_map_is_numbered_like_the_signed_text(self):
         """The map is read off the November 7 substitute; it is only right while that numbering is the law's."""
@@ -215,6 +216,33 @@ class Sections(unittest.TestCase):
         html = pages.section_index(self.data, self.today)
         for s in self.data["sections"]:
             self.assertEqual(html.count(f'href="law/{s["n"]}.html"'), 1, s["n"])
+
+    def test_the_list_names_the_agencies_the_text_has_lead_each_section(self):
+        import re
+        doc = {x["section"]: x for x in json.loads((ROOT / "data/agencies.json").read_text(encoding="utf-8"))["sections"]}
+        reg = self.data["registry"]
+        html = pages.section_index(self.data, self.today)
+        rows = dict(re.findall(r'href="law/(\d+)\.html">(.*?)</a>', html))
+        for n, x in doc.items():
+            named = {html_escape(reg[l["agency"]]["short"]) for a in x["actions"] for l in a["lead"]}
+            tail = re.search(r'<span class="n">(.*?)</span>', rows[n])
+            shown = set(tail[1].split(" · ")[0].split(", ")) if tail and named else set()
+            self.assertEqual(shown, named, n)
+        self.assertIn("FERC, Interior, DOE · 9 actions", rows["2101"])
+
+    def test_a_section_page_carries_its_folds(self):
+        code = self.page("1105")
+        self.assertEqual(code.count('id="c-1105-'), 3)
+        self.assertIn("<del>one of the agency&#x27;s categorical exclusions,</del> <ins>1 or a combination", code)
+        self.assertIn("Summary and key text", code)
+        self.assertIn('<p class="lede">Expands when an agency can skip an environmental document.</p>', code)
+        edited = self.page("2101")
+        # Edited after the draft: its summary is the one read against the signed text, which dropped the 345 kV rule.
+        self.assertIn("Summary and key text", edited)
+        self.assertIn("A lower-voltage line qualifies when it is needed to safely and reliably interconnect", edited)
+        self.assertIn('class="lede"', self.page("1501"))
+        self.assertIn("How the text changed in Congress", edited)
+        self.assertNotIn("What it changes in the U.S. Code", self.page("1101"))
 
     def test_the_list_says_next_only_for_a_deadline_still_ahead(self):
         sec = lambda *ds: {"sections": [{"n": "9", "heading": "H", "title": "TITLE I X", "none": None, "dated": list(ds), "other": []}]}

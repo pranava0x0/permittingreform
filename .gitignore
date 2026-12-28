@@ -20,3 +20,6 @@ data/research/claims_draft.json
 
 # session handoff notes: machine-local, they hold personal paths
 .sessions/
+
+# Local backup of the previous history; never tracked.
+.old-history-backup/

@@ -1,0 +1,949 @@
+{
+ "read": "2026-12-27",
+ "note": "Summaries read against the signed text (data/bill/passed_sections.json): every section whose words differ from the September 30 draft. Sections whose words never changed keep their summary in data/bill/analysis.json, corrected by the same reads; where a corrected sentence has no saved passage check yet (section 1105), the corrected summary is here and wins. Section 2226 is here only to drop an earlier-law sentence that could not be confirmed. basis: written = the section was added after the draft and its summary is new; revised = the draft summary was corrected; confirmed = the draft summary still holds after the edits. A second AI reader checked all 83 summaries against the signed text on 2026-12-27. The vs_current_law sentences were checked the same day against the U.S. Code on govinfo (2024 edition; title 5 in the 2025 edition), the eCFR as of 2025-01-01 and primary sources for orders and cases; a sentence that could not be confirmed was removed. Written by an AI model, not reviewed by a lawyer.",
+ "sections": {
+  "1102": {
+   "basis": "revised",
+   "plain": "Moves NEPA's definitions from section 111 to a new section 3 and expands them. New terms include agency chief environmental review and permitting officers, eNEPA technologies, key permitting agencies, a 20-page record of stakeholder engagement, record of decision, and statement of purpose and need. A State or Tribal agency that reviews an action under authority granted by Federal law can be a lead agency.\n\nThe section lists 15 kinds of action that are not major federal actions and so fall outside NEPA. A project whose only federal involvement is a loan or loan guarantee is out, unless the assistance comes under chapter 6 of title 23 or chapter 224 of title 49, the transportation infrastructure and rail financing programs. So are routine administrative actions costing $10 million or less, and repair or replacement of lifeline infrastructure that adds no more than 20 percent capacity. That capacity limit does not apply to replacing fiber-optic cable, or copper or coaxial cable with fiber. Federally funded wireline broadband projects on a previously analyzed right-of-way are out as well.\n\nThe list also excludes geothermal observation test projects. Transmission upgrades under new Federal Power Act section 216A(b) and covered Natural Gas Act pipeline work are excluded too. Actions another agency already evaluated are excluded, as are Army Corps continuing-authority or environmental-infrastructure projects with a federal share of $50 million or less. A project that gets more than $10 million in financial assistance from the Department of Transportation cannot use the exclusion for assistance an agency does not control.",
+   "key_points": [
+    "Loans and loan guarantees alone no longer make a project a major federal action, except under two transportation financing programs",
+    "Lifeline infrastructure repair and replacement excluded if capacity grows by 20 percent or less and no new through lanes",
+    "Federally funded wireline broadband on a previously analyzed right-of-way excluded",
+    "Corps continuing-authority and environmental infrastructure projects excluded up to a $50 million federal share",
+    "New 'key permitting agency' list: USDA, Commerce, Interior, Energy, Transportation, Defense, EPA, FERC, NRC, DHS, HUD, the Corps, ACHP",
+    "Defines a 20-page record of stakeholder engagement documenting pre-application outreach"
+   ],
+   "vs_current_law": "NEPA section 111 (added by the Fiscal Responsibility Act of 2023) lists seven exclusions: non-federal actions with no or minimal federal funding or involvement, general revenue sharing, loans and loan guarantees where the agency lacks sufficient control over their use, SBA loan guarantees, enforcement actions, extraterritorial actions, and non-discretionary actions.\n\nThis section makes a loan or loan guarantee an exclusion on its own terms when it is the only federal involvement, other than assistance under two transportation financing programs. It covers grants and cost-share awards where the agency lacks predominant control. It adds eight exclusions: routine administrative actions up to $10 million, lifeline infrastructure repair, wireline broadband on a previously analyzed right-of-way, geothermal test projects, in-corridor transmission work, in-corridor gas pipeline work, actions another agency already reviewed, and Corps projects with a federal share up to $50 million.",
+   "quotes": [
+    {
+     "text": "any proposed agency action associated with a project to repair, reconstruct, restore, retrofit, or replace lifeline infrastructure",
+     "why": "Repair and replacement of existing roads, bridges, pipes and lines are excluded."
+    }
+   ]
+  },
+  "1103": {
+   "basis": "revised",
+   "plain": "Requires every federal agency to update its NEPA regulations, guidance documents, procedures and policies within 180 days of enactment, directs the CEQ Chairman to standardize agency procedures, and lets the Chairman give technical assistance.",
+   "key_points": [
+    "180-day deadline for agencies to conform their NEPA procedures",
+    "CEQ Chairman charged with standardizing procedures across agencies"
+   ],
+   "vs_current_law": "NEPA section 103 currently requires agencies to review their authorities for conformity with NEPA; the 180-day implementation mandate and the standardization role are new.",
+   "quotes": []
+  },
+  "1105": {
+   "basis": "revised",
+   "plain": "Expands when an agency can skip an environmental document. An agency may apply one or a combination of categorical exclusions, but may not stack the same size-based exclusion repeatedly. A categorical exclusion Congress created is also available to the agency. The agency may treat a state or tribal environmental review, or compliance with another federal law, as serving NEPA's function. At a project sponsor's request, a lead agency that has begun an environmental assessment must stop and prepare an environmental impact statement instead. If the lead agency decides no environmental document is needed, no other agency may prepare one.",
+   "key_points": [
+    "Combination of multiple categorical exclusions allowed",
+    "State or tribal review that serves a similar function can substitute for federal review",
+    "Sponsor can demand an EIS instead of an EA",
+    "Lead agency threshold determination binds all other agencies"
+   ],
+   "vs_current_law": "NEPA section 106 (FRA 2023) already lets agencies apply their own or another agency's categorical exclusions; combining exclusions, statutory exclusions, state or tribal substitution and the binding threshold determination are new.",
+   "quotes": [
+    {
+     "text": "If a lead agency determines that an environmental document is not required to be prepared with respect to a proposed agency action under subsection (a), no agency shall prepare an environmental document with respect to the proposed agency action.",
+     "why": "The lead agency's decision that no document is needed binds every other agency."
+    },
+    {
+     "text": "the lead agency determines that the review serves a similar function as Federal agency compliance with this Act",
+     "why": "A state or tribal review can take the place of a federal one."
+    }
+   ]
+  },
+  "1106": {
+   "basis": "revised",
+   "plain": "Rewrites NEPA section 107, the core of the review process. Environmental assessments are due in 1 year and environmental impact statements in 2 years, measured from the earlier of the agency's determination or its notice that the application is complete. A record of decision follows a published EIS within 45 days. Agencies in the review must decide all authorizations within 90 days, and agencies outside it within 120 days.\n\nLead agency designation gets a clock, with the CEQ Chairman resolving disputes within 21 days by a final, unreviewable decision. When a project sponsor notifies the Chairman of an interagency dispute or delay and it is still unresolved after 30 days, the Chairman must, within 14 more days, determine a resolution and order the agencies to follow it. That order counts as full compliance with the interagency consultation, coordination, concurrence or authorization requirement that was in dispute.\n\nThe lead agency must drop any alternative, other than the no-action alternative, that does not meet both the purpose and need and the goals of a non-federal sponsor. Agencies need not consider science published after the notice of intent. Public scoping comment periods run 45 to 60 days, or 75 with the sponsor's consent.\n\nIf an agency defies a Chairman's dispute order and a deadline is missed, then after 30 days its permitting officers and senior executives must spend at least half their workweek on the overdue review. Once any deadline is 60 days overdue, the head of a key permitting agency may not travel more than 25 miles from the official duty station on official business until the agency has published the environmental document and issued all outstanding authorizations. The Secretary of Defense is exempt. Project sponsors can sue over missed deadlines. An agency is not in breach if it proves by clear and convincing evidence that the miss was caused by a natural disaster or act of war, a national emergency, a conflict with its statutory obligations, fraud or withheld information by the sponsor, or a lapse in appropriations of more than 2 weeks. The court must rule within 120 days, absent extraordinary circumstances, and an order granting relief must require a decision within 60 days.",
+   "key_points": [
+    "EIS in 2 years, EA in 1 year, with the clock starting at the earlier of the review determination or a complete application",
+    "ROD within 45 days of the final EIS; all federal permits within 90 days (120 for non-participating agencies)",
+    "No duty to consider scientific research published after the notice of intent",
+    "CEQ Chairman's dispute orders are final, unreviewable, and satisfy the interagency consultation requirement in dispute",
+    "Head of a key permitting agency barred from official travel beyond 25 miles of the duty station once a deadline is 60 days overdue; senior staff spend half the week on the review when the agency has defied a CEQ dispute order",
+    "Sponsors get a cause of action with a 120-day court decision clock",
+    "Alternatives that do not meet the non-federal sponsor's goals are eliminated"
+   ],
+   "vs_current_law": "The Fiscal Responsibility Act of 2023 set the 2-year EIS and 1-year EA deadlines, page limits of 150 pages for an EIS and 75 for an EA (both kept), and a sponsor's right to petition a court, which can order the agency to act within 90 days.\n\nNew here: the clock no longer starts at the notice of intent. A record of decision is due 45 days after the EIS and all permits within 90 or 120 days. Agencies need not consider science published after the notice of intent. The CEQ Chairman settles lead-agency and interagency disputes with final, unreviewable orders, and lead-agency disputes take 21 days, down from 40. Alternatives that miss the sponsor's goals are dropped. Missed deadlines can trigger the staff-time and travel sanctions, and courts must rule on deadline suits within 120 days.",
+   "quotes": [
+    {
+     "text": "No Federal agency shall be required to consider any scientific or technical research that becomes publicly available after the date of publication of a notice of intent or decision to prepare an environmental document for a proposed agency action.",
+     "why": "Research published after the notice of intent need not be considered."
+    },
+    {
+     "text": "the head of the relevant key permitting agency shall not travel more than 25 miles from their official duty station for the purposes of official business until the key permitting agency has published or made public the applicable environmental document and issued all outstanding authorizations",
+     "why": "The agency head's travel is restricted once a deadline is 60 days overdue."
+    },
+    {
+     "text": "eliminate from consideration any alternative (except for a no-action alternative) that does not— “(I) fulfill the purpose and need of the proposed agency action; and “(II) meet the goals of an applicable non-Federal project sponsor.",
+     "why": "Alternatives that miss the sponsor's goals are dropped from the analysis."
+    },
+    {
+     "text": "the lead agency shall publish an environmental impact statement, if applicable, not later than the date that is 2 years",
+     "why": "The two-year deadline for an environmental impact statement."
+    }
+   ]
+  },
+  "1109": {
+   "basis": "revised",
+   "plain": "Sets an application clock: within 60 days, an agency must say whether an application is complete. Within another 60 days, the agency must tell the sponsor whether the action is excluded from NEPA. The agency must also say whether the action needs an environmental assessment or gets a notice of intent for an EIS. If the agency asks for more information, the second 60 days runs from the day it receives that information. Where another law gives an agency less time to find an application complete, the shorter period stands. Applicants must submit a list of all known permits, a record of stakeholder engagement, and a statement of purpose and need.",
+   "key_points": [
+    "60 days to declare an application complete; 60 more to pick the level of review",
+    "Applicants file a record of stakeholder engagement with the application"
+   ],
+   "vs_current_law": "New. The current section 110 ordered CEQ to study a permitting portal; that study is replaced by the eNEPA mandate in section 1121.",
+   "quotes": [
+    {
+     "text": "not later than 60 days after the date on which the project sponsor submits the application, the Federal agency shall— “(A) document receipt of the application; and “(B)(i) notify the project sponsor that the application is complete",
+     "why": "The 60-day completeness check."
+    }
+   ]
+  },
+  "1110": {
+   "basis": "revised",
+   "plain": "Adds a judicial review section to NEPA. Suits challenging an authorization on NEPA grounds must be filed within 150 days. The party must allege an actual or imminent injury amounting to direct harm. Where a comment period was offered after the law's enactment, the party must also have filed a sufficiently detailed comment. The federal court of appeals for the circuit where the project sits gets original and exclusive jurisdiction, with random judge assignment. Challenges to an agency's NEPA rule, or to an authorization for a project with no physical location, go to the D.C. Circuit. The review provisions of the Natural Gas Act and the Federal Power Act still apply to cases under those laws.\n\nIf a court finds a NEPA violation, the only remedy is remand without vacatur or injunction, with a fix deadline of no more than 180 days. The permit stays in effect and the project can proceed during the remand. A preliminary injunction is available only for a likely violation of a law other than NEPA or the National Historic Preservation Act.\n\nCourts must give substantial deference to agencies on the scope and content of environmental documents. No NEPA suit may be brought over an action on tribal trust lands unless the tribe itself sues or effects reach beyond trust lands. No suit may rest on an omission from the list described in section 3(22)(B) of NEPA as amended.",
+   "key_points": [
+    "150-day statute of limitations",
+    "Only a party with a direct-harm injury can sue, and where a comment period was offered after enactment it must have commented",
+    "Court of appeals has original and exclusive jurisdiction; the D.C. Circuit hears challenges to NEPA rules and to projects with no physical location",
+    "Remand without vacatur is the sole NEPA remedy; the project continues during the remand",
+    "No preliminary injunction for NEPA or NHPA violations alone",
+    "Substantial deference to agencies on the scope and contents of the document"
+   ],
+   "vs_current_law": "NEPA has no limitations period of its own, so the general 6-year limit on suits against the United States applies, with 2 years for FAST-41 covered projects and 150 days for highway and transit projects. NEPA itself has no prior-comment rule (FAST-41 has one for covered projects), cases generally start in district court, and courts can vacate or enjoin an approval.",
+   "quotes": [
+    {
+     "text": "the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency",
+     "why": "Remand is the only remedy; a court cannot vacate or enjoin."
+    },
+    {
+     "text": "a claim shall be barred unless the claim— “(1) is filed not later than 150 days",
+     "why": "The 150-day filing deadline."
+    },
+    {
+     "text": "In reviewing a claim of whether an authorization complies with the requirements of this Act, a court shall afford substantial deference to the agency relating to the scope and contents of an environmental document.",
+     "why": "Courts must defer to the agency on scope and contents."
+    },
+    {
+     "text": "The activity that is the subject of an authorization remanded under paragraph (5)(A) may, notwithstanding that remand, be carried out",
+     "why": "The project can proceed during the remand."
+    }
+   ]
+  },
+  "1121": {
+   "basis": "confirmed",
+   "plain": "Replaces NEPA section 209 with an eNEPA technology mandate. Within 60 days, CEQ must publish data standards for permitting data. CEQ must publish guidance on minimum functional requirements (automated project screening, case management, GIS tools, AI-assisted comment analysis, administrative-record tools) within 120 days. Agencies must begin implementing within 180 days. CEQ and the key permitting agencies build an ePermit unified interagency data system and a public authorization portal hosted by GSA.\n\nA pilot is due within a year and the system by December 1, 2028, 'to the maximum extent practicable'. Congress gets access to the data, fine-tuning procedures and prompt configurations agencies create or adapt for AI tools, but not proprietary or general pre-training materials. CEQ also sets outcome-based performance measures for agencies and staff. Authorizes $5 million a year for NEPA.",
+   "key_points": [
+    "Government-wide permitting data standards within 60 days",
+    "Public ePermit portal hosted by GSA, targeted for December 1, 2028",
+    "AI-assisted comment analysis and screening tools named in statute; Congress gets the prompt configurations",
+    "Agency and personnel performance measures tied to the Permitting Improvement Fund"
+   ],
+   "vs_current_law": "The 2023 law ordered CEQ to study a permitting portal. This section orders one built.",
+   "quotes": [
+    {
+     "text": "Automated comment compilation and analysis tools, including services for comment categorization and response that handle the lifecycle of comment submission, analysis, categorization, and response with artificial intelligence support where appropriate.",
+     "why": "AI support for comment analysis is written into the statute."
+    },
+    {
+     "text": "not later than December 1, 2028, the Chairman shall develop and implement the ePermit unified interagency data system",
+     "why": "The target date for the ePermit system."
+    }
+   ]
+  },
+  "1131": {
+   "basis": "confirmed",
+   "plain": "Definitions for the permitting tracker subtitle. A 'transparency project' is any action that needs an EIS, or an environmental assessment still unfinished 13 months past its deadline.",
+   "key_points": [
+    "Every EIS project becomes a tracked transparency project"
+   ],
+   "vs_current_law": "New.",
+   "quotes": [
+    {
+     "text": "a proposed agency action requiring the preparation of an environmental impact statement",
+     "why": "Every project with an impact statement goes on the tracker."
+    }
+   ]
+  },
+  "1132": {
+   "basis": "revised",
+   "plain": "Requires the Executive Director of the Federal Permitting Improvement Steering Council, with CEQ and GSA, to run a public Environmental Review and Permitting Tracker as part of the federal Permitting Dashboard, listing every project that needs an environmental impact statement within 14 days of its notice of intent. A project with an environmental assessment still unfinished 13 months after its NEPA deadline is listed too. Reviews for rulemakings are left off. Each entry lists the location, purpose and need, and sponsor and agency contacts. Quarterly schedule-compliance status, which explains every slip and who caused it, and litigation status are also posted. For a FAST-41 covered project, its Dashboard entry serves as its Tracker entry.",
+   "key_points": [
+    "Public tracker for every EIS project and for environmental assessments more than 13 months late",
+    "Each schedule change must say whether the agency or the sponsor caused it"
+   ],
+   "vs_current_law": "The federal Permitting Dashboard tracks FAST-41 covered projects. This tracker covers every project with an impact statement, plus long-overdue environmental assessments, and sits on the Dashboard.",
+   "quotes": [
+    {
+     "text": "an explanation of each modification, including whether the modification is due to a delay on the part of an agency or the project sponsor",
+     "why": "The tracker must say whether the agency or the sponsor caused each delay."
+    }
+   ]
+  },
+  "1134": {
+   "basis": "written",
+   "plain": "Cuts the time to challenge an authorization for a FAST-41 covered project from 2 years to 150 days. The shorter limit applies where the notice of final agency action is published on or after enactment.",
+   "key_points": [
+    "150 days, down from 2 years, to sue over a FAST-41 project authorization"
+   ],
+   "vs_current_law": "The FAST Act gave 2 years.",
+   "quotes": [
+    {
+     "text": "by striking “2 years” and inserting “150 days”",
+     "why": "The whole change is this substitution, made in two places."
+    }
+   ]
+  },
+  "1202": {
+   "basis": "revised",
+   "plain": "Rewrites Clean Water Act section 401 state certification. Certification is limited to water quality requirements. A state may deny only on clear and convincing evidence that no condition could make the project comply, or that the application still lacks required information after the state has said what is missing and given the applicant a chance to supply it. A state may impose only conditions that are necessary and least burdensome.\n\nThe process gets a prefiling meeting, a defined complete application, and a 3-day receipt acknowledgment. A 90-day completeness notice and a review period of up to 1 year follow. The period can be extended only if the applicant asks in writing and the certifying authority agrees in writing. Silence is a waiver, and a waiver cannot be reviewed in court. The period restarts if the applicant voluntarily withdraws and files a new application. Denials must name the specific water quality requirement violated. On judicial review the burden of proof falls on the state by clear and convincing evidence.\n\nFor interstate gas pipelines and bulk-power transmission lines, certification covers only direct point source discharges and must be decided within 9 months.",
+   "key_points": [
+    "Certification scope narrowed to water quality requirements; clear-and-convincing standard for denials",
+    "One-year cap, extendable only at the applicant's written request and with the certifying authority's written agreement",
+    "Burden of proof on the state in court",
+    "Interstate pipelines and transmission lines: point-source discharges only, 9-month clock"
+   ],
+   "vs_current_law": "Section 401 lets states certify that a discharge complies with state water quality standards and 'any other appropriate requirement of State law', with a reasonable period not to exceed 1 year; EPA's 2020 and 2023 rules fought over the scope. The bill codifies a narrow scope similar to the 2020 rule, adds the clear-and-convincing standard and the point-source-only rule for pipelines and transmission.",
+   "quotes": [
+    {
+     "text": "a court shall place the burden of proof on the certifying authority to demonstrate, by clear and convincing evidence, that no reasonable modifications to or reasonable conditions on the certification would make it possible to grant the certification",
+     "why": "In court, the state carries the burden of proof."
+    }
+   ]
+  },
+  "1204": {
+   "basis": "revised",
+   "plain": "Limits EPA's section 404(c) veto to the period between a complete application and permit issuance. Extends general permits, including nationwide permits, from 5 to 10 years and lets the Corps modify them mid-term. Requires the Corps to keep nationwide permits 12, 14, 27, 43, 57 and 58 for projects filling under 2 acres. Filling under 2 acres of navigable waters counts as a minimal adverse effect. In judging the effects of an activity under a general permit, the Corps may consider only how the discharge affects compliance with water quality requirements. Reissuing a nationwide permit needs no Endangered Species Act consultation, only a programmatic environmental assessment under NEPA, and no National Historic Preservation Act consultation, so long as the permit does not loosen preconstruction requirements.",
+   "key_points": [
+    "No section 404(c) veto before a complete application or after a permit issues",
+    "General permits, including nationwide permits, last 10 years",
+    "Under 2 acres of fill is a minimal effect by statute",
+    "No ESA or NHPA consultation to reissue a nationwide permit that keeps its preconstruction requirements"
+   ],
+   "vs_current_law": "EPA may veto a disposal site at any time, including after a permit issues (Mingo Logan v. EPA, D.C. Circuit, 2013). Nationwide permits run 5 years. A 2020 district court ruling held that reissuing Nationwide Permit 12 required Endangered Species Act consultation.",
+   "quotes": [
+    {
+     "text": "shall consider any effects of a discharge of dredged or fill material into less than 2 acres of navigable waters to be a minimal adverse environmental effect.",
+     "why": "Fills under 2 acres count as minimal by statute."
+    },
+    {
+     "text": "no consultation with a Federal agency pursuant to section 7(a)(2) of that Act (16 U.S.C. 1536(a)(2)) is required",
+     "why": "Reissuing a nationwide permit needs no Endangered Species Act consultation."
+    }
+   ]
+  },
+  "1205": {
+   "basis": "revised",
+   "plain": "Adds a 150-day statute of limitations for challenges to section 404 permits, general permits, verifications and state program approvals. Where a draft was published with at least 30 days for comment, and the comment period came after the law's enactment, a plaintiff must have commented on the issue. Remedies are limited to remand, with vacatur or injunction available only on a finding of imminent and substantial danger to health or the environment with no other equitable remedy. Remand deadlines are capped at 180 days.",
+   "key_points": [
+    "150-day limit on 404 permit suits",
+    "Permits stay in force on remand absent imminent and substantial danger"
+   ],
+   "vs_current_law": "The general 6-year limit on suits against the United States (28 U.S.C. 2401(a)), which governs APA suits, and ordinary equitable remedies.",
+   "quotes": [
+    {
+     "text": "the court may not vacate, revoke, enjoin, or otherwise limit the permit unless the court finds that activities authorized under the permit would present an imminent and substantial danger to human health or the environment",
+     "why": "A permit stays in force unless the work poses imminent and substantial danger."
+    }
+   ]
+  },
+  "1304": {
+   "basis": "revised",
+   "plain": "Creates ESA section 7A letting the Interior Secretary assign section 7 consultation duties to a state, by written agreement, for projects entirely inside the state. Interior must propose a rule within 270 days. States must show legal, financial and staffing capacity, waive sovereign immunity, accept federal court jurisdiction, keep public-records laws comparable to FOIA, and meet the same deadlines as the Secretary. Interior audits annually for 4 years and must end a state's participation if the state does not fix a problem within a cure period of at least 120 days. An applicant may still choose to have the federal agency consult with the Secretary. Interior's failure to act on an application within 180 days counts as a failure to act under the NEPA sanctions section.",
+   "key_points": [
+    "States can take over ESA consultation for projects within their boundaries",
+    "Applicants can opt out and have the federal agency consult with the Interior Department instead",
+    "Annual audits for 4 years; renewable agreements of up to 10 years"
+   ],
+   "vs_current_law": "No mechanism exists; consultation is federal-only (only the Fish and Wildlife Service and NMFS issue biological opinions).",
+   "quotes": [
+    {
+     "text": "the Secretary may assign, and the State may assume, the consultation responsibilities of the Secretary within the boundary of the State under subsections (a), (b), and (c) of section 7.",
+     "why": "The assignment of consultation to a state."
+    }
+   ]
+  },
+  "1305": {
+   "basis": "revised",
+   "plain": "Lets any person seek review of a biological opinion in the D.C. Circuit within 150 days after it is made public. Where the opinion relates to an action whose court is set by NEPA section 111 or by the historic preservation review provision in title 54, that court hears the challenge.",
+   "key_points": [
+    "150-day window and D.C. Circuit venue for biological opinion challenges, unless the NEPA or historic preservation venue rules apply"
+   ],
+   "vs_current_law": "Biological opinions are reviewed in district courts under the APA, subject to the general 6-year limit on suits against the United States (28 U.S.C. 2401(a)).",
+   "quotes": [
+    {
+     "text": "in the United States Court of Appeals for the District of Columbia Circuit by filing in such court not later than 150 days after the date on which the opinion is made public a written petition for review",
+     "why": "Biological opinion challenges go to the D.C. Circuit within 150 days."
+    }
+   ]
+  },
+  "1308": {
+   "basis": "revised",
+   "plain": "Creates a National Fish and Wildlife Foundation Coastal State Fund granting money to coastal states for natural and nature-based infrastructure, habitat restoration and protection, and related capacity building and planning. The money is allocated 70 percent equally among coastal states and 15 percent by tidal shoreline. Another 15 percent is allocated by coastal population density, and no state gets more than 5 percent. Authorizes $50 million a year for fiscal years 2028 through 2032. Treasury must pass appropriated money to the Foundation within 60 days.",
+   "key_points": [
+    "$50 million a year to coastal states through NFWF"
+   ],
+   "vs_current_law": "New.",
+   "quotes": [
+    {
+     "text": "not more than 5 percent of the total amounts allocated under that subsection may be allocated to any single coastal State",
+     "why": "No state may receive more than 5 percent."
+    }
+   ]
+  },
+  "1309": {
+   "basis": "written",
+   "plain": "Gives the Interior Secretary 180 days to act on a State's comprehensive wildlife plan under the Pittman-Robertson Wildlife Restoration Act. Once a State submits its plan, the Secretary must conditionally authorize the State's wildlife conservation and restoration program and set the money aside. If a program is not approved in time, the Secretary reports the reason to two congressional committees by June 1 of the following year.",
+   "key_points": [
+    "180 days to approve a State wildlife program after its plan is submitted",
+    "Conditional authorization as soon as the plan is submitted"
+   ],
+   "vs_current_law": "The provision set no deadline for the Secretary's decision on a State's plan.",
+   "quotes": [
+    {
+     "text": "conditionally authorize the implementation of the wildlife conservation and restoration program of the State",
+     "why": "A State can start work before final approval."
+    }
+   ]
+  },
+  "1401": {
+   "basis": "revised",
+   "plain": "For a project with a non-federal sponsor that has secured all the federal authorizations it needs, a federal agency may not revoke, suspend, vacate, reopen, materially amend or otherwise interfere with an authorization in effect on or after November 6, 2026.\n\nThere are six exceptions. The agency can act in response to a court order. The holder can have materially breached the permit or materially violated the law, or obtained the permit by fraud. The action can be needed to prevent immediate, specific, urgent, substantial and proximate harm to life, property, human health, the environment, national security or defense, based on new information not considered in the original review. The holder can ask for it. Or the agency can act under any applicable law or regulation.\n\nAgencies must give written notice with the statutory authority and evidence. The holder can sue in the district court where the project sits or in the District of Columbia, where the agency carries the burden of showing an exception applies and classified information is reviewed in camera. A winning holder gets the permit reinstated and an injunction against repeat interference without a court order, plus attorney fees and delay costs. On a showing of bad faith, the holder also gets 25 to 50 percent of the development and construction costs incurred. Awards are paid from the Judgment Fund without appropriation, and only on a federal court's final judgment, which can be a court-approved settlement.\n\nWhere a stop-work order issued within the 2 years before enactment was enjoined or stayed, a new action against the project has no effect until the same judge allows it.",
+   "key_points": [
+    "No permit revocation absent a court order, breach, fraud, new-information emergency, the holder's request, or action under another applicable law",
+    "Burden on the government to show an exception applies",
+    "With bad faith, damages of 25 to 50 percent of development and construction costs, plus fees and delay costs, from the Judgment Fund",
+    "Where a stop-work order from the 2 years before enactment was enjoined or stayed, the same judge must approve any new attempt",
+    "Cutoff date of November 6, 2026 for permits in effect"
+   ],
+   "vs_current_law": "New. Agencies today can suspend or revoke leases and permits under each statute and the permit's own terms, subject to APA review with the burden on the challenger.",
+   "quotes": []
+  },
+  "1402": {
+   "basis": "revised",
+   "plain": "Creates a cause of action for applicants in 46 named energy project types, plus any similar type a court certifies. The list runs from onshore and offshore wind, solar and storage to coal, gas, oil, nuclear, geothermal, transmission, pipelines, mining, hydrogen, hydropower, LNG and carbon storage.\n\nThe applicant must show a 'pattern of disparate treatment': an intentional, statistically demonstrated rise in denials or delays for that project type, compared with the prior 10 years. A claim over denials also needs evidence of bad faith, and a delay counts only when it runs more than 60 days past the NEPA deadline or the 1-year deadline in section 1403. The applicant must also prove that its application satisfies all applicable federal law and that the permit would not be open to cancellation. The pattern must last 180 days after enactment for permits without a NEPA document, or 280 days for those with one. Executive orders and official statements showing bias count as supporting evidence. Once the applicant makes its initial case, the government must disprove it or show a lawful basis for the pattern. The government must also produce raw statistics for the year of the suit and the 10 years before it, or face an adverse inference.\n\nRemedies are an injunction, fees, economic damages, and 50 to 100 percent of the expected construction cost, paid from the Judgment Fund on a federal court's final judgment. To get a remedy the applicant must show the technical and financial ability to build the project. The applicant must finish the project or repay, unless federal interference made that impossible. Class actions are barred, and suits cannot be filed until 180 or 280 days after enactment. Suits go to the district court where the project sits or to the one in the District of Columbia.",
+   "key_points": [
+    "Anti-discrimination rule across 46 named project types, from offshore wind to coal, plus any similar type a court certifies",
+    "Denials count only if made in bad faith; the comparison is with the prior 10 years",
+    "Executive orders and officials' statements admissible as evidence of bias",
+    "Damages of 50 to 100 percent of expected construction cost",
+    "Claims mature 180 or 280 days after enactment"
+   ],
+   "vs_current_law": "New.",
+   "quotes": [
+    {
+     "text": "a pattern of statements made by executive branch officials, Federal department and agency policies, Executive orders, or other official guidance that demonstrates a bias in the permitting regime against the specific type of covered project at issue",
+     "why": "Officials' statements and executive orders count as evidence of bias."
+    },
+    {
+     "text": "damages in an amount equal to not less than 50 percent and not more than 100 percent of the total reasonably expected cost of construction of the project",
+     "why": "Damages of 50 to 100 percent of expected construction cost."
+    }
+   ]
+  },
+  "1403": {
+   "basis": "revised",
+   "plain": "Sets a 1-year deadline for federal permits that need no environmental assessment or impact statement, counted from the day the latest application was submitted. Where the law allows a rehearing, the year starts after the rehearing ends or the time to ask for one runs out. An applicant can sue when the deadline is missed, in the district court where the project sits or in the District of Columbia. The agency is excused if it proves by clear and convincing evidence that the delay was caused by a disaster, a national emergency, fraud, withheld information, or a lapse in appropriations of more than 14 days. Courts decide within 120 days, absent extraordinary circumstances. A court that finds the deadline was missed must grant injunctive relief as appropriate, and its order must require a decision within 60 days.",
+   "key_points": [
+    "One-year deadline for permits that need no NEPA document, with a right to sue when it is missed"
+   ],
+   "vs_current_law": "New.",
+   "quotes": [
+    {
+     "text": "issue a decision under this section as expeditiously as practicable, but not later than 120 days, after the date on which the petition is filed",
+     "why": "The court must rule within 120 days, absent extraordinary circumstances."
+    }
+   ]
+  },
+  "1501": {
+   "basis": "written",
+   "plain": "Lets the Nuclear Regulatory Commission issue construction permits, operating licenses, combined licenses and their amendments without a hearing when no affected person asks for one, after 30 days' notice in the Federal Register. Hearings the Commission does hold use informal procedures. The changes apply to applications and proceedings pending on or after enactment.",
+   "key_points": [
+    "The Commission may skip the hearing on a nuclear license application when no affected person asks for one; 30 days' notice instead",
+    "Informal procedures for the hearings that are held"
+   ],
+   "vs_current_law": "Section 189 a. of the Atomic Energy Act required a hearing on each construction permit application, whether or not anyone asked for one.",
+   "quotes": [
+    {
+     "text": "The Commission shall use informal adjudicatory procedures for any hearing held by the Commission pursuant to this subparagraph.",
+     "why": "Ends formal, trial-type hearings for these licenses."
+    }
+   ]
+  },
+  "1502": {
+   "basis": "written",
+   "plain": "Lets a uranium enrichment facility be built before the Nuclear Regulatory Commission issues its license, on the same terms as other fuel cycle facilities. The Commission can still deny the license. Applicants must certify that they will notify the Governor, local governments and affected Tribes at least 15 days before construction starts. The Commission issues regulations within 180 days. NEPA, hearing rights and inspections are unchanged.",
+   "key_points": [
+    "Construction of an enrichment facility may start before its license issues",
+    "15 days' notice to the State, local governments and Tribes before construction"
+   ],
+   "vs_current_law": "Replaces subsections (a) through (c) of section 193 of the Atomic Energy Act, which set licensing rules specific to enrichment facilities.",
+   "quotes": [
+    {
+     "text": "Construction of a uranium enrichment facility prior to the issuance of a license under sections 53 and 63 for that facility shall be permitted under the same terms and conditions applicable to other fuel cycle facilities licensed under those sections.",
+     "why": "The operative sentence."
+    }
+   ]
+  },
+  "1503": {
+   "basis": "written",
+   "plain": "Exempts nuclear licensing from three of this law's deadlines: the NEPA deadlines for environmental assessments and impact statements, and the 1-year permit deadline in section 1403(b). The exemption covers reactors and other production or utilization facilities, nuclear material licenses under sections 53, 63 and 81 of the Atomic Energy Act, and waste disposal authorizations under parts 60 and 61 of the Commission's regulations.",
+   "key_points": [
+    "The NEPA and permit deadlines do not apply to nuclear licensing"
+   ],
+   "vs_current_law": "",
+   "quotes": [
+    {
+     "text": "the covered deadlines shall not apply with respect to certifications, permits, approvals, licenses, license amendments, certificates of compliance, or other authorizations",
+     "why": "The exemption reaches every kind of nuclear authorization listed."
+    }
+   ]
+  },
+  "1504": {
+   "basis": "written",
+   "plain": "Lets the Nuclear Regulatory Commission Chairman pay career senior executives up to 110 percent of the top Senior Executive Service rate at the Commission, whenever they were appointed. The Commission must report how many executives are paid this way.",
+   "key_points": [
+    "NRC career executives can be paid up to 110 percent of the top Senior Executive Service rate"
+   ],
+   "vs_current_law": "Section 161B of the Atomic Energy Act already let the NRC Chairman set pay for certain positions, but not Senior Executive Service positions; career senior executives are new.",
+   "quotes": [
+    {
+     "text": "the Chairman may fix the compensation of a career appointee at an annual rate of basic pay that is not greater than 110 percent of the maximum annual rate of basic pay for Senior Executive Service positions within the Commission",
+     "why": "Sets the ceiling."
+    }
+   ]
+  },
+  "1601": {
+   "basis": "written",
+   "plain": "Changes how the Clean Air Act treats smoke from prescribed fire. A prescribed fire, including cultural burning as an Indian tribe defines it, can count as an 'exceptional event', so its smoke does not count against a State's air quality record. EPA must propose revised rules within 270 days and finish them 180 days later, cutting what a State must show to prove an exceptional event. EPA has 1 year to act on a State's petition, and a petition it does not act on is deemed approved unless EPA later determines, under its revised rules, that the event was not an exceptional event. Smoke from stationary sources that did not qualify before does not qualify now.\n\nThe section also lets EPA make competitive grants to States, Tribes and other eligible entities to deal with wildfire smoke in community buildings, including schools. The federal share is up to 90 percent, which EPA may waive for economically distressed communities, and no more than 25 percent of a year's grants can go to one State.",
+   "key_points": [
+    "Prescribed fire, including tribal cultural burning, can be an exceptional event under the Clean Air Act",
+    "EPA has 1 year to act on a State's petition, or it is deemed approved unless EPA later finds otherwise",
+    "Revised EPA rules proposed within 270 days and final 180 days after that",
+    "Grants for wildfire smoke protection in schools and other community buildings"
+   ],
+   "vs_current_law": "Section 319(b) of the Clean Air Act defined an exceptional event as one that is not reasonably controllable or preventable and is either natural or caused by human activity unlikely to recur. It set no deadline for EPA to act on a State's showing.",
+   "quotes": [
+    {
+     "text": "the principle that prescribed fire can play an important role in reducing the magnitude and frequency of wildfires",
+     "why": "Added to the principles EPA's rules must follow."
+    },
+    {
+     "text": "the State petition be deemed approved unless the Administrator",
+     "why": "A petition EPA does not answer in a year takes effect, unless EPA later determines the event was not an exceptional event."
+    }
+   ]
+  },
+  "1602": {
+   "basis": "written",
+   "plain": "Renews and enlarges EPA's brownfields program under the Superfund law. Cleanup grants rise from $500,000 to $1,000,000 a site and multipurpose grants from $1,000,000 to $2,000,000. Assessment grants are capped at $500,000 a site. Up to 10 percent of a grant or loan can pay for demolition, with EPA's approval. Trade associations organized under section 501(c)(6) become eligible. Small communities and disadvantaged areas get the matching share waived. The section authorizes $200 million a year for 2027 through 2031, plus State and tribal program money rising from $60 million to $80 million.\n\nEPA must write guidance within 1 year to help federal agencies permit projects on brownfield sites faster. Grant ranking now favors sites on former military installations and sites reused for the kinds of projects FAST-41 covers. States and Tribes that get grants keep a public inventory of sites. The EPA Inspector General audits the program every 2 years, and the section orders four studies and reports.",
+   "key_points": [
+    "Cleanup grants double to $1,000,000 a site",
+    "$200 million a year authorized for 2027 through 2031",
+    "EPA guidance within 1 year on faster federal permitting at brownfield sites",
+    "Matching share waived for small communities and disadvantaged areas"
+   ],
+   "vs_current_law": "Section 104(k) of CERCLA capped cleanup grants at $500,000 a site, with a waiver up to $650,000, and its funding authorization ran through fiscal year 2023.",
+   "quotes": [
+    {
+     "text": "the Administrator shall develop guidance to assist Federal agencies in more efficiently issuing Federal authorizations, and conducting environmental reviews for such authorizations, with respect to projects relating to brownfield sites",
+     "why": "The permitting piece of the section."
+    },
+    {
+     "text": "There is authorized to be appropriated to carry out this subsection $200,000,000 for each of fiscal years 2027 through 2031.",
+     "why": "The main authorization."
+    }
+   ]
+  },
+  "2101": {
+   "basis": "revised",
+   "plain": "Overhauls FERC's backstop siting authority under Federal Power Act section 216. FERC must issue a construction or modification permit for an interstate line of 230 kilovolts or more, or an advanced-conductor line at a voltage FERC sets, when it makes the required findings. A lower-voltage line qualifies when it is needed to safely and reliably interconnect a line of 230 kilovolts or more. The line no longer has to sit in a national interest corridor designated by the Energy Department. The state's clock for deciding now starts on the date the application is filed with the state.\n\nFERC must find the line is in the public interest, protects or benefits consumers, improves reliability and facilitates just and reasonable rates. FERC must take landowner input, consider the state record, and give a comment period of at least 45 days. A permit holder's eminent domain power is no longer barred from State-owned property, and condemnation follows Rule 71.1 of the Federal Rules of Civil Procedure.\n\nCosts go only to customers who benefit, in line with cost causation, and customers with no or trivial benefit cannot be charged involuntarily. Clean Water Act section 401 certifications and other state approvals under federal law become 'Federal authorizations' coordinated by FERC as lead agency (Interior for offshore), with challenges heard in the courts of appeals. ERCOT is excluded.",
+   "key_points": [
+    "No more national interest corridor prerequisite for FERC backstop siting",
+    "The state's clock starts on the date the application is filed with the state",
+    "230 kV threshold; a lower-voltage line qualifies when needed to interconnect a 230 kV line",
+    "Cost allocation limited to beneficiaries; no involuntary charges for trivial benefits",
+    "State 401 certifications for transmission folded into FERC-led federal authorization schedule",
+    "ERCOT excluded"
+   ],
+   "vs_current_law": "Section 216 (2005, amended 2021) says FERC 'may' site lines, and only inside National Interest Electric Transmission Corridors designated by the Energy Department. FERC can step in where a state lacks siting authority, has not decided within 1 year, has denied the application, or has set conditions that make the line uneconomic. Those grounds stay. The cost allocation and lead-agency changes are new.",
+   "quotes": [
+    {
+     "text": "the Commission shall, after notice and an opportunity for hearing, including a public comment period of at least 45 days, issue one or more permits to individual or joint applicants for the construction or modification of electric transmission facilities necessary in the national interest",
+     "why": "FERC 'shall' issue the permit once it makes the findings."
+    }
+   ]
+  },
+  "2102": {
+   "basis": "revised",
+   "plain": "Adds Federal Power Act section 216A: work that maintains or increases transmission capacity inside an existing right-of-way is not a major federal action under NEPA and not an undertaking under the National Historic Preservation Act. Covered work includes reconductoring, higher operating voltage, added circuits, advanced and grid-enhancing transmission technologies, added storage at or near an existing facility, and a parallel circuit. Added area next to a right-of-way is capped at a quarter mile from its boundary. The section also amends Natural Gas Act section 7 for repair, replacement, looping, compression and capacity-enhancement of interstate gas pipelines. That work is not a major federal action or a historic-preservation undertaking when it stays inside an existing right-of-way, a previously reviewed footprint, or the minimum added area next to the right-of-way, up to a quarter mile from its boundary.",
+   "key_points": [
+    "Reconductoring and in-corridor grid upgrades exempt from NEPA and NHPA section 106",
+    "Gas pipeline looping and compression in existing corridors exempt from NEPA and NHPA section 106",
+    "Clean Water Act and Clean Air Act requirements for pipelines stay in place"
+   ],
+   "vs_current_law": "DOE and other agencies (TVA, for one) have administrative categorical exclusions for upgrading or reconductoring existing lines; the Federal Power Act had no such exclusion, and pipeline compression and new pipeline segments under Natural Gas Act section 7 normally get a FERC environmental assessment.",
+   "quotes": [
+    {
+     "text": "The term ‘covered activity’ means any repair, maintenance, replacement, upgrade, rebuilding, modification, optimization, minor relocation, looping, compression, capacity-enhancement project, or addition to a covered facility.",
+     "why": "The same exemption for gas pipeline work, including looping and compression."
+    }
+   ]
+  },
+  "2103": {
+   "basis": "revised",
+   "plain": "Adds Federal Power Act sections 224 and 225. The Energy Department studies transmission constraints and congestion every 3 years and may identify constrained geographic areas. FERC must issue a rule within 180 days requiring each planning region to file a regional planning process and joint interregional processes with its neighbors within 2 years. Planning then runs at least every 4 years. The processes must use common assumptions, a common set of benefits that includes six named ones, and selection criteria of improved reliability, consumer benefit and public interest. Indian Tribes get the same roles in planning that States get.\n\nCosts are allocated to beneficiaries roughly commensurate with benefits, and customers with no benefit or only a trivial one cannot be made to pay. Any FERC transmission planning order or rule in effect at enactment, including the orders published on June 11, 2024, December 6, 2024 and April 28, 2025, satisfies the section's regional planning and cost allocation requirements and relieves FERC of the regional part of the rulemaking. A project selected in a regional or interregional plan is deemed to meet most of the findings for a FERC backstop permit. Approving a planning process is not a major federal action under NEPA, but a backstop permit for a project selected in a joint interregional plan is one.\n\nFor this section FERC has jurisdiction over all transmitting utilities, including public power. ERCOT is outside it, and so are States, municipal utilities and small or Rural Electrification Act-financed cooperatives that do not opt in.",
+   "key_points": [
+    "Requires interregional transmission planning by statute",
+    "FERC rule in 180 days; regional filings in 2 years; planning at least every 4 years",
+    "FERC's planning orders in effect at enactment, including those of 2024 and 2025, satisfy the regional piece",
+    "Plan-selected projects get a fast path to a FERC siting permit",
+    "Six named benefits; reliability first"
+   ],
+   "vs_current_law": "FERC Orders 1000 and 1920 require regional transmission planning by rule; Order 1000 also asks neighboring regions to coordinate. DOE's triennial congestion study exists under section 216(a).",
+   "quotes": [
+    {
+     "text": "require neighboring transmission planning regions to jointly establish a process for planning interregional transmission facilities in accordance with this section",
+     "why": "Neighboring regions must plan interregional lines together."
+    }
+   ]
+  },
+  "2104": {
+   "basis": "revised",
+   "plain": "Adds Federal Power Act section 226. One or more state commissions may refer a utility they regulate to FERC for an investigation of how it plans, develops and replaces local transmission. FERC either dismisses the referral and says why, or forms an investigative team with up to 3 appointees of the referring commission. The team issues preliminary findings within 120 days.\n\nThe team may find that the utility's process is not selecting the more efficient or cost-effective local projects, or is crowding out regional planning. FERC may then order process changes or cut the utility's return on equity on local projects. Further remedies are removing the presumption of prudence or a civil penalty. The penalty, credited to the transmission customers who paid for the facility, can reach $5 million for each local facility developed or energized from 60 days before the referral that FERC finds imprudent and harmful to that state's customers. FERC's orders can be reheard and taken to court.",
+   "key_points": [
+    "State commissions can trigger FERC investigations of local transmission spending",
+    "Remedies include lower return on equity and civil penalties up to $5 million per facility"
+   ],
+   "vs_current_law": "FERC said in Order No. 1920 (2024) that it was concerned local transmission planning processes may lack adequate transparency and stakeholder input.",
+   "quotes": []
+  },
+  "2105": {
+   "basis": "revised",
+   "plain": "Bans any federal right of first refusal for transmission facilities selected in a regional or interregional plan for cost allocation, except where a FERC rule or order in effect at enactment provides one.",
+   "key_points": [
+    "Incumbent utilities get no new federal first claim on regionally planned lines; a right in a FERC rule or order already in effect stays"
+   ],
+   "vs_current_law": "Order No. 1000 removed federal rights of first refusal; Order No. 1920 restored a conditional one for some upgrades. State right-of-first-refusal laws are untouched.",
+   "quotes": [
+    {
+     "text": "a Federal right of first refusal is prohibited with respect to a transmission facility selected in a regional or interregional transmission plan for the purposes of cost allocation.",
+     "why": "The ban on a federal right of first refusal."
+    }
+   ]
+  },
+  "2106": {
+   "basis": "revised",
+   "plain": "Requires FERC, within 18 months, to make each Transmission Organization file a consolidated interconnection and transmission planning process that looks 20 years ahead. The process publishes fuel-neutral planned interconnection locations for generating, storage and transmission capacity, with a fixed per-megawatt fee for each planned generation and storage location. Its study process for interconnection and transmission service requests has one decision point and nonrefundable security to deter speculative projects. Organizations file within 2 years and run the process at least every 2 years. FERC may find that an organization's current processes already comply.",
+   "key_points": [
+    "Generation interconnection and transmission planned together",
+    "Published per-megawatt interconnection fees by subregion",
+    "Nonrefundable deposits and withdrawal penalties for queue entrants"
+   ],
+   "vs_current_law": "FERC Order No. 2023 set cluster studies; planning and interconnection remain separate processes.",
+   "quotes": []
+  },
+  "2107": {
+   "basis": "revised",
+   "plain": "Congress states a policy that data center, AI and cryptocurrency loads bear the full cost of the electric service and infrastructure built for them. It finds it is not just and reasonable to charge them less than the embedded and incremental cost of the transmission they need. Within 90 days FERC must revise its 1994 transmission pricing policy and propose a rule, and the final rule is due a year after the proposal. Rates must include the embedded cost and a reasonable assessment, set by FERC, of the incremental cost. FERC may treat these customers as a class and assign costs to the class.\n\nNew Federal Power Act section 229 covers data center sites, with no minimum size. None of the retail incremental cost of serving them (generation, storage, transmission, distribution) may be recovered from other customers. Recovery continues even if the data center leaves, and utilities must collect reasonable financial assurance before building upgrades.\n\nStates may charge these loads more than cost and credit the surplus to other ratepayers. They may run open seasons or competitive solicitations that award service by ratepayer benefit, whatever the queue order. They may require the load to bring new generation, require curtailable service, and treat data centers less favorably than other industrial customers. The section applies to sites interconnecting after enactment. An arrangement a State approved earlier stays in effect, and the State may revise it to match.",
+   "key_points": [
+    "Data centers pay the full incremental cost of serving them, with no minimum size",
+    "Costs follow the data center even after it exits",
+    "Up-front financial assurance before upgrades are built",
+    "States may auction grid access and require bring-your-own generation",
+    "Non-firm service gets a lower transmission price",
+    "Standardized study of cost-reduction options",
+    "Incremental revenues credited to prevent double recovery from other ratepayers",
+    "Existing State-approved arrangements stay, and a State may revise them"
+   ],
+   "vs_current_law": "In October 2025 the Secretary of Energy sent FERC a proposed advance notice of proposed rulemaking on interconnecting large loads, and FERC opened Docket No. RM26-4 and invited comments.",
+   "quotes": []
+  },
+  "2108": {
+   "basis": "revised",
+   "plain": "Opens wholesale markets to aggregations of customer-sited batteries, fuel cells and generators that can deliver electricity within 15 minutes (5 kilowatts to 5 megawatts per device, at least 100 kilowatts per aggregation). After 18 months, grid operator rules that block them are unjust and unreasonable. Grid operators file compliance tariffs within 180 days. Unless state law or the state regulator provides otherwise, distribution utilities in organized markets must interconnect these resources; for public power utilities and other section 201(f) entities the requirement is voluntary. They must also accept wholesale metering data.\n\nA device paid by a state retail program cannot be paid twice for the same service; FERC orders disgorgement and can impose penalties of up to 3 times the amount received when the double payment was knowingly kept. The Energy Department runs a voluntary streamlined local permitting program for rooftop solar, batteries and vehicle chargers, with $20 million a year authorized for fiscal years 2026 through 2031.",
+   "key_points": [
+    "Virtual power plants get statutory wholesale market access",
+    "Distribution utilities in organized markets must interconnect behind-the-meter resources",
+    "Device-level metering allowed; utilities cannot require their own equipment",
+    "Double-payment ban, with penalties of up to 3 times the amount received",
+    "$20 million a year for streamlined local solar and storage permitting"
+   ],
+   "vs_current_law": "FERC Order No. 2222 (2020) requires aggregation access by rule; in May 2025 FERC approved PJM's delay of implementation to February 1, 2028.",
+   "quotes": [
+    {
+     "text": "it shall not be just and reasonable within the meaning of sections 205 and 206 for any Transmission Organization to maintain rates, terms, or conditions of service that, by their terms and to the extent that such rates, terms, and conditions directly affect wholesale rates, prevent the participation of any qualifying BTM DES aggregation",
+     "why": "Grid operators cannot bar aggregated customer-sited resources from wholesale markets."
+    }
+   ]
+  },
+  "2109": {
+   "basis": "revised",
+   "plain": "Requires FERC to make public utilities assess where they can deploy grid-enhancing advanced transmission technologies: dynamic line rating, advanced power flow control, topology optimization and high-performance conductors. Utilities must use them in new and upgraded lines whenever the benefits exceed the costs, with a presumption that the cost is prudent. FERC issues an order or rule within 1 year requiring recurring benefit-cost evaluations; when benefits exceed costs the utility must deploy on schedules FERC sets or face a penalty such as a lower return on equity.",
+   "key_points": [
+    "Mandatory use of grid-enhancing technologies when benefits exceed costs",
+    "Presumption of prudence for their cost",
+    "Return-on-equity penalty for not deploying"
+   ],
+   "vs_current_law": "FERC Order No. 1920 requires regions to consider four such technologies; the order does not require selecting or deploying any of them.",
+   "quotes": []
+  },
+  "2110": {
+   "basis": "revised",
+   "plain": "Directs FERC to start a rulemaking within 1 year requiring transmission providers to share and use computing technologies, including AI and automation, to process interconnection requests faster, and to complete a new rulemaking on the subject at least every 4 years.",
+   "key_points": [
+    "AI and automation in interconnection queue studies"
+   ],
+   "vs_current_law": "New.",
+   "quotes": [
+    {
+     "text": "to require public utility transmission providers to share and employ, as appropriate, queue management practices with respect to the use of computing technologies, including artificial intelligence, machine learning, and automation",
+     "why": "The instruction to automate interconnection studies."
+    }
+   ]
+  },
+  "2111": {
+   "basis": "revised",
+   "plain": "Adds Federal Power Act section 233. Transmission providers must hold the data needed for interconnection, facilities and planning studies and may demand it from any bulk-power system user, owner or operator, who must respond in 15 days in a usable format, unless FERC sets another timeline for that kind of data. Confidentiality rules can shape access but cannot be used to withhold data when access can be given consistent with those rules. Violations carry civil penalties. FERC and the Energy Department publish, within 1 year, a reference specification for fully automated interconnection studies.",
+   "key_points": [
+    "15-day deadline to hand over grid study data",
+    "Reference specification for fully automated interconnection studies"
+   ],
+   "vs_current_law": "New.",
+   "quotes": [
+    {
+     "text": "may not be used to withhold grid data if access can be provided consistent with those requirements.",
+     "why": "Confidentiality rules cannot be used to withhold grid data."
+    }
+   ]
+  },
+  "2112": {
+   "basis": "revised",
+   "plain": "Requires each federal power marketing administration to develop a compensation plan within 1 year, and carry it out within 1 more year, that sets pay outside the federal schedule, benchmarked to the electric industry where each is located and to utilities in its interconnection, to fix hiring and retention problems. The first plan needs the Energy Secretary's approval, after consultation with the Office of Personnel Management, and must fit the approved budget. Employees whose positions were covered before March 27, 2025 by a collective bargaining agreement under two federal pay laws are left out. Bargaining rights and agreements in place on March 26, 2025 are kept.",
+   "key_points": [
+    "Market-rate pay for power marketing administration staff"
+   ],
+   "vs_current_law": "Civilian federal positions are paid on the General Schedule unless a statute excepts them; wage agreements bargained for prevailing-rate employees are preserved (5 U.S.C. 5343 note).",
+   "quotes": []
+  },
+  "2113": {
+   "basis": "confirmed",
+   "plain": "Requires FERC to review every 5 years whether its fees and charges are enough to handle its workload promptly and report to Congress.",
+   "key_points": [
+    "Five-year FERC fee adequacy review"
+   ],
+   "vs_current_law": "New.",
+   "quotes": []
+  },
+  "2114": {
+   "basis": "revised",
+   "plain": "Directs the Energy Information Administration to revise Form 861, or its successor, to report information from data center sites (software services, AI, cryptocurrency mining) separately, at least 90 days before the first April 1 after enactment.",
+   "key_points": [
+    "EIA's Form 861 must separately include information from data center sites"
+   ],
+   "vs_current_law": "EIA's commercial buildings survey does not publish data centers as a separate building type; standalone data centers are grouped under \"Other\".",
+   "quotes": []
+  },
+  "2115": {
+   "basis": "written",
+   "plain": "Makes civil penalties FERC assesses under the Natural Gas Act follow the procedures of section 31(d) of the Federal Power Act, the ones that apply to penalties under that Act. The section's heading calls this de novo review.",
+   "key_points": [
+    "Natural Gas Act penalties follow Federal Power Act section 31(d) procedures"
+   ],
+   "vs_current_law": "Section 22 of the Natural Gas Act did not refer to the Federal Power Act's procedures.",
+   "quotes": [
+    {
+     "text": "in accordance with the same procedures as are applicable under section 31(d) of the Federal Power Act",
+     "why": "The inserted words."
+    }
+   ]
+  },
+  "2116": {
+   "basis": "written",
+   "plain": "States that FERC has jurisdiction over the corporate governance of a Transmission Organization when it acts under sections 205 and 206 of the Federal Power Act, the rate provisions.",
+   "key_points": [
+    "FERC jurisdiction over the governance of Transmission Organizations written into the rate sections"
+   ],
+   "vs_current_law": "Sections 205 and 206 did not mention governance.",
+   "quotes": [
+    {
+     "text": "the Commission has jurisdiction over the corporate governance of a Transmission Organization",
+     "why": "Added to both sections in the same words."
+    }
+   ]
+  },
+  "2117": {
+   "basis": "written",
+   "plain": "Directs the Energy Department to set up a Data Center Community Assistance Program within 180 days. On request, the Department gives State, local and Tribal governments information and technical help on what a proposed data center would mean for electricity, water, infrastructure, costs to other ratepayers, jobs and taxes. Within the same 180 days it must publish a plain-English toolkit for local officials, with model questions for developers and utilities.\n\nA government can also ask the Department to assess the developer's own figures. The developer provides them voluntarily. The Department must state its assumptions and uncertainties and may not recommend for or against any site. It gets no role in the siting decision.",
+   "key_points": [
+    "Energy Department technical help for communities weighing a data center, on request",
+    "A public toolkit for local officials within 180 days",
+    "Independent review of a developer's figures; no recommendation for or against a site"
+   ],
+   "vs_current_law": "",
+   "quotes": [
+    {
+     "text": "shall not make any recommendation to a State, local, or Tribal government regarding whether any particular computational load site should be approved, rejected, permitted, or otherwise authorized",
+     "why": "The Department informs and does not take a side."
+    },
+    {
+     "text": "specifically written for nontechnical local officials in plain English",
+     "why": "Who the toolkit is for."
+    }
+   ]
+  },
+  "2201": {
+   "basis": "revised",
+   "plain": "A 150-day statute of limitations applies to any lawsuit challenging a federal agency's grant or denial of an authorization. The limit covers authorizations for an energy, carbon dioxide, mineral or wildfire fuel-reduction project that needs an environmental document and a federal authorization. A grant or denial that follows a required supplemental or revised environmental document is a separate final action with its own 150 days. A shorter limit set by the underlying law applies instead. Covered authorizations include leases, drilling permits, rights-of-way, mining plans, Endangered Species Act statements and permits, and forest restoration approvals. Agencies must publish the decision within 3 days. Courts must expedite the case, and a remand cannot give the agency more than 180 days unless the law requires longer. Agencies must tell the project sponsor about any suit within 30 days.",
+   "key_points": [
+    "150 days to sue over energy and mineral project decisions under any federal law",
+    "180-day cap on agency action after a court remand",
+    "Covers oil and gas, mining, offshore, geothermal, rights-of-way and forest fuel-reduction projects",
+    "A project can still be designated a FAST-41 covered project"
+   ],
+   "vs_current_law": "The default limit for suits against the United States is 6 years; some statutes set shorter periods (60 days for Natural Gas Act orders, 2 years for FAST-41 covered projects).",
+   "quotes": [
+    {
+     "text": "a civil action arising under Federal law seeking judicial review of a final agency action granting or denying an authorization shall be barred unless the civil action is filed by the date that is 150 days after the date on which the grant or denial of the authorization is required to be made public",
+     "why": "The 150-day limit applies to claims under any federal law."
+    },
+    {
+     "text": "Nothing in this title precludes a project from being designated as a covered project",
+     "why": "A project can still be designated a FAST-41 covered project."
+    }
+   ]
+  },
+  "2212": {
+   "basis": "revised",
+   "plain": "Lets an Indian tribe grant rights-of-way across its own tribal land without Interior Department approval, if the grant follows a tribal regulation that Interior has approved. The tribal regulation must include an environmental review with public comment. Interior has 180 days to approve or disapprove, and its approval is not subject to NEPA, the National Historic Preservation Act or the Endangered Species Act. The United States is not liable for losses under a right-of-way a tribe grants. Interior may still enforce or cancel one, and may rescind its approval of a tribal regulation that was violated. The section also adds trust land of every other federally recognized tribe to the lands that the Long-Term Leasing Act lets be leased for up to 99 years, and removes the term limits on leases a tribe approves under its own regulations.",
+   "key_points": [
+    "Tribes can approve their own rights-of-way under an approved tribal regulation",
+    "Interior has 180 days to approve or disapprove a tribe's regulation",
+    "Leases of up to 99 years open to trust land of every federally recognized tribe"
+   ],
+   "vs_current_law": "Rights-of-way across tribal land need Interior approval under the 1948 Act and 25 CFR part 169. The HEARTH Act of 2012 already lets tribes approve their own surface leases under approved tribal regulations.",
+   "quotes": [
+    {
+     "text": "an Indian tribe may grant a right-of-way over and across the Tribal land of the Indian tribe for any purpose.",
+     "why": "A tribe may grant a right-of-way across its own land."
+    }
+   ]
+  },
+  "2215": {
+   "basis": "revised",
+   "plain": "Lets a hardrock mine operator locate as many mill sites on public land as are reasonably necessary for waste rock, tailings and other operations. Each mill site covers up to 5 acres and sits under an approved plan of operations. The operator pays a $400 annual fee per site, to the extent appropriations Acts provide. Mill sites convey no mineral rights and cannot be patented. Hardrock minerals on acquired federal lands become leasable. Mill site fees and those lease receipts go to a new Abandoned Hardrock Mine Fund for cleanup.",
+   "key_points": [
+    "A mine operator may locate as many 5-acre mill sites as its plan of operations needs",
+    "$400 per mill site per year, paid into an abandoned mine cleanup fund"
+   ],
+   "vs_current_law": "Mill sites are capped at 5 acres each on non-mineral land. The Ninth Circuit held in 2022 (the Rosemont case) that waste rock cannot be stored on claims that lack a valuable mineral deposit.",
+   "quotes": [
+    {
+     "text": "locate and include within the plan of operations as many mill site claims under this subsection as are reasonably necessary for its operations",
+     "why": "An operator may locate as many mill sites as its operations need."
+    }
+   ]
+  },
+  "2221": {
+   "basis": "revised",
+   "plain": "Requires a categorical exclusion within 1 year for geothermal observation test wells on existing leases that disturb no more than 10 acres, use no permanent roads, and finish within a year. Casual-use activities need only a notice of intent before they start and are not major federal actions.",
+   "key_points": [
+    "Categorical exclusion for geothermal test wells up to 10 acres"
+   ],
+   "vs_current_law": "Interior adopted two existing categorical exclusions for BLM geothermal exploration in April 2024 and added one for geothermal resource confirmation in January 2025; a further exploration exclusion was proposed in January 2025.",
+   "quotes": [
+    {
+     "text": "the Secretary concerned shall develop a categorical exclusion for geothermal observation test projects",
+     "why": "The exclusion for geothermal test wells."
+    }
+   ]
+  },
+  "2222": {
+   "basis": "revised",
+   "plain": "Calculates the reduced early-years geothermal royalty per generating facility, starting from each facility's in-service date, so a second plant on an old lease gets its own 10-year lower-royalty period, provided it shares no turbines with the existing plant.",
+   "key_points": [
+    "Royalty step-up clock runs per power plant, not per lease"
+   ],
+   "vs_current_law": "The lower royalty applies to the first 10 years of production under the lease.",
+   "quotes": [
+    {
+     "text": "each year of the 10-year period following the in-service date of the geothermal electric generating facility",
+     "why": "The lower royalty period runs from each plant's in-service date."
+    }
+   ]
+  },
+  "2224": {
+   "basis": "confirmed",
+   "plain": "Creates a Geothermal Ombudsman and a Geothermal Permitting Task Force inside BLM within 60 days. The Ombudsman resolves disputes between field offices and applicants and may assign staff to help other offices complete geothermal authorizations. The Ombudsman may also pay retention allowances of up to 25 percent of basic pay.",
+   "key_points": [
+    "BLM geothermal ombudsman and strike team"
+   ],
+   "vs_current_law": "New.",
+   "quotes": [
+    {
+     "text": "provide dispute resolution services for disputes between the individual field, district, and State offices of the Bureau and applicants for geothermal authorizations",
+     "why": "The ombudsman resolves disputes between BLM offices and applicants."
+    }
+   ]
+  },
+  "2225": {
+   "basis": "revised",
+   "plain": "No federal drilling permit for geothermal exploration and production on non-federal surface in any of three cases: the United States owns less than 50 percent of the geothermal resources to be reached; a well on non-federal land over non-federal minerals enters and produces from the leased federal mineral estate; or such a well crosses the federal estate without producing from it. Lessees must tell Interior about state permit applications that touch federal geothermal resources. Indian lands are excluded; royalties are unchanged.",
+   "key_points": [
+    "No federal drilling permit for geothermal wells on non-federal surface in three named cases"
+   ],
+   "vs_current_law": "A federal permit is required.",
+   "quotes": [
+    {
+     "text": "The Secretary shall not require an operator to obtain a Federal drilling permit for geothermal exploration and production activities conducted on a non-Federal surface estate",
+     "why": "No federal drilling permit on non-federal surface in the cases the section lists."
+    }
+   ]
+  },
+  "2226": {
+   "basis": "revised",
+   "plain": "Requires Interior to keep processing geothermal permits, sundry notices and rights-of-way under a valid lease despite pending litigation. Interior must decide within 60 days of completing legal requirements. The duty ends if a court has vacated or enjoined the lease or permit.",
+   "key_points": [
+    "Litigation alone does not pause geothermal permitting"
+   ],
+   "vs_current_law": "",
+   "quotes": [
+    {
+     "text": "approve and issue, or deny, each such application not later than 60 days after completing all requirements under applicable Federal laws",
+     "why": "Applications are decided within 60 days even while a lawsuit is pending."
+    }
+   ]
+  },
+  "2229": {
+   "basis": "revised",
+   "plain": "Rewrites section 390 of the Energy Policy Act of 2005. The oil and gas activities listed in section 390(b) are declared not to be major federal actions at all, rather than categorical exclusions. Geothermal is added to two of them, and a new item covers geothermal power lines of up to 20 miles in a corridor approved within the past 10 years. One listed item's look-back goes from 5 to 10 years. Drilling permits for these activities carry no NEPA requirements. A drilling permit is still required.",
+   "key_points": [
+    "Section 390 oil, gas and now geothermal activities are outside NEPA entirely",
+    "Drilling permits for those activities 'shall not have any requirements' under NEPA"
+   ],
+   "vs_current_law": "Section 390 creates a rebuttable presumption that a categorical exclusion applies to five oil and gas activities.",
+   "quotes": [
+    {
+     "text": "shall not be considered a major Federal action under the National Environmental Policy Act of 1969 (42 U.S.C. 4321 et seq.) if the activity is conducted pursuant to the Mineral Leasing Act (30 U.S.C. 181 et seq.) or the Geothermal Steam Act of 1970 (30 U.S.C. 1001 et seq.) for the purpose of exploration or development of oil, gas, or geothermal resources.",
+     "why": "Routine oil, gas and geothermal activities are declared not to be major federal actions."
+    }
+   ]
+  },
+  "2234": {
+   "basis": "revised",
+   "plain": "Creates an expedited FERC license of 10 to 20 years for micro hydrokinetic projects of 5 megawatts or less. Qualifying projects are wave, tidal, current and free-flowing river turbines with no impoundment. FERC takes final action within 1 year of the application, with categorical exclusions for low-disturbance activities.",
+   "key_points": [
+    "One-year licensing for hydrokinetic projects up to 5 MW"
+   ],
+   "vs_current_law": "",
+   "quotes": [
+    {
+     "text": "The Commission shall take final action on an application for a license under this section not later than 1 year after the date on which the application is filed",
+     "why": "A one-year license decision for small hydrokinetic projects."
+    }
+   ]
+  },
+  "2241": {
+   "basis": "revised",
+   "plain": "Replaces FERC's special pay authority with a compensation plan set by the Chairman. Within 1 year the Chairman must fix pay, bonuses and benefits for FERC employees outside the federal classification and pay rules, informed by a yearly survey of comparable public and private jobs. The Chairman reviews the plan each year. Merit system rules and the federal retirement and insurance programs still apply.",
+   "key_points": [
+    "FERC Chairman sets market-based pay for FERC employees within 1 year"
+   ],
+   "vs_current_law": "The authority covers scientific, technological, engineering and mathematical positions, and the FERC Chairman must consult the Office of Personnel Management when setting pay.",
+   "quotes": []
+  },
+  "2242": {
+   "basis": "revised",
+   "plain": "Lets FERC authorize its employees to perform law enforcement duties to protect the Chairman and Commissioners, and to use the powers those duties need.",
+   "key_points": [
+    "Protective detail authority for FERC commissioners"
+   ],
+   "vs_current_law": "New.",
+   "quotes": []
+  },
+  "2252": {
+   "basis": "revised",
+   "plain": "Directs Interior and Energy to identify preferred routes for offshore transmission cables within 2 years and review them every 3 years. Interior is the lead agency for offshore transmission permitting, and a final rule is required within 2 years. Offshore transmission rights-of-way may be issued competitively or noncompetitively by Interior.",
+   "key_points": [
+    "Planned offshore transmission routes within 2 years",
+    "Interior is lead agency; rights-of-way can be noncompetitive"
+   ],
+   "vs_current_law": "",
+   "quotes": [
+    {
+     "text": "shall identify preferred routes on the outer Continental Shelf for transmission cables and sub-seabed infrastructure",
+     "why": "Interior and Energy must identify preferred offshore cable routes."
+    }
+   ]
+  },
+  "2261": {
+   "basis": "written",
+   "plain": "Requires the Energy Department to post a public notice within 72 hours of three kinds of action on the Hazard Category 1, 2 and 3 nuclear facilities it oversees: changing a directive or safety standard, issuing a preliminary or final documented safety analysis, and agreeing to authorize a facility. The safety analysis itself is posted, with only commercially sensitive, classified or controlled information removed. The Department reports to two congressional committees by January 31 each year on the facilities it authorized.",
+   "key_points": [
+    "72-hour public notice when the Energy Department changes a nuclear safety standard or authorizes a facility",
+    "Safety analyses posted, less sensitive and classified information",
+    "Annual report to Congress on authorizations"
+   ],
+   "vs_current_law": "",
+   "quotes": [
+    {
+     "text": "Not later than 72 hours after altering a directive or safety standard relating to covered DOE nuclear facilities, the Secretary of Energy shall post, on a publicly accessible website of the Department of Energy, an announcement regarding such alteration.",
+     "why": "The first of the three notice duties."
+    }
+   ]
+  },
+  "2301": {
+   "basis": "revised",
+   "plain": "Rewrites section 106 of the National Historic Preservation Act. An 'adverse effect' must be reasonably foreseeable and must directly alter a historic property. Temporary alterations are excluded. Visual, atmospheric and audible effects are excluded unless they directly and significantly diminish the property. An 'undertaking' excludes projects whose only federal tie is a loan, guarantee or grant, the non-federal parts of a project, minor or routine repairs, renewals of special use permits with no substantive changes and post-approval operations. A project that gets more than $10 million from the Department of Transportation stays covered.\n\nThe process gets deadlines: 30 days to decide whether a project is an undertaking and 60 days for the agency's report. A determination or an agreement on the adverse effects follows within 90 days of the report. If there is no agreement, 60 more days of consultation follow. Advisory Council comments then take 45 days, and the final decision takes 30 days. Consultation must be finished by the time the NEPA document is completed, unless the Secretary grants an extension for extraordinary circumstances. State and tribal preservation officers who do not respond in 30 days are passed over, consulting parties have 45 days to raise substantive objections, and the agency may decide in its sole discretion that other considerations outweigh preservation.\n\nCourts give substantial deference and may only remand without vacatur or injunction; a preliminary injunction is available only for a likely violation of another law. Claims go to the court of appeals for the circuit where the project is located, within 150 days, from parties who suffered direct harm and, where a comment period came after enactment, commented. Those two limits do not apply to preservation officers, tribes, Native Hawaiian organizations or local governments that gave detailed written notice during consultation. An applicant's suit over a missed consultation deadline goes to a court where the project is located, which decides within 120 days and gives the agency no more than 90 days to act. Non-signatories cannot challenge programmatic agreements. State and tribal programs are evaluated every 2 years. A program whose officer regularly misses consultation timelines can be disapproved, with its contracts and Historic Preservation Fund grants suspended in whole or in part. If a State program is not fixed within 2 years, the Interior Secretary takes over some or all of the State officer's functions. A tribal program first gets a written finding, technical assistance and at least 180 days to submit a plan to fix the problem.",
+   "key_points": [
+    "Adverse effect limited to reasonably foreseeable, direct alteration of a property's characteristics; visual and noise effects mostly excluded",
+    "Loans and grants alone no longer trigger section 106, except Transportation Department aid above $10 million",
+    "End-to-end deadlines; silence from a preservation officer after 30 days lets the agency proceed",
+    "Agency may find other considerations outweigh preservation 'in the sole discretion' of the official",
+    "150-day limit, court of appeals jurisdiction, remand without vacatur",
+    "Later National Register listings do not reopen a review"
+   ],
+   "vs_current_law": "Section 106 is two sentences: agencies must 'take into account' effects on historic properties and give the Advisory Council a chance to comment; the process lives in Advisory Council regulations (36 CFR part 800) with no statutory deadlines and a broad definition of adverse effect that includes visual and audible intrusions.",
+   "quotes": [
+    {
+     "text": "any visual, atmospheric, or audible element, unless the visual, atmospheric, or audible element would have a direct impact on a historic property that would significantly diminish the eligible characteristics of the historic property",
+     "why": "Visual, atmospheric and audible effects mostly no longer count as adverse."
+    },
+    {
+     "text": "in the sole discretion of the Federal official and as otherwise allowed by law, other considerations outweigh the consideration of historic preservation as to any or all adverse effects of the undertaking",
+     "why": "The agency may decide that other considerations outweigh preservation."
+    },
+    {
+     "text": "the only remedy the court may order is to remand, without vacatur or issuance of an injunction, the applicable agency action to the Federal agency",
+     "why": "Remand is the only remedy, as in the NEPA title."
+    }
+   ]
+  },
+  "2302": {
+   "basis": "revised",
+   "plain": "Authorizes $200 million a year for deposit in the Historic Preservation Fund for fiscal years 2027 through 2036, from the fund's unappropriated balance or the general fund. Creates a $20 million-a-year grant program (fiscal years 2027 through 2030) for tribal historic preservation officers. The grants build online databases of records and of properties of traditional religious or cultural importance. Protections against disclosing sensitive site locations are included, and database information shared with agencies and state officers is exempt from public records requests.",
+   "key_points": [
+    "$200 million a year for the Historic Preservation Fund through 2036",
+    "$20 million a year for tribal preservation databases"
+   ],
+   "vs_current_law": "The law directed $150 million a year into the fund for fiscal years 2012 through 2023, and a 2024 appropriations act extended that through fiscal year 2024.",
+   "quotes": []
+  },
+  "3001": {
+   "basis": "written",
+   "plain": "Changes the tax code so that damages received on account of a sexual act or sexual contact are left out of gross income, whether or not there are medical records or observable injuries. Punitive damages stay taxable. A court decision or settlement that says the damages are on that account counts as credible evidence for the taxpayer. The change applies to decisions and agreements made after enactment. An earlier decision counts if its first payment comes after enactment. A new agreement that replaces or revises an earlier one does not. Treasury must run a public awareness program with the Justice Department's Office on Violence Against Women.",
+   "key_points": [
+    "Damages for a sexual act or sexual contact are excluded from gross income, with no need for medical records",
+    "A decision or agreement that says so is credible evidence for the taxpayer",
+    "Treasury must publicize the exclusion"
+   ],
+   "vs_current_law": "Section 104(a)(2) of the Internal Revenue Code excluded damages received on account of personal physical injuries or physical sickness.",
+   "quotes": [
+    {
+     "text": "whether or not there are medical records or observable injuries of such act or contact",
+     "why": "No physical proof is required."
+    }
+   ]
+  }
+ }
+}

@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agencies  # noqa: E402
 import project_list  # noqa: E402
 import s5848  # noqa: E402
+import section_details  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -107,6 +108,12 @@ def due_of(a: dict) -> str | None:
     return a.get("due") or (c.get("date") if c.get("type") == "date" else None)
 
 
+def lead_order(actions: list[dict]) -> list[str]:
+    """The agencies a section's text names to lead its actions, the one with the most actions first."""
+    n = collections.Counter(x["agency"] for a in actions for x in a["lead"])
+    return [k for k, _ in sorted(n.items(), key=lambda kv: -kv[1])]
+
+
 def load(today: dt.date, doc: dict | None = None) -> dict:
     """Deadlines with a status on `today`, the registry, the agencies that lead an action, the dates for States."""
     if doc is None:
@@ -138,6 +145,7 @@ def load(today: dt.date, doc: dict | None = None) -> dict:
         raise SystemExit("pages: no action has a due date; check data/implementation.json enacted")
     dated = {d["id"]: d for d in deadlines}
     sections = [{"n": s["section"], "heading": s["heading"], "title": s.get("title", ""), "none": s.get("none"),
+                 "leads": lead_order(s["actions"]),
                  "dated": sorted((dated[a["id"]] for a in s["actions"] if a["id"] in dated), key=lambda x: (x["due"], x["id"])),
                  "other": [a for a in s["actions"] if a["id"] not in dated]} for s in doc["sections"]]
     deadlines.sort(key=lambda x: (x["due"], x["id"]))
@@ -433,18 +441,21 @@ def section_extras(errors: list[str] | None = None) -> dict:
     quoted passages and outside readings still live). The draft was renumbered on the way to the signed text
     (draft 2243 is signed 2242; draft 2115 is signed 2118), so the number comes from the section-by-section
     comparison in substitute_diff.json, whose numbering a test holds to the signed text. A section with no draft
-    counterpart is absent from the map."""
+    counterpart is absent from the map. `details` holds the folds tools/section_details.py describes."""
     errs: list[str] = [] if errors is None else errors
     bill = s5848.build(errs)
     if errs or bill is None:
         raise SystemExit("pages: s5848.build failed: " + "; ".join(errs[:3]))
     passed = json.loads(PASSED.read_text(encoding="utf-8"))["sections"]
     takes = collections.Counter(n for x in json.loads(TAKES.read_text(encoding="utf-8"))["takes"] for n in x["sections"])
+    details = section_details.load(errs)
+    if errs:
+        raise SystemExit("pages: section_details.load failed: " + "; ".join(errs[:3]))
     changes: dict[str, list[dict]] = collections.defaultdict(list)
     for c in bill["changes"]:
         for n in c["sections"]:
             changes[n].append(c)
-    return {"s5848": changes, "s5848_verb": bill["verb"], "s5848_status": bill["status_text"], "takes": takes,
+    return {"s5848": changes, "s5848_verb": bill["verb"], "s5848_status": bill["status_text"], "takes": takes, "details": details,
             "page": {s["number"]: s["page_start"] for s in passed},
             "division": {s["number"]: (s["division"], s["division_heading"]) for s in passed},
             "draft": {r["new"]["n"]: r["old"]["n"] for r in json.loads(DIFF.read_text(encoding="utf-8"))["rows"]
@@ -463,8 +474,9 @@ def section_page(i: int, data: dict, extra: dict, today: dt.date) -> str:
     secs, reg = data["sections"], data["registry"]
     s = secs[i]
     n = s["n"]
+    det = extra["details"][n]
     parts = [f'<p class="crumb"><a href="../{LAW}">The law</a></p>',
-             f'<section class="phead"><h1>Sec. {e(n)}. {e(s["heading"])}</h1></section>']
+             f'<section class="phead"><h1>Sec. {e(n)}. {e(s["heading"])}</h1>{section_details.lede(det)}</section>']
     if s["dated"]:
         parts.append(f'<section class="block" aria-label="Deadlines"><ol class="rows">{"".join(dated_row(d, reg, today) for d in s["dated"])}</ol></section>')
     if s["other"]:
@@ -476,6 +488,7 @@ def section_page(i: int, data: dict, extra: dict, today: dt.date) -> str:
         parts.append(f'<p class="empty">{e(s["none"] or "This section orders no agency to act.")}</p>')
     for c in extra["s5848"].get(n, []):
         parts.append(f'<section class="note"><h2>S. 5848 {e(extra["s5848_verb"])} this section</h2><p>{e(c["note"])}</p></section>')
+    parts.append(section_details.folds(det, APP, n))
     links = [f'<a href="../passed.pdf#page={extra["page"][n]}">Signed text, page {extra["page"][n]}</a>']
     old = extra["draft"].get(n)
     if old:
@@ -504,7 +517,8 @@ def plain(words: str) -> str:
 
 
 def section_index(data: dict, today: dt.date, divisions: dict[str, tuple[str, str]] | None = None) -> str:
-    """The law's titles, each a fold listing its sections with their deadline count and the next date still ahead.
+    """The law's titles, each a fold listing its sections with the agencies the text names to lead them, their
+    deadline count and the next date still ahead.
     With `divisions` (section -> division and its heading), each division opens with its own heading, since titles
     restart at I in each one."""
     groups: dict[tuple[str, str], list[dict]] = {}
@@ -526,6 +540,7 @@ def section_index(data: dict, today: dt.date, divisions: dict[str, tuple[str, st
             ahead = [d["due"] for d in s["dated"] if d["status"] != "ok" and d["due"] >= today]
             tail = (f'{k} deadline{"" if k == 1 else "s"}' + (f', next {cal(min(ahead))}' if ahead else "") if k
                     else f'{n_act} action{"" if n_act == 1 else "s"}' if n_act else "")
+            tail = " · ".join(filter(None, [", ".join(e(data["registry"][a]["short"]) for a in s.get("leads", [])), tail]))
             rows.append(f'<li class="srowx"><a href="{SEC.format(n=e(s["n"]))}"><span class="an">Sec. {e(s["n"])}</span>'
                         f'<span class="af">{e(s["heading"])}</span>' + (f'<span class="n">{tail}</span>' if tail else "") + "</a></li>")
         m = re.match(r"(TITLE|DIVISION) (\S+) (.+)", title)
