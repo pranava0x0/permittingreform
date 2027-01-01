@@ -111,7 +111,8 @@ It also prints visible words and page height in screens. Every UI change reports
 | Home | 180 | 1.3 | 0 | Next deadline and what is due |
 | Agencies | 155 | 1.4 | 1 | Next deadlines by date |
 | Agency | 118 | 1.1 | 2 | Its next deadline (Energy) |
-| Projects | 266 | 2.0 | 1 | Each project's next step |
+| Projects | 276 | 2.0 | 1 | Each project's next step |
+| Federal projects | 347 | 2.5 | 2 | The newest project and its dates |
 | The law, by section | 171 | 1.4 | 1 | Titles, each with its deadline count |
 | History | 214 | 1.4 | 2 | The latest milestone |
 | Section | 52 to 253 | 1.0 to 1.5 | 1 from a deadline row | What agencies must do, dated first |

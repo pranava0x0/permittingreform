@@ -4,7 +4,7 @@ PROSE := .test-artifacts/prose.md
 # Our own documents inside data/research/, which .slopcheck.json skips because the rest is collected text.
 RESEARCH_DOCS := data/research/sources/data-sources.md
 
-.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status probe-sources releases replay-releases releases-pending releases-gate
+.PHONY: check build test data quotes-bill quotes links infer prose design serve final progress browser-quotes claims status paths projects projects-status nexus probe-sources releases replay-releases releases-pending releases-gate
 
 check: build test data quotes-bill claims releases-gate prose design
 	@echo "make check: all gates green"
@@ -51,10 +51,10 @@ prose:
 	@mkdir -p .test-artifacts
 	$(PY) tools/check_data.py --dump-prose $(PROSE) > /dev/null
 	cp $(RESEARCH_DOCS) .test-artifacts/
-	$(PY) tools/slop_writing.py --no-review --fail-on WARN site/index.html site/agencies.html site/agencies site/projects.html site/law.html site/history.html site/tracker.html site/app.js site/shell.js site/projects.js site/search.js README.md REFRESH.md docs $(addprefix .test-artifacts/,$(notdir $(RESEARCH_DOCS))) $(PROSE)
+	$(PY) tools/slop_writing.py --no-review --fail-on WARN site/index.html site/agencies.html site/agencies site/projects.html site/federal-projects.html site/law.html site/history.html site/tracker.html site/app.js site/shell.js site/projects.js site/federal.js site/search.js README.md REFRESH.md docs $(addprefix .test-artifacts/,$(notdir $(RESEARCH_DOCS))) $(PROSE)
 
 design:
-	$(PY) tools/slop_design.py --no-review --fail-on WARN site/styles.css site/shell.css site/signal.css site/index.html site/agencies.html site/projects.html site/law.html site/history.html site/tracker.html $(wildcard site/law/*.html)
+	$(PY) tools/slop_design.py --no-review --fail-on WARN site/styles.css site/shell.css site/signal.css site/federal.css site/index.html site/agencies.html site/projects.html site/federal-projects.html site/law.html site/history.html site/tracker.html $(wildcard site/law/*.html)
 
 serve:
 	$(PY) -m http.server 8766 --bind 127.0.0.1 --directory site
@@ -84,6 +84,11 @@ projects:
 # Is a `make projects` run moving? Reads data/cache/projects/status.json; exits 2 if the run died.
 projects-status:
 	$(PY) tools/projects.py --status
+
+# The federal project list, before and after signing: data/nexus/, rebuilt from the committed responses in
+# data/nexus/raw/. REFRESH=1 reads the sources again (about 15 minutes); SOURCE=blm with it reads one.
+nexus:
+	$(PY) tools/nexus.py $(if $(SOURCE),--source $(SOURCE),) $(if $(REFRESH),--refresh,)
 
 # Network: is each agency newsroom and feed in data/research/sources/registry.json still readable by a script?
 # WRITE=1 records the results. Exits non-zero when a source that answered last time has stopped.

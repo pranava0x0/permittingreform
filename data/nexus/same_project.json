@@ -1,0 +1,17 @@
+{
+ "_about": "Records of one project that share no number or title, joined by hand after reading them. Each record is source:id as in projects.csv.",
+ "groups": [
+  {"records": ["dashboard:127886", "blm:DOI-BLM-CA-D070-2026-0008-RMP-EIS", "federal_register:2026-26301"],
+   "why": "The December 28, 2026 notice of intent is for the Ironwood Transmission Line that BLM's register and the Dashboard list."},
+  {"records": ["blm:DOI-BLM-UT-0000-2026-0008-RMP-EIS", "federal_register:2026-25922"],
+   "why": "The December 21, 2026 notice of intent opens the Southern Utah plans that BLM's register lists."},
+  {"records": ["epa_eis:20260151", "federal_register:2025-12949"],
+   "why": "The 2025 notice of intent carries the same project name with an identification number added to the title."},
+  {"records": ["dashboard:126366", "corps:SWG-2026-00615", "corps:MVN-2026-00411-WFF"],
+   "why": "Gulf South's Texas Gateway Project; two Corps districts review their part of the route."},
+  {"records": ["dashboard:121551", "council:trump-administration-adds-five-more-critical-mineral-production-projects#south-railroad-project", "federal_register:2025-15310"],
+   "why": "The release links the project's earlier Dashboard address; the notice adds the county to the same name."},
+  {"records": ["dashboard:124626", "council:antimony-ridge-project-gains-fast-41-transparency-project-status#antimony-ridge-mine-project"],
+   "why": "The release links the project's earlier Dashboard address."}
+ ]
+}

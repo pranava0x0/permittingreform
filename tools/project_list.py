@@ -286,6 +286,7 @@ def body(projects: list[dict], summary: dict) -> str:
     with_clock = sum(1 for p in projects if p["clocks"])
     return f"""<section class="phead"><h1>Projects in federal review</h1></section>
 <p class="tally">{with_clock} held to the 2023 time limits</p>
+<nav class="chips" aria-label="More projects"><a href="federal-projects.html">All federal projects, before and after signing</a></nav>
 <nav class="chips fchips" aria-label="Filter by status">{chip_html}</nav>
 <form class="filters" role="search" aria-label="Filter projects" action="projects.html">
 <label class="f-q"><span class="vh">Search projects</span><input type="search" name="q" placeholder="Search projects" autocomplete="off"></label>

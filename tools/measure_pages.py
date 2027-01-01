@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SHOTS = ROOT / ".test-artifacts/pages"
 OUT = ROOT / ".test-artifacts/pages.json"
-PAGES = {"index": "index.html", "agencies": "agencies.html", "agency": "agencies/doe.html", "projects": "projects.html", "law": "law.html",
+PAGES = {"index": "index.html", "agencies": "agencies.html", "agency": "agencies/doe.html", "projects": "projects.html", "federal": "federal-projects.html", "law": "law.html",
          "section": "law/1106.html", "history": "history.html", "tracker": "tracker.html",
          "tracker-section": "tracker.html#/bill/sec/1106"}
 WAIT = {"tracker-section": ".step-dock"}  # a hash route renders after load

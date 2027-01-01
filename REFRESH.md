@@ -123,6 +123,17 @@ Which statutory limit a clock applies is recorded in `docs/review-clocks.md` and
 
 `data/projects/crosswalk.json` proposes title matches (token overlap of 0.6 or more, same state when both are known) between Dashboard EIS projects and Federal Register records. Set `status` to `confirmed` or `rejected` by hand; a re-run keeps it and joins confirmed pairs.
 
+## Federal project list
+
+`make nexus` rebuilds `data/nexus/projects.csv` from the responses committed under `data/nexus/raw/`, with no network, in about 10 seconds. `make nexus REFRESH=1` reads every source again; add `SOURCE=blm` to read one. Run `make build` after it. `tools/sources/nexus_fetch.py` reads every source but the Dashboard, which comes from `data/projects/`.
+
+1. A project is one group of records. Records join on a shared number (review number, docket, BLM case, Dashboard address), on the same title in the same state within 15 years, or by hand in `data/nexus/same_project.json`.
+2. The signing date splits the list. "After signing" means no source holds an earlier record, so after a refresh search the name of each new one for an earlier record and join them by hand if the two are the same project.
+3. An NRC reactor docket stays with the plant for life and joins nothing. A Federal Register title that names only a county or a stage of review joins nothing.
+4. EPA's search returns at most 500 rows, so it is read in half-year windows; a full window fails the run.
+5. Private people are left out as the responses are saved: homeowners' wildlife permits, small hydropower applicants listed by name, and Corps rows whose title holds the applicant's name. The counts are in `summary.json`.
+6. When a source starts or stops answering, change `data/nexus/coverage.json`. The page prints it.
+
 ## Gates
 
 `make check` before every commit. `make links`, `make quotes` and `make infer` after any data change. `make check` fails while a claim lacks a bill passage, so run `make infer` first.

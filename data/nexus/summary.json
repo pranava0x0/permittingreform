@@ -1,0 +1,64 @@
+{
+ "as_of": {
+  "blm": "2026-12-28",
+  "corps": "2026-12-28",
+  "council": "2026-12-28",
+  "dashboard": "2026-12-31",
+  "doe": "2026-12-28",
+  "epa_eis": "2026-12-28",
+  "federal_register": "2026-12-28"
+ },
+ "by phase": {
+  "across": 1495,
+  "after": 62,
+  "before": 50198,
+  "undated": 412
+ },
+ "by status": {
+  "closed": 23642,
+  "final": 13046,
+  "open": 1527,
+  "unknown": 13952
+ },
+ "council links on the Dashboard": 248,
+ "council releases": 219,
+ "first year": {
+  "blm": "1974",
+  "corps": "2012",
+  "council": "2021",
+  "dashboard": "1992",
+  "doe": "1977",
+  "epa_eis": "1987",
+  "federal_register": "1994"
+ },
+ "joined from two or more sources": 902,
+ "left_out": {
+  "blm": {
+   "categorical exclusions": 37665,
+   "determinations that an earlier review is adequate": 11929,
+   "grazing, rangeland, wild horse, recreation or fossil permits": 2579,
+   "test or blank entries": 4,
+   "titles that may name a private person": 295
+  },
+  "corps": {
+   "rows that may name a private applicant": 1804
+  },
+  "federal_register": {
+   "documents read whose title names no review": 35067,
+   "rules, guidance and other notices": 686,
+   "titles that may name a private person": 259
+  }
+ },
+ "plans and programs": 5578,
+ "projects": 52167,
+ "records": {
+  "blm": 19646,
+  "corps": 2476,
+  "council": 253,
+  "dashboard": 1780,
+  "doe": 1435,
+  "epa_eis": 16944,
+  "federal_register": 22110
+ },
+ "signed": "2026-12-03"
+}
