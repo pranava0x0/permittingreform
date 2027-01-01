@@ -2,37 +2,37 @@
  "https://data.permits.performance.gov/resource/mcm3-xbid.json?%24select=count%28%2A%29+as+n": {
   "byte_size": 16,
   "content_type": "application/json;charset=utf-8",
-  "fetched_at": "2026-12-28T10:45:14Z",
+  "fetched_at": "2026-12-31T10:40:51Z",
   "sha256": "0e5645573aac1e3bd88fb766496e977ca91d9f9c159ed0b5f19d7aa85c96ab3b"
  },
  "https://data.permits.performance.gov/resource/mcm3-xbid.json?%24select=project_id%2Cproject_title%2Cproject_category%2Cproject_field_project_status%2Cproject_field_project_lead_agency%2Cproject_field_project_lead_agency_bureau%2Cproject_field_project_sponsor_agency%2Cproject_sector%2Cproject_sector_type%2Cproject_field_location_state%2Cproject_field_location_city%2Cproject_field_location_county%2Cproject_field_location_other%2Cproject_lat%2Cproject_lon%2Ctotal_estimated_project_cost%2Cproject_url%2Cproject_pause_start%2Cproject_pause_end%2Cproject_reference_id%2Caction_id%2Caction_type%2Caction_status%2Caction_agency%2Caction_outcome%2Caction_pause_start%2Caction_pause_end%2Caction_identifier%2Caction_reference_id%2Cmilestone_id%2Cmilestone_type%2Caction_milestone_name%2Caction_milestone_na%2Caction_milestone_completion_target%2Caction_milestone_completion_actual%2Caction_milestone_baseline_target%2Caction_milestone_complete%2Caction_optional_milestone%2Caction_milestone_final_milestone%2Clast_data_fetched%2Cunique_id&%24order=%3Aid&%24limit=5000&%24offset=0": {
   "byte_size": 7616379,
   "content_type": "application/json;charset=utf-8",
-  "fetched_at": "2026-12-28T10:45:22Z",
-  "sha256": "f7841e7dd4e118103c04f4091a08735e2b59b1cff0c491a9c944cb2630cb1a5c"
+  "fetched_at": "2026-12-31T10:40:58Z",
+  "sha256": "e327f5809bf12fd61fd6f1cab632667b7835ef669e57742c409d761cd7dcc254"
  },
  "https://data.permits.performance.gov/resource/mcm3-xbid.json?%24select=project_id%2Cproject_title%2Cproject_category%2Cproject_field_project_status%2Cproject_field_project_lead_agency%2Cproject_field_project_lead_agency_bureau%2Cproject_field_project_sponsor_agency%2Cproject_sector%2Cproject_sector_type%2Cproject_field_location_state%2Cproject_field_location_city%2Cproject_field_location_county%2Cproject_field_location_other%2Cproject_lat%2Cproject_lon%2Ctotal_estimated_project_cost%2Cproject_url%2Cproject_pause_start%2Cproject_pause_end%2Cproject_reference_id%2Caction_id%2Caction_type%2Caction_status%2Caction_agency%2Caction_outcome%2Caction_pause_start%2Caction_pause_end%2Caction_identifier%2Caction_reference_id%2Cmilestone_id%2Cmilestone_type%2Caction_milestone_name%2Caction_milestone_na%2Caction_milestone_completion_target%2Caction_milestone_completion_actual%2Caction_milestone_baseline_target%2Caction_milestone_complete%2Caction_optional_milestone%2Caction_milestone_final_milestone%2Clast_data_fetched%2Cunique_id&%24order=%3Aid&%24limit=5000&%24offset=10000": {
   "byte_size": 7781759,
   "content_type": "application/json;charset=utf-8",
-  "fetched_at": "2026-12-28T10:45:33Z",
-  "sha256": "2aa7e3c226634b96e1f7a30472c214924e890ea4dc993ee105716f190625991c"
+  "fetched_at": "2026-12-31T10:41:11Z",
+  "sha256": "31a810b47ef636b12ac557541560b1c3e761e4bd202916755f09d924375654a6"
  },
  "https://data.permits.performance.gov/resource/mcm3-xbid.json?%24select=project_id%2Cproject_title%2Cproject_category%2Cproject_field_project_status%2Cproject_field_project_lead_agency%2Cproject_field_project_lead_agency_bureau%2Cproject_field_project_sponsor_agency%2Cproject_sector%2Cproject_sector_type%2Cproject_field_location_state%2Cproject_field_location_city%2Cproject_field_location_county%2Cproject_field_location_other%2Cproject_lat%2Cproject_lon%2Ctotal_estimated_project_cost%2Cproject_url%2Cproject_pause_start%2Cproject_pause_end%2Cproject_reference_id%2Caction_id%2Caction_type%2Caction_status%2Caction_agency%2Caction_outcome%2Caction_pause_start%2Caction_pause_end%2Caction_identifier%2Caction_reference_id%2Cmilestone_id%2Cmilestone_type%2Caction_milestone_name%2Caction_milestone_na%2Caction_milestone_completion_target%2Caction_milestone_completion_actual%2Caction_milestone_baseline_target%2Caction_milestone_complete%2Caction_optional_milestone%2Caction_milestone_final_milestone%2Clast_data_fetched%2Cunique_id&%24order=%3Aid&%24limit=5000&%24offset=15000": {
   "byte_size": 7700429,
   "content_type": "application/json;charset=utf-8",
-  "fetched_at": "2026-12-28T10:45:50Z",
-  "sha256": "68cf9ff32508203a1cc7c329d404c6f6b8420800240e353bb981beeb63ef0328"
+  "fetched_at": "2026-12-31T10:41:17Z",
+  "sha256": "42e4d222ffca58de6e1a26cce4dc754aaa794c5355974936cfbad5f5b66dbf7f"
  },
  "https://data.permits.performance.gov/resource/mcm3-xbid.json?%24select=project_id%2Cproject_title%2Cproject_category%2Cproject_field_project_status%2Cproject_field_project_lead_agency%2Cproject_field_project_lead_agency_bureau%2Cproject_field_project_sponsor_agency%2Cproject_sector%2Cproject_sector_type%2Cproject_field_location_state%2Cproject_field_location_city%2Cproject_field_location_county%2Cproject_field_location_other%2Cproject_lat%2Cproject_lon%2Ctotal_estimated_project_cost%2Cproject_url%2Cproject_pause_start%2Cproject_pause_end%2Cproject_reference_id%2Caction_id%2Caction_type%2Caction_status%2Caction_agency%2Caction_outcome%2Caction_pause_start%2Caction_pause_end%2Caction_identifier%2Caction_reference_id%2Cmilestone_id%2Cmilestone_type%2Caction_milestone_name%2Caction_milestone_na%2Caction_milestone_completion_target%2Caction_milestone_completion_actual%2Caction_milestone_baseline_target%2Caction_milestone_complete%2Caction_optional_milestone%2Caction_milestone_final_milestone%2Clast_data_fetched%2Cunique_id&%24order=%3Aid&%24limit=5000&%24offset=20000": {
   "byte_size": 6696392,
   "content_type": "application/json;charset=utf-8",
-  "fetched_at": "2026-12-28T10:45:58Z",
-  "sha256": "e81386e2e10cea2e17483dcb8141a77573febd8ad7d125dc82a7306a95d0adb7"
+  "fetched_at": "2026-12-31T10:41:28Z",
+  "sha256": "80efca85a589f027ff7072eb911e0ece9e68b198c5e7998fa862f939f08ff5c2"
  },
  "https://data.permits.performance.gov/resource/mcm3-xbid.json?%24select=project_id%2Cproject_title%2Cproject_category%2Cproject_field_project_status%2Cproject_field_project_lead_agency%2Cproject_field_project_lead_agency_bureau%2Cproject_field_project_sponsor_agency%2Cproject_sector%2Cproject_sector_type%2Cproject_field_location_state%2Cproject_field_location_city%2Cproject_field_location_county%2Cproject_field_location_other%2Cproject_lat%2Cproject_lon%2Ctotal_estimated_project_cost%2Cproject_url%2Cproject_pause_start%2Cproject_pause_end%2Cproject_reference_id%2Caction_id%2Caction_type%2Caction_status%2Caction_agency%2Caction_outcome%2Caction_pause_start%2Caction_pause_end%2Caction_identifier%2Caction_reference_id%2Cmilestone_id%2Cmilestone_type%2Caction_milestone_name%2Caction_milestone_na%2Caction_milestone_completion_target%2Caction_milestone_completion_actual%2Caction_milestone_baseline_target%2Caction_milestone_complete%2Caction_optional_milestone%2Caction_milestone_final_milestone%2Clast_data_fetched%2Cunique_id&%24order=%3Aid&%24limit=5000&%24offset=5000": {
   "byte_size": 7769557,
   "content_type": "application/json;charset=utf-8",
-  "fetched_at": "2026-12-28T10:45:24Z",
-  "sha256": "23f49118b96901f34afaf85999f36886853d732f3862abf382cd22ab105b241a"
+  "fetched_at": "2026-12-31T10:41:06Z",
+  "sha256": "40c6603884f84ad212d9c66bc1e93433e01b0a225892ab002b99d319798ab269"
  }
 }

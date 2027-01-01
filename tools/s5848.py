@@ -23,6 +23,7 @@ NOTES = DATA / "bill" / "s5848_notes.json"
 # What the section pages say about the bill, by its status in data/amendments.json.
 STATUS_TEXT = {"passed_senate": "S. 5848 passed the Senate on December 3, 2026; it has not passed the House.",
                "passed_congress": "S. 5848 passed both chambers (Senate December 3, House December 9, 2026) and goes to the President. It is not yet law.",
+               "vetoed": "S. 5848 passed both chambers (Senate December 3, House December 9, 2026). The President vetoed it on December 30, 2026. It is not law.",
                "law": "S. 5848 is law."}
 ACT = "Bipartisan American Affordability and Jobs Act of 2026"
 

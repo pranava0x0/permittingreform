@@ -1,7 +1,17 @@
 {
+ "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Bipartisan+American+Affordability+and+Jobs+Act%22&conditions%5Bpublication_date%5D%5Bgte%5D=2026-01-01&fields%5B%5D=document_number&fields%5B%5D=title&fields%5B%5D=abstract&fields%5B%5D=publication_date&fields%5B%5D=html_url&fields%5B%5D=agencies&order=newest&per_page=100&page=1 @ 2026-12-31T10:34:05Z": {
+  "bytes": 3869,
+  "fetched": "2026-12-31T10:34:05Z",
+  "sha256": "5f940f0681eca5f2313696b0b82a852cc7f1fdeed9ee81e8c3d6ee68a84fbde1"
+ },
  "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Public+Law+119-155%22&conditions%5Bpublication_date%5D%5Bgte%5D=2026-01-01&fields%5B%5D=document_number&fields%5B%5D=title&fields%5B%5D=abstract&fields%5B%5D=publication_date&fields%5B%5D=html_url&fields%5B%5D=agencies&order=newest&per_page=100&page=1 @ 2026-12-22T14:17:58Z": {
   "bytes": 1008,
   "fetched": "2026-12-22T14:17:58Z",
   "sha256": "66a167d1eb51b8503ad567c4da80fe888b2aed5e53516918d138fad156d4fc81"
+ },
+ "https://www.whitehouse.gov/news/feed/ @ 2026-12-31T10:34:05Z": {
+  "bytes": 661418,
+  "fetched": "2026-12-31T10:34:05Z",
+  "sha256": "4afca21bc577d19296c6aacb2b8e6f9dedfb67963dc23ce97914f46feceb97b9"
  }
 }

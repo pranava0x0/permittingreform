@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-31",
  "results": {
   "http://legal-planet.org/2026/11/08/the-revised-permitting-reform-bill/": {
    "cls": "ok",
@@ -249,11 +249,10 @@
    ]
   },
   "https://bipartisanpolicy.org/issue-brief/whats-in-the-speed-act/": {
-   "browser": "2026-10-01",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2025-12-19-bpc-whats-in-the-speed-act"
    ]
@@ -307,19 +306,19 @@
    ]
   },
   "https://bpcaction.org/bipartisan-stakeholders-urge-comprehensive-energy-permitting-reform/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-01-27-bipartisan-policy-center-action-bipartisan-stakeholders-urge"
    ]
   },
   "https://bpcaction.org/resource/bpc-action-urges-congress-to-pass-the-bipartisan-american-affordability-and-jobs-act-this-year/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "people.michele-stockwell.source",
     "people.michele-stockwell.quote",
@@ -1221,10 +1220,10 @@
    ]
   },
   "https://elpc.org/news/groups-urge-senate-committee-to-protect-states-tribes-clean-water-authority/": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-07-01-environmental-law-policy-center-groups-urge-senate-committee"
    ]
@@ -1250,10 +1249,10 @@
    ]
   },
   "https://energynewsbeat.co/?p=230775": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 403",
-   "status": 403,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-11-10-energy-news-beat-7325-the-senate-moves"
    ]
@@ -1500,10 +1499,10 @@
    ]
   },
   "https://governor.iowa.gov/press-release/2026-08-06/gov-reynolds-permitting-council-announce-agreement-streamline-permitting": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "timeline.2026-02-19-permitting-council-signs-first-state-fast-41-mous.source",
     "people.emily-domenech.source",
@@ -2626,11 +2625,10 @@
    ]
   },
   "https://lufkindailynews.com/news_reuters/national/trump-signs-energy-and-infrastructure-permitting-bill-into-law/article_67ba118c-5b2c-5762-88be-ac61639e7c62.html": {
-   "browser": "2026-12-24",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 429",
-   "status": 429,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-12-03-reuters-via-lufkin-daily-news-trump-signs-energy-and-infras"
    ]
@@ -2695,11 +2693,10 @@
    ]
   },
   "https://missoulian.com/news/community/article_8c2bc906-1e54-5dd6-aac9-63436a1e716e.html": {
-   "browser": "2026-10-27",
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 429",
-   "status": 429,
+   "note": "",
+   "status": 200,
    "where": [
     "timeline.2026-10-01-republican-governors-joint-statement.source",
     "people.greg-gianforte.source",
@@ -2887,6 +2884,15 @@
     "media.2026-12-04-native-news-online-ncai-denounces-the-enactment-of-baaja"
    ]
   },
+  "https://nativenewsonline.net/sovereignty/ncai-opposes-trump-vetoes-of-pechanga-land-restoration-and-tribal-sovereignty-amendments/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-31-native-news-ncai-vetoes"
+   ]
+  },
   "https://nativenewsonline.net/sovereignty/ncai-vows-to-fight-baaja-through-legislative-administrative-and-legal-action/": {
    "cls": "ok",
    "kind": "page",
@@ -2903,6 +2909,15 @@
    "status": 200,
    "where": [
     "amend.ncai.source"
+   ]
+  },
+  "https://nativenewsonline.net/sovereignty/trump-vetoes-bipartisan-amendments-aimed-at-strengthening-tribal-consultation-in-permitting-law/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-native-news-veto"
    ]
   },
   "https://natlawreview.com/article/baaja-beyond-energy-what-federal-permitting-reform-means-real-estate-development": {
@@ -3057,10 +3072,19 @@
     "media.2026-11-09-bgov-support-to-proceed"
    ]
   },
+  "https://news.bgov.com/bloomberg-government-news/trump-vetoes-bill-that-modified-bipartisan-permitting-package": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-bgov-veto-both-parties"
+   ]
+  },
   "https://news.bgov.com/legal-exchange-insights-and-commentary/the-senate-permitting-bill-deserves-a-hard-look-before-a-vote": {
    "cls": "ok",
    "kind": "page",
-   "note": "HTTP 502",
+   "note": "",
    "status": 200,
    "where": [
     "media.2026-11-12-the-senate-permitting-bill-deserves-a-hard-look-before-a-vot"
@@ -3684,6 +3708,16 @@
    "status": 200,
    "where": [
     "media.2026-11-27-the-spokesman-review-permitting-reform-has-driven-a-wedge-in"
+   ]
+  },
+  "https://storage.courtlistener.com/recap/gov.uscourts.dcd.299942/gov.uscourts.dcd.299942.16.0.pdf": {
+   "cls": "ok",
+   "kind": "pdf",
+   "note": "",
+   "status": 200,
+   "where": [
+    "overview.status",
+    "media.2026-12-30-dc-v-ncpc-opinion"
    ]
   },
   "https://subscriber.politicopro.com/article/2026/07/new-england-gas-crunch-puts-sheldon-whitehouse-in-a-bind-pro-00992265": {
@@ -4409,6 +4443,15 @@
    "status": 200,
    "where": [
     "media.2026-12-14-adn-alaska-delegation"
+   ]
+  },
+  "https://www.adn.com/politics/2026/12/30/new-permitting-reform-bill-could-ease-path-for-alaska-projects/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-adn-alaska-projects"
    ]
   },
   "https://www.aei.org/commentary/baaja-now-or-baaja-later/": {
@@ -5221,6 +5264,15 @@
     "media.cbs-2026-09-17-heinrich-blocks-rpa"
    ]
   },
+  "https://www.cbsnews.com/news/trump-golf-course-new-years-eve-ruling-dc-lawsuit/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-cbs-ncpc-vote-ruling"
+   ]
+  },
   "https://www.cbsnews.com/news/trump-signs-bipartisan-permitting-reform-bill-energy-projects-baaja/": {
    "cls": "ok",
    "kind": "page",
@@ -5399,6 +5451,15 @@
     "media.2026-12-08-cnn-trump-s-justice-department-has-a-new-argument-that-could-be"
    ]
   },
+  "https://www.columbiagorgenews.com/news/baaja-law-impacts-the-gorge-advocates-say/article_1adf97bb-084e-4e21-b264-30d455612b00.html": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-29-columbia-gorge-news"
+   ]
+  },
   "https://www.commondreams.org/news/keystone-xl-pipeline": {
    "cls": "ok",
    "kind": "page",
@@ -5521,7 +5582,8 @@
    "status": 403,
    "where": [
     "overview.status",
-    "timeline.2026-12-18-s-5848-presented.source"
+    "timeline.2026-12-18-s-5848-presented.source",
+    "timeline.2026-12-30-s-5848-vetoed.source"
    ]
   },
   "https://www.contrariannews.org/p/baaja-is-about-to-become-law-how": {
@@ -6895,6 +6957,15 @@
     "media.2026-11-09-senate-permitting-bill-needs-additional-protections-for-agri"
    ]
   },
+  "https://www.fb.org/news-release/farmers-and-ranchers-urge-congress-to-quickly-restore-landowner-protections": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-farm-bureau-veto"
+   ]
+  },
   "https://www.federalregister.gov/documents/2025/02/25/2025-03014/removal-of-national-environmental-policy-act-implementing-regulations": {
    "cls": "ok",
    "kind": "federal_register",
@@ -7695,7 +7766,6 @@
    "status": 200,
    "where": [
     "overview.status",
-    "overview.next",
     "timeline.2026-12-18-s-5848-presented.source"
    ]
   },
@@ -7798,6 +7868,17 @@
     "media.2026-12-22-ferc-hydropower-technical-conference-notice"
    ]
   },
+  "https://www.govinfo.gov/content/pkg/FR-2026-12-29/html/2026-26492.htm": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "overview.status",
+    "overview.next",
+    "media.2026-12-29-fcc-nhpa-comment-notice"
+   ]
+  },
   "https://www.govinfo.gov/content/pkg/PLAW-118publ5/pdf/PLAW-118publ5.pdf": {
    "cls": "ok",
    "kind": "pdf",
@@ -7826,10 +7907,10 @@
    ]
   },
   "https://www.greenlineinsights.com/interconnection-and-transmission-reform-national": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 429",
+   "status": 429,
    "where": [
     "estimates.c2es-emissions.method",
     "estimates.c2es-delay.method",
@@ -7931,6 +8012,15 @@
    "status": 200,
    "where": [
     "media.2026-11-19-sen-martin-heinrich-heinrich-senate-passage-of-landmark-bipartisan-pe"
+   ]
+  },
+  "https://www.heinrich.senate.gov/newsroom/press-releases/heinrich-statement-on-trumps-veto-of-permitting-bill-managers-package": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-heinrich-veto-statement"
    ]
   },
   "https://www.heinrich.senate.gov/newsroom/press-releases/heinrich-statement-on-vote-against-husted-backed-bill-that-fails-to-make-data-centers-pay-for-grid-upgrades": {
@@ -8739,6 +8829,15 @@
     "media.2026-11-20-sen-mike-lee-senate-resoundingly-passes-mike-lee-s-landmark-bipartisan-american"
    ]
   },
+  "https://www.legal500.com/intelligence/united-states/energy-and-natural-resources/baaja-becomes-law-a-30000-foot-view-of-the-new-permitting-and-energyoverhaul": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-29-nossaman-overview"
+   ]
+  },
   "https://www.legal500.com/intelligence/united-states/energy-and-natural-resources/baaja-what-interstate-natural-gas-pipeline-developers-need-to-know": {
    "cls": "ok",
    "kind": "page",
@@ -9095,6 +9194,15 @@
     "media.2026-10-01-nahb-applauds-bipartisan-permitting-bill"
    ]
   },
+  "https://www.nationofchange.org/2026/12/30/trump-administration-cites-new-law-against-tribes-burial-site-lawsuit/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-nationofchange-lummi"
+   ]
+  },
   "https://www.nbcnews.com/politics/congress/senate-passes-sweeping-bill-simplifying-permitting-rules-build-america-rcna610196": {
    "cls": "ok",
    "kind": "page",
@@ -9159,6 +9267,15 @@
    "status": 200,
    "where": [
     "media.2026-12-23-newsweek-state-legislators"
+   ]
+  },
+  "https://www.newsweek.com/top-democrat-responds-as-trump-issues-surprise-veto-of-gop-backed-bill-12900612": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-31-newsweek-veto"
    ]
   },
   "https://www.nextgov.com/modernization/2025/06/trump-administration-debuts-permitting-modernization-plan-even-staff-cuts-could-jeopardize-it/405848/": {
@@ -9247,6 +9364,16 @@
    "status": 200,
    "where": [
     "media.2026-11-28-noahpinion-it-s-now-or-never-for-permitting-reform"
+   ]
+  },
+  "https://www.notus.org/policy/trump-veto-permitting-reform-amendment": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "timeline.2026-12-30-s-5848-vetoed.source",
+    "media.2026-12-30-washington-sun-veto"
    ]
   },
   "https://www.npr.org/2026/10/15/nx-s1-6001504/section-106-historic-preservation-act-threats-anniversary": {
@@ -9963,6 +10090,15 @@
     "media.2026-11-19-cq-roll-call-sweeping-permitting-overhaul-passes-senate-on-to-house"
    ]
   },
+  "https://www.rollcall.com/2026/12/30/trump-rejects-changes-to-energy-permitting-overhaul": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-roll-call-veto"
+   ]
+  },
   "https://www.rosen.senate.gov/2026/11/20/rosen-votes-in-senate-to-pass-bipartisan-bill-to-reform-permitting-processes-lower-energy-costs/": {
    "cls": "ok",
    "kind": "page",
@@ -10038,12 +10174,21 @@
    ]
   },
   "https://www.santafenewmexican.com/news/local_news/senate-set-to-vote-on-heinrich-permitting-bill-monday/article_477f5b0a-c1d0-419d-8860-86c3a3735398.html": {
-   "cls": "blocked",
+   "cls": "ok",
    "kind": "page",
-   "note": "HTTP 429",
-   "status": 429,
+   "note": "",
+   "status": 200,
    "where": [
     "media.2026-11-08-santafenewmexican-heinrich-vote-monday"
+   ]
+  },
+  "https://www.santafenewmexican.com/news/local_news/trump-vetoes-tribal-consultation-amendments-to-heinrich-backed-energy-permitting-bill/article_4c11a82e-c1e1-4b55-89bb-5230756bbd82.html": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-new-mexican-veto"
    ]
   },
   "https://www.santafenewmexican.com/opinion/editorials/on-confirmations-permitting-and-a-senator-who-has-some-explanations-to-make/article_57edd9cd-59eb-456c-adaa-b343137d5f7f.html": {
@@ -10073,6 +10218,15 @@
     "people.brian-schatz.source",
     "people.brian-schatz.quote",
     "votes.270.said"
+   ]
+  },
+  "https://www.schatz.senate.gov/news/press-releases/schatz-statement-on-trump-baaja-managers-amendment-veto": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-30-schatz-veto-statement"
    ]
   },
   "https://www.schiff.senate.gov/news/press-releases/statement-sen-schiff-statement-on-permitting-reform-legislation/": {
@@ -10513,6 +10667,15 @@
     "media.2026-12-16-tdworld-etcc"
    ]
   },
+  "https://www.thecentersquare.com/national/article_7a48908c-f161-4773-b5fd-145606117a14.html": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "media.2026-12-29-center-square-judgment-fund"
+   ]
+  },
   "https://www.thecgo.org/research/nepa-timelines-for-clean-energy-projects-understanding-delays-in-clean-energy-development/": {
    "cls": "ok",
    "kind": "page",
@@ -10689,10 +10852,10 @@
    ]
   },
   "https://www.ttnews.com/articles/house-permitting-overhaul": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "page",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "media.2026-12-03-transport-topics-house-passes-major-bill-to-overhaul-permitting-p"
    ]
@@ -11501,6 +11664,15 @@
     "media.2026-12-03-white-house-congressional-bill-h-r-2347-signed-into-law"
    ]
   },
+  "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/": {
+   "cls": "ok",
+   "kind": "page",
+   "note": "",
+   "status": 200,
+   "where": [
+    "timeline.2026-12-30-s-5848-vetoed.source"
+   ]
+  },
   "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-trump-signs-bipartisan-american-affordability-and-jobs-act-into-law/": {
    "cls": "ok",
    "kind": "page",
@@ -11657,6 +11829,18 @@
     "overview.status",
     "timeline.2026-11-09-statement-of-administration-policy.source",
     "media.2026-11-09-executive-office-of-s-5653-bipartisan-american"
+   ]
+  },
+  "https://www.whitehouse.gov/wp-content/uploads/2026/12/2026_S.5848Veto.pdf": {
+   "cls": "ok",
+   "kind": "pdf",
+   "note": "",
+   "status": 200,
+   "where": [
+    "overview.status",
+    "timeline.2026-12-30-s-5848-vetoed.source",
+    "media.2026-12-30-white-house-s5848-veto-message",
+    "amend.s-5848.source"
    ]
   },
   "https://www.whitehouse.gov/wp-content/uploads/2026/12/SAP-HR2347SAmend.pdf": {
@@ -14019,10 +14203,10 @@
    ]
   },
   "https://x.com/RepGolden/status/2105775325418504641": {
-   "cls": "ok",
+   "cls": "blocked",
    "kind": "x",
-   "note": "",
-   "status": 200,
+   "note": "HTTP 403",
+   "status": 403,
    "where": [
     "house.G000592"
    ]

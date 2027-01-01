@@ -563,7 +563,7 @@ def law_page(data: dict, extra: dict, today: dt.date, overview: dict | None = No
     if changed:
         links = ", ".join(f'<a href="{SEC.format(n=e(n))}">{e(n)}</a>' for n in changed)
         verb = extra["s5848_verb"]
-        pending = ", not yet law" if verb.startswith("would") else ""
+        pending = ", vetoed" if "vetoed" in extra["s5848_status"] else ", not yet law" if verb.startswith("would") else ""
         note = (f'<details class="dgroup note-fold"><summary><span class="gd">S. 5848{pending}</span>'
                 f'<span class="rel">{e(verb)} {len(changed)} section{"" if len(changed) == 1 else "s"}</span></summary>'
                 f'<p>{e(extra["s5848_status"])}</p><p>Sections: {links}.</p></details>')
