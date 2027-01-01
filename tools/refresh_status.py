@@ -8,6 +8,8 @@ Reads, in order (all answer scripts; REFRESH.md has the history of each route):
   Senate roll calls  senate.gov roll-call XML, numbers after floor_state.senate_last (a page with
                      no <vote_result> is "not posted yet", not a vote)
   House roll calls   clerk.house.gov roll XML, numbers after floor_state.house_last
+                     Numbers restart each January 3. Each chamber is read from the session its last
+                     number belongs to (floor_state.senate_year, house_year) through today's.
   Congressional Record  govinfo CREC mods.xml for each day from floor_state.checked to today;
                      granule titles naming the bill (BILL_TITLES)
   House floor        docs.house.gov/floor week page for this week and next; lines naming H.R. 2347
@@ -27,6 +29,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,8 +37,11 @@ STATE = ROOT / "data/research/floor_state.json"
 UA = {"User-Agent": "Mozilla/5.0 (permitting-tracker refresh probe)"}
 BILL = re.compile(r"H\.?\s?R\.?\s?2347|\bS\.?\s?5653\b|permitting|affordability and jobs|BAAJA", re.I)
 BILL_TITLES = re.compile(r"2347|PERMITTING|AFFORDABILITY AND JOBS|SURVIVOR JUSTICE TAX PREVENTION", re.I)
-SENATE_XML = "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_{n:05d}.xml"
-HOUSE_XML = "https://clerk.house.gov/evs/2026/roll{n:03d}.xml"
+SENATE_XML = "https://www.senate.gov/legislative/LIS/roll_call_votes/vote{congress}{session}/vote_{congress}_{session}_{n:05d}.xml"
+HOUSE_XML = "https://clerk.house.gov/evs/{year}/roll{n:03d}.xml"
+# For a roll not taken yet the XML address answers 500 (seen 2027-01-01), the same as a fault. This page says which.
+HOUSE_VOTE_PAGE = "https://clerk.house.gov/Votes/{year}{n:03d}"
+NO_HOUSE_VOTE = "Roll Call Vote not found."
 CREC_MODS = "https://www.govinfo.gov/metadata/pkg/CREC-{d}/mods.xml"
 # The week's XML, not Default.aspx?date=: that page ignores the date and serves the current
 # legislative week (on 2026-11-28 it showed Nov. 16 for both weeks, so the Nov. 30 listing of
@@ -68,42 +74,65 @@ def unpublished(status: int) -> bool:
     return status in (200, 404)
 
 
+def session_year(day: dt.date) -> int:
+    """The year of the session sitting on a day. A session runs to noon on January 3."""
+    return day.year if (day.month, day.day) >= (1, 3) else day.year - 1
+
+
+def senate_url(year: int, n: int) -> str:
+    """119th Congress: 2025 is session 1, 2026 is session 2."""
+    return SENATE_XML.format(congress=(year - 1789) // 2 + 1, session=2 - year % 2, n=n)
+
+
+def sessions(read: Callable[[int, list[str], int], list[dict]], year: int, last: int, today: dt.date,
+             errors: list[str]) -> list[dict]:
+    """Rolls after `last` in `year`, then every roll of each later session through today's."""
+    return [row for y in range(year, session_year(today) + 1) for row in read(last if y == year else 0, errors, y)]
+
+
+def newest(year: int, last: int, rows: list[dict]) -> tuple[int, int]:
+    """The last roll read, as (year, number). It stays in the old session until the new one has a vote."""
+    return max([(year, last)] + [(r["year"], r["number"]) for r in rows])
+
+
 def tag(xml: str, name: str) -> str:
     m = re.search(rf"<{name}[^>]*>(.*?)</{name}>", xml, re.S)
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1))).strip() if m else ""
 
 
-def senate(after: int, errors: list[str]) -> list[dict]:
+def senate(after: int, errors: list[str], year: int) -> list[dict]:
     out = []
     n = after + 1
     misses = 0
     while misses < 2 and n < after + 60:
-        status, xml = fetch(SENATE_XML.format(n=n))
+        url = senate_url(year, n)
+        status, xml = fetch(url)
         if status != 200 or "<vote_result>" not in xml:
             if not unpublished(status):
-                errors.append(f"{SENATE_XML.format(n=n)}: HTTP {status} {xml[:80]}".strip())
+                errors.append(f"{url}: HTTP {status} {xml[:80]}".strip())
                 break  # stop here so --write cannot advance past a roll that was never read
             misses += 1
             n += 1
             continue
         misses = 0
         doc = " ".join(tag(xml, t) for t in ("document_name", "document_title", "amendment_number", "vote_question_text"))
-        out.append({"number": n, "date": tag(xml, "vote_date"), "question": tag(xml, "vote_question_text"),
+        out.append({"year": year, "number": n, "date": tag(xml, "vote_date"), "question": tag(xml, "vote_question_text"),
                     "result": tag(xml, "vote_result"), "count": f'{tag(xml, "yeas")}-{tag(xml, "nays")}',
-                    "bill": bool(BILL.search(doc)), "url": SENATE_XML.format(n=n)})
+                    "bill": bool(BILL.search(doc)), "url": url})
         n += 1
     return out
 
 
-def house(after: int, errors: list[str]) -> list[dict]:
+def house(after: int, errors: list[str], year: int) -> list[dict]:
     out = []
     n = after + 1
     misses = 0
     while misses < 2 and n < after + 120:
-        status, xml = fetch(HOUSE_XML.format(n=n))
+        url = HOUSE_XML.format(year=year, n=n)
+        status, xml = fetch(url)
         if status != 200 or "<vote-result>" not in xml:
-            if not unpublished(status):
-                errors.append(f"{HOUSE_XML.format(n=n)}: HTTP {status} {xml[:80]}".strip())
+            if not unpublished(status) and NO_HOUSE_VOTE not in fetch(HOUSE_VOTE_PAGE.format(year=year, n=n))[1]:
+                errors.append(f"{url}: HTTP {status} {xml[:80]}".strip())
                 break  # stop here so --write cannot advance past a roll that was never read
             misses += 1
             n += 1
@@ -113,11 +142,11 @@ def house(after: int, errors: list[str]) -> list[dict]:
         totals = xml[xml.find("<totals-by-vote>"):] if "<totals-by-vote>" in xml else ""
         q = tag(xml, "vote-question")
         desc = tag(xml, "vote-desc")
-        out.append({"number": n, "date": tag(xml, "action-date"), "legis": legis, "question": q, "desc": desc,
+        out.append({"year": year, "number": n, "date": tag(xml, "action-date"), "legis": legis, "question": q, "desc": desc,
                     "result": tag(xml, "vote-result"),
                     # The first yea-total in the file is the first party's; the chamber's total sits under totals-by-vote.
                     "count": f'{tag(totals, "yea-total")}-{tag(totals, "nay-total")}',
-                    "bill": bool(re.search(r"H R 2347", legis) or BILL.search(desc)), "url": HOUSE_XML.format(n=n)})
+                    "bill": bool(re.search(r"H R 2347", legis) or BILL.search(desc)), "url": url})
         n += 1
     return out
 
@@ -210,11 +239,13 @@ def main() -> int:
     a = ap.parse_args()
     state = json.loads(STATE.read_text()) if STATE.exists() else {"senate_last": 270, "house_last": 327, "checked": "2026-11-19"}
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
+    # A state file with no year was written when only 2026 was read.
+    senate_year, house_year = state.get("senate_year", 2026), state.get("house_year", 2026)
     errors: list[str] = []
     rep = {
         "state": state,
-        "senate": senate(state["senate_last"], errors),
-        "house": house(state["house_last"], errors),
+        "senate": sessions(senate, senate_year, state["senate_last"], today, errors),
+        "house": sessions(house, house_year, state["house_last"], today, errors),
         "record": record(dt.date.fromisoformat(state["checked"]), today, errors),
         "house_floor": house_floor(today, errors),
         "house_log": house_log(dt.date.fromisoformat(state["checked"]), today, errors),
@@ -230,11 +261,11 @@ def main() -> int:
     if a.json:
         print(json.dumps(rep, ensure_ascii=False, indent=1))
     else:
-        print(f"since: Senate roll {state['senate_last']}, House roll {state['house_last']}, Record {state['checked']}")
+        print(f"since: Senate {senate_year} roll {state['senate_last']}, House {house_year} roll {state['house_last']}, Record {state['checked']}")
         for r in rep["senate"]:
-            print(f"  Senate {r['number']} {r['date']}: {r['question']} | {r['result']} {r['count']}{'  << BILL' if r['bill'] else ''}")
+            print(f"  Senate {r['year']} roll {r['number']} {r['date']}: {r['question']} | {r['result']} {r['count']}{'  << BILL' if r['bill'] else ''}")
         for r in rep["house"]:
-            print(f"  House {r['number']} {r['date']}: {r['legis']} {r['question']} | {r['result']} {r['count']}{'  << BILL' if r['bill'] else ''}")
+            print(f"  House {r['year']} roll {r['number']} {r['date']}: {r['legis']} {r['question']} | {r['result']} {r['count']}{'  << BILL' if r['bill'] else ''}")
         for g in rep["record"]:
             print(f"  Record {g['date']} {g['granule']}: {g['title']}")
         for w in rep["house_floor"]:
@@ -252,8 +283,10 @@ def main() -> int:
             print(f"  FETCH ERROR: {e}")
         print("touches the bill: " + ("yes" if touches else "no"))
     if a.write and not errors:
-        new = {"senate_last": max([state["senate_last"]] + [r["number"] for r in rep["senate"]]),
-               "house_last": max([state["house_last"]] + [r["number"] for r in rep["house"]]),
+        senate_year, senate_last = newest(senate_year, state["senate_last"], rep["senate"])
+        house_year, house_last = newest(house_year, state["house_last"], rep["house"])
+        new = {"senate_year": senate_year, "senate_last": senate_last,
+               "house_year": house_year, "house_last": house_last,
                "checked": today.isoformat(),
                "floor_log_seen": sorted(set(state.get("floor_log_seen", [])) | set(rep["senate_floor"]["lines"])),
                "house_log_seen": sorted(set(state.get("house_log_seen", [])) | set(rep["house_log"]))}
